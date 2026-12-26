@@ -1,0 +1,114 @@
+# Selecting the six largest of thirteen takes 30 comparators
+
+[中文说明与证明](README.zh-CN.md) · [Offline replay package](14-U6-13-replay.zip) · [File hashes](SHA256SUMS.txt)
+
+**U<sub>6</sub>(13) = 30.** Thirteen values enter a fixed network of two-wire compare-exchanges. Six designated output wires must hold the six largest values in any order, including multiplicities. Each comparator costs one and can send the smaller value to either endpoint. There are no extra wires or input-dependent choices.
+
+[Oliveira, Definition 6 and Section 8](https://arxiv.org/pdf/2612.27521#page=12) gives the model and leaves two possibilities, 29 and 30. The upper bound here uses Oliveira's published networks. The lower bound is a finite certificate ruling out **every network of size at most 29**. The ten trees are checked together. The last tree alone cannot establish the bound.
+
+## Run the checks
+
+Run from the repository root with Python 3.10+ and g++ supporting C++14. No Python packages or downloads are needed.
+
+```sh
+python -B verify.py
+g++ -O3 -std=c++14 check.cpp -o check
+./check .
+g++ -O3 -std=c++14 audit.cpp -o audit
+./audit .
+```
+
+On Windows, use `check.exe` and `audit.exe` as output names and run `.\check.exe .` and `.\audit.exe .`. Both C++ readers take the directory containing the ten trees as their first argument. Each runs on one thread and may take several minutes. Require exit status 0 and the corresponding final line.
+
+| Program | Expected result |
+|---|---|
+| [verify.py](verify.py) | 8,192 successful inputs for each of two 30-comparator networks |
+| [check.cpp](check.cpp) | `VERIFIED: U_6(13) >= 30` |
+| [audit.cpp](audit.cpp) | `INDEPENDENT LOWER BOUND U_6(13) >= 30` |
+
+For a scripted replay, extract [the ZIP](14-U6-13-replay.zip) into a new directory. Run these commands **inside that directory**. The archive contains the primary reader, the generator, the full Chinese proof, formal logs and a separate historical inventory. The second reader and its extra tests are at the repository root.
+
+```sh
+python -B delivery/replay.py
+python -B tools/run_suite.py
+python -B tools/rebuild.py
+```
+
+The first command verifies file identities, checks both networks, compiles the primary reader in an empty directory and checks its entire output. The second runs a larger suite including this replay, negative tests, and a conditional last-stage check. The third independently regenerates the ten trees for byte comparison. Regeneration is optional. Archived logs and historical caches are never premises of the proof.
+
+## A network of size 30
+
+Use wires 0 through 12. Each pair sends the smaller value to the first wire. Execute rows in order and read wires **7 through 12**. Pairs within one row use disjoint wires.
+
+```text
+(0,4) (3,6) (11,12) (7,9) (1,10) (2,8)
+(3,5) (6,10) (0,7) (4,9) (8,12) (2,11)
+(5,7) (4,8) (1,11) (9,12)
+(3,4) (6,9)
+(4,11) (0,6) (9,10)
+(1,4) (2,6) (7,11) (8,9)
+(4,5) (6,7)
+(5,6) (7,8)
+(6,7)
+```
+
+The [depth 9](top6_of_13_L30D9.json) and [depth 10](top6_of_13_L30D10.json) sequences are duals of the [SNpy top-seven constructions](https://github.com/mvsoliveira/SNpy/tree/275c4b33d90dfdc3b91741664859dffbc4e4d253/selection-paper/networks/one-sided). Reversing the order of values exchanges the winning and losing groups. Reflect the wires as well, replacing each pair (i,j) with (12−j,12−i) in the original chronological order. The displayed layers commute disjoint gates of the depth-9 sequence. The [SNpy license notice](SNpy-LICENSE.txt) applies to that source.
+
+Thresholding commutes with min and max. If a rejected value exceeds a selected one, a threshold separates them and gives a binary failure. Conversely, any binary input can be obtained by thresholding distinct values. This covers repeated values too.
+
+## Why 29 cannot suffice
+
+### 1. Work on one weight layer
+
+For a prefix, store the set of distinct words obtained from all inputs with exactly k ones. A selector must reduce this set to one word, whose support gives the fixed output group. Conversely, any lighter input is dominated by such an input, and any heavier input dominates one. Monotonicity and preservation of the number of ones then give selection on every weight. For n = 13, k = 6 the initial layer has 1,716 words.
+
+Assume a shortest successful network within the budget B. A comparator with only one possible ordering on the current set acts as a fixed permutation. Remove it and rename the remaining wires. Thus each useful pair has both orderings, and each pair of active wires needs only one orientation up to relabeling. With r gates left, at most 2ʳ distinct words and 2r nonconstant columns can remain. One gate has at most two preimages per output, and every varying column must be touched again.
+
+### 2. Delete a forced extreme path
+
+For each input, follow it as a strict minimum (e = 0) or strict maximum (e = 1). Its route is determined by the gate directions. If the path touches H gates, bypassing its opponents produces a selector on n−1 wires for the largest k−e values. Hence H is at most B minus the established smaller lower bound. This is the deletion argument in [Oliveira, Lemma 9](https://arxiv.org/pdf/2612.27521).
+
+When the smaller bound is B−3, a path already charged three gates, or charged two and still on a varying wire, must finish at exactly three. The whole network then costs exactly B and the deletion gives a smaller **optimal** selector. At prefix length d, with h path gates used, the projected set must be attainable at length d−h in such an optimum.
+
+To project, keep words that have an original input with the specified bit e, then delete the current route column. Filtering only by the present output bit can retain spurious words. The primary reader tracks which original bits occur among the preimages of each word. The second reader keeps a trace in original input order and filters it directly. Once h = 3, a varying wire that becomes constant under deletion would force a redundant later gate in the smaller optimum.
+
+### 3. Check the smaller tables and all missing branches
+
+The smaller tables store the number of distinct words and the sorted counts of ones in each column, by depth. Duality complements the counts before sorting. A missing profile eliminates a projected prefix. A matching profile only allows it to remain under consideration.
+
+Reusing a suffix requires equality of **whole word sets** under a single wire permutation. A shorter equivalent prefix contradicts minimality. At equal length the same suffix works after renaming, regardless of the earlier extreme paths. The representative must itself satisfy all necessary path conditions. Transferring the label and following the renamed suffix preserves the profile at every depth. A longer prefix cannot eliminate a shorter one.
+
+Inductively, any shortest solution within budget must reach a singleton, possibly via equal-length representatives. An early singleton invalidates the claimed bound. A singleton at the budget contributes a live label that propagates back through parents and equal-length references. Thus the retained tables cover the prefixes of every optimum at that budget. A dead root rules out the entire budget. The base stage excludes ten gates for selecting three of seven. For each subsequent three-selection problem through ten inputs, the first gate's minimum output varies on weight three, forcing a second gate on a minimum path. Deletion raises the lower bound by two at each step.
+
+| Inputs | Select | Budget | Expanded nodes | Lower bound |
+|---:|---:|---:|---:|---:|
+| [7](u7_3.tree) | 3 | 10 | 256 | 11 |
+| [8](u8_4.tree) | 4 | 14 | 3,851 | 14 |
+| [9](u9_4.tree) | 4 | 17 | 8,799 | 17 |
+| [10](u10_4.tree) | 4 | 20 | 122,295 | 20 |
+| [10](u10_5.tree) | 5 | 20 | 46,910 | 20 |
+| [11](u11_5.tree) | 5 | 23 | 148,426 | 23 |
+| [12](u12_6.tree) | 6 | 26 | 10,280 | 26 |
+| [11](u11_4.tree) | 4 | 23 | 2,560,066 | 23 |
+| [12](u12_5.tree) | 5 | 26 | 286,748 | 26 |
+| [13](u13_6.tree) | 6 | 29 | 343 | 30 |
+
+Each tree starts with `T14`, then four bytes for version 1, n, k and budget. A byte 16i+j introduces an explicit child for i < j. A 0 or 255 closes the current node with a dead or live label. Both readers recompute the labels and must justify every omitted pair. The primary reader compares complete bit sets. The second also tries explicit column bijections and can classify some projection cuts as exact reuses.
+
+The ten trees contain **3,187,974 expanded nodes**. The readers check **112,681,314 active pairs** and recover **1,101,042 profiles** across depths and stages. Of these pairs, 25,175 belong to the 13-wire stage, whose 343 nodes depend on the earlier stages. Its root is dead at budget 29.
+
+## A regression test for unsafe state merging
+
+Two ten-gate prefixes for selecting four of eight produce six words each. Both have sorted column counts (0, 1, 2, 2, 4, 4, 5, 6). Prefix A cannot finish in four more gates. Prefix B can, for example with (1,3), (2,4), (3,6), (3,7).
+
+```sh
+python -B profile_test.py
+g++ -O3 -std=c++14 suffix.cpp -o suffix
+./suffix
+g++ -O2 -std=c++14 key_test.cpp -o key_test
+./key_test .
+```
+
+[The Python test](profile_test.py) explores labeled sets breadth first. [The independent enumeration](suffix.cpp) tests all 56⁴ directed four-gate strings for each prefix without merging. It finds 0 completions for A and 384 for B, with no shorter completion for either. [The key test](key_test.cpp) exercises the primary reader's actual table. It checks that storing A as dead leaves B unseen and that their labels remain distinct.
+
+The lower bound is a computer-assisted proof with two executable readers. Its scope is comparator count for unordered selection. Median selection, sorted outputs and optimal depth are separate questions.
