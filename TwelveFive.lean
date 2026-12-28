@@ -1,0 +1,4271 @@
+import TwelveFiveDeep
+
+/-! 12 wires. Prefixes below depth 14 and the root theorem. -/
+
+set_option Elab.async false
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 4096
+
+namespace Order12
+open Packed LayerCuts GapBounds
+
+private def pairs : List Nat := [1,2,3,4,5,6,7,8,9,0xa,0xb,0x12,0x13,0x14,0x15,0x16,0x17,0x18,0x19,0x1a,0x1b,0x23,0x24,0x25,0x26,0x27,0x28,0x29,0x2a,0x2b,0x34,0x35,0x36,0x37,0x38,0x39,0x3a,0x3b,0x45,0x46,0x47,0x48,0x49,0x4a,0x4b,0x56,0x57,0x58,0x59,0x5a,0x5b,0x67,0x68,0x69,0x6a,0x6b,0x78,0x79,0x7a,0x7b,0x89,0x8a,0x8b,0x9a,0x9b,0xab]
+private theorem full : Complete 12 pairs := by decide +kernel
+
+private theorem d1058 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x59199bab398937576745132301 :=
+  GapBounds.node lb full 0x59199bab398937576745132301 0 [(0x39,0,0xab5a598938353715576745132301)] [] [(0x13,0,1,false,[0,1]),(0x15,24,24,false,[1]),(0x35,4,5,false,[3,4])]
+    (by decide +kernel) ⟨d1240 lb,trivial⟩
+
+private theorem d1057 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x199bab3a398937576745132301 :=
+  GapBounds.node lb full 0x199bab3a398937576745132301 0 [(0x59,0,0xab5a598938353715576745132301)] [] [(0x15,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d1240 lb,trivial⟩
+
+private theorem d1056 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x599bab13398937576745132301 :=
+  GapBounds.node lb full 0x599bab13398937576745132301 0 [(0x15,0,0x15599bab13398937576745132301),(0x1a,0x9b8a685a46352403,0x5737177bab397989671545132301),(0x39,0x5a45341a,0x5bab598938353715576745132301)] [] [(0x19,0,1,false,[0,1]),(0x35,4,5,false,[3,4])]
+    (by decide +kernel) ⟨d1407 lb,d1229 lb,d1242 lb,trivial⟩
+
+private theorem d1055 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x399bab13398937576745132301 :=
+  GapBounds.node lb full 0x399bab13398937576745132301 0 [(0x1a,0x6a5948,0x9b3bab1889353715576745132301),(0x59,0x8a,0xab5a593989353715576745132301)] [] [(0x13,0,1,false,[0,1]),(0x15,0,1,false,[0,1]),(0x35,10,11,false,[3,10])]
+    (by decide +kernel) ⟨d1274 lb,d1279 lb,trivial⟩
+
+private theorem d1054 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b3bab13398937576745132301 :=
+  GapBounds.node lb full 0x9b3bab13398937576745132301 0 [(0x1a,0,0x9b3b1aab13398937576745132301)] [] [(0x13,26,26,false,[]),(0x15,26,26,false,[1]),(0x35,4,5,false,[3,4]),(0x39,20,20,false,[]),(0x59,20,20,true,[9])]
+    (by decide +kernel) ⟨d1400 lb,trivial⟩
+
+private theorem d1053 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b3bab13398937576745132301 :=
+  GapBounds.node lb full 0x5b3bab13398937576745132301 0 [(0x1a,0x9b8a6846,0x5713373bab397989671545132301)] [] [(0x13,26,26,false,[]),(0x15,26,26,false,[1]),(0x35,4,5,false,[3,4])]
+    (by decide +kernel) ⟨d1226 lb,trivial⟩
+
+private theorem d1052 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x353bab13398937576745132301 :=
+  GapBounds.node lb full 0x353bab13398937576745132301 0 [(3,0,0x3353bab13398937576745132301),(0x13,0x231202,0x3353bab13398937576745132301),(0x1a,0,0x353b1aab13398937576745132301),(0x23,2,0x3353bab13398937576745132301),(0x34,0x2302,0x3353bab13398937576745132301),(0x36,0x2302,0x3353bab13398937576745132301),(0x38,0x2302,0x3353bab13398937576745132301),(0x3a,0x2302,0x3353bab13398937576745132301)] [] [(0x15,26,26,true,[11]),(0x59,10,11,false,[3,10]),(0x5b,4,5,false,[3,4]),(0x9b,4,5,false,[3,4])]
+    (by decide +kernel) ⟨d1406 lb,d1406 lb,d1398 lb,d1406 lb,d1406 lb,d1406 lb,d1406 lb,d1406 lb,trivial⟩
+
+private theorem d1051 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b1aab13398937576745132301 :=
+  GapBounds.node lb full 0x9b1aab13398937576745132301 0 [(0x35,0,0x9b1aab3513398937576745132301),(0x39,0x6a5948,0x9b3bab1889353715576745132301),(0x59,0x9b8a685a46352403,0x5737177bab397989671545132301),(0x5a,0,0x9b5a1aab13398937576745132301),(0x9a,0,0x9a9b1aab13398937576745132301)] [] [(0x3a,10,10,false,[])]
+    (by decide +kernel) ⟨d1397 lb,d1274 lb,d1229 lb,d1404 lb,d1405 lb,trivial⟩
+
+private theorem d1050 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a1aab13398937576745132301 :=
+  GapBounds.node lb full 0x5a1aab13398937576745132301 0 [(5,0,0x55a1aab13398937576745132301),(0x25,0x1202,0x55a1aab13398937576745132301),(0x3a,0,0x3a5a1aab13398937576745132301),(0x3b,0,0x5a3b1aab13398937576745132301),(0x58,0,0x585a1aab13398937576745132301),(0x9b,0,0x9b5a1aab13398937576745132301),(0xab,0x9a8978675645362705,0x4b3b13363a9a3868785614132301)] [] [(0x35,10,10,false,[]),(0x5b,10,10,false,[5])]
+    (by decide +kernel) ⟨d1401 lb,d1401 lb,d1402 lb,d1399 lb,d1403 lb,d1404 lb,d1191 lb,trivial⟩
+
+private theorem d1049 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b1aab13398937576745132301 :=
+  GapBounds.node lb full 0x3b1aab13398937576745132301 0 [(0x35,0,0x353b1aab13398937576745132301),(0x3a,0x9a8978675645,0x344b133b3a9a3868785614132301),(0x5a,0,0x5a3b1aab13398937576745132301),(0x5b,0x9b8a6846,0x5713373bab397989671545132301),(0x9b,0,0x9b3b1aab13398937576745132301)] [] []
+    (by decide +kernel) ⟨d1398 lb,d1197 lb,d1399 lb,d1226 lb,d1400 lb,trivial⟩
+
+private theorem d1048 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab3513398937576745132301 :=
+  GapBounds.node lb full 0x9bab3513398937576745132301 0 [(0x1a,0,0x9b1aab3513398937576745132301),(0x3a,0x13,0x9b1aab3513398937576745132301),(0x59,0,0x5bab598938353715576745132301)] [] [(0x13,0,1,false,[0,1]),(0x19,0,1,false,[0,1]),(0x39,4,5,false,[3,4])]
+    (by decide +kernel) ⟨d1397 lb,d1397 lb,d1242 lb,trivial⟩
+
+private theorem d1047 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab3513398937576745132301 :=
+  GapBounds.node lb full 0x5bab3513398937576745132301 0 [(0x1a,0,0x5bab3a3918893715576745132301),(0x3a,0x13,0x5bab3a3918893715576745132301),(0x59,0,0x5bab598938353715576745132301)] [] [(0x13,0,1,false,[0,1]),(0x15,0,1,false,[0,1]),(0x35,4,5,false,[3,4])]
+    (by decide +kernel) ⟨d1348 lb,d1348 lb,d1242 lb,trivial⟩
+
+private theorem d1046 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x1aab3513398937576745132301 :=
+  GapBounds.node lb full 0x1aab3513398937576745132301 0 [(0x59,0,0x1aab598938353715576745132301),(0x5b,0,0x5bab3a3918893715576745132301),(0x9b,0,0x9b1aab3513398937576745132301)] [] [(0x3a,0,1,false,[0,3]),(0x3b,4,5,false,[3,4]),(0x5a,10,10,false,[]),(0xab,0,1,false,[0])]
+    (by decide +kernel) ⟨d1241 lb,d1348 lb,d1397 lb,trivial⟩
+
+private theorem d1045 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a5a3513398937576745132301 :=
+  GapBounds.node lb full 0x9a5a3513398937576745132301 0 [] [] [(0x13,0,1,false,[0,1]),(0x1b,11,11,false,[1]),(0x3b,11,11,false,[3]),(0x9b,24,24,true,[11])]
+    (by decide +kernel) trivial
+
+private theorem d1044 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x79593b9bab8915576745132301 :=
+  GapBounds.node lb full 0x79593b9bab8915576745132301 0 [(0x15,0x796a5845,0x9bab155a59893715576745132301),(0x18,0,0x79593b9bab188915576745132301),(0x1a,0x8a,0x79593b9bab188915576745132301),(0x37,0,0x3bab5a5989353715576745132301)] [] [(0x13,24,24,false,[]),(0x35,16,16,false,[]),(0x57,20,20,false,[])]
+    (by decide +kernel) ⟨d1380 lb,d1391 lb,d1391 lb,d1286 lb,trivial⟩
+
+private theorem d1043 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x393b199bab8915576745132301 :=
+  GapBounds.node lb full 0x393b199bab8915576745132301 0 [(0x35,0,0x35393b199bab8915576745132301),(0x59,0,0x59393b199bab8915576745132301),(0x79,0,0x79393b199bab8915576745132301)] [] []
+    (by decide +kernel) ⟨d1394 lb,d1395 lb,d1396 lb,trivial⟩
+
+private theorem d1042 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab155a598915576745132301 :=
+  GapBounds.node lb full 0x9bab155a598915576745132301 0 [(0x37,0,0x9bab155a59893715576745132301),(0x39,0x79684535,0x5b1aab8938353715576745132301),(0x79,0x8978695849392803,0x5b1aab8938353715576745132301)] [] [(0x59,24,24,false,[])]
+    (by decide +kernel) ⟨d1380 lb,d1243 lb,d1243 lb,trivial⟩
+
+private theorem d1041 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab155a598915576745132301 :=
+  GapBounds.node lb full 0x3bab155a598915576745132301 0 [(0x37,0x9b8a,0xab5a593918893715576745132301),(0x39,0x79684535,0x5b1aab8938353715576745132301),(0x79,0x372604,0x7bab155a39598915576745132301)] [] [(0x35,4,5,false,[4])]
+    (by decide +kernel) ⟨d1352 lb,d1243 lb,d1392 lb,trivial⟩
+
+private theorem d1040 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab5b155a598915576745132301 :=
+  GapBounds.node lb full 0xab5b155a598915576745132301 0 [(0x37,0,0xab5b155a59893715576745132301),(0x3b,0,0x3bab5b155a598915576745132301),(0x7b,0x372604,0x3bab5b155a598915576745132301)] [] [(5,24,10,true,[9]),(0x25,24,10,true,[9]),(0x39,24,10,false,[5]),(0x45,24,10,true,[9]),(0x56,24,10,true,[9]),(0x58,24,10,true,[9]),(0x79,24,10,false,[5]),(0x9b,24,10,false,[5])]
+    (by decide +kernel) ⟨d1379 lb,d1393 lb,d1393 lb,trivial⟩
+
+private theorem d1039 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7bab5a39598915576745132301 :=
+  GapBounds.node lb full 0x7bab5a39598915576745132301 0 [(0x15,0,0x7bab155a39598915576745132301),(0x18,0,0x7bab5a3959188915576745132301),(0x1a,0x8a,0x79593b5bab188915576745132301),(0x37,0,0x3bab5a5989353715576745132301)] [] [(0x17,24,24,false,[])]
+    (by decide +kernel) ⟨d1392 lb,d1384 lb,d1390 lb,d1286 lb,trivial⟩
+
+private theorem d1038 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab5a39598915576745132301 :=
+  GapBounds.node lb full 0x3bab5a39598915576745132301 0 [(0x15,0x79684535,0x5b1aab8938353715576745132301),(0x18,0x796846,0x37575b177bab7989671545132301),(0x1a,0x796846,0x37575b177bab7989671545132301),(0x37,0,0x3bab5a5989353715576745132301)] [] [(0x13,24,24,false,[])]
+    (by decide +kernel) ⟨d1243 lb,d1239 lb,d1239 lb,d1286 lb,trivial⟩
+
+private theorem d1037 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab155a39598915576745132301 :=
+  GapBounds.node lb full 0xab155a39598915576745132301 0 [(0x37,0x9b8a5835,0x5b393bab18893715576745132301),(0x3b,0x79684535,0x5b1aab8938353715576745132301),(0x7b,0,0x7bab155a39598915576745132301)] [] [(0x35,16,16,false,[])]
+    (by decide +kernel) ⟨d1365 lb,d1243 lb,d1392 lb,trivial⟩
+
+private theorem d1036 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x577a3a39598915576745132301 :=
+  GapBounds.node lb full 0x577a3a39598915576745132301 0 [(0x18,0,0x577a3a3959188915576745132301)] [] [(0x15,24,24,false,[]),(0x1b,24,24,false,[1]),(0x5b,8,9,false,[5,8]),(0x7b,20,20,true,[11])]
+    (by decide +kernel) ⟨d1383 lb,trivial⟩
+
+private theorem d1035 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x39599bab188915576745132301 :=
+  GapBounds.node lb full 0x39599bab188915576745132301 0 [(0x37,0x9b8a35,0x5b1aab8938353715576745132301),(0x3b,0x796846,0x37575b177bab7989671545132301),(0x7b,0x372604,0x79593b9bab188915576745132301)] [] [(0x35,16,16,false,[]),(0x38,8,8,false,[]),(0x58,8,8,false,[5])]
+    (by decide +kernel) ⟨d1243 lb,d1239 lb,d1391 lb,trivial⟩
+
+private theorem d1034 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x593b9bab188915576745132301 :=
+  GapBounds.node lb full 0x593b9bab188915576745132301 0 [(0x37,0,0x593b9bab18893715576745132301),(0x39,0x796846,0x37575b177bab7989671545132301),(0x79,0,0x79593b9bab188915576745132301)] [] [(0x35,16,16,false,[]),(0x38,8,26,false,[]),(0x58,8,8,false,[5]),(0x89,8,8,false,[])]
+    (by decide +kernel) ⟨d1367 lb,d1239 lb,d1391 lb,trivial⟩
+
+private theorem d1033 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x39595bab188915576745132301 :=
+  GapBounds.node lb full 0x39595bab188915576745132301 0 [(0x37,0,0xab5a593918893715576745132301),(0x3b,0x796846,0x37575b177bab7989671545132301),(0x7b,0x372604,0x79593b5bab188915576745132301)] [] [(0x35,16,16,false,[]),(0x38,8,26,true,[11]),(0x58,8,8,false,[5])]
+    (by decide +kernel) ⟨d1352 lb,d1239 lb,d1390 lb,trivial⟩
+
+private theorem d1032 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x593b5bab188915576745132301 :=
+  GapBounds.node lb full 0x593b5bab188915576745132301 0 [(0x37,0x35,0x5b393bab18893715576745132301),(0x39,0x796846,0x37575b177bab7989671545132301),(0x79,0,0x79593b5bab188915576745132301)] [] [(0x35,16,16,false,[]),(0x38,8,8,false,[]),(0x58,8,8,false,[5])]
+    (by decide +kernel) ⟨d1365 lb,d1239 lb,d1390 lb,trivial⟩
+
+private theorem d1031 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b3a5a8a188915576745132301 :=
+  GapBounds.node lb full 0x5b3a5a8a188915576745132301 0 [(0x37,0xab9a8935,0x5b9b199a38353715576745132301),(0x39,0,0x5b393a5a8a188915576745132301),(0x58,0x9a786745,0x466b4a3949166968785614132301),(0x9b,0x9a786745,0xab6b4a3949166968785614132301)] [] [(0x3b,8,26,true,[11])]
+    (by decide +kernel) ⟨d1251 lb,d1387 lb,d1211 lb,d1212 lb,trivial⟩
+
+private theorem d1030 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b3a5a8a188915576745132301 :=
+  GapBounds.node lb full 0x3b3a5a8a188915576745132301 0 [(0x59,0xab9b786745,0x6b463a3949166968785614132301),(0x7b,0,0x7b3b3a5a8a188915576745132301)] [] [(0x5b,16,16,false,[]),(0x9b,16,16,true,[11])]
+    (by decide +kernel) ⟨d1206 lb,d1389 lb,trivial⟩
+
+private theorem d1029 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x393a5a8a188915576745132301 :=
+  GapBounds.node lb full 0x393a5a8a188915576745132301 0 [(0x35,0,0x35393a5a8a188915576745132301),(0x3b,0,0x3b393a5a8a188915576745132301),(0x5b,0,0x5b393a5a8a188915576745132301),(0x79,0,0x79393a5a8a188915576745132301)] [] []
+    (by decide +kernel) ⟨d1385 lb,d1386 lb,d1387 lb,d1388 lb,trivial⟩
+
+private theorem d1028 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab5a59188915576745132301 :=
+  GapBounds.node lb full 0x3bab5a59188915576745132301 0 [(0x37,0x9b8a,0xab5a593918893715576745132301),(0x39,0x796846,0x37575b177bab7989671545132301),(0x79,0x372604,0x7bab5a3959188915576745132301)] [] [(0x38,8,26,false,[])]
+    (by decide +kernel) ⟨d1352 lb,d1239 lb,d1384 lb,trivial⟩
+
+private theorem d1027 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab5a3959188915576745132301 :=
+  GapBounds.node lb full 0xab5a3959188915576745132301 0 [(0x37,0x9b8a35,0x5b1aab8938353715576745132301),(0x3b,0x796846,0x37575b177bab7989671545132301),(0x7b,0,0x7bab5a3959188915576745132301)] [] [(0x38,16,16,false,[])]
+    (by decide +kernel) ⟨d1243 lb,d1239 lb,d1384 lb,trivial⟩
+
+private theorem d1026 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7a3a3959188915576745132301 :=
+  GapBounds.node lb full 0x7a3a3959188915576745132301 0 [(0x57,0,0x577a3a3959188915576745132301),(0x58,0x786745,0x8a463a3949166968785614132301)] [] [(0x5b,16,11,false,[5]),(0x78,8,8,false,[]),(0x7b,16,11,false,[7]),(0x8b,16,11,false,[8])]
+    (by decide +kernel) ⟨d1383 lb,d1207 lb,trivial⟩
+
+private theorem d1025 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b3a3959188915576745132301 :=
+  GapBounds.node lb full 0x5b3a3959188915576745132301 0 [(0x8b,0x786745,0x6b463a3949166968785614132301)] [] [(0x7a,16,11,false,[5]),(0x8a,16,16,false,[]),(0xab,16,11,false,[5])]
+    (by decide +kernel) ⟨d1206 lb,trivial⟩
+
+private theorem d1024 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8bab9b199a5815576745132301 :=
+  GapBounds.node lb full 0x8bab9b199a5815576745132301 0 [(0x37,0,0x8bab9b199a583715576745132301),(0x59,0x786745,0x9b4aab4649166968785614132301)] [] [(0x8a,24,9,false,[9])]
+    (by decide +kernel) ⟨d1331 lb,d1213 lb,trivial⟩
+
+private theorem d1023 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab599b199a5815576745132301 :=
+  GapBounds.node lb full 0xab599b199a5815576745132301 0 [(0x37,0,0xab599b199a583715576745132301),(0x8b,0x786745,0x9b4aab4649166968785614132301)] [] [(0x89,9,9,false,[]),(0x8a,24,9,true,[10]),(0x9a,8,25,true,[11])]
+    (by decide +kernel) ⟨d1330 lb,d1213 lb,trivial⟩
+
+private theorem d1022 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a599b199a5815576745132301 :=
+  GapBounds.node lb full 0x9a599b199a5815576745132301 0 [(0x37,0,0x9a599b199a583715576745132301)] [] [(0x89,9,9,false,[]),(0x8b,24,9,true,[11]),(0x9b,8,8,false,[])]
+    (by decide +kernel) ⟨d1329 lb,trivial⟩
+
+private theorem d1021 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b9b8a199a5815576745132301 :=
+  GapBounds.node lb full 0x8b9b8a199a5815576745132301 0 [(0x37,0,0x8b9b8a199a583715576745132301)] [] [(0x3a,11,11,false,[9]),(0x59,11,11,true,[10]),(0x7a,11,11,false,[9]),(0xab,11,11,false,[9])]
+    (by decide +kernel) ⟨d1326 lb,trivial⟩
+
+private theorem d1020 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b898a199a5815576745132301 :=
+  GapBounds.node lb full 0x9b898a199a5815576745132301 0 [(0x37,0,0x9b898a199a583715576745132301)] [] [(0x3a,11,11,false,[9]),(0x7a,11,11,false,[9]),(0xab,11,11,false,[9])]
+    (by decide +kernel) ⟨d1325 lb,trivial⟩
+
+private theorem d1019 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x593b9bab893715576745132301 :=
+  GapBounds.node lb full 0x593b9bab893715576745132301 0 [(0x15,0,0x593b9bab18893715576745132301),(0x18,0,0x593b9bab18893715576745132301),(0x1a,0,0x593b9bab18893715576745132301),(0x39,0,0x3bab5a5989353715576745132301)] [] [(0x13,24,24,false,[]),(0x35,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d1367 lb,d1367 lb,d1367 lb,d1286 lb,trivial⟩
+
+private theorem d1018 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b399bab893715576745132301 :=
+  GapBounds.node lb full 0x5b399bab893715576745132301 0 [(0x13,0,0x5b399bab18893715576745132301),(0x18,0,0x5b399bab18893715576745132301),(0x1a,0,0x5b399bab18893715576745132301),(0x59,0x4535,0x3bab5a5989353715576745132301)] [] [(0x15,24,24,false,[]),(0x35,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d1366 lb,d1366 lb,d1366 lb,d1286 lb,trivial⟩
+
+private theorem d1017 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x59199bab893715576745132301 :=
+  GapBounds.node lb full 0x59199bab893715576745132301 0 [(0x39,0x9b8a6a5635,0x5b1aab8938353715576745132301),(0x3b,0,0x593b9bab18893715576745132301),(0x9b,0,0x9bab155a59893715576745132301)] [] [(0x35,8,9,false,[8])]
+    (by decide +kernel) ⟨d1243 lb,d1367 lb,d1380 lb,trivial⟩
+
+private theorem d1016 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x39199bab893715576745132301 :=
+  GapBounds.node lb full 0x39199bab893715576745132301 0 [(0x59,0x9b8a6a4634,0x5b1aab8938353715576745132301),(0x5b,0,0x5b399bab18893715576745132301),(0x9b,0,0x9bab133a39893715576745132301)] [] [(0x35,8,9,false,[8])]
+    (by decide +kernel) ⟨d1243 lb,d1366 lb,d1371 lb,trivial⟩
+
+private theorem d1015 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab5a59893715576745132301 :=
+  GapBounds.node lb full 0x9bab5a59893715576745132301 0 [(0x15,0,0x9bab155a59893715576745132301),(0x18,0x796846,0x575b177bab397989671545132301),(0x1a,0x796846,0x575b177bab397989671545132301),(0x39,0,0x3bab5a5989353715576745132301)] [] [(0x19,24,24,false,[])]
+    (by decide +kernel) ⟨d1380 lb,d1232 lb,d1232 lb,d1286 lb,trivial⟩
+
+private theorem d1014 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab5a59893715576745132301 :=
+  GapBounds.node lb full 0x3bab5a59893715576745132301 0 [(0x15,0x9b8a,0xab5a593918893715576745132301),(0x18,0x9b8a,0xab5a593918893715576745132301),(0x1a,0x9b8a,0xab5a593918893715576745132301),(0x39,0,0x3bab5a5989353715576745132301)] [] [(0x13,24,24,true,[9])]
+    (by decide +kernel) ⟨d1352 lb,d1352 lb,d1352 lb,d1286 lb,trivial⟩
+
+private theorem d1013 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3a5a59893715576745132301 :=
+  GapBounds.node lb full 0xab3a5a59893715576745132301 0 [(0x15,0x9b8a,0x5b1aab5989383715576745132301),(0x18,0x9b8a,0x5b1aab5989383715576745132301)] [] [(0x13,24,24,true,[9])]
+    (by decide +kernel) ⟨d1292 lb,d1292 lb,trivial⟩
+
+private theorem d1012 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a3a5a59893715576745132301 :=
+  GapBounds.node lb full 0x9a3a5a59893715576745132301 0 [(0x15,0x89,0x8a585a199a383715576745132301),(0x18,0x89,0x8a585a199a383715576745132301)] [] [(0x13,24,24,false,[]),(0x1b,24,24,false,[1]),(0x39,24,24,false,[]),(0x3b,11,11,false,[3]),(0x9b,24,24,true,[11])]
+    (by decide +kernel) ⟨d1294 lb,d1294 lb,trivial⟩
+
+private theorem d1011 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b3a5a59893715576745132301 :=
+  GapBounds.node lb full 0x3b3a5a59893715576745132301 0 [(0x15,0,0x153b3a5a59893715576745132301),(0x18,0,0x153b3a5a59893715576745132301),(0x9b,0,0x9b3b3a5a59893715576745132301)] [] [(0x13,11,11,true,[10]),(0x1b,24,24,true,[9]),(0x35,11,11,true,[10]),(0x38,11,11,true,[10]),(0x9a,11,11,false,[3]),(0xab,11,11,false,[3])]
+    (by decide +kernel) ⟨d1381 lb,d1381 lb,d1382 lb,trivial⟩
+
+private theorem d1010 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab155a59893715576745132301 :=
+  GapBounds.node lb full 0xab155a59893715576745132301 0 [(0x39,0x9b8a5835,0x5b393bab18893715576745132301),(0x3b,0x9b8a,0xab5a593918893715576745132301),(0x9b,0,0x9bab155a59893715576745132301)] [] [(0x35,10,10,false,[])]
+    (by decide +kernel) ⟨d1365 lb,d1352 lb,d1380 lb,trivial⟩
+
+private theorem d1009 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b155a59893715576745132301 :=
+  GapBounds.node lb full 0x5b155a59893715576745132301 0 [(0x3a,0,0x3a5b155a59893715576745132301),(0x3b,0,0x3b5b155a59893715576745132301),(0xab,0,0xab5b155a59893715576745132301)] [] [(5,24,10,true,[9]),(0x25,24,10,true,[9]),(0x39,24,10,false,[5]),(0x45,24,10,true,[9]),(0x56,24,10,true,[9]),(0x58,24,10,true,[9])]
+    (by decide +kernel) ⟨d1377 lb,d1378 lb,d1379 lb,trivial⟩
+
+private theorem d1008 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3a3959893715576745132301 :=
+  GapBounds.node lb full 0xab3a3959893715576745132301 0 [(0x18,0x9b8a,0x5bab3a3918893715576745132301),(0x5b,0,0xab5a593989353715576745132301)] [] [(0x15,24,24,false,[])]
+    (by decide +kernel) ⟨d1348 lb,d1279 lb,trivial⟩
+
+private theorem d1007 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab3559893715576745132301 :=
+  GapBounds.node lb full 0x9bab3559893715576745132301 0 [(0x18,0,0x9bab355918893715576745132301),(0x1a,0x79685746,0x5b37177bab397989671545132301),(0x3a,0,0x9b3aab3559893715576745132301),(0x59,0,0x5bab593989353715576745132301)] [] [(0x13,24,24,false,[]),(0x19,24,24,false,[1]),(0x39,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d1361 lb,d1230 lb,d1376 lb,d1281 lb,trivial⟩
+
+private theorem d1006 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab3559893715576745132301 :=
+  GapBounds.node lb full 0x5bab3559893715576745132301 0 [(0x18,0,0x5bab355918893715576745132301),(0x1a,0x9b8a35,0xab5a593918893715576745132301),(0x3a,0,0x5b3aab3559893715576745132301),(0x59,0,0x5bab593989353715576745132301)] [] [(0x13,24,24,true,[9]),(0x15,0,1,false,[0,1]),(0x35,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d1360 lb,d1352 lb,d1375 lb,d1281 lb,trivial⟩
+
+private theorem d1005 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3aab3559893715576745132301 :=
+  GapBounds.node lb full 0x3aab3559893715576745132301 0 [(0x18,0,0x3aab355918893715576745132301),(0x59,0,0x3aab593989353715576745132301),(0x5b,0,0x5b3aab3559893715576745132301),(0x9b,0,0x9b3aab3559893715576745132301)] [] [(0x1a,24,24,true,[9]),(0x1b,0,1,false,[0,1]),(0x5a,10,10,false,[]),(0xab,8,9,false,[8])]
+    (by decide +kernel) ⟨d1359 lb,d1280 lb,d1375 lb,d1376 lb,trivial⟩
+
+private theorem d1004 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b5bab39893715576745132301 :=
+  GapBounds.node lb full 0x9b5bab39893715576745132301 0 [(0x18,0,0x9b5bab3918893715576745132301),(0x1a,0,0x9b5bab3918893715576745132301)] [] [(0x13,24,24,false,[]),(0x15,24,24,false,[1]),(0x35,8,9,false,[3,8]),(0x39,24,24,true,[9]),(0x59,24,24,false,[])]
+    (by decide +kernel) ⟨d1356 lb,d1356 lb,trivial⟩
+
+private theorem d1003 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b5bab39893715576745132301 :=
+  GapBounds.node lb full 0x3b5bab39893715576745132301 0 [(0x18,0,0x5bab3a3918893715576745132301),(0x1a,0,0x5bab3a3918893715576745132301),(0x59,0x8a685645341a,0x5bab598938353715576745132301)] [] [(0x13,24,24,true,[9]),(0x15,26,26,false,[]),(0x35,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d1348 lb,d1348 lb,d1242 lb,trivial⟩
+
+private theorem d1002 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x355bab39893715576745132301 :=
+  GapBounds.node lb full 0x355bab39893715576745132301 0 [(3,0,0x3355bab39893715576745132301),(0x13,0x231202,0x3355bab39893715576745132301),(0x18,0,0x355bab3918893715576745132301),(0x1a,0,0x355bab3918893715576745132301),(0x23,2,0x3355bab39893715576745132301),(0x34,0x2302,0x3355bab39893715576745132301),(0x36,0x2302,0x3355bab39893715576745132301),(0x38,0x2302,0x3355bab39893715576745132301),(0x3a,0x2302,0x3355bab39893715576745132301)] [] [(0x15,24,24,true,[9]),(0x59,10,11,false,[3,10]),(0x5b,8,9,false,[3,8]),(0x9b,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d1374 lb,d1374 lb,d1355 lb,d1355 lb,d1374 lb,d1374 lb,d1374 lb,d1374 lb,d1374 lb,trivial⟩
+
+private theorem d1001 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab5939893715576745132301 :=
+  GapBounds.node lb full 0x5bab5939893715576745132301 0 [(0x18,0,0xab5a593918893715576745132301),(0x1a,0,0xab5a593918893715576745132301),(0x3b,0x8a685645341a,0x5bab598938353715576745132301)] [] [(0x13,24,24,false,[]),(0x15,24,24,false,[1]),(0x35,10,11,false,[3,10])]
+    (by decide +kernel) ⟨d1352 lb,d1352 lb,d1242 lb,trivial⟩
+
+private theorem d1000 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab5a5939893715576745132301 :=
+  GapBounds.node lb full 0xab5a5939893715576745132301 0 [(0x18,0,0xab5a593918893715576745132301),(0x3b,0,0xab5a593989353715576745132301)] [] [(0x13,24,24,false,[])]
+    (by decide +kernel) ⟨d1352 lb,d1279 lb,trivial⟩
+
+private theorem d999 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab3a39893715576745132301 :=
+  GapBounds.node lb full 0x9bab3a39893715576745132301 0 [(0x13,0,0x9bab133a39893715576745132301),(0x18,0,0x9bab3a3918893715576745132301),(0x1a,0,0x9bab3a3918893715576745132301),(0x59,0x4535,0x3bab5a5989353715576745132301)] [] [(0x19,24,24,false,[])]
+    (by decide +kernel) ⟨d1371 lb,d1349 lb,d1349 lb,d1286 lb,trivial⟩
+
+private theorem d998 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab3a39893715576745132301 :=
+  GapBounds.node lb full 0x5bab3a39893715576745132301 0 [(0x13,0,0x5bab3a3918893715576745132301),(0x18,0,0x5bab3a3918893715576745132301),(0x1a,0,0x5bab3a3918893715576745132301),(0x59,0x4535,0x3bab5a5989353715576745132301)] [] [(0x15,24,24,true,[9])]
+    (by decide +kernel) ⟨d1348 lb,d1348 lb,d1348 lb,d1286 lb,trivial⟩
+
+private theorem d997 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab5a3a39893715576745132301 :=
+  GapBounds.node lb full 0xab5a3a39893715576745132301 0 [(0x13,0x9b8a786745,0xab3a394916693868785614132301),(0x18,0x9b8a786745,0xab3a394916693868785614132301)] [] [(0x15,24,24,true,[9])]
+    (by decide +kernel) ⟨d1156 lb,d1156 lb,trivial⟩
+
+private theorem d996 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a5a3a39893715576745132301 :=
+  GapBounds.node lb full 0x9a5a3a39893715576745132301 0 [(0x13,0x89,0x8a383a199a583715576745132301),(0x18,0x89,0x8a383a199a583715576745132301)] [] [(0x15,24,24,false,[]),(0x1b,24,24,false,[1]),(0x59,24,24,false,[]),(0x5b,11,11,false,[5]),(0x9b,24,24,true,[11])]
+    (by decide +kernel) ⟨d1311 lb,d1311 lb,trivial⟩
+
+private theorem d995 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b5a3a39893715576745132301 :=
+  GapBounds.node lb full 0x5b5a3a39893715576745132301 0 [(0x13,0,0x135b5a3a39893715576745132301),(0x18,0,0x135b5a3a39893715576745132301),(0x9b,0,0x9b5b5a3a39893715576745132301)] [] [(0x15,11,11,true,[10]),(0x1b,24,24,true,[9]),(0x35,11,11,true,[10]),(0x58,11,11,true,[10]),(0x9a,11,11,false,[5]),(0xab,11,11,false,[5])]
+    (by decide +kernel) ⟨d1372 lb,d1372 lb,d1373 lb,trivial⟩
+
+private theorem d994 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab593a39893715576745132301 :=
+  GapBounds.node lb full 0xab593a39893715576745132301 0 [(0x13,0x9b8a38,0x5b393bab18893715576745132301),(0x18,0x9b8a,0x5b1aab8938353715576745132301),(0x1a,0x9b,0x5b393bab18893715576745132301),(0x5b,0x4535,0x3bab5a5989353715576745132301)] [] []
+    (by decide +kernel) ⟨d1365 lb,d1243 lb,d1365 lb,d1286 lb,trivial⟩
+
+private theorem d993 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab133a39893715576745132301 :=
+  GapBounds.node lb full 0xab133a39893715576745132301 0 [(0x59,0x9b8a38,0x5b393bab18893715576745132301),(0x5b,0,0x5bab3a3918893715576745132301),(0x9b,0,0x9bab133a39893715576745132301)] [] [(0x35,10,10,false,[])]
+    (by decide +kernel) ⟨d1365 lb,d1348 lb,d1371 lb,trivial⟩
+
+private theorem d992 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x59133a39893715576745132301 :=
+  GapBounds.node lb full 0x59133a39893715576745132301 0 [(0x5a,0xab9b8a58,0x5b1aab8938353715576745132301),(0x5b,0xab9b8a5838,0x5b3bab1889353715576745132301),(0xab,0x9b8a38,0x5b393bab18893715576745132301)] [] [(0x35,10,10,false,[]),(0x3a,24,24,false,[]),(0x3b,24,10,false,[3])]
+    (by decide +kernel) ⟨d1243 lb,d1273 lb,d1365 lb,trivial⟩
+
+private theorem d991 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b133a39893715576745132301 :=
+  GapBounds.node lb full 0x3b133a39893715576745132301 0 [(0x5a,0xab9b8a78675645,0x343bab4916693868785614132301),(0x5b,0xab9a89786745,0x4636133b3a9a3868785614132301),(0xab,0,0xab3b133a39893715576745132301)] [] [(3,24,10,true,[9]),(0x23,24,10,true,[9]),(0x34,24,10,true,[9]),(0x36,24,10,true,[9]),(0x38,24,10,true,[9]),(0x59,24,10,false,[3])]
+    (by decide +kernel) ⟨d1172 lb,d1195 lb,d1370 lb,trivial⟩
+
+private theorem d990 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab3539893715576745132301 :=
+  GapBounds.node lb full 0x9bab3539893715576745132301 0 [(0x18,0,0x9bab353918893715576745132301),(0x1a,0,0x9b353bab18893715576745132301),(0x3a,0,0x9b3aab3539893715576745132301),(0x59,0,0x5bab593989353715576745132301)] [] [(0x13,24,24,false,[]),(0x19,24,24,false,[1]),(0x39,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d1339 lb,d1364 lb,d1369 lb,d1281 lb,trivial⟩
+
+private theorem d989 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab3539893715576745132301 :=
+  GapBounds.node lb full 0x5bab3539893715576745132301 0 [(0x18,0,0x5bab353918893715576745132301),(0x1a,0,0x5bab3a3918893715576745132301),(0x3a,0,0x5b3aab3539893715576745132301),(0x59,0,0x5bab593989353715576745132301)] [] [(0x13,24,24,true,[9]),(0x15,0,1,false,[0,1]),(0x35,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d1338 lb,d1348 lb,d1368 lb,d1281 lb,trivial⟩
+
+private theorem d988 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3aab3539893715576745132301 :=
+  GapBounds.node lb full 0x3aab3539893715576745132301 0 [(0x18,0,0x3aab353918893715576745132301),(0x59,0,0x3aab593989353715576745132301),(0x5b,0,0x5b3aab3539893715576745132301),(0x9b,0,0x9b3aab3539893715576745132301)] [] [(0x1a,24,24,true,[9]),(0x1b,0,1,false,[0,1]),(0x5a,10,10,false,[]),(0xab,8,9,false,[8])]
+    (by decide +kernel) ⟨d1337 lb,d1280 lb,d1368 lb,d1369 lb,trivial⟩
+
+private theorem d987 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b9bab18893715576745132301 :=
+  GapBounds.node lb full 0x5b9bab18893715576745132301 0 [(0x35,0,0x9b3bab1889353715576745132301),(0x39,0,0x5b399bab18893715576745132301),(0x59,0x796846,0x575b177bab397989671545132301)] [] [(0x38,8,8,false,[]),(0x58,8,26,false,[]),(0x89,8,8,false,[8])]
+    (by decide +kernel) ⟨d1274 lb,d1366 lb,d1232 lb,trivial⟩
+
+private theorem d986 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x599bab18893715576745132301 :=
+  GapBounds.node lb full 0x599bab18893715576745132301 0 [(0x39,0x9b8a35,0x5b1aab8938353715576745132301),(0x3b,0,0x593b9bab18893715576745132301),(0x9b,0x796846,0x575b177bab397989671545132301)] [] [(0x35,8,9,false,[3]),(0x38,8,8,false,[]),(0x58,8,8,false,[5]),(0x89,8,8,false,[])]
+    (by decide +kernel) ⟨d1243 lb,d1367 lb,d1232 lb,trivial⟩
+
+private theorem d985 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b9bab18893715576745132301 :=
+  GapBounds.node lb full 0x3b9bab18893715576745132301 0 [(0x35,0,0x9b3bab1889353715576745132301),(0x39,0,0x9bab3a3918893715576745132301),(0x59,0,0x593b9bab18893715576745132301)] [] [(0x38,8,26,false,[]),(0x58,8,8,false,[]),(0x89,8,8,false,[8])]
+    (by decide +kernel) ⟨d1274 lb,d1349 lb,d1367 lb,trivial⟩
+
+private theorem d984 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x399bab18893715576745132301 :=
+  GapBounds.node lb full 0x399bab18893715576745132301 0 [(0x59,0x9b8a,0x5b1aab8938353715576745132301),(0x5b,0,0x5b399bab18893715576745132301),(0x9b,0,0x9bab3a3918893715576745132301)] [] [(0x35,8,9,false,[3]),(0x38,8,8,false,[3]),(0x58,8,8,false,[]),(0x89,8,8,false,[])]
+    (by decide +kernel) ⟨d1243 lb,d1366 lb,d1349 lb,trivial⟩
+
+private theorem d983 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b5bab18893715576745132301 :=
+  GapBounds.node lb full 0x9b5bab18893715576745132301 0 [(0x35,0x79685746,0x5b37177bab397989671545132301),(0x39,0,0x5bab3a3918893715576745132301),(0x59,0x796846,0x575b177bab397989671545132301)] [] [(0x38,8,8,false,[]),(0x58,8,26,false,[]),(0x89,8,26,false,[8])]
+    (by decide +kernel) ⟨d1230 lb,d1348 lb,d1232 lb,trivial⟩
+
+private theorem d982 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x595bab18893715576745132301 :=
+  GapBounds.node lb full 0x595bab18893715576745132301 0 [(0x39,0,0xab5a593918893715576745132301),(0x3b,0x35,0x5b393bab18893715576745132301),(0x9b,0x796846,0x575b177bab397989671545132301)] [] [(0x35,10,11,false,[3,10]),(0x38,8,8,false,[]),(0x58,8,8,false,[5])]
+    (by decide +kernel) ⟨d1352 lb,d1365 lb,d1232 lb,trivial⟩
+
+private theorem d981 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b5bab18893715576745132301 :=
+  GapBounds.node lb full 0x3b5bab18893715576745132301 0 [(0x35,0,0x5b3bab1889353715576745132301),(0x39,0,0x5bab3a3918893715576745132301),(0x59,0x35,0x5b393bab18893715576745132301)] [] [(0x38,8,8,false,[]),(0x58,8,26,false,[]),(0x89,0,1,false,[0])]
+    (by decide +kernel) ⟨d1273 lb,d1348 lb,d1365 lb,trivial⟩
+
+private theorem d980 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x355bab18893715576745132301 :=
+  GapBounds.node lb full 0x355bab18893715576745132301 0 [(0x59,0x35,0xab5a593918893715576745132301),(0x5b,0,0x5b3bab1889353715576745132301),(0x9b,0x79685746,0x5b37177bab397989671545132301)] [] [(0x38,0,1,false,[0,3]),(0x39,10,11,false,[3,10]),(0x58,8,8,false,[]),(0x89,0,1,false,[0])]
+    (by decide +kernel) ⟨d1352 lb,d1273 lb,d1230 lb,trivial⟩
+
+private theorem d979 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b3bab18893715576745132301 :=
+  GapBounds.node lb full 0x9b3bab18893715576745132301 0 [(0x35,0,0x9b353bab18893715576745132301),(0x39,0,0x9bab3a3918893715576745132301),(0x59,0x9b8a,0xab5a593918893715576745132301)] [] [(0x38,8,26,false,[]),(0x58,8,8,false,[]),(0x89,8,26,false,[8])]
+    (by decide +kernel) ⟨d1364 lb,d1349 lb,d1352 lb,trivial⟩
+
+private theorem d978 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b3bab18893715576745132301 :=
+  GapBounds.node lb full 0x5b3bab18893715576745132301 0 [(0x35,0,0x5b3bab1889353715576745132301),(0x39,0,0x5b393bab18893715576745132301),(0x59,0x9b8a,0xab5a593918893715576745132301)] [] [(0x38,8,26,false,[]),(0x58,8,8,false,[]),(0x89,0,1,false,[0])]
+    (by decide +kernel) ⟨d1273 lb,d1365 lb,d1352 lb,trivial⟩
+
+private theorem d977 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x393bab18893715576745132301 :=
+  GapBounds.node lb full 0x393bab18893715576745132301 0 [(0x59,0x9b8a,0x5bab3a3918893715576745132301),(0x5b,0,0x5b393bab18893715576745132301),(0x9b,0,0x9bab3a3918893715576745132301)] [] [(0x35,10,11,false,[3,10]),(0x38,8,8,false,[3]),(0x58,8,8,false,[])]
+    (by decide +kernel) ⟨d1348 lb,d1365 lb,d1349 lb,trivial⟩
+
+private theorem d976 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x353bab18893715576745132301 :=
+  GapBounds.node lb full 0x353bab18893715576745132301 0 [(0x59,0x9b8a,0x5bab3a3918893715576745132301),(0x5b,0,0x5b3bab1889353715576745132301),(0x9b,0,0x9b353bab18893715576745132301)] [] [(0x38,0,1,false,[0,3]),(0x39,10,11,false,[3,10]),(0x58,8,8,false,[]),(0x89,0,1,false,[0])]
+    (by decide +kernel) ⟨d1348 lb,d1273 lb,d1364 lb,trivial⟩
+
+private theorem d975 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b9a8a18893715576745132301 :=
+  GapBounds.node lb full 0x9b9a8a18893715576745132301 0 [(0x35,0,0x9b9a8a1889353715576745132301),(0x3b,0xab,0x9b898a199a383715576745132301),(0x5b,0xab,0x9b898a199a583715576745132301)] [] []
+    (by decide +kernel) ⟨d1270 lb,d1300 lb,d1325 lb,trivial⟩
+
+private theorem d974 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b5a8a18893715576745132301 :=
+  GapBounds.node lb full 0x5b5a8a18893715576745132301 0 [(0x39,0x9a78675645,0x6b3a4a4916693868785614132301),(0x3a,0xab9a8935,0x5b9b199a38353715576745132301),(0x58,0x9a786745,0x466b4a4916693868785614132301),(0x9b,0x9a786745,0xab6b4a4916693868785614132301)] [] [(0x3b,8,26,true,[10,11])]
+    (by decide +kernel) ⟨d1168 lb,d1251 lb,d1170 lb,d1171 lb,trivial⟩
+
+private theorem d973 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a5a8a18893715576745132301 :=
+  GapBounds.node lb full 0x3a5a8a18893715576745132301 0 [(0x39,0x9a78675645,0x3a4a394916693868785614132301),(0x3b,0,0x3b3a5a8a18893715576745132301),(0x59,0x9a786745,0x6a46394916693868785614132301),(0x5b,0xab9a8935,0x5b9b199a38353715576745132301),(0x9b,0xab8a7a69584736251303,0x6b8b6a4b04488a9a784656341201)] [] [(0x35,8,10,false,[8])]
+    (by decide +kernel) ⟨d1158 lb,d1363 lb,d1157 lb,d1251 lb,d1068 lb,trivial⟩
+
+private theorem d972 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a3a8a18893715576745132301 :=
+  GapBounds.node lb full 0x5a3a8a18893715576745132301 0 [(0x39,0x9a78674534,0x6a46394916693868785614132301),(0x3b,0xab9a89,0x5b9b199a38353715576745132301),(0x59,0x9a,0x5a8a593918893715576745132301),(0x5b,0,0x5b5a3a8a18893715576745132301),(0x9b,0xab8a7a69584736251303,0x8b6b6a4b04488a9a784656341201)] [] [(0x35,8,10,false,[8])]
+    (by decide +kernel) ⟨d1157 lb,d1251 lb,d1353 lb,d1362 lb,d1066 lb,trivial⟩
+
+private theorem d971 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b3a8a18893715576745132301 :=
+  GapBounds.node lb full 0x3b3a8a18893715576745132301 0 [(0x38,0x9a,0x388b3a3918893715576745132301),(0x59,0x78675645,0x3b3a4a4916693868785614132301),(0x5a,0xab9a89,0x5b9b199a38353715576745132301),(0x9b,0x9a,0xab8b3a3918893715576745132301)] [] [(0x5b,8,26,true,[10,11])]
+    (by decide +kernel) ⟨d1346 lb,d1167 lb,d1251 lb,d1347 lb,trivial⟩
+
+private theorem d970 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab5918893715576745132301 :=
+  GapBounds.node lb full 0x9bab5918893715576745132301 0 [(0x35,0,0x9bab355918893715576745132301),(0x39,0x8a,0x5bab3a3918893715576745132301),(0x58,0x786745,0x9bab464916693868785614132301),(0x59,0x796846,0x575b177bab397989671545132301),(0x89,0x9a7a69584736251303,0x242b8b6a04488a9a784656341201)] [] [(0x38,8,8,false,[])]
+    (by decide +kernel) ⟨d1361 lb,d1348 lb,d1165 lb,d1232 lb,d1076 lb,trivial⟩
+
+private theorem d969 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab5a5918893715576745132301 :=
+  GapBounds.node lb full 0xab5a5918893715576745132301 0 [(0x39,0x9b8a35,0x5b1aab8938353715576745132301),(0x3b,0x9b8a,0xab5a593918893715576745132301),(0x9b,0x796846,0x575b177bab397989671545132301)] [] [(0x38,8,8,false,[])]
+    (by decide +kernel) ⟨d1243 lb,d1352 lb,d1232 lb,trivial⟩
+
+private theorem d968 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a395918893715576745132301 :=
+  GapBounds.node lb full 0x3a395918893715576745132301 0 [(0x58,0x786745,0x463a394916693868785614132301),(0x5a,0xab9b8a58,0x5b1aab8938353715576745132301),(0x5b,0x9a89,0x5b5a199a38353715576745132301),(0x8b,0x78675645,0x4b3a394916693868785614132301),(0xab,0x9b8a,0x5bab3a3918893715576745132301)] [] [(0x8a,8,8,false,[])]
+    (by decide +kernel) ⟨d1154 lb,d1243 lb,d1245 lb,d1155 lb,d1348 lb,trivial⟩
+
+private theorem d967 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab355918893715576745132301 :=
+  GapBounds.node lb full 0xab355918893715576745132301 0 [(0x3a,0,0x3aab355918893715576745132301),(0x59,0x9a8958,0x5b5a199a38353715576745132301),(0x5b,0,0x5bab355918893715576745132301),(0x8b,0,0xab8a355918893715576745132301),(0x9b,0,0x9bab355918893715576745132301)] [] [(0x38,8,9,false,[3]),(0x3b,8,9,false,[3]),(0x58,8,8,false,[])]
+    (by decide +kernel) ⟨d1359 lb,d1245 lb,d1360 lb,d1358 lb,d1361 lb,trivial⟩
+
+private theorem d966 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a355918893715576745132301 :=
+  GapBounds.node lb full 0x8a355918893715576745132301 0 [(0x38,0,0x388a355918893715576745132301),(0x59,0xab78675a4534,0x6b4a394916693868785614132301),(0x5b,0xab78674534,0x6b3a4a4916693868785614132301),(0xab,0,0xab8a355918893715576745132301)] [] [(0x3a,8,9,false,[3]),(0x3b,8,9,false,[3]),(0x5a,24,24,true,[9,10])]
+    (by decide +kernel) ⟨d1357 lb,d1160 lb,d1168 lb,d1358 lb,trivial⟩
+
+private theorem d965 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab3918893715576745132301 :=
+  GapBounds.node lb full 0x9bab3918893715576745132301 0 [(0x35,0,0x9bab353918893715576745132301),(0x38,0,0x9bab383918893715576745132301),(0x39,0,0x9bab3a3918893715576745132301),(0x59,0x9b,0xab5a593918893715576745132301),(0x89,0x9a7a69584736251303,0x242b6b6a04488a9a784656341201)] [] [(0x58,8,8,false,[])]
+    (by decide +kernel) ⟨d1339 lb,d1345 lb,d1349 lb,d1352 lb,d1074 lb,trivial⟩
+
+private theorem d964 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab3918893715576745132301 :=
+  GapBounds.node lb full 0x5bab3918893715576745132301 0 [(0x35,0,0x355bab3918893715576745132301),(0x38,0,0x5bab383918893715576745132301),(0x3b,0,0x5bab3a3918893715576745132301),(0x59,0,0xab5a593918893715576745132301),(0x9b,0,0x9b5bab3918893715576745132301)] [] [(0x58,8,26,true,[11])]
+    (by decide +kernel) ⟨d1355 lb,d1343 lb,d1348 lb,d1352 lb,d1356 lb,trivial⟩
+
+private theorem d963 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab8a3918893715576745132301 :=
+  GapBounds.node lb full 0xab8a3918893715576745132301 0 [(0x35,0,0xab8a353918893715576745132301),(0x59,0xab8b5b,0x5a8a593918893715576745132301),(0x9b,0x9a7a69584736251303,0x242b6b6a04488a9a784656341201)] [] []
+    (by decide +kernel) ⟨d1336 lb,d1353 lb,d1074 lb,trivial⟩
+
+private theorem d962 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b8a3918893715576745132301 :=
+  GapBounds.node lb full 0x3b8a3918893715576745132301 0 [(0x38,0,0x388b3a3918893715576745132301),(0x59,0xab8b5b,0x3a58591889353715576745132301),(0x5a,0x9a78675645,0x3b3a4a4916693868785614132301),(0x5b,0xab9a7867564534,0x3b3a4a4916693868785614132301),(0xab,0,0xab8b3a3918893715576745132301)] [] []
+    (by decide +kernel) ⟨d1346 lb,d1266 lb,d1167 lb,d1167 lb,d1347 lb,trivial⟩
+
+private theorem d961 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a593918893715576745132301 :=
+  GapBounds.node lb full 0x8a593918893715576745132301 0 [(0x35,0xab78675a4534,0x6b4a394916693868785614132301),(0x3a,0x78674534,0x6a46394916693868785614132301),(0x3b,0xab8b5b,0x3a58591889353715576745132301),(0x5a,0,0x5a8a593918893715576745132301),(0x5b,0,0x5b8a593918893715576745132301),(0xab,0xab8b5b,0x5a8a593918893715576745132301)] [] []
+    (by decide +kernel) ⟨d1160 lb,d1157 lb,d1266 lb,d1353 lb,d1354 lb,d1353 lb,trivial⟩
+
+private theorem d960 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a593918893715576745132301 :=
+  GapBounds.node lb full 0x5a593918893715576745132301 0 [(0x38,0,0x5a59383918893715576745132301),(0x3a,0xab9b8a58,0x5b1aab8938353715576745132301),(0x3b,0,0x3b5a593918893715576745132301),(0x8b,0,0x8b5a593918893715576745132301),(0xab,0,0xab5a593918893715576745132301)] [] [(0x8a,8,8,false,[])]
+    (by decide +kernel) ⟨d1340 lb,d1243 lb,d1350 lb,d1351 lb,d1352 lb,trivial⟩
+
+private theorem d959 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3a3918893715576745132301 :=
+  GapBounds.node lb full 0xab3a3918893715576745132301 0 [(0x59,0x9b8a,0x5b1aab8938353715576745132301),(0x5b,0,0x5bab3a3918893715576745132301),(0x9b,0,0x9bab3a3918893715576745132301)] [] [(0x58,8,8,false,[])]
+    (by decide +kernel) ⟨d1243 lb,d1348 lb,d1349 lb,trivial⟩
+
+private theorem d958 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b3a3918893715576745132301 :=
+  GapBounds.node lb full 0x8b3a3918893715576745132301 0 [(0x38,0,0x388b3a3918893715576745132301),(0x59,0x78674534,0x6b4a394916693868785614132301),(0x5a,0x9a7867564534,0x3b3a4a4916693868785614132301),(0x5b,0xab9a78675645,0x3b3a4a4916693868785614132301),(0xab,0,0xab8b3a3918893715576745132301)] [] []
+    (by decide +kernel) ⟨d1346 lb,d1160 lb,d1167 lb,d1167 lb,d1347 lb,trivial⟩
+
+private theorem d957 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab383918893715576745132301 :=
+  GapBounds.node lb full 0xab383918893715576745132301 0 [(0x3a,0,0x3aab383918893715576745132301),(0x59,0xab5b,0x5a59383918893715576745132301),(0x5b,0,0x5bab383918893715576745132301),(0x8b,0,0x8bab383918893715576745132301),(0x9b,0,0x9bab383918893715576745132301)] [] [(0x35,8,8,false,[]),(0x3b,8,8,false,[3]),(0x58,8,9,false,[3])]
+    (by decide +kernel) ⟨d1342 lb,d1340 lb,d1343 lb,d1344 lb,d1345 lb,trivial⟩
+
+private theorem d956 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a383918893715576745132301 :=
+  GapBounds.node lb full 0x8a383918893715576745132301 0 [(0x59,0x78674534,0x6a46394916693868785614132301),(0x5b,0xab9a89,0x9b393a199a583715576745132301),(0xab,0,0xab8a383918893715576745132301)] [] [(0x35,8,8,false,[]),(0x3b,8,8,false,[3]),(0x5a,24,24,true,[9,10])]
+    (by decide +kernel) ⟨d1157 lb,d1315 lb,d1341 lb,trivial⟩
+
+private theorem d955 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x59383918893715576745132301 :=
+  GapBounds.node lb full 0x59383918893715576745132301 0 [(0x5a,0,0x5a59383918893715576745132301),(0x5b,0xab,0x5a59383918893715576745132301),(0x8a,0x78674534,0x6a46394916693868785614132301),(0x8b,0xab78674534,0x6a46394916693868785614132301),(0xab,0xab5b,0x5a59383918893715576745132301)] [] [(0x35,8,8,false,[]),(0x3a,8,8,false,[3]),(0x3b,8,8,false,[3]),(0x58,8,9,false,[3])]
+    (by decide +kernel) ⟨d1340 lb,d1340 lb,d1157 lb,d1157 lb,d1340 lb,trivial⟩
+
+private theorem d954 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab353918893715576745132301 :=
+  GapBounds.node lb full 0xab353918893715576745132301 0 [(0x3a,0,0x3aab353918893715576745132301),(0x59,0x9a8958,0x5b5a199a38353715576745132301),(0x5b,0,0x5bab353918893715576745132301),(0x8b,0,0xab8a353918893715576745132301),(0x9b,0,0x9bab353918893715576745132301)] [] [(0x38,8,9,false,[3]),(0x3b,8,9,false,[3]),(0x58,8,8,false,[])]
+    (by decide +kernel) ⟨d1337 lb,d1245 lb,d1338 lb,d1336 lb,d1339 lb,trivial⟩
+
+private theorem d953 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a353918893715576745132301 :=
+  GapBounds.node lb full 0x8a353918893715576745132301 0 [(0x38,0,0x388a353918893715576745132301),(0x59,0xab78675a4534,0x6b4a394916693868785614132301),(0x5b,0xab9a7867564534,0x3b3a4a4916693868785614132301),(0xab,0,0xab8a353918893715576745132301)] [] [(0x3a,8,9,false,[3]),(0x3b,8,9,false,[3]),(0x5a,24,24,true,[9,10])]
+    (by decide +kernel) ⟨d1335 lb,d1160 lb,d1167 lb,d1336 lb,trivial⟩
+
+private theorem d952 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab388a9a583715576745132301 :=
+  GapBounds.node lb full 0xab388a9a583715576745132301 0 [(0x19,0,0xab388a199a583715576745132301)] [] [(0x13,24,24,false,[1])]
+    (by decide +kernel) ⟨d1324 lb,trivial⟩
+
+private theorem d951 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b8a3a9a583715576745132301 :=
+  GapBounds.node lb full 0x8b8a3a9a583715576745132301 0 [(0x19,0,0x8b8a3a199a583715576745132301)] [] [(0x13,25,25,false,[]),(0x3b,25,25,true,[11])]
+    (by decide +kernel) ⟨d1319 lb,trivial⟩
+
+private theorem d950 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b3b3a9a583715576745132301 :=
+  GapBounds.node lb full 0x8b3b3a9a583715576745132301 0 [(0x13,0xab9a786745,0xab3a394916693868785614132301),(0x19,0,0x8b3b3a199a583715576745132301),(0x35,0,0x8b353b3a9a583715576745132301)] [] [(0x18,25,25,true,[10])]
+    (by decide +kernel) ⟨d1156 lb,d1318 lb,d1334 lb,trivial⟩
+
+private theorem d949 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a3b3a9a583715576745132301 :=
+  GapBounds.node lb full 0x8a3b3a9a583715576745132301 0 [(0x13,0,0x8a133b3a9a583715576745132301),(0x19,0,0x8a3b3a199a583715576745132301),(0x35,0,0x8a353b3a9a583715576745132301)] [] [(0x1b,25,25,false,[]),(0x8b,25,25,true,[11])]
+    (by decide +kernel) ⟨d1332 lb,d1317 lb,d1333 lb,trivial⟩
+
+private theorem d948 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x353b3a9a583715576745132301 :=
+  GapBounds.node lb full 0x353b3a9a583715576745132301 0 [(0x19,0,0x353b3a199a583715576745132301),(0x8a,0,0x8a353b3a9a583715576745132301),(0x8b,0,0x8b353b3a9a583715576745132301)] [] [(0x15,8,8,false,[1]),(0x1b,25,25,true,[10]),(0x58,11,11,false,[]),(0x5b,8,8,false,[])]
+    (by decide +kernel) ⟨d1316 lb,d1333 lb,d1334 lb,trivial⟩
+
+private theorem d947 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x133b3a9a583715576745132301 :=
+  GapBounds.node lb full 0x133b3a9a583715576745132301 0 [(0x8a,0,0x8a133b3a9a583715576745132301),(0x8b,0xab9a786745,0xab3a394916693868785614132301)] [] [(0x38,11,11,false,[]),(0x3b,25,25,true,[10])]
+    (by decide +kernel) ⟨d1332 lb,d1156 lb,trivial⟩
+
+private theorem d946 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a383a9a583715576745132301 :=
+  GapBounds.node lb full 0x8a383a9a583715576745132301 0 [(0x19,0,0x8a383a199a583715576745132301)] [] [(0x13,24,24,false,[1]),(0x1b,24,24,false,[1]),(0x3b,11,11,false,[3]),(0x8b,25,25,true,[11])]
+    (by decide +kernel) ⟨d1311 lb,trivial⟩
+
+private theorem d945 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab9b199a583715576745132301 :=
+  GapBounds.node lb full 0xab9b199a583715576745132301 0 [(0x3a,0,0x9b393a199a583715576745132301),(0x59,0,0xab599b199a583715576745132301),(0x8a,0,0x8b9b8a199a583715576745132301),(0x8b,0,0x8bab9b199a583715576745132301)] [] [(0x38,9,9,true,[8])]
+    (by decide +kernel) ⟨d1315 lb,d1330 lb,d1326 lb,d1331 lb,trivial⟩
+
+private theorem d944 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b9b199a583715576745132301 :=
+  GapBounds.node lb full 0x8b9b199a583715576745132301 0 [(0x3a,0,0x8b9b3a199a583715576745132301),(0x8a,0xab,0x8b9b8a199a583715576745132301)] [] [(0x38,9,27,true,[8,11]),(0x3b,24,9,false,[9]),(0x59,24,9,true,[11]),(0xab,24,9,false,[9])]
+    (by decide +kernel) ⟨d1322 lb,d1326 lb,trivial⟩
+
+private theorem d943 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x599b199a583715576745132301 :=
+  GapBounds.node lb full 0x599b199a583715576745132301 0 [(0x39,0,0x39599b199a583715576745132301),(0x3a,0,0x599b3a199a583715576745132301),(0x3b,0xab,0x599b3a199a583715576745132301),(0x9a,0,0x9a599b199a583715576745132301),(0xab,0,0xab599b199a583715576745132301)] [] [(0x38,9,9,true,[8]),(0x89,9,9,false,[]),(0x8a,11,11,true,[10]),(0x8b,24,9,true,[11]),(0x9b,8,8,false,[])]
+    (by decide +kernel) ⟨d1328 lb,d1321 lb,d1321 lb,d1329 lb,d1330 lb,trivial⟩
+
+private theorem d942 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b9b199a583715576745132301 :=
+  GapBounds.node lb full 0x3b9b199a583715576745132301 0 [(0x3a,0xab,0x9b393a199a583715576745132301),(0x59,0xab,0x599b3a199a583715576745132301),(0x8a,0xab,0x8b9b3a199a583715576745132301),(0x8b,0,0x8b3b9b199a583715576745132301)] [] [(0x38,9,27,true,[8,11])]
+    (by decide +kernel) ⟨d1315 lb,d1321 lb,d1322 lb,d1327 lb,trivial⟩
+
+private theorem d941 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab8a199a583715576745132301 :=
+  GapBounds.node lb full 0xab8a199a583715576745132301 0 [(0x38,0,0xab388a199a583715576745132301)] [] [(0x39,9,9,false,[]),(0x89,24,9,false,[8])]
+    (by decide +kernel) ⟨d1324 lb,trivial⟩
+
+private theorem d940 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b8a199a583715576745132301 :=
+  GapBounds.node lb full 0x9b8a199a583715576745132301 0 [(0x38,0,0x9b388a199a583715576745132301),(0x3b,0xab,0x8b9b3a199a583715576745132301),(0x8b,0,0x8b9b8a199a583715576745132301)] [] [(0x3a,11,11,false,[9]),(0x59,11,11,true,[10]),(0xab,11,11,false,[9])]
+    (by decide +kernel) ⟨d1323 lb,d1322 lb,d1326 lb,trivial⟩
+
+private theorem d939 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b8a199a583715576745132301 :=
+  GapBounds.node lb full 0x8b8a199a583715576745132301 0 [(0x9b,0,0x9b898a199a583715576745132301)] [] [(0x39,9,9,false,[]),(0x3a,11,11,false,[8]),(0x3b,25,25,true,[10,11]),(0xab,11,11,false,[8])]
+    (by decide +kernel) ⟨d1325 lb,trivial⟩
+
+private theorem d938 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x898a199a583715576745132301 :=
+  GapBounds.node lb full 0x898a199a583715576745132301 0 [(0x3b,0xab9a89,0x9a9b1aab59383715576745132301),(0x9b,0,0x9b898a199a583715576745132301)] [] [(0x38,9,9,false,[]),(0x39,25,25,true,[9,10]),(0x3a,24,9,false,[8]),(0x8b,9,9,false,[8]),(0xab,24,9,false,[8])]
+    (by decide +kernel) ⟨d1291 lb,d1325 lb,trivial⟩
+
+private theorem d937 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a8a199a583715576745132301 :=
+  GapBounds.node lb full 0x3a8a199a583715576745132301 0 [(0x38,0,0x8a383a199a583715576745132301)] [] [(0x39,9,9,false,[]),(0x3b,11,11,false,[3]),(0x89,24,9,false,[8]),(0x8b,11,11,false,[8]),(0x9b,11,11,false,[9])]
+    (by decide +kernel) ⟨d1311 lb,trivial⟩
+
+private theorem d936 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x388a199a583715576745132301 :=
+  GapBounds.node lb full 0x388a199a583715576745132301 0 [(0x8a,0,0x8a383a199a583715576745132301),(0x9b,0,0x9b388a199a583715576745132301),(0xab,0,0xab388a199a583715576745132301)] [] [(0x39,9,26,true,[8,10]),(0x3b,9,10,false,[3]),(0x89,24,24,true,[10]),(0x8b,25,25,true,[10,11])]
+    (by decide +kernel) ⟨d1311 lb,d1323 lb,d1324 lb,trivial⟩
+
+private theorem d935 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b3a199a583715576745132301 :=
+  GapBounds.node lb full 0x9b3a199a583715576745132301 0 [(0x38,0x897867564534,0x3b3a4a4916693868785614132301),(0x3b,0,0x9b393a199a583715576745132301),(0x59,0,0x599b3a199a583715576745132301),(0x8a,0,0x9b8a3a199a583715576745132301),(0x8b,0,0x8b9b3a199a583715576745132301)] [] []
+    (by decide +kernel) ⟨d1167 lb,d1315 lb,d1321 lb,d1320 lb,d1322 lb,trivial⟩
+
+private theorem d934 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a3a199a583715576745132301 :=
+  GapBounds.node lb full 0x8a3a199a583715576745132301 0 [(0x38,0,0x8a383a199a583715576745132301),(0x39,0,0x8a393a199a583715576745132301),(0x3b,0,0x8a3b3a199a583715576745132301),(0x8b,0,0x8b8a3a199a583715576745132301),(0x9b,0,0x9b8a3a199a583715576745132301)] [] [(0x89,9,9,false,[])]
+    (by decide +kernel) ⟨d1311 lb,d1313 lb,d1317 lb,d1319 lb,d1320 lb,trivial⟩
+
+private theorem d933 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b3a199a583715576745132301 :=
+  GapBounds.node lb full 0x3b3a199a583715576745132301 0 [(0x35,0,0x353b3a199a583715576745132301),(0x8a,0,0x8a3b3a199a583715576745132301),(0x8b,0,0x8b3b3a199a583715576745132301),(0x9b,0,0x9b393a199a583715576745132301)] [] [(0x89,9,9,false,[])]
+    (by decide +kernel) ⟨d1316 lb,d1317 lb,d1318 lb,d1315 lb,trivial⟩
+
+private theorem d932 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x393a199a583715576745132301 :=
+  GapBounds.node lb full 0x393a199a583715576745132301 0 [(0x35,0,0x35393a199a583715576745132301),(0x8a,0,0x8a393a199a583715576745132301),(0x8b,0,0x8b393a199a583715576745132301),(0x9b,0,0x9b393a199a583715576745132301)] [] [(0x38,9,9,false,[]),(0x3b,9,9,false,[3]),(0x89,25,25,true,[9,10])]
+    (by decide +kernel) ⟨d1312 lb,d1313 lb,d1314 lb,d1315 lb,trivial⟩
+
+private theorem d931 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x383a199a583715576745132301 :=
+  GapBounds.node lb full 0x383a199a583715576745132301 0 [(0x8a,0,0x8a383a199a583715576745132301),(0x8b,0xab9a786745,0xab3a394916693868785614132301),(0x9b,0x897867564534,0x3b3a4a4916693868785614132301)] [] [(0x39,9,26,true,[8,10]),(0x3b,9,10,false,[3])]
+    (by decide +kernel) ⟨d1311 lb,d1156 lb,d1167 lb,trivial⟩
+
+private theorem d930 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b3bab89583715576745132301 :=
+  GapBounds.node lb full 0x9b3bab89583715576745132301 0 [(0x1a,0x786745,0x9b3bab4916693868785614132301)] [] [(0x13,24,24,false,[1]),(0x39,24,24,false,[])]
+    (by decide +kernel) ⟨d1173 lb,trivial⟩
+
+private theorem d929 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b1aab89583715576745132301 :=
+  GapBounds.node lb full 0x9b1aab89583715576745132301 0 [(0x39,0x9b786745,0xab3a394916693868785614132301)] [] [(0x3a,10,10,false,[]),(0x9a,24,10,false,[9])]
+    (by decide +kernel) ⟨d1156 lb,trivial⟩
+
+private theorem d928 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab3989583715576745132301 :=
+  GapBounds.node lb full 0x3bab3989583715576745132301 0 [(0x1a,0x786745,0xab3a394916693868785614132301)] [] [(0x13,24,24,false,[1])]
+    (by decide +kernel) ⟨d1156 lb,trivial⟩
+
+private theorem d927 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x1aab3989583715576745132301 :=
+  GapBounds.node lb full 0x1aab3989583715576745132301 0 [(0x3b,0x786745,0xab3a394916693868785614132301)] [] [(0x3a,10,10,false,[]),(0xab,0,1,false,[0])]
+    (by decide +kernel) ⟨d1156 lb,trivial⟩
+
+private theorem d926 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3a3989583715576745132301 :=
+  GapBounds.node lb full 0xab3a3989583715576745132301 0 [] [] []
+    (by decide +kernel) trivial
+
+private theorem d925 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b3a9a38583715576745132301 :=
+  GapBounds.node lb full 0x3b3a9a38583715576745132301 0 [] [] [(3,11,11,true,[8]),(0x13,11,11,true,[8]),(0x19,9,9,true,[8]),(0x1b,25,25,true,[10]),(0x23,11,11,true,[8]),(0x34,11,11,true,[8]),(0x35,11,11,true,[8]),(0x36,11,11,true,[8]),(0x39,9,9,true,[8]),(0x8a,9,9,false,[9]),(0x8b,9,9,false,[9])]
+    (by decide +kernel) trivial
+
+private theorem d924 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab3938583715576745132301 :=
+  GapBounds.node lb full 0x9bab3938583715576745132301 0 [] [] [(0x19,26,26,true,[11]),(0x1a,10,10,true,[8]),(0x3a,9,9,true,[8]),(0x89,9,9,false,[3]),(0x8b,8,8,false,[5])]
+    (by decide +kernel) trivial
+
+private theorem d923 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b8a5a9a383715576745132301 :=
+  GapBounds.node lb full 0x8b8a5a9a383715576745132301 0 [(0x19,0,0x8b8a5a199a383715576745132301)] [] [(0x15,25,25,false,[]),(0x5b,25,25,true,[11])]
+    (by decide +kernel) ⟨d1298 lb,trivial⟩
+
+private theorem d922 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b5b5a9a383715576745132301 :=
+  GapBounds.node lb full 0x8b5b5a9a383715576745132301 0 [(0x15,0xab9a,0x5b1aab5989383715576745132301),(0x19,0,0x8b5b5a199a383715576745132301),(0x35,0,0x8b355b5a9a383715576745132301)] [] [(0x18,25,25,true,[10])]
+    (by decide +kernel) ⟨d1292 lb,d1297 lb,d1310 lb,trivial⟩
+
+private theorem d921 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a5b5a9a383715576745132301 :=
+  GapBounds.node lb full 0x8a5b5a9a383715576745132301 0 [(0x15,0,0x8a155b5a9a383715576745132301),(0x19,0,0x8a5b5a199a383715576745132301),(0x35,0,0x8a355b5a9a383715576745132301)] [] [(0x1b,25,25,false,[]),(0x8b,25,25,true,[11])]
+    (by decide +kernel) ⟨d1308 lb,d1296 lb,d1309 lb,trivial⟩
+
+private theorem d920 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x355b5a9a383715576745132301 :=
+  GapBounds.node lb full 0x355b5a9a383715576745132301 0 [(0x19,0,0x355b5a199a383715576745132301),(0x8a,0,0x8a355b5a9a383715576745132301),(0x8b,0,0x8b355b5a9a383715576745132301)] [] [(0x15,8,8,false,[1]),(0x1b,25,25,true,[10]),(0x58,11,11,false,[]),(0x5b,8,8,false,[])]
+    (by decide +kernel) ⟨d1295 lb,d1309 lb,d1310 lb,trivial⟩
+
+private theorem d919 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x155b5a9a383715576745132301 :=
+  GapBounds.node lb full 0x155b5a9a383715576745132301 0 [(0x8a,0,0x8a155b5a9a383715576745132301),(0x8b,0xab9a,0x5b1aab5989383715576745132301)] [] [(0x58,11,11,false,[]),(0x5b,25,25,true,[10])]
+    (by decide +kernel) ⟨d1308 lb,d1292 lb,trivial⟩
+
+private theorem d918 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a585a9a383715576745132301 :=
+  GapBounds.node lb full 0x8a585a9a383715576745132301 0 [(0x19,0,0x8a585a199a383715576745132301)] [] [(0x15,24,24,false,[1]),(0x1b,24,24,false,[1]),(0x5b,11,11,false,[5]),(0x8b,25,25,true,[11])]
+    (by decide +kernel) ⟨d1294 lb,trivial⟩
+
+private theorem d917 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab9b199a383715576745132301 :=
+  GapBounds.node lb full 0xab9b199a383715576745132301 0 [(0x39,0,0xab399b199a383715576745132301),(0x5a,0x89786745,0x6b464a166a393868785614132301),(0x8a,0,0x8b9b8a199a383715576745132301),(0x8b,0,0x8bab9b199a383715576745132301)] [] [(0x58,9,9,true,[8])]
+    (by decide +kernel) ⟨d1305 lb,d1139 lb,d1302 lb,d1307 lb,trivial⟩
+
+private theorem d916 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b9b199a383715576745132301 :=
+  GapBounds.node lb full 0x8b9b199a383715576745132301 0 [(0x5a,0xab,0x5b9b8a199a383715576745132301),(0x8a,0xab,0x8b9b8a199a383715576745132301)] [] [(0x39,24,9,true,[11]),(0x58,9,27,true,[8,11]),(0x5b,0,18,false,[0]),(0xab,0,18,false,[0])]
+    (by decide +kernel) ⟨d1301 lb,d1302 lb,trivial⟩
+
+private theorem d915 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b9b199a383715576745132301 :=
+  GapBounds.node lb full 0x5b9b199a383715576745132301 0 [(0x39,0xab8978675645,0x344b4a166a393868785614132301),(0x5a,0xab89786745,0x6b464a166a393868785614132301),(0x8a,0,0x5b9b8a199a383715576745132301),(0x8b,0,0x8b5b9b199a383715576745132301)] [] [(0x58,9,27,true,[8,11])]
+    (by decide +kernel) ⟨d1142 lb,d1139 lb,d1301 lb,d1306 lb,trivial⟩
+
+private theorem d914 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x399b199a383715576745132301 :=
+  GapBounds.node lb full 0x399b199a383715576745132301 0 [(0x59,0,0x59399b199a383715576745132301),(0x5a,0x8978675645,0x344b4a166a393868785614132301),(0x5b,0xab8978675645,0x344b4a166a393868785614132301),(0x9a,0,0x9a399b199a383715576745132301),(0xab,0,0xab399b199a383715576745132301)] [] [(0x58,9,9,true,[8]),(0x89,9,9,false,[]),(0x8a,11,11,true,[10]),(0x8b,24,9,true,[11]),(0x9b,8,8,false,[])]
+    (by decide +kernel) ⟨d1303 lb,d1142 lb,d1142 lb,d1304 lb,d1305 lb,trivial⟩
+
+private theorem d913 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b8a199a383715576745132301 :=
+  GapBounds.node lb full 0x9b8a199a383715576745132301 0 [(0x58,0,0x9b588a199a383715576745132301),(0x5b,0,0x5b9b8a199a383715576745132301),(0x8b,0,0x8b9b8a199a383715576745132301)] [] [(0x39,11,11,true,[10]),(0x5a,11,11,false,[9]),(0xab,11,11,false,[9])]
+    (by decide +kernel) ⟨d1299 lb,d1301 lb,d1302 lb,trivial⟩
+
+private theorem d912 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b8a199a383715576745132301 :=
+  GapBounds.node lb full 0x8b8a199a383715576745132301 0 [(0x9b,0,0x9b898a199a383715576745132301)] [] [(0x59,9,9,false,[]),(0x5a,11,11,false,[8]),(0x5b,25,25,true,[10,11]),(0xab,11,11,false,[8])]
+    (by decide +kernel) ⟨d1300 lb,trivial⟩
+
+private theorem d911 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x898a199a383715576745132301 :=
+  GapBounds.node lb full 0x898a199a383715576745132301 0 [(0x5b,0xab9a,0x8a8b1aab59383715576745132301),(0x9b,0,0x9b898a199a383715576745132301)] [] [(0x58,9,9,false,[]),(0x59,25,25,true,[9,10]),(0x5a,0,18,false,[0]),(0x8b,9,9,false,[8]),(0xab,0,18,false,[0])]
+    (by decide +kernel) ⟨d1290 lb,d1300 lb,trivial⟩
+
+private theorem d910 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x588a199a383715576745132301 :=
+  GapBounds.node lb full 0x588a199a383715576745132301 0 [(0x9b,0,0x9b588a199a383715576745132301)] [] [(0x59,9,26,true,[8,10]),(0x5b,9,10,false,[5]),(0x89,24,24,true,[10]),(0x8a,0,18,false,[0]),(0x8b,25,25,true,[10,11]),(0xab,0,18,false,[0])]
+    (by decide +kernel) ⟨d1299 lb,trivial⟩
+
+private theorem d909 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a5a199a383715576745132301 :=
+  GapBounds.node lb full 0x8a5a199a383715576745132301 0 [(0x58,0,0x8a585a199a383715576745132301),(0x59,0x89786745,0x9a464a166a393868785614132301),(0x5b,0,0x8a5b5a199a383715576745132301),(0x8b,0,0x8b8a5a199a383715576745132301),(0x9b,0x8978675645,0x9a4b4a166a393868785614132301)] [] [(0x89,9,9,false,[])]
+    (by decide +kernel) ⟨d1294 lb,d1140 lb,d1296 lb,d1298 lb,d1143 lb,trivial⟩
+
+private theorem d908 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b5a199a383715576745132301 :=
+  GapBounds.node lb full 0x5b5a199a383715576745132301 0 [(0x35,0,0x355b5a199a383715576745132301),(0x8a,0,0x8a5b5a199a383715576745132301),(0x8b,0,0x8b5b5a199a383715576745132301),(0x9b,0x89786745,0x6b464a166a393868785614132301)] [] [(0x89,9,9,false,[])]
+    (by decide +kernel) ⟨d1295 lb,d1296 lb,d1297 lb,d1139 lb,trivial⟩
+
+private theorem d907 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x585a199a383715576745132301 :=
+  GapBounds.node lb full 0x585a199a383715576745132301 0 [(0x8a,0,0x8a585a199a383715576745132301),(0x8b,0xab9a,0x5b1aab5989383715576745132301),(0x9b,0x9a8a786745,0x6b3a4a4916693868785614132301)] [] [(0x59,9,26,true,[8,10]),(0x5b,9,10,false,[5])]
+    (by decide +kernel) ⟨d1294 lb,d1292 lb,d1168 lb,trivial⟩
+
+private theorem d906 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b5bab89383715576745132301 :=
+  GapBounds.node lb full 0x9b5bab89383715576745132301 0 [(0x1a,0,0x9b5b1aab89383715576745132301)] [] [(0x15,24,24,false,[1]),(0x59,24,24,false,[])]
+    (by decide +kernel) ⟨d1293 lb,trivial⟩
+
+private theorem d905 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b1aab89383715576745132301 :=
+  GapBounds.node lb full 0x9b1aab89383715576745132301 0 [(0x59,0x9b,0x5b1aab5989383715576745132301)] [] [(0x5a,10,10,false,[]),(0x9a,24,10,false,[9])]
+    (by decide +kernel) ⟨d1292 lb,trivial⟩
+
+private theorem d904 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b1aab89383715576745132301 :=
+  GapBounds.node lb full 0x5b1aab89383715576745132301 0 [(0x59,0,0x5b1aab5989383715576745132301),(0x5a,0xab9b89786745,0x9b464a166a393868785614132301),(0x9b,0,0x9b5b1aab89383715576745132301)] [] []
+    (by decide +kernel) ⟨d1292 lb,d1141 lb,d1293 lb,trivial⟩
+
+private theorem d903 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab5989383715576745132301 :=
+  GapBounds.node lb full 0x5bab5989383715576745132301 0 [(0x1a,0,0x5b1aab5989383715576745132301)] [] [(0x15,24,24,false,[1])]
+    (by decide +kernel) ⟨d1292 lb,trivial⟩
+
+private theorem d902 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x1aab5989383715576745132301 :=
+  GapBounds.node lb full 0x1aab5989383715576745132301 0 [(0x5b,0,0x5b1aab5989383715576745132301)] [] [(0x5a,10,10,false,[]),(0xab,0,1,false,[0])]
+    (by decide +kernel) ⟨d1292 lb,trivial⟩
+
+private theorem d901 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab5a5989383715576745132301 :=
+  GapBounds.node lb full 0xab5a5989383715576745132301 0 [] [] []
+    (by decide +kernel) trivial
+
+private theorem d900 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b1aab59383715576745132301 :=
+  GapBounds.node lb full 0x9b1aab59383715576745132301 0 [(0x9a,0,0x9a9b1aab59383715576745132301)] [] [(0x89,26,26,true,[9,11]),(0x8a,10,10,false,[]),(0x8b,8,8,false,[3])]
+    (by decide +kernel) ⟨d1291 lb,trivial⟩
+
+private theorem d899 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b1aab59383715576745132301 :=
+  GapBounds.node lb full 0x8b1aab59383715576745132301 0 [(0x8a,0,0x8a8b1aab59383715576745132301)] [] [(0x89,26,26,true,[9,11]),(0x9a,10,10,false,[]),(0x9b,9,9,false,[5])]
+    (by decide +kernel) ⟨d1290 lb,trivial⟩
+
+private theorem d898 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b8a9a59383715576745132301 :=
+  GapBounds.node lb full 0x8b8a9a59383715576745132301 0 [] [] []
+    (by decide +kernel) trivial
+
+private theorem d897 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab9b8a59383715576745132301 :=
+  GapBounds.node lb full 0xab9b8a59383715576745132301 0 [] [] []
+    (by decide +kernel) trivial
+
+private theorem d896 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b9a8a59383715576745132301 :=
+  GapBounds.node lb full 0x9b9a8a59383715576745132301 0 [] [] []
+    (by decide +kernel) trivial
+
+private theorem d895 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8bab8959383715576745132301 :=
+  GapBounds.node lb full 0x8bab8959383715576745132301 0 [(0x1a,0,0x8b1aab8959383715576745132301)] [] [(0x18,26,26,true,[11])]
+    (by decide +kernel) ⟨d1289 lb,trivial⟩
+
+private theorem d894 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x1aab8959383715576745132301 :=
+  GapBounds.node lb full 0x1aab8959383715576745132301 0 [(0x8b,0,0x8b1aab8959383715576745132301)] [] [(0x8a,10,10,false,[]),(0xab,0,1,false,[0])]
+    (by decide +kernel) ⟨d1289 lb,trivial⟩
+
+private theorem d893 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab8a8959383715576745132301 :=
+  GapBounds.node lb full 0xab8a8959383715576745132301 0 [] [] []
+    (by decide +kernel) trivial
+
+private theorem d892 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b5a9a58383715576745132301 :=
+  GapBounds.node lb full 0x5b5a9a58383715576745132301 0 [] [] [(5,11,11,true,[8]),(0x15,11,11,true,[8]),(0x19,9,9,true,[8]),(0x1b,25,25,true,[10]),(0x25,11,11,true,[8]),(0x35,11,11,true,[8]),(0x45,11,11,true,[8]),(0x56,11,11,true,[8]),(0x59,9,9,true,[8]),(0x8a,9,9,false,[9]),(0x8b,9,9,false,[9])]
+    (by decide +kernel) trivial
+
+private theorem d891 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab5958383715576745132301 :=
+  GapBounds.node lb full 0x9bab5958383715576745132301 0 [] [] [(0x19,26,26,true,[11]),(0x1a,10,10,true,[8]),(0x5a,9,9,true,[8]),(0x89,9,9,false,[5]),(0x8b,8,8,false,[3])]
+    (by decide +kernel) trivial
+
+private theorem d890 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b9bab89353715576745132301 :=
+  GapBounds.node lb full 0x5b9bab89353715576745132301 0 [(0x18,0,0x5b9bab1889353715576745132301),(0x19,0,0x5b199bab89353715576745132301),(0x1a,0x8a,0x5b9bab1889353715576745132301)] [] [(0x15,24,24,false,[]),(0x35,24,24,false,[]),(0x39,8,9,false,[3,8]),(0x59,24,24,true,[9])]
+    (by decide +kernel) ⟨d1276 lb,d1288 lb,d1276 lb,trivial⟩
+
+private theorem d889 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b9bab89353715576745132301 :=
+  GapBounds.node lb full 0x3b9bab89353715576745132301 0 [(0x18,0,0x9b3bab1889353715576745132301),(0x19,0,0x9b3bab1889353715576745132301),(0x1a,0,0x9b3bab1889353715576745132301),(0x39,0,0x9bab3a3989353715576745132301),(0x59,0,0x3bab5a5989353715576745132301)] [] [(0x13,24,24,false,[])]
+    (by decide +kernel) ⟨d1274 lb,d1274 lb,d1274 lb,d1278 lb,d1286 lb,trivial⟩
+
+private theorem d888 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x399bab89353715576745132301 :=
+  GapBounds.node lb full 0x399bab89353715576745132301 0 [(3,0x231301,0x39199bab89353715576745132301),(0x13,0,0x39199bab89353715576745132301),(0x18,0,0x393bab1889353715576745132301),(0x1a,0x8a,0x393bab1889353715576745132301),(0x23,0x2313,0x39199bab89353715576745132301),(0x34,0x13,0x39199bab89353715576745132301),(0x36,0x13,0x39199bab89353715576745132301),(0x38,0x13,0x39199bab89353715576745132301),(0x3a,0x13,0x39199bab89353715576745132301),(0x9b,0,0x9bab3a3989353715576745132301)] [] [(0x59,8,9,false,[3,8]),(0x5b,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d1287 lb,d1287 lb,d1272 lb,d1272 lb,d1287 lb,d1287 lb,d1287 lb,d1287 lb,d1287 lb,d1278 lb,trivial⟩
+
+private theorem d887 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x199bab89353715576745132301 :=
+  GapBounds.node lb full 0x199bab89353715576745132301 0 [(0x39,0,0x39199bab89353715576745132301),(0x3b,0,0x9b3bab1889353715576745132301),(0x59,0x9b8a6a5635,0x5b1aab8938353715576745132301),(0x5b,0,0x5b199bab89353715576745132301)] [] []
+    (by decide +kernel) ⟨d1287 lb,d1274 lb,d1243 lb,d1288 lb,trivial⟩
+
+private theorem d886 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab5a5989353715576745132301 :=
+  GapBounds.node lb full 0xab5a5989353715576745132301 0 [(0x15,0x9b8a6a5635,0x5b1aab8938353715576745132301),(0x18,0x9b8a35,0x5b1aab8938353715576745132301),(0x1a,0x9b35,0x5b1aab8938353715576745132301),(0x3b,0,0x3bab5a5989353715576745132301)] [] []
+    (by decide +kernel) ⟨d1243 lb,d1243 lb,d1243 lb,d1286 lb,trivial⟩
+
+private theorem d885 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a5a5989353715576745132301 :=
+  GapBounds.node lb full 0x3a5a5989353715576745132301 0 [(0x15,0xab9b8a58,0x5b1aab8938353715576745132301),(0x18,0xab9b8a58,0x5b1aab8938353715576745132301),(0x3b,0,0x3b3a5a5989353715576745132301),(0xab,0x8a5a45341a,0x5bab598938353715576745132301)] [] [(0x13,24,24,false,[]),(0x1b,24,24,false,[1])]
+    (by decide +kernel) ⟨d1243 lb,d1243 lb,d1285 lb,d1242 lb,trivial⟩
+
+private theorem d884 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x155a5989353715576745132301 :=
+  GapBounds.node lb full 0x155a5989353715576745132301 0 [(0x3a,0xab9b8a58,0x5b1aab8938353715576745132301),(0x3b,0xab9a89,0x155b5a9a38353715576745132301),(0x5b,0,0x5b155a5989353715576745132301),(0xab,0x9b8a6a5635,0x5b1aab8938353715576745132301)] [] [(0x35,10,10,false,[]),(0x5a,0,1,false,[0])]
+    (by decide +kernel) ⟨d1243 lb,d1254 lb,d1284 lb,d1243 lb,trivial⟩
+
+private theorem d883 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab3989353715576745132301 :=
+  GapBounds.node lb full 0x9bab3989353715576745132301 0 [(0x18,0,0x9bab391889353715576745132301),(0x1a,0,0x9b3bab1889353715576745132301),(0x39,0,0x9bab3a3989353715576745132301),(0x3a,0,0x9b3aab3989353715576745132301),(0x59,0,0x5bab593989353715576745132301)] [] [(0x13,24,24,false,[]),(0x19,24,24,false,[1])]
+    (by decide +kernel) ⟨d1265 lb,d1274 lb,d1278 lb,d1283 lb,d1281 lb,trivial⟩
+
+private theorem d882 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab3989353715576745132301 :=
+  GapBounds.node lb full 0x5bab3989353715576745132301 0 [(0x18,0,0x5bab391889353715576745132301),(0x1a,0,0x5b1aab8938353715576745132301),(0x3a,0,0x5b3aab3989353715576745132301),(0x59,0,0x5bab593989353715576745132301)] [] [(0x13,24,24,true,[9]),(0x15,0,1,false,[0,1]),(0x35,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d1264 lb,d1243 lb,d1282 lb,d1281 lb,trivial⟩
+
+private theorem d881 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3aab3989353715576745132301 :=
+  GapBounds.node lb full 0x3aab3989353715576745132301 0 [(0x18,0,0x3aab391889353715576745132301),(0x59,0,0x3aab593989353715576745132301),(0x5b,0,0x5b3aab3989353715576745132301),(0x9b,0,0x9b3aab3989353715576745132301),(0xab,0x2302,0xab033a3989353715576745132301)] [] [(0x1a,24,24,true,[9]),(0x1b,0,1,false,[0,1]),(0x5a,10,10,false,[])]
+    (by decide +kernel) ⟨d1263 lb,d1280 lb,d1282 lb,d1283 lb,d1277 lb,trivial⟩
+
+private theorem d880 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab593989353715576745132301 :=
+  GapBounds.node lb full 0xab593989353715576745132301 0 [(0x18,0x9a8958,0x5b5a199a38353715576745132301),(0x1a,0x9b,0x5b3bab1889353715576745132301),(0x3a,0,0x3aab593989353715576745132301),(0x5b,0,0x5bab593989353715576745132301)] [] [(0x13,24,24,false,[]),(0x1b,24,24,false,[1]),(0x3b,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d1245 lb,d1273 lb,d1280 lb,d1281 lb,trivial⟩
+
+private theorem d879 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a593989353715576745132301 :=
+  GapBounds.node lb full 0x5a593989353715576745132301 0 [(0x18,0xab9b8a58,0x5b1aab8938353715576745132301),(0xab,0,0xab5a593989353715576745132301)] [] [(0x13,24,24,false,[]),(0x1b,24,24,false,[1]),(0x3b,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d1243 lb,d1279 lb,trivial⟩
+
+private theorem d878 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3a3989353715576745132301 :=
+  GapBounds.node lb full 0xab3a3989353715576745132301 0 [(3,0,0xab033a3989353715576745132301),(0x13,0x231202,0xab033a3989353715576745132301),(0x18,0,0xab3a391889353715576745132301),(0x1a,0x9b8a,0x393bab1889353715576745132301),(0x23,2,0xab033a3989353715576745132301),(0x34,0x2302,0xab033a3989353715576745132301),(0x36,0x2302,0xab033a3989353715576745132301),(0x38,0x2302,0xab033a3989353715576745132301),(0x3a,0x2302,0xab033a3989353715576745132301),(0x9b,0,0x9bab3a3989353715576745132301)] [] [(0x59,8,9,false,[3,8]),(0x5b,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d1277 lb,d1277 lb,d1259 lb,d1272 lb,d1277 lb,d1277 lb,d1277 lb,d1277 lb,d1277 lb,d1278 lb,trivial⟩
+
+private theorem d877 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x33a3989353715576745132301 :=
+  GapBounds.node lb full 0x33a3989353715576745132301 1 [(0xab,0,0xab033a3989353715576745132301)] [] [(0x13,0,0,false,[1]),(0x18,8,9,true,[5]),(0x1a,24,24,true,[9]),(0x1b,0,1,false,[1]),(0x35,0,0,false,[]),(0x3a,0,0,false,[]),(0x3b,0,0,false,[3]),(0x59,8,9,false,[8]),(0x5a,10,10,false,[]),(0x5b,10,10,true,[11])]
+    (by decide +kernel) ⟨d1277 lb,trivial⟩
+
+private theorem d876 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab1889353715576745132301 :=
+  GapBounds.node lb full 0x9bab1889353715576745132301 0 [(0x39,0,0x393bab1889353715576745132301),(0x3b,0,0x9b3bab1889353715576745132301),(0x59,0x9b8a35,0x5b1aab8938353715576745132301),(0x5b,0,0x5b9bab1889353715576745132301)] [] [(0x38,8,8,false,[]),(0x58,8,8,false,[]),(0x89,8,8,false,[8])]
+    (by decide +kernel) ⟨d1272 lb,d1274 lb,d1243 lb,d1276 lb,trivial⟩
+
+private theorem d875 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab1889353715576745132301 :=
+  GapBounds.node lb full 0x5bab1889353715576745132301 0 [(0x35,0,0x5b3bab1889353715576745132301),(0x39,0,0x5bab391889353715576745132301),(0x58,0,0x585bab1889353715576745132301),(0x59,0x8a35,0x5b1aab8938353715576745132301)] [] [(0x38,8,8,false,[]),(0x89,0,1,false,[0])]
+    (by decide +kernel) ⟨d1273 lb,d1264 lb,d1275 lb,d1243 lb,trivial⟩
+
+private theorem d874 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab1889353715576745132301 :=
+  GapBounds.node lb full 0x3bab1889353715576745132301 0 [(0x39,0,0x393bab1889353715576745132301),(0x59,0x9b8a,0x5b1aab8938353715576745132301),(0x5b,0,0x5b3bab1889353715576745132301),(0x9b,0,0x9b3bab1889353715576745132301)] [] [(0x38,0,1,false,[0,3]),(0x58,8,8,false,[]),(0x89,0,1,false,[0])]
+    (by decide +kernel) ⟨d1272 lb,d1243 lb,d1273 lb,d1274 lb,trivial⟩
+
+private theorem d873 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab8a1889353715576745132301 :=
+  GapBounds.node lb full 0xab8a1889353715576745132301 0 [(0x39,0,0xab8a391889353715576745132301),(0x59,0xab8b78675b45,0x6a46394916693868785614132301),(0x5b,0,0x5bab8a1889353715576745132301)] [] []
+    (by decide +kernel) ⟨d1262 lb,d1157 lb,d1271 lb,trivial⟩
+
+private theorem d872 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a8a1889353715576745132301 :=
+  GapBounds.node lb full 0x9a8a1889353715576745132301 0 [(0x39,0,0x8a38391889353715576745132301),(0x3b,0xab9a89,0xab9b199a38353715576745132301),(0x59,0x786745,0x6a46394916693868785614132301),(0x5a,0,0x5a9a8a1889353715576745132301),(0x9b,0,0x9b9a8a1889353715576745132301)] [] [(0x5b,8,8,true,[11])]
+    (by decide +kernel) ⟨d1256 lb,d1253 lb,d1157 lb,d1269 lb,d1270 lb,trivial⟩
+
+private theorem d871 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a8a1889353715576745132301 :=
+  GapBounds.node lb full 0x5a8a1889353715576745132301 0 [(0x39,0,0x5a8a391889353715576745132301),(0x3b,0xab9a89,0x5b9b199a38353715576745132301),(0x59,0x9a786745,0x6a46394916693868785614132301),(0x5b,0,0x5b5a8a1889353715576745132301),(0x9b,0xab8a7a69584736251303,0x8b686a4b04488a9a784656341201)] [] [(0x35,8,10,false,[8])]
+    (by decide +kernel) ⟨d1261 lb,d1251 lb,d1157 lb,d1268 lb,d1064 lb,trivial⟩
+
+private theorem d870 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a8a1889353715576745132301 :=
+  GapBounds.node lb full 0x3a8a1889353715576745132301 0 [(0x39,0,0x8a38391889353715576745132301),(0x3b,0,0x3b3a8a1889353715576745132301),(0x9b,0xab8a7a69584736251303,0x6b686a4b04488a9a784656341201)] [] [(0x59,8,10,false,[8]),(0x5a,8,10,false,[8]),(0x5b,8,8,true,[11])]
+    (by decide +kernel) ⟨d1256 lb,d1267 lb,d1063 lb,trivial⟩
+
+private theorem d869 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x58591889353715576745132301 :=
+  GapBounds.node lb full 0x58591889353715576745132301 0 [(0x3a,0,0x3a58591889353715576745132301),(0x3b,0xab,0x3a58591889353715576745132301),(0x8a,0x786745,0x6a46394916693868785614132301),(0x8b,0xab786745,0x6a46394916693868785614132301),(0xab,0x8a786745,0x6b4a394916693868785614132301)] [] [(0x35,8,8,false,[]),(0x38,8,9,false,[5]),(0x5a,8,8,false,[5]),(0x5b,8,8,false,[5])]
+    (by decide +kernel) ⟨d1266 lb,d1266 lb,d1157 lb,d1157 lb,d1160 lb,trivial⟩
+
+private theorem d868 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab391889353715576745132301 :=
+  GapBounds.node lb full 0xab391889353715576745132301 0 [(0x38,0,0xab38391889353715576745132301),(0x3a,0,0x3aab391889353715576745132301),(0x3b,0,0xab3a391889353715576745132301),(0x59,0x9a8958,0x5b5a199a38353715576745132301),(0x5b,0,0x5bab391889353715576745132301),(0x8b,0,0xab8a391889353715576745132301),(0x9b,0,0x9bab391889353715576745132301)] [] [(0x58,8,8,false,[])]
+    (by decide +kernel) ⟨d1257 lb,d1263 lb,d1259 lb,d1245 lb,d1264 lb,d1262 lb,d1265 lb,trivial⟩
+
+private theorem d867 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a391889353715576745132301 :=
+  GapBounds.node lb full 0x8a391889353715576745132301 0 [(0x38,0,0x388a391889353715576745132301),(0x3a,0,0x8a38391889353715576745132301),(0x3b,0xab,0x8b3a391889353715576745132301),(0x59,0xab78675a4534,0x6b4a394916693868785614132301),(0x5a,0,0x5a8a391889353715576745132301),(0xab,0,0xab8a391889353715576745132301)] [] [(0x5b,8,8,true,[11])]
+    (by decide +kernel) ⟨d1260 lb,d1256 lb,d1258 lb,d1160 lb,d1261 lb,d1262 lb,trivial⟩
+
+private theorem d866 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a391889353715576745132301 :=
+  GapBounds.node lb full 0x3a391889353715576745132301 0 [(0x8a,0,0x8a38391889353715576745132301),(0x8b,0,0x8b3a391889353715576745132301),(0xab,0,0xab3a391889353715576745132301)] [] [(3,8,9,true,[5]),(0x23,8,9,true,[5]),(0x34,8,9,true,[5]),(0x36,8,9,true,[5]),(0x38,8,9,true,[5]),(0x3b,8,9,true,[5]),(0x58,8,8,false,[]),(0x59,8,9,false,[3]),(0x5a,8,8,true,[10]),(0x5b,8,8,true,[11])]
+    (by decide +kernel) ⟨d1256 lb,d1258 lb,d1259 lb,trivial⟩
+
+private theorem d865 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x38391889353715576745132301 :=
+  GapBounds.node lb full 0x38391889353715576745132301 0 [(0x8a,0,0x8a38391889353715576745132301),(0x8b,0xab,0x8a38391889353715576745132301),(0xab,0,0xab38391889353715576745132301)] [] [(3,8,9,true,[5]),(0x23,8,9,true,[5]),(0x34,8,9,true,[5]),(0x36,8,9,true,[5]),(0x3a,8,9,true,[5]),(0x3b,8,9,true,[5]),(0x58,8,8,false,[]),(0x59,8,9,false,[3]),(0x5a,8,8,true,[10]),(0x5b,8,8,true,[11])]
+    (by decide +kernel) ⟨d1256 lb,d1256 lb,d1257 lb,trivial⟩
+
+private theorem d864 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab8a9a38353715576745132301 :=
+  GapBounds.node lb full 0xab8a9a38353715576745132301 0 [(0x19,0,0xab8a199a38353715576745132301),(0x39,0x13,0xab8a199a38353715576745132301)] [] [(0x18,24,24,false,[1]),(0x58,24,24,true,[8])]
+    (by decide +kernel) ⟨d1249 lb,d1249 lb,trivial⟩
+
+private theorem d863 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b8a9a38353715576745132301 :=
+  GapBounds.node lb full 0x8b8a9a38353715576745132301 0 [(0x19,0,0x8b8a199a38353715576745132301),(0x39,0x13,0x8b8a199a38353715576745132301)] [] [(0x18,11,11,true,[10]),(0x1b,25,25,true,[10]),(0x38,11,11,true,[10]),(0x5a,11,11,false,[8]),(0x5b,9,10,false,[8,9]),(0xab,11,11,false,[8])]
+    (by decide +kernel) ⟨d1248 lb,d1248 lb,trivial⟩
+
+private theorem d862 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a8a9a38353715576745132301 :=
+  GapBounds.node lb full 0x5a8a9a38353715576745132301 0 [(0x19,0,0x5a8a199a38353715576745132301),(0x39,0x13,0x5a8a199a38353715576745132301)] [] [(0x18,24,24,false,[1]),(0x1b,24,24,false,[1]),(0x58,24,24,true,[8]),(0x5b,11,11,false,[5]),(0x8b,11,11,false,[8])]
+    (by decide +kernel) ⟨d1246 lb,d1246 lb,trivial⟩
+
+private theorem d861 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b5a9a38353715576745132301 :=
+  GapBounds.node lb full 0x5b5a9a38353715576745132301 0 [(0x15,0,0x155b5a9a38353715576745132301),(0x19,0,0x5b5a199a38353715576745132301),(0x35,0x13,0x155b5a9a38353715576745132301),(0x39,0x13,0x5b5a199a38353715576745132301),(0x8b,0,0x8b5b5a9a38353715576745132301)] [] [(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d1254 lb,d1245 lb,d1254 lb,d1245 lb,d1255 lb,trivial⟩
+
+private theorem d860 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b199a38353715576745132301 :=
+  GapBounds.node lb full 0x9b199a38353715576745132301 0 [(0x39,0,0x399b199a38353715576745132301),(0x5a,0x9a8a78674534,0x6b4a394916693868785614132301),(0x5b,0,0x5b9b199a38353715576745132301),(0x8a,0x89,0x8b8a199a38353715576745132301),(0x8b,0,0x8b9b199a38353715576745132301),(0xab,0,0xab9b199a38353715576745132301)] [] [(0x58,8,8,false,[3])]
+    (by decide +kernel) ⟨d1250 lb,d1160 lb,d1251 lb,d1248 lb,d1252 lb,d1253 lb,trivial⟩
+
+private theorem d859 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a199a38353715576745132301 :=
+  GapBounds.node lb full 0x8a199a38353715576745132301 0 [(0x5a,0,0x5a8a199a38353715576745132301),(0x89,0,0x898a199a38353715576745132301),(0x8b,0,0x8b8a199a38353715576745132301),(0x9b,0x89,0x8b8a199a38353715576745132301),(0xab,0,0xab8a199a38353715576745132301)] [] [(0x58,24,24,true,[8,10]),(0x59,9,9,false,[]),(0x5b,9,9,true,[11])]
+    (by decide +kernel) ⟨d1246 lb,d1247 lb,d1248 lb,d1248 lb,d1249 lb,trivial⟩
+
+private theorem d858 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a199a38353715576745132301 :=
+  GapBounds.node lb full 0x5a199a38353715576745132301 0 [(0x58,0xab9a8958,0x5b1aab8938353715576745132301),(0x59,0xab9b8a7867564534,0x6b4a394916693868785614132301),(0x5b,0,0x5b5a199a38353715576745132301),(0x8b,0xab9a,0x5b1aab8938353715576745132301),(0x9b,0x9a8a78674534,0x6b4a394916693868785614132301)] [] [(0x89,9,9,false,[])]
+    (by decide +kernel) ⟨d1243 lb,d1160 lb,d1245 lb,d1243 lb,d1160 lb,trivial⟩
+
+private theorem d857 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab8938353715576745132301 :=
+  GapBounds.node lb full 0x9bab8938353715576745132301 0 [(0x1a,0,0x9b1aab8938353715576745132301),(0x3a,0x13,0x9b1aab8938353715576745132301),(0x59,0,0x5bab598938353715576745132301)] [] [(0x19,24,24,false,[1])]
+    (by decide +kernel) ⟨d1244 lb,d1244 lb,d1242 lb,trivial⟩
+
+private theorem d856 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab8938353715576745132301 :=
+  GapBounds.node lb full 0x5bab8938353715576745132301 0 [(0x1a,0,0x5b1aab8938353715576745132301),(0x3a,0x13,0x5b1aab8938353715576745132301),(0x59,0,0x5bab598938353715576745132301)] [] [(0x15,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d1243 lb,d1243 lb,d1242 lb,trivial⟩
+
+private theorem d855 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x1aab8938353715576745132301 :=
+  GapBounds.node lb full 0x1aab8938353715576745132301 0 [(0x59,0,0x1aab598938353715576745132301),(0x5b,0,0x5b1aab8938353715576745132301),(0x9b,0,0x9b1aab8938353715576745132301)] [] [(0x5a,10,10,false,[]),(0xab,0,1,false,[0])]
+    (by decide +kernel) ⟨d1241 lb,d1243 lb,d1244 lb,trivial⟩
+
+private theorem d854 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab598938353715576745132301 :=
+  GapBounds.node lb full 0xab598938353715576745132301 0 [(0x1a,0,0x1aab598938353715576745132301),(0x3a,0x13,0x1aab598938353715576745132301),(0x5b,0,0x5bab598938353715576745132301)] [] [(0x1b,24,24,false,[1])]
+    (by decide +kernel) ⟨d1241 lb,d1241 lb,d1242 lb,trivial⟩
+
+private theorem d853 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a598938353715576745132301 :=
+  GapBounds.node lb full 0x5a598938353715576745132301 0 [(0xab,0,0xab5a598938353715576745132301)] [] [(0x1b,24,24,false,[1])]
+    (by decide +kernel) ⟨d1240 lb,trivial⟩
+
+private theorem d852 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8bab5938353715576745132301 :=
+  GapBounds.node lb full 0x8bab5938353715576745132301 0 [] [] [(0x18,26,26,true,[11]),(0x1a,10,10,true,[9]),(0x3a,8,8,true,[9]),(0x89,8,8,false,[3]),(0x9b,8,8,false,[3])]
+    (by decide +kernel) trivial
+
+private theorem d851 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x575b177bab7989671545132301 :=
+  GapBounds.node lb full 0x575b177bab7989671545132301 0 [(0x37,0,0x37575b177bab7989671545132301),(0x39,0,0x575b177bab397989671545132301),(0x79,0x79392806,0x37575b177bab7989671545132301)] [] []
+    (by decide +kernel) ⟨d1239 lb,d1232 lb,d1239 lb,trivial⟩
+
+private theorem d850 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x57177bab597989671545132301 :=
+  GapBounds.node lb full 0x57177bab597989671545132301 0 [(0x37,0,0x3757177bab597989671545132301),(0x3b,0x4a352806,0x373b177bab597989671545132301),(0x7b,0,0x7b57177bab597989671545132301)] [] []
+    (by decide +kernel) ⟨d1237 lb,d1236 lb,d1238 lb,trivial⟩
+
+private theorem d849 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b177bab597989671545132301 :=
+  GapBounds.node lb full 0x3b177bab597989671545132301 0 [(0x35,0,0x355b177bab397989671545132301),(0x37,0,0x373b177bab597989671545132301),(0x57,0x4a352806,0x373b177bab597989671545132301)] [] []
+    (by decide +kernel) ⟨d1231 lb,d1236 lb,d1236 lb,trivial⟩
+
+private theorem d848 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x37575bab597989671545132301 :=
+  GapBounds.node lb full 0x37575bab597989671545132301 0 [(5,0,0x3705575bab597989671545132301),(0x15,0x251202,0x3705575bab597989671545132301),(0x25,2,0x3705575bab597989671545132301)] [] [(0x13,0,1,false,[0,1]),(0x35,16,16,false,[])]
+    (by decide +kernel) ⟨d1235 lb,d1235 lb,d1235 lb,trivial⟩
+
+private theorem d847 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x15575bab597989671545132301 :=
+  GapBounds.node lb full 0x15575bab597989671545132301 0 [(0x37,0x251202,0x3705575bab597989671545132301),(0x3b,0,0x15573b5bab597989671545132301)] [] [(0x57,0,1,false,[0])]
+    (by decide +kernel) ⟨d1235 lb,d1234 lb,trivial⟩
+
+private theorem d846 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5575bab597989671545132301 :=
+  GapBounds.node lb full 0x5575bab597989671545132301 1 [(0x37,0,0x3705575bab597989671545132301),(0x3b,0,0x5573b5bab597989671545132301)] [] [(0x15,0,0,false,[1]),(0x17,0,1,false,[1]),(0x57,0,0,false,[])]
+    (by decide +kernel) ⟨d1235 lb,d1233 lb,trivial⟩
+
+private theorem d845 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x573b5bab597989671545132301 :=
+  GapBounds.node lb full 0x573b5bab597989671545132301 0 [(5,0,0x5573b5bab597989671545132301),(0x15,0,0x15573b5bab597989671545132301),(0x25,2,0x5573b5bab597989671545132301)] [] [(0x13,22,22,false,[]),(0x17,0,1,false,[0,1]),(0x35,16,16,false,[]),(0x37,22,22,true,[7])]
+    (by decide +kernel) ⟨d1233 lb,d1234 lb,d1233 lb,trivial⟩
+
+private theorem d844 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x373b5bab597989671545132301 :=
+  GapBounds.node lb full 0x373b5bab597989671545132301 0 [] [] [(0x13,26,26,false,[1]),(0x15,0,1,false,[0,1]),(0x17,16,16,true,[7]),(0x35,6,7,false,[3,6]),(0x57,16,16,false,[])]
+    (by decide +kernel) trivial
+
+private theorem d843 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x373bab5a597989671545132301 :=
+  GapBounds.node lb full 0x373bab5a597989671545132301 0 [] [] [(0x13,26,26,false,[1]),(0x17,16,16,true,[7])]
+    (by decide +kernel) trivial
+
+private theorem d842 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x355b7bab397989671545132301 :=
+  GapBounds.node lb full 0x355b7bab397989671545132301 0 [(0x17,0,0x355b177bab397989671545132301)] [] [(0x13,0,1,false,[0,1]),(0x15,16,16,true,[5]),(0x37,6,7,false,[3,6]),(0x57,16,16,false,[])]
+    (by decide +kernel) ⟨d1231 lb,trivial⟩
+
+private theorem d841 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b177bab397989671545132301 :=
+  GapBounds.node lb full 0x5b177bab397989671545132301 0 [(0x35,0,0x355b177bab397989671545132301),(0x37,0,0x5b37177bab397989671545132301),(0x57,0,0x575b177bab397989671545132301)] [] []
+    (by decide +kernel) ⟨d1231 lb,d1230 lb,d1232 lb,trivial⟩
+
+private theorem d840 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x37177bab397989671545132301 :=
+  GapBounds.node lb full 0x37177bab397989671545132301 0 [(0x57,0,0x5737177bab397989671545132301),(0x5b,0,0x5b37177bab397989671545132301),(0x7b,0x9b7b5b4a2806,0x5737177bab397989671545132301)] [] []
+    (by decide +kernel) ⟨d1229 lb,d1230 lb,d1229 lb,trivial⟩
+
+private theorem d839 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x575b3bab397989671545132301 :=
+  GapBounds.node lb full 0x575b3bab397989671545132301 0 [] [] [(0x13,0,1,false,[0,1]),(0x15,26,26,false,[1]),(0x17,20,20,true,[7]),(0x35,6,7,false,[3,6]),(0x37,20,20,false,[])]
+    (by decide +kernel) trivial
+
+private theorem d838 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b373bab397989671545132301 :=
+  GapBounds.node lb full 0x5b373bab397989671545132301 0 [(0x13,0,0x5b13373bab397989671545132301),(0x34,0,0x5b34373bab397989671545132301)] [] [(0x15,22,22,false,[]),(0x17,0,1,false,[0,1]),(0x35,20,20,false,[]),(0x57,22,22,true,[7])]
+    (by decide +kernel) ⟨d1227 lb,d1228 lb,trivial⟩
+
+private theorem d837 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x57373bab397989671545132301 :=
+  GapBounds.node lb full 0x57373bab397989671545132301 0 [(0x13,0,0x5713373bab397989671545132301),(0x34,0x13,0x5713373bab397989671545132301)] [] [(0x15,0,1,false,[0,1]),(0x35,20,20,false,[])]
+    (by decide +kernel) ⟨d1226 lb,d1226 lb,trivial⟩
+
+private theorem d836 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x34373bab397989671545132301 :=
+  GapBounds.node lb full 0x34373bab397989671545132301 0 [(0x57,0x13,0x5713373bab397989671545132301),(0x5b,0,0x5b34373bab397989671545132301)] [] [(0x14,4,4,false,[1]),(0x17,0,1,false,[0,1]),(0x47,4,4,false,[])]
+    (by decide +kernel) ⟨d1226 lb,d1228 lb,trivial⟩
+
+private theorem d835 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x13373bab397989671545132301 :=
+  GapBounds.node lb full 0x13373bab397989671545132301 0 [(0x57,0,0x5713373bab397989671545132301),(0x5b,0,0x5b13373bab397989671545132301)] [] [(0x37,0,1,false,[0])]
+    (by decide +kernel) ⟨d1226 lb,d1227 lb,trivial⟩
+
+private theorem d834 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x575bab3a397989671545132301 :=
+  GapBounds.node lb full 0x575bab3a397989671545132301 0 [] [] [(0x15,26,26,false,[1]),(0x17,20,20,true,[7])]
+    (by decide +kernel) trivial
+
+private theorem d833 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab4b6b166a9a68785614132301 :=
+  GapBounds.node lb full 0xab4b6b166a9a68785614132301 0 [(0x38,0,0xab4b6b166a9a3868785614132301),(0x3a,0,0x3b4b6b3a166a9a68785614132301)] [] [(0x4a,25,25,false,[])]
+    (by decide +kernel) ⟨d1205 lb,d1224 lb,trivial⟩
+
+private theorem d832 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b4b6b166a9a68785614132301 :=
+  GapBounds.node lb full 0x8b4b6b166a9a68785614132301 0 [(0x38,0,0x3b4b6b166a9a3868785614132301),(0x3a,0,0x8b4b6b3a166a9a68785614132301)] [] [(0x48,21,21,false,[])]
+    (by decide +kernel) ⟨d1204 lb,d1225 lb,trivial⟩
+
+private theorem d831 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b4b6b166a9a68785614132301 :=
+  GapBounds.node lb full 0x3b4b6b166a9a68785614132301 0 [(0x38,0,0x3b4b6b166a9a3868785614132301),(0x3a,0,0x3b4b6b3a166a9a68785614132301)] [] [(0x34,16,16,false,[])]
+    (by decide +kernel) ⟨d1204 lb,d1224 lb,trivial⟩
+
+private theorem d830 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4b6b3a166a9a68785614132301 :=
+  GapBounds.node lb full 0x4b6b3a166a9a68785614132301 0 [(0x3b,0,0x3b4b6b3a166a9a68785614132301),(0x8b,0,0x8b4b6b3a166a9a68785614132301)] [] [(0x34,4,25,false,[])]
+    (by decide +kernel) ⟨d1224 lb,d1225 lb,trivial⟩
+
+private theorem d829 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b8a4a6a166968785614132301 :=
+  GapBounds.node lb full 0x8b8a4a6a166968785614132301 0 [(0x3b,0,0x3b8b8a4a6a166968785614132301),(0x49,0x9a382705,0x3b39494a6a166968785614132301)] [] [(0x4b,20,20,true,[11]),(0x9b,21,21,true,[11])]
+    (by decide +kernel) ⟨d1223 lb,d1217 lb,trivial⟩
+
+private theorem d828 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b4b4a6a166968785614132301 :=
+  GapBounds.node lb full 0x9b4b4a6a166968785614132301 0 [(0x38,0,0x9b4b4a6a16693868785614132301),(0x3b,0,0x3b9b4b4a6a166968785614132301),(0x8a,0,0x9b8a4b4a6a166968785614132301),(0x8b,0,0x8b9b4b4a6a166968785614132301),(0xab,0,0xab9b4b4a6a166968785614132301)] [] []
+    (by decide +kernel) ⟨d1178 lb,d1220 lb,d1219 lb,d1221 lb,d1222 lb,trivial⟩
+
+private theorem d827 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a4b4a6a166968785614132301 :=
+  GapBounds.node lb full 0x8a4b4a6a166968785614132301 0 [(0x9b,0,0x9b8a4b4a6a166968785614132301)] [] [(0x89,20,9,false,[]),(0x8b,20,20,true,[11])]
+    (by decide +kernel) ⟨d1219 lb,trivial⟩
+
+private theorem d826 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x39494a6a166968785614132301 :=
+  GapBounds.node lb full 0x39494a6a166968785614132301 0 [(0x3b,0,0x3b39494a6a166968785614132301),(0x8a,0,0x8a39494a6a166968785614132301)] [] [(0x34,16,16,false,[]),(0x4b,16,9,false,[4])]
+    (by decide +kernel) ⟨d1217 lb,d1218 lb,trivial⟩
+
+private theorem d825 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab6b4a49166968785614132301 :=
+  GapBounds.node lb full 0xab6b4a49166968785614132301 0 [(0x38,0,0xab6b4a4916693868785614132301),(0x39,0,0xab6b4a3949166968785614132301),(0x3b,0,0x3bab6b4a49166968785614132301),(0x46,0,0xab466b4a49166968785614132301),(0x89,0x382705,0xab6b4a3949166968785614132301),(0x8b,0x382705,0x3bab6b4a49166968785614132301),(0x9b,0,0x9bab6b4a49166968785614132301)] [] []
+    (by decide +kernel) ⟨d1171 lb,d1212 lb,d1215 lb,d1214 lb,d1212 lb,d1215 lb,d1216 lb,trivial⟩
+
+private theorem d824 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x466b4a49166968785614132301 :=
+  GapBounds.node lb full 0x466b4a49166968785614132301 0 [(0x38,0,0x466b4a4916693868785614132301),(0x39,0,0x466b4a3949166968785614132301),(0x89,0x382705,0x466b4a3949166968785614132301),(0xab,0,0xab466b4a49166968785614132301)] [] [(0x6a,11,11,false,[]),(0x6b,10,10,false,[])]
+    (by decide +kernel) ⟨d1170 lb,d1211 lb,d1211 lb,d1214 lb,trivial⟩
+
+private theorem d823 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab4649166968785614132301 :=
+  GapBounds.node lb full 0x9bab4649166968785614132301 0 [(0x38,0,0x9bab464916693868785614132301),(0x4a,0,0x9b4aab4649166968785614132301)] [] [(0x49,4,4,false,[4]),(0x69,4,26,false,[4])]
+    (by decide +kernel) ⟨d1165 lb,d1213 lb,trivial⟩
+
+private theorem d822 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6bab4649166968785614132301 :=
+  GapBounds.node lb full 0x6bab4649166968785614132301 0 [(0x38,0,0x6bab464916693868785614132301),(0x39,0,0x6bab463949166968785614132301),(0x89,0x382705,0x6bab463949166968785614132301)] [] [(0x3b,4,26,false,[4]),(0x46,4,4,false,[4]),(0x4a,4,26,true,[11]),(0x8b,4,26,false,[4]),(0x9b,4,26,false,[4])]
+    (by decide +kernel) ⟨d1164 lb,d1210 lb,d1210 lb,trivial⟩
+
+private theorem d821 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4aab4649166968785614132301 :=
+  GapBounds.node lb full 0x4aab4649166968785614132301 0 [(0x38,0,0x4aab464916693868785614132301),(0x39,0,0x4aab463949166968785614132301),(0x89,0x382705,0x4aab463949166968785614132301),(0x9b,0,0x9b4aab4649166968785614132301)] [] [(0x6a,10,10,false,[]),(0x6b,4,26,true,[11]),(0xab,4,9,false,[])]
+    (by decide +kernel) ⟨d1163 lb,d1209 lb,d1209 lb,d1213 lb,trivial⟩
+
+private theorem d820 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab6a4649166968785614132301 :=
+  GapBounds.node lb full 0xab6a4649166968785614132301 0 [(0x38,0,0xab6a464916693868785614132301),(0x39,0,0xab6a463949166968785614132301),(0x89,0x382705,0xab6a463949166968785614132301)] [] [(0x3b,4,26,false,[4]),(0x8b,4,26,false,[4]),(0x9b,4,26,false,[4])]
+    (by decide +kernel) ⟨d1161 lb,d1208 lb,d1208 lb,trivial⟩
+
+private theorem d819 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab4a3949166968785614132301 :=
+  GapBounds.node lb full 0xab4a3949166968785614132301 0 [(0x38,0xab4b3b,0x3a4a394916693868785614132301)] [] [(0x36,16,16,false,[])]
+    (by decide +kernel) ⟨d1158 lb,trivial⟩
+
+private theorem d818 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b4a3949166968785614132301 :=
+  GapBounds.node lb full 0x6b4a3949166968785614132301 0 [(0x38,0,0x6b4a394916693868785614132301),(0x46,0,0x466b4a3949166968785614132301),(0xab,0,0xab6b4a3949166968785614132301)] [] [(0x3a,20,20,true,[10]),(0x3b,4,25,true,[11])]
+    (by decide +kernel) ⟨d1160 lb,d1211 lb,d1212 lb,trivial⟩
+
+private theorem d817 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab463949166968785614132301 :=
+  GapBounds.node lb full 0xab463949166968785614132301 0 [(0x38,0xab3b,0x463a394916693868785614132301),(0x4a,0,0x4aab463949166968785614132301),(0x6b,0,0x6bab463949166968785614132301)] [] [(0x34,16,16,false,[]),(0x36,16,16,false,[]),(0x3b,16,16,true,[11]),(0x4b,4,4,false,[4])]
+    (by decide +kernel) ⟨d1154 lb,d1209 lb,d1210 lb,trivial⟩
+
+private theorem d816 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a463949166968785614132301 :=
+  GapBounds.node lb full 0x6a463949166968785614132301 0 [(0x38,0,0x6a46394916693868785614132301),(0x3b,0xab,0x6b463a3949166968785614132301),(0xab,0,0xab6a463949166968785614132301)] [] [(0x34,16,16,false,[]),(0x3a,20,20,true,[10]),(0x4b,4,4,false,[4])]
+    (by decide +kernel) ⟨d1157 lb,d1206 lb,d1208 lb,trivial⟩
+
+private theorem d815 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a3a3949166968785614132301 :=
+  GapBounds.node lb full 0x8a3a3949166968785614132301 0 [(0x46,0,0x8a463a3949166968785614132301)] [] [(0x48,4,21,false,[]),(0x4b,16,11,false,[4]),(0x68,16,4,false,[]),(0x6b,16,11,false,[6]),(0x8b,16,11,false,[8])]
+    (by decide +kernel) ⟨d1207 lb,trivial⟩
+
+private theorem d814 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4b3a3949166968785614132301 :=
+  GapBounds.node lb full 0x4b3a3949166968785614132301 0 [(0x6b,0,0x6b463a3949166968785614132301)] [] [(0x6a,16,16,false,[]),(0x8a,16,11,false,[4]),(0xab,16,16,true,[11])]
+    (by decide +kernel) ⟨d1206 lb,trivial⟩
+
+private theorem d813 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x463a3949166968785614132301 :=
+  GapBounds.node lb full 0x463a3949166968785614132301 0 [(0x6b,0,0x6b463a3949166968785614132301),(0x8a,0,0x8a463a3949166968785614132301)] [] [(0x4a,16,16,false,[]),(0x4b,4,4,false,[4]),(0x6a,16,16,false,[]),(0xab,16,16,true,[11])]
+    (by decide +kernel) ⟨d1206 lb,d1207 lb,trivial⟩
+
+private theorem d812 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4b6b166a9a3868785614132301 :=
+  GapBounds.node lb full 0x4b6b166a9a3868785614132301 0 [(0x3b,0,0x3b4b6b166a9a3868785614132301),(0xab,0,0xab4b6b166a9a3868785614132301)] [] [(0x34,4,21,false,[])]
+    (by decide +kernel) ⟨d1204 lb,d1205 lb,trivial⟩
+
+private theorem d811 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab4b3b3a9a3868785614132301 :=
+  GapBounds.node lb full 0xab4b3b3a9a3868785614132301 0 [(0x13,0,0xab4b133b3a9a3868785614132301)] [] [(0x46,5,6,false,[4,5]),(0x4a,25,25,false,[]),(0x6a,21,21,true,[10])]
+    (by decide +kernel) ⟨d1199 lb,trivial⟩
+
+private theorem d810 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b4b3b3a9a3868785614132301 :=
+  GapBounds.node lb full 0x6b4b3b3a9a3868785614132301 0 [(0x13,0xab9a7856,0x5713373bab397989674514132301)] [] [(0x46,5,6,false,[4,5])]
+    (by decide +kernel) ⟨d1084 lb,trivial⟩
+
+private theorem d809 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x464b3b3a9a3868785614132301 :=
+  GapBounds.node lb full 0x464b3b3a9a3868785614132301 0 [(4,0,0x4464b3b3a9a3868785614132301),(0x13,0,0x464b133b3a9a3868785614132301),(0x14,0,0x14464b3b3a9a3868785614132301),(0x24,2,0x4464b3b3a9a3868785614132301),(0x34,0,0x34464b3b3a9a3868785614132301),(0x49,0,0x49464b3b3a9a3868785614132301)] [] [(0x6b,5,6,false,[4,5]),(0xab,5,6,false,[4,5])]
+    (by decide +kernel) ⟨d1200 lb,d1198 lb,d1201 lb,d1200 lb,d1202 lb,d1203 lb,trivial⟩
+
+private theorem d808 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4b133b3a9a3868785614132301 :=
+  GapBounds.node lb full 0x4b133b3a9a3868785614132301 0 [(0x34,0,0x344b133b3a9a3868785614132301),(0x36,0,0x4b36133b3a9a3868785614132301),(0x46,0,0x464b133b3a9a3868785614132301),(0x6b,0xab9a7856,0x5713373bab397989674514132301),(0xab,0,0xab4b133b3a9a3868785614132301)] [] []
+    (by decide +kernel) ⟨d1197 lb,d1196 lb,d1198 lb,d1084 lb,d1199 lb,trivial⟩
+
+private theorem d807 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x36133b3a9a3868785614132301 :=
+  GapBounds.node lb full 0x36133b3a9a3868785614132301 0 [(0x46,0,0x4636133b3a9a3868785614132301),(0x4b,0,0x4b36133b3a9a3868785614132301),(0x6b,0xab9a69492705,0x46363bab16693868785614132301)] [] [(3,4,11,true,[10]),(0x23,4,11,true,[10]),(0x34,4,4,false,[3]),(0x35,4,11,true,[10]),(0x37,4,11,true,[10]),(0x39,4,11,true,[10]),(0x3b,4,4,false,[])]
+    (by decide +kernel) ⟨d1195 lb,d1196 lb,d1179 lb,trivial⟩
+
+private theorem d806 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b46363a9a3868785614132301 :=
+  GapBounds.node lb full 0x6b46363a9a3868785614132301 0 [(0x13,0x9a897a67584634,0x355bab177a397989674514132301)] [] [(0x34,20,20,false,[])]
+    (by decide +kernel) ⟨d1082 lb,trivial⟩
+
+private theorem d805 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a46363a9a3868785614132301 :=
+  GapBounds.node lb full 0x6a46363a9a3868785614132301 0 [(0x13,0,0x6a4613363a9a3868785614132301)] [] [(0x34,20,20,false,[]),(0x3b,20,20,false,[3]),(0x46,16,16,false,[]),(0x4b,11,11,false,[4]),(0x6b,25,25,true,[11])]
+    (by decide +kernel) ⟨d1194 lb,trivial⟩
+
+private theorem d804 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4b46363a9a3868785614132301 :=
+  GapBounds.node lb full 0x4b46363a9a3868785614132301 0 [(0x13,0x342705,0x463b13363a9a3868785614132301)] [] [(4,11,11,true,[6]),(0x14,11,11,true,[6]),(0x24,11,11,true,[6]),(0x34,11,11,true,[6]),(0x3b,20,20,true,[6]),(0x49,11,11,true,[6]),(0x6a,11,11,false,[4]),(0x6b,11,11,false,[4])]
+    (by decide +kernel) ⟨d1190 lb,trivial⟩
+
+private theorem d803 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4613363a9a3868785614132301 :=
+  GapBounds.node lb full 0x4613363a9a3868785614132301 0 [(0x34,0,0x344613363a9a3868785614132301),(0x3b,0,0x463b13363a9a3868785614132301),(0x4b,0x342705,0x463b13363a9a3868785614132301),(0x6a,0,0x6a4613363a9a3868785614132301),(0x6b,0x9a897a67584634,0x355bab177a397989674514132301)] [] []
+    (by decide +kernel) ⟨d1193 lb,d1190 lb,d1190 lb,d1194 lb,d1082 lb,trivial⟩
+
+private theorem d802 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b13363a9a3868785614132301 :=
+  GapBounds.node lb full 0x3b13363a9a3868785614132301 0 [(0x35,0,0x353b13363a9a3868785614132301),(0x37,0x57,0x353b13363a9a3868785614132301),(0x39,0,0x393b13363a9a3868785614132301),(0x46,0,0x463b13363a9a3868785614132301),(0x4b,0,0x4b3b13363a9a3868785614132301),(0x6b,0,0x6b3b13363a9a3868785614132301)] [] []
+    (by decide +kernel) ⟨d1188 lb,d1188 lb,d1189 lb,d1190 lb,d1191 lb,d1192 lb,trivial⟩
+
+private theorem d801 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x49343bab693868785614132301 :=
+  GapBounds.node lb full 0x49343bab693868785614132301 0 [(0x16,0,0xab3a394916693868785614132301),(0x36,0x9b897a685647342412,0x355bab177a397989674514132301)] [] [(0x34,10,11,false,[3,10])]
+    (by decide +kernel) ⟨d1156 lb,d1082 lb,trivial⟩
+
+private theorem d800 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x36343bab693868785614132301 :=
+  GapBounds.node lb full 0x36343bab693868785614132301 0 [(0x49,0x9b897a685647342412,0x355bab177a397989674514132301)] [] [(0x69,10,11,false,[10])]
+    (by decide +kernel) ⟨d1082 lb,trivial⟩
+
+private theorem d799 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b3bab49693868785614132301 :=
+  GapBounds.node lb full 0x9b3bab49693868785614132301 0 [(0x16,0,0x9b3bab4916693868785614132301)] [] [(0x34,10,11,false,[3,10]),(0x39,20,20,false,[]),(0x49,26,26,false,[])]
+    (by decide +kernel) ⟨d1173 lb,trivial⟩
+
+private theorem d798 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x343bab49693868785614132301 :=
+  GapBounds.node lb full 0x343bab49693868785614132301 0 [(3,0xab4b2303,0x343b3a4a49693868785614132301),(0x13,0xab4b13,0x343b3a4a49693868785614132301),(0x16,0,0x343bab4916693868785614132301),(0x23,0xab4b23,0x343b3a4a49693868785614132301),(0x35,0xab4b,0x343b3a4a49693868785614132301),(0x36,0xab4b,0x343b3a4a49693868785614132301),(0x37,0xab4b,0x343b3a4a49693868785614132301),(0x3a,0xab4b,0x343b3a4a49693868785614132301)] [] [(0x49,10,11,false,[3,10]),(0x9b,10,11,false,[3,10])]
+    (by decide +kernel) ⟨d1184 lb,d1184 lb,d1172 lb,d1184 lb,d1184 lb,d1184 lb,d1184 lb,d1184 lb,trivial⟩
+
+private theorem d797 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a3a4a49693868785614132301 :=
+  GapBounds.node lb full 0x9a3a4a49693868785614132301 0 [(0x16,0,0x9a3a4a4916693868785614132301),(0x3b,0,0x9a3b3a4a49693868785614132301),(0x9b,0,0x9b9a3a4a49693868785614132301)] [] [(0x39,20,20,false,[])]
+    (by decide +kernel) ⟨d1169 lb,d1185 lb,d1187 lb,trivial⟩
+
+private theorem d796 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b3a4a49693868785614132301 :=
+  GapBounds.node lb full 0x3b3a4a49693868785614132301 0 [(0x13,0,0x133b3a4a49693868785614132301),(0x16,0,0x3b3a4a4916693868785614132301),(0x34,0,0x343b3a4a49693868785614132301),(0x36,0x36271605,0x133b3a4a49693868785614132301),(0x9a,0,0x9a3b3a4a49693868785614132301),(0x9b,0,0x9b3b3a4a49693868785614132301)] [] []
+    (by decide +kernel) ⟨d1183 lb,d1167 lb,d1184 lb,d1183 lb,d1185 lb,d1186 lb,trivial⟩
+
+private theorem d795 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab4a3949693868785614132301 :=
+  GapBounds.node lb full 0xab4a3949693868785614132301 0 [(0x16,0xab4b3b,0x3a4a394916693868785614132301)] [] []
+    (by decide +kernel) ⟨d1158 lb,trivial⟩
+
+private theorem d794 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a4a3949693868785614132301 :=
+  GapBounds.node lb full 0x3a4a3949693868785614132301 0 [(0x16,0,0x3a4a394916693868785614132301),(0x3b,0,0x3b3a4a3949693868785614132301)] [] []
+    (by decide +kernel) ⟨d1158 lb,d1182 lb,trivial⟩
+
+private theorem d793 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3a3949693868785614132301 :=
+  GapBounds.node lb full 0xab3a3949693868785614132301 0 [(0x16,0,0xab3a394916693868785614132301)] [] []
+    (by decide +kernel) ⟨d1156 lb,trivial⟩
+
+private theorem d792 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4b3a3949693868785614132301 :=
+  GapBounds.node lb full 0x4b3a3949693868785614132301 0 [(0x16,0,0x4b3a394916693868785614132301),(0x34,0,0x344b3a3949693868785614132301),(0xab,0,0xab4b3a3949693868785614132301)] [] []
+    (by decide +kernel) ⟨d1155 lb,d1180 lb,d1181 lb,trivial⟩
+
+private theorem d791 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x363bab16693868785614132301 :=
+  GapBounds.node lb full 0x363bab16693868785614132301 0 [(0x46,0,0x46363bab16693868785614132301),(0x49,0x46,0x343bab4916693868785614132301),(0x69,0x69492705,0x46363bab16693868785614132301)] [] [(3,4,9,true,[11]),(0x23,4,9,true,[11]),(0x34,4,4,false,[3]),(0x35,4,9,true,[11]),(0x37,4,9,true,[11]),(0x39,4,4,false,[]),(0x3a,4,9,true,[11])]
+    (by decide +kernel) ⟨d1179 lb,d1172 lb,d1179 lb,trivial⟩
+
+private theorem d790 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x343bab16693868785614132301 :=
+  GapBounds.node lb full 0x343bab16693868785614132301 0 [(0x49,0,0xab3a394916693868785614132301)] [] [(0x36,4,4,false,[3]),(0x39,10,11,false,[3,10]),(0x69,4,4,false,[])]
+    (by decide +kernel) ⟨d1156 lb,trivial⟩
+
+private theorem d789 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4b4a6a16693868785614132301 :=
+  GapBounds.node lb full 0x4b4a6a16693868785614132301 0 [(0x9b,0,0x9b4b4a6a16693868785614132301)] [] [(0x39,4,21,true,[9]),(0x3b,16,9,true,[11])]
+    (by decide +kernel) ⟨d1178 lb,trivial⟩
+
+private theorem d788 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x494a6a16693868785614132301 :=
+  GapBounds.node lb full 0x494a6a16693868785614132301 0 [(0x3b,0xab9a,0x4a4b6b166a393868785614132301)] [] [(0x34,4,21,false,[]),(0x4b,4,21,false,[4])]
+    (by decide +kernel) ⟨d1148 lb,trivial⟩
+
+private theorem d787 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b3a6a16693868785614132301 :=
+  GapBounds.node lb full 0x3b3a6a16693868785614132301 0 [(0x36,0,0x363b3a6a16693868785614132301),(0x49,0x46,0x3b3a4a4916693868785614132301),(0x4b,0,0x4b3b3a6a16693868785614132301),(0x9b,0x492705,0x4b3b3a6a16693868785614132301)] [] []
+    (by decide +kernel) ⟨d1176 lb,d1167 lb,d1177 lb,d1177 lb,trivial⟩
+
+private theorem d786 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x343a6a16693868785614132301 :=
+  GapBounds.node lb full 0x343a6a16693868785614132301 0 [(0x39,0,0x39343a6a16693868785614132301),(0x3b,0,0x3b343a6a16693868785614132301),(0x9b,0xab9a897867564a2806,0x3a3b7b177a397989674514132301)] [] []
+    (by decide +kernel) ⟨d1174 lb,d1175 lb,d1079 lb,trivial⟩
+
+private theorem d785 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab4916693868785614132301 :=
+  GapBounds.node lb full 0x9bab4916693868785614132301 0 [(0x39,0x9b,0xab3a394916693868785614132301),(0x46,0,0x9bab464916693868785614132301),(0x49,0x8a7968574536251303,0x242b8b6a04488a9a784656341201),(0x69,0x9a8a7967574836251303,0x242b8b6a04488a9a784656341201)] [] [(0x34,4,21,false,[]),(0x36,16,4,false,[])]
+    (by decide +kernel) ⟨d1156 lb,d1165 lb,d1076 lb,d1076 lb,trivial⟩
+
+private theorem d784 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab4916693868785614132301 :=
+  GapBounds.node lb full 0x3bab4916693868785614132301 0 [(0x34,0,0x343bab4916693868785614132301),(0x36,0x46,0x343bab4916693868785614132301),(0x39,0,0xab3a394916693868785614132301),(0x46,0,0x3bab464916693868785614132301),(0x9b,0,0x9b3bab4916693868785614132301)] [] []
+    (by decide +kernel) ⟨d1172 lb,d1172 lb,d1156 lb,d1162 lb,d1173 lb,trivial⟩
+
+private theorem d783 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab4a4916693868785614132301 :=
+  GapBounds.node lb full 0xab4a4916693868785614132301 0 [(0x39,0xab4b3b,0x3a4a394916693868785614132301),(0x9b,0x8a7968574536251303,0x242b8b6a04488a9a784656341201)] [] [(0x36,16,4,false,[])]
+    (by decide +kernel) ⟨d1158 lb,d1076 lb,trivial⟩
+
+private theorem d782 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b4a4916693868785614132301 :=
+  GapBounds.node lb full 0x6b4a4916693868785614132301 0 [(0x39,0,0x6b4a394916693868785614132301),(0x3a,0,0x6b3a4a4916693868785614132301),(0x3b,0xab46,0x6b3a4a4916693868785614132301),(0x46,0,0x466b4a4916693868785614132301),(0xab,0,0xab6b4a4916693868785614132301)] [] []
+    (by decide +kernel) ⟨d1160 lb,d1168 lb,d1168 lb,d1170 lb,d1171 lb,trivial⟩
+
+private theorem d781 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a4a4916693868785614132301 :=
+  GapBounds.node lb full 0x3a4a4916693868785614132301 0 [(0x36,0,0x363a4a4916693868785614132301),(0x3b,0,0x3b3a4a4916693868785614132301),(0x6b,0,0x6b3a4a4916693868785614132301),(0x9a,0,0x9a3a4a4916693868785614132301)] [] []
+    (by decide +kernel) ⟨d1166 lb,d1167 lb,d1168 lb,d1169 lb,trivial⟩
+
+private theorem d780 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab464916693868785614132301 :=
+  GapBounds.node lb full 0xab464916693868785614132301 0 [(0x39,0xab3b,0x463a394916693868785614132301),(0x3b,0,0x3bab464916693868785614132301),(0x4a,0,0x4aab464916693868785614132301),(0x6b,0,0x6bab464916693868785614132301),(0x9b,0,0x9bab464916693868785614132301)] [] [(0x34,4,4,false,[]),(0x36,4,9,false,[4]),(0x4b,4,4,false,[4])]
+    (by decide +kernel) ⟨d1154 lb,d1162 lb,d1163 lb,d1164 lb,d1165 lb,trivial⟩
+
+private theorem d779 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a464916693868785614132301 :=
+  GapBounds.node lb full 0x6a464916693868785614132301 0 [(0x39,0,0x6a46394916693868785614132301),(0x3b,0xab9a,0x6b464a166a393868785614132301),(0xab,0,0xab6a464916693868785614132301)] [] [(0x34,4,4,false,[]),(0x3a,20,20,true,[9,10]),(0x4b,4,4,false,[4])]
+    (by decide +kernel) ⟨d1157 lb,d1139 lb,d1161 lb,trivial⟩
+
+private theorem d778 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4a394916693868785614132301 :=
+  GapBounds.node lb full 0x4a394916693868785614132301 0 [(0x3a,0,0x3a4a394916693868785614132301),(0x3b,0,0x3b4a394916693868785614132301),(0x6a,0,0x6a46394916693868785614132301),(0x6b,0,0x6b4a394916693868785614132301),(0xab,0xab4b3b,0x3a4a394916693868785614132301)] [] [(0x36,16,4,false,[])]
+    (by decide +kernel) ⟨d1158 lb,d1159 lb,d1157 lb,d1160 lb,d1158 lb,trivial⟩
+
+private theorem d777 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x46394916693868785614132301 :=
+  GapBounds.node lb full 0x46394916693868785614132301 0 [(0x3a,0,0x463a394916693868785614132301),(0x3b,0xab,0x463a394916693868785614132301),(0x6a,0,0x6a46394916693868785614132301),(0x6b,0xab,0x6a46394916693868785614132301),(0xab,0xab3b,0x463a394916693868785614132301)] [] [(0x34,4,4,false,[]),(0x36,4,9,false,[4]),(0x4a,4,4,false,[4]),(0x4b,4,4,false,[4])]
+    (by decide +kernel) ⟨d1154 lb,d1154 lb,d1157 lb,d1157 lb,d1154 lb,trivial⟩
+
+private theorem d776 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a394916693868785614132301 :=
+  GapBounds.node lb full 0x3a394916693868785614132301 0 [(0x46,0,0x463a394916693868785614132301),(0x4b,0,0x4b3a394916693868785614132301),(0x6b,0x46,0x4b3a394916693868785614132301),(0xab,0,0xab3a394916693868785614132301)] [] [(0x4a,4,21,false,[]),(0x6a,16,4,false,[])]
+    (by decide +kernel) ⟨d1154 lb,d1155 lb,d1155 lb,d1156 lb,trivial⟩
+
+private theorem d775 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b6a3a9a463868785614132301 :=
+  GapBounds.node lb full 0x6b6a3a9a463868785614132301 0 [] [] [(0x34,5,6,false,[3,5]),(0x3b,20,20,false,[]),(0x4b,16,16,false,[])]
+    (by decide +kernel) trivial
+
+private theorem d774 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b3b3a9a463868785614132301 :=
+  GapBounds.node lb full 0x6b3b3a9a463868785614132301 0 [(0x13,0x9a897a67584634,0x355bab177a397989674514132301),(0x34,0x9a897a675846342412,0x355bab177a397989674514132301)] [] [(0x46,5,6,false,[4,5])]
+    (by decide +kernel) ⟨d1082 lb,d1082 lb,trivial⟩
+
+private theorem d773 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a3b3a9a463868785614132301 :=
+  GapBounds.node lb full 0x6a3b3a9a463868785614132301 0 [(0x13,0,0x6a133b3a9a463868785614132301),(0x34,0x574534271405,0x6a133b3a9a463868785614132301)] [] [(0x46,16,16,false,[]),(0x4b,5,6,false,[4,5]),(0x6b,25,25,true,[11])]
+    (by decide +kernel) ⟨d1153 lb,d1153 lb,trivial⟩
+
+private theorem d772 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x133b3a9a463868785614132301 :=
+  GapBounds.node lb full 0x133b3a9a463868785614132301 0 [(0x6a,0,0x6a133b3a9a463868785614132301),(0x6b,0x9a897a67584634,0x355bab177a397989674514132301)] [] [(0x34,4,4,false,[3]),(0x3b,4,4,false,[]),(0x4b,5,6,false,[4,5])]
+    (by decide +kernel) ⟨d1153 lb,d1082 lb,trivial⟩
+
+private theorem d771 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab9b4a6a393868785614132301 :=
+  GapBounds.node lb full 0xab9b4a6a393868785614132301 0 [(0x16,0,0xab9b4a166a393868785614132301)] [] [(0x4a,25,25,false,[])]
+    (by decide +kernel) ⟨d1145 lb,trivial⟩
+
+private theorem d770 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b9a4a6a393868785614132301 :=
+  GapBounds.node lb full 0x9b9a4a6a393868785614132301 0 [(0x16,0,0x9b9a4a166a393868785614132301)] [] [(0x4b,4,21,false,[1])]
+    (by decide +kernel) ⟨d1144 lb,trivial⟩
+
+private theorem d769 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b4b4a6a393868785614132301 :=
+  GapBounds.node lb full 0x9b4b4a6a393868785614132301 0 [(0x34,0,0x9b344b4a6a393868785614132301)] [] [(0x16,16,4,true,[11]),(0xab,0,18,false,[0])]
+    (by decide +kernel) ⟨d1151 lb,trivial⟩
+
+private theorem d768 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a4b4a6a393868785614132301 :=
+  GapBounds.node lb full 0x9a4b4a6a393868785614132301 0 [(0x16,0,0x9a4b4a166a393868785614132301),(0x34,0,0x9a344b4a6a393868785614132301),(0x9b,0,0x9b9a4b4a6a393868785614132301)] [] []
+    (by decide +kernel) ⟨d1143 lb,d1150 lb,d1152 lb,trivial⟩
+
+private theorem d767 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x344b4a6a393868785614132301 :=
+  GapBounds.node lb full 0x344b4a6a393868785614132301 0 [(0x16,0,0x344b4a166a393868785614132301),(0x9a,0,0x9a344b4a6a393868785614132301),(0x9b,0,0x9b344b4a6a393868785614132301)] [] [(0x49,11,11,false,[]),(0x4b,9,9,false,[])]
+    (by decide +kernel) ⟨d1142 lb,d1150 lb,d1151 lb,trivial⟩
+
+private theorem d766 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4b6b166a393868785614132301 :=
+  GapBounds.node lb full 0x4b6b166a393868785614132301 0 [(0x36,0,0x4b366b166a393868785614132301),(0x4a,0,0x4a4b6b166a393868785614132301),(0x9b,0,0x9b4b6b166a393868785614132301)] [] [(0x49,4,21,false,[]),(0x9a,21,21,true,[10])]
+    (by decide +kernel) ⟨d1147 lb,d1148 lb,d1149 lb,trivial⟩
+
+private theorem d765 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x366b166a393868785614132301 :=
+  GapBounds.node lb full 0x366b166a393868785614132301 0 [(0x46,0,0x46366b166a393868785614132301),(0x4a,0x46,0x344b4a166a393868785614132301),(0x4b,0,0x4b366b166a393868785614132301),(0x6a,0x6a4a2705,0x46366b166a393868785614132301),(0xab,0x4a2705,0x4b366b166a393868785614132301)] [] [(0x49,16,16,true,[9]),(0x69,11,11,false,[]),(0x6b,9,9,false,[]),(0x9a,21,21,true,[10]),(0x9b,4,21,true,[11])]
+    (by decide +kernel) ⟨d1146 lb,d1142 lb,d1147 lb,d1146 lb,d1147 lb,trivial⟩
+
+private theorem d764 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b4a166a393868785614132301 :=
+  GapBounds.node lb full 0x9b4a166a393868785614132301 0 [(0x46,0,0x9b464a166a393868785614132301),(0xab,0,0xab9b4a166a393868785614132301)] [] []
+    (by decide +kernel) ⟨d1141 lb,d1145 lb,trivial⟩
+
+private theorem d763 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a4a166a393868785614132301 :=
+  GapBounds.node lb full 0x9a4a166a393868785614132301 0 [(0x46,0,0x9a464a166a393868785614132301),(0x4b,0,0x9a4b4a166a393868785614132301),(0x6b,0x46,0x9a4b4a166a393868785614132301),(0x9b,0,0x9b9a4a166a393868785614132301)] [] [(0x49,4,21,false,[]),(0x69,16,4,false,[])]
+    (by decide +kernel) ⟨d1140 lb,d1143 lb,d1143 lb,d1144 lb,trivial⟩
+
+private theorem d762 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4b4a166a393868785614132301 :=
+  GapBounds.node lb full 0x4b4a166a393868785614132301 0 [(0x34,0,0x344b4a166a393868785614132301),(0x6b,0,0x6b464a166a393868785614132301),(0x9a,0,0x9a4b4a166a393868785614132301)] [] [(0x69,16,4,false,[]),(0x9b,16,4,true,[11])]
+    (by decide +kernel) ⟨d1142 lb,d1139 lb,d1143 lb,trivial⟩
+
+private theorem d761 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x464a166a393868785614132301 :=
+  GapBounds.node lb full 0x464a166a393868785614132301 0 [(0x34,0,0x34464a166a393868785614132301),(0x6b,0,0x6b464a166a393868785614132301),(0x9a,0,0x9a464a166a393868785614132301),(0x9b,0,0x9b464a166a393868785614132301)] [] [(0x49,4,4,false,[]),(0x4b,4,4,false,[4]),(0x69,20,20,true,[9,10])]
+    (by decide +kernel) ⟨d1138 lb,d1139 lb,d1140 lb,d1141 lb,trivial⟩
+
+private theorem d760 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b6a9a46393868785614132301 :=
+  GapBounds.node lb full 0x6b6a9a46393868785614132301 0 [] [] [(0x4b,16,16,false,[])]
+    (by decide +kernel) trivial
+
+private theorem d759 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab6a6946393868785614132301 :=
+  GapBounds.node lb full 0xab6a6946393868785614132301 0 [] [] []
+    (by decide +kernel) trivial
+
+private theorem d758 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x383b6b6a8a9a78465614132301 :=
+  GapBounds.node lb full 0x383b6b6a8a9a78465614132301 0 [] [] [(0x34,7,8,false,[3,7]),(0x48,4,23,false,[1])]
+    (by decide +kernel) trivial
+
+private theorem d757 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b8b6a488a9a78465614132301 :=
+  GapBounds.node lb full 0x3b8b6a488a9a78465614132301 0 [(4,0,0x3b8b6a04488a9a78465614132301),(0x14,0,0x3b8b6a14488a9a78465614132301),(0x24,2,0x3b8b6a04488a9a78465614132301)] [] [(0x34,16,16,false,[]),(0x36,21,21,true,[6])]
+    (by decide +kernel) ⟨d1131 lb,d1135 lb,d1131 lb,trivial⟩
+
+private theorem d756 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b6b6a488a9a78465614132301 :=
+  GapBounds.node lb full 0x3b6b6a488a9a78465614132301 0 [(4,0,0x3b6b6a04488a9a78465614132301),(0x14,0,0x3b6b6a14488a9a78465614132301),(0x24,2,0x3b6b6a04488a9a78465614132301),(0x38,0,0x383b6b6a488a9a78465614132301)] [] [(0x34,16,16,false,[])]
+    (by decide +kernel) ⟨d1130 lb,d1134 lb,d1130 lb,d1137 lb,trivial⟩
+
+private theorem d755 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b686a488a9a78465614132301 :=
+  GapBounds.node lb full 0x6b686a488a9a78465614132301 0 [(4,0,0x6b686a04488a9a78465614132301),(0x14,0,0x6b686a14488a9a78465614132301),(0x24,2,0x6b686a04488a9a78465614132301),(0x3b,0,0x3b6b686a488a9a78465614132301)] [] [(6,21,11,true,[8]),(0x16,21,11,true,[8]),(0x26,21,11,true,[8]),(0x38,21,11,false,[6]),(0x8b,21,21,true,[11])]
+    (by decide +kernel) ⟨d1129 lb,d1133 lb,d1129 lb,d1136 lb,trivial⟩
+
+private theorem d754 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x38686a488a9a78465614132301 :=
+  GapBounds.node lb full 0x38686a488a9a78465614132301 0 [(4,0,0x38686a04488a9a78465614132301),(0x14,0,0x38686a14488a9a78465614132301),(0x24,2,0x38686a04488a9a78465614132301)] [] [(0x34,16,16,false,[]),(0x36,16,16,false,[]),(0x3b,21,11,false,[3]),(0x4b,16,16,false,[4]),(0x6b,21,11,false,[6])]
+    (by decide +kernel) ⟨d1128 lb,d1132 lb,d1128 lb,trivial⟩
+
+private theorem d753 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b8b14488a9a78465614132301 :=
+  GapBounds.node lb full 0x6b8b14488a9a78465614132301 0 [(0x3a,0,0x6b8b14483a8a9a78465614132301)] [] [(0x46,4,4,false,[])]
+    (by decide +kernel) ⟨d1123 lb,trivial⟩
+
+private theorem d752 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b8b14488a9a78465614132301 :=
+  GapBounds.node lb full 0x3b8b14488a9a78465614132301 0 [(0x6a,0,0x3b8b6a14488a9a78465614132301)] [] [(0x34,4,4,false,[])]
+    (by decide +kernel) ⟨d1135 lb,trivial⟩
+
+private theorem d751 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b6a14488a9a78465614132301 :=
+  GapBounds.node lb full 0x8b6a14488a9a78465614132301 0 [(0x3b,0,0x3b8b6a14488a9a78465614132301)] [] [(0x46,4,4,false,[]),(0x4b,4,4,false,[]),(0x6b,4,4,true,[11])]
+    (by decide +kernel) ⟨d1135 lb,trivial⟩
+
+private theorem d750 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b6a14488a9a78465614132301 :=
+  GapBounds.node lb full 0x6b6a14488a9a78465614132301 0 [(0x3b,0,0x3b6b6a14488a9a78465614132301)] [] [(0x48,4,4,false,[]),(0x4b,4,4,false,[]),(0x8b,4,4,true,[11])]
+    (by decide +kernel) ⟨d1134 lb,trivial⟩
+
+private theorem d749 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x686a14488a9a78465614132301 :=
+  GapBounds.node lb full 0x686a14488a9a78465614132301 0 [(0x38,0,0x38686a14488a9a78465614132301),(0x6b,0,0x6b686a14488a9a78465614132301)] [] [(0x46,4,4,false,[]),(0x48,20,20,true,[8]),(0x4b,4,4,false,[4]),(0x8b,4,4,true,[11])]
+    (by decide +kernel) ⟨d1132 lb,d1133 lb,trivial⟩
+
+private theorem d748 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b8b04488a9a78465614132301 :=
+  GapBounds.node lb full 0x6b8b04488a9a78465614132301 1 [(0x3a,0,0x6b8b04483a8a9a78465614132301)] [] [(0x46,0,0,false,[])]
+    (by decide +kernel) ⟨d1122 lb,trivial⟩
+
+private theorem d747 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b8b04488a9a78465614132301 :=
+  GapBounds.node lb full 0x3b8b04488a9a78465614132301 1 [(0x6a,0,0x3b8b6a04488a9a78465614132301)] [] [(0x34,0,18,false,[])]
+    (by decide +kernel) ⟨d1131 lb,trivial⟩
+
+private theorem d746 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b6a04488a9a78465614132301 :=
+  GapBounds.node lb full 0x8b6a04488a9a78465614132301 1 [(0x3b,0,0x3b8b6a04488a9a78465614132301)] [] [(0x46,0,0,false,[]),(0x4b,0,0,false,[]),(0x6b,0,0,true,[11])]
+    (by decide +kernel) ⟨d1131 lb,trivial⟩
+
+private theorem d745 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b6a04488a9a78465614132301 :=
+  GapBounds.node lb full 0x6b6a04488a9a78465614132301 1 [(0x3b,0,0x3b6b6a04488a9a78465614132301)] [] [(0x48,0,0,false,[]),(0x4b,0,0,false,[]),(0x8b,0,0,true,[11])]
+    (by decide +kernel) ⟨d1130 lb,trivial⟩
+
+private theorem d744 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x686a04488a9a78465614132301 :=
+  GapBounds.node lb full 0x686a04488a9a78465614132301 1 [(0x38,0,0x38686a04488a9a78465614132301),(0x4b,0,0x686a4b04488a9a78465614132301),(0x6b,0,0x6b686a04488a9a78465614132301)] [] [(0x46,0,0,false,[]),(0x48,0,0,false,[]),(0x8b,0,0,true,[11])]
+    (by decide +kernel) ⟨d1128 lb,d1125 lb,d1129 lb,trivial⟩
+
+private theorem d743 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b4b04488a9a78465614132301 :=
+  GapBounds.node lb full 0x8b4b04488a9a78465614132301 1 [(0x6a,0,0x8b6a4b04488a9a78465614132301)] [] [(0x3a,0,18,false,[4]),(0x3b,0,18,false,[4]),(0x6b,4,27,false,[1]),(0xab,4,27,false,[1])]
+    (by decide +kernel) ⟨d1127 lb,trivial⟩
+
+private theorem d742 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a4b04488a9a78465614132301 :=
+  GapBounds.node lb full 0x6a4b04488a9a78465614132301 1 [(0x68,0,0x686a4b04488a9a78465614132301),(0x6b,0,0x6b6a4b04488a9a78465614132301),(0x8b,0,0x8b6a4b04488a9a78465614132301)] [] []
+    (by decide +kernel) ⟨d1125 lb,d1126 lb,d1127 lb,trivial⟩
+
+private theorem d741 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b188b3a8a9a78465614132301 :=
+  GapBounds.node lb full 0x6b188b3a8a9a78465614132301 0 [(0x46,0x564536251303,0x242b8b6a04488a9a784656341201)] [] [(0x34,4,23,false,[]),(0x36,16,11,false,[]),(0x38,16,4,false,[]),(0x48,4,4,false,[4]),(0x68,4,21,false,[])]
+    (by decide +kernel) ⟨d1076 lb,trivial⟩
+
+private theorem d740 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b8b483a8a9a78465614132301 :=
+  GapBounds.node lb full 0x6b8b483a8a9a78465614132301 0 [(4,0,0x6b8b04483a8a9a78465614132301),(0x14,0,0x6b8b14483a8a9a78465614132301),(0x24,2,0x6b8b04483a8a9a78465614132301)] [] [(0x34,16,16,false,[]),(0x36,21,21,true,[6])]
+    (by decide +kernel) ⟨d1122 lb,d1123 lb,d1122 lb,trivial⟩
+
+private theorem d739 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b38483a8a9a78465614132301 :=
+  GapBounds.node lb full 0x3b38483a8a9a78465614132301 0 [(4,0,0x3b3804483a8a9a78465614132301),(0x14,0x241202,0x3b3804483a8a9a78465614132301),(0x24,2,0x3b3804483a8a9a78465614132301),(0x6b,0,0x6b3b38483a8a9a78465614132301)] [] [(0x13,21,11,true,[6,8]),(0x34,21,11,true,[6,8]),(0x35,5,23,true,[8]),(0x4b,16,16,false,[]),(0x68,5,23,false,[5]),(0x8b,21,21,true,[6,11])]
+    (by decide +kernel) ⟨d1121 lb,d1121 lb,d1121 lb,d1124 lb,trivial⟩
+
+private theorem d738 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b14483a8a9a78465614132301 :=
+  GapBounds.node lb full 0x8b14483a8a9a78465614132301 0 [(0x6b,0,0x6b8b14483a8a9a78465614132301)] [] [(0x34,4,4,false,[]),(0x3b,4,4,true,[11]),(0x4b,4,4,false,[])]
+    (by decide +kernel) ⟨d1123 lb,trivial⟩
+
+private theorem d737 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b04483a8a9a78465614132301 :=
+  GapBounds.node lb full 0x8b04483a8a9a78465614132301 1 [(0x6b,0,0x6b8b04483a8a9a78465614132301)] [] [(0x34,0,18,false,[]),(0x3b,0,0,true,[11]),(0x4b,0,0,false,[])]
+    (by decide +kernel) ⟨d1122 lb,trivial⟩
+
+private theorem d736 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3804483a8a9a78465614132301 :=
+  GapBounds.node lb full 0x3804483a8a9a78465614132301 1 [(0x3b,0,0x3b3804483a8a9a78465614132301)] [] [(0x34,0,18,false,[]),(0x48,0,0,false,[]),(0x4b,0,18,false,[4]),(0x68,5,23,false,[5]),(0x8b,0,0,true,[11])]
+    (by decide +kernel) ⟨d1121 lb,trivial⟩
+
+private theorem d735 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x686b3b3a8a9a78465614132301 :=
+  GapBounds.node lb full 0x686b3b3a8a9a78465614132301 0 [] [] [(0x46,7,8,false,[4,7]),(0x48,21,21,true,[8])]
+    (by decide +kernel) trivial
+
+private theorem d734 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b483b3a8a9a78465614132301 :=
+  GapBounds.node lb full 0x6b483b3a8a9a78465614132301 0 [(4,0,0x6b04483b3a8a9a78465614132301),(0x14,0,0x6b14483b3a8a9a78465614132301),(0x24,2,0x6b04483b3a8a9a78465614132301),(0x34,0,0x6b34483b3a8a9a78465614132301)] [] [(0x46,16,16,false,[]),(0x68,21,21,true,[8])]
+    (by decide +kernel) ⟨d1118 lb,d1119 lb,d1118 lb,d1120 lb,trivial⟩
+
+private theorem d733 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x34483b3a8a9a78465614132301 :=
+  GapBounds.node lb full 0x34483b3a8a9a78465614132301 0 [(0x6b,0,0x6b34483b3a8a9a78465614132301)] [] [(0x48,11,11,false,[]),(0x4b,16,16,false,[]),(0x8b,21,21,true,[6,11])]
+    (by decide +kernel) ⟨d1120 lb,trivial⟩
+
+private theorem d732 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x14483b3a8a9a78465614132301 :=
+  GapBounds.node lb full 0x14483b3a8a9a78465614132301 0 [(0x6b,0,0x6b14483b3a8a9a78465614132301)] [] [(0x48,4,4,false,[]),(0x4b,4,4,false,[]),(0x8b,4,4,true,[11])]
+    (by decide +kernel) ⟨d1119 lb,trivial⟩
+
+private theorem d731 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4483b3a8a9a78465614132301 :=
+  GapBounds.node lb full 0x4483b3a8a9a78465614132301 1 [(0x6b,0,0x6b04483b3a8a9a78465614132301)] [] [(0x48,0,0,false,[]),(0x4b,0,18,false,[]),(0x8b,0,0,true,[11])]
+    (by decide +kernel) ⟨d1118 lb,trivial⟩
+
+private theorem d730 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3917799bab8947465614132301 :=
+  GapBounds.node lb full 0x3917799bab8947465614132301 0 [(0x6b,0,0x3917796b9bab8947465614132301)] [] [(0x37,16,4,false,[])]
+    (by decide +kernel) ⟨d1117 lb,trivial⟩
+
+private theorem d729 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x39796b9bab8947465614132301 :=
+  GapBounds.node lb full 0x39796b9bab8947465614132301 0 [(0x17,0,0x3917796b9bab8947465614132301)] [] [(0x36,21,21,true,[6]),(0x37,16,16,false,[]),(0x67,20,20,false,[])]
+    (by decide +kernel) ⟨d1117 lb,trivial⟩
+
+private theorem d728 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x17796b9bab8947465614132301 :=
+  GapBounds.node lb full 0x17796b9bab8947465614132301 0 [(0x39,0,0x3917796b9bab8947465614132301)] [] [(0x67,4,21,false,[])]
+    (by decide +kernel) ⟨d1117 lb,trivial⟩
+
+private theorem d727 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x69793b9bab8947465614132301 :=
+  GapBounds.node lb full 0x69793b9bab8947465614132301 0 [(0x17,0x9a78564536251303,0x242b8b6a04488a9a784656341201)] [] [(0x36,21,21,true,[6]),(0x37,16,16,false,[]),(0x67,20,20,false,[])]
+    (by decide +kernel) ⟨d1076 lb,trivial⟩
+
+private theorem d726 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x17793b9bab8947465614132301 :=
+  GapBounds.node lb full 0x17793b9bab8947465614132301 0 [(0x69,0x9a78564536251303,0x242b8b6a04488a9a784656341201)] [] [(0x37,16,4,false,[])]
+    (by decide +kernel) ⟨d1076 lb,trivial⟩
+
+private theorem d725 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x39373b9bab8947465614132301 :=
+  GapBounds.node lb full 0x39373b9bab8947465614132301 0 [(0x34,0x9b8a7b4a,0x34373bab39798947465614132301),(0x35,0,0x3539373b9bab8947465614132301),(0x69,0,0x6939373b9bab8947465614132301)] [] [(0x13,16,4,true,[7]),(0x67,0,18,false,[0])]
+    (by decide +kernel) ⟨d1102 lb,d1115 lb,d1116 lb,trivial⟩
+
+private theorem d724 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6bab177a798947465614132301 :=
+  GapBounds.node lb full 0x6bab177a798947465614132301 0 [(0x39,0,0x6bab177a39798947465614132301)] [] [(0x67,4,21,false,[])]
+    (by decide +kernel) ⟨d1101 lb,trivial⟩
+
+private theorem d723 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab177a798947465614132301 :=
+  GapBounds.node lb full 0x3bab177a798947465614132301 0 [(0x69,0,0x3bab177a69798947465614132301)] [] [(0x37,16,4,false,[])]
+    (by decide +kernel) ⟨d1108 lb,trivial⟩
+
+private theorem d722 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab7b177a798947465614132301 :=
+  GapBounds.node lb full 0xab7b177a798947465614132301 0 [(0x39,0,0xab7b177a39798947465614132301),(0x3b,0,0x3bab7b177a798947465614132301),(0x47,0,0xab477b177a798947465614132301),(0x57,0,0xab577b177a798947465614132301),(0x69,0,0xab7b177a69798947465614132301),(0x6b,0,0x6bab7b177a798947465614132301),(0x9b,0,0x9bab7b177a798947465614132301)] [] []
+    (by decide +kernel) ⟨d1100 lb,d1112 lb,d1109 lb,d1111 lb,d1107 lb,d1113 lb,d1114 lb,trivial⟩
+
+private theorem d721 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x577b177a798947465614132301 :=
+  GapBounds.node lb full 0x577b177a798947465614132301 0 [(0x39,0,0x577b177a39798947465614132301),(0x69,0,0x577b177a69798947465614132301),(0x7a,0,0x7a577b177a798947465614132301),(0xab,0,0xab577b177a798947465614132301)] [] [(0x7b,5,5,false,[])]
+    (by decide +kernel) ⟨d1099 lb,d1106 lb,d1110 lb,d1111 lb,trivial⟩
+
+private theorem d720 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x477b177a798947465614132301 :=
+  GapBounds.node lb full 0x477b177a798947465614132301 0 [(0x39,0,0x477b177a39798947465614132301),(0x69,0,0x477b177a69798947465614132301),(0xab,0,0xab477b177a798947465614132301)] [] [(0x7a,4,7,false,[7]),(0x7b,7,7,false,[])]
+    (by decide +kernel) ⟨d1098 lb,d1105 lb,d1109 lb,trivial⟩
+
+private theorem d719 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab7a69798947465614132301 :=
+  GapBounds.node lb full 0x3bab7a69798947465614132301 0 [(0x17,0,0x3bab177a69798947465614132301)] [] [(0x36,21,21,true,[6])]
+    (by decide +kernel) ⟨d1108 lb,trivial⟩
+
+private theorem d718 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab177a69798947465614132301 :=
+  GapBounds.node lb full 0xab177a69798947465614132301 0 [(0x3b,0,0x3bab177a69798947465614132301)] [] [(0x67,21,21,false,[])]
+    (by decide +kernel) ⟨d1108 lb,trivial⟩
+
+private theorem d717 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7b177a69798947465614132301 :=
+  GapBounds.node lb full 0x7b177a69798947465614132301 0 [(0x47,0,0x477b177a69798947465614132301),(0x57,0,0x577b177a69798947465614132301),(0xab,0,0xab7b177a69798947465614132301)] [] [(0x6a,23,23,true,[10]),(0x6b,20,20,true,[11])]
+    (by decide +kernel) ⟨d1105 lb,d1106 lb,d1107 lb,trivial⟩
+
+private theorem d716 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x373bab39798947465614132301 :=
+  GapBounds.node lb full 0x373bab39798947465614132301 0 [(0x34,0,0x34373bab39798947465614132301),(0x35,0,0x35373bab39798947465614132301),(0x67,0,0x67373bab39798947465614132301)] [] [(0x13,16,4,true,[11]),(0x6b,0,18,false,[0])]
+    (by decide +kernel) ⟨d1102 lb,d1103 lb,d1104 lb,trivial⟩
+
+private theorem d715 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6bab7a39798947465614132301 :=
+  GapBounds.node lb full 0x6bab7a39798947465614132301 0 [(0x17,0,0x6bab177a39798947465614132301)] [] [(0x36,21,21,true,[6])]
+    (by decide +kernel) ⟨d1101 lb,trivial⟩
+
+private theorem d714 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab177a39798947465614132301 :=
+  GapBounds.node lb full 0xab177a39798947465614132301 0 [(0x6b,0,0x6bab177a39798947465614132301)] [] [(0x37,16,4,false,[])]
+    (by decide +kernel) ⟨d1101 lb,trivial⟩
+
+private theorem d713 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7b177a39798947465614132301 :=
+  GapBounds.node lb full 0x7b177a39798947465614132301 0 [(0x47,0,0x477b177a39798947465614132301),(0x57,0,0x577b177a39798947465614132301),(0xab,0,0xab7b177a39798947465614132301)] [] [(0x3a,4,23,true,[10]),(0x3b,16,10,true,[11])]
+    (by decide +kernel) ⟨d1098 lb,d1099 lb,d1100 lb,trivial⟩
+
+private theorem d712 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x177b3a39798947465614132301 :=
+  GapBounds.node lb full 0x177b3a39798947465614132301 0 [(0x6a,0,0x177b6a3a39798947465614132301)] [] [(0x7a,16,4,false,[]),(0x7b,4,4,false,[]),(0xab,4,4,true,[11])]
+    (by decide +kernel) ⟨d1097 lb,trivial⟩
+
+private theorem d711 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7b6a3a39798947465614132301 :=
+  GapBounds.node lb full 0x7b6a3a39798947465614132301 0 [(0x17,0,0x177b6a3a39798947465614132301)] [] [(0x6b,21,21,true,[11])]
+    (by decide +kernel) ⟨d1097 lb,trivial⟩
+
+private theorem d710 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b6a3a39798947465614132301 :=
+  GapBounds.node lb full 0x6b6a3a39798947465614132301 0 [] [] [(0x7b,21,21,true,[11])]
+    (by decide +kernel) trivial
+
+private theorem d709 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x575b177bab7989674514132301 :=
+  GapBounds.node lb full 0x575b177bab7989674514132301 0 [(0x37,0,0x37575b177bab7989674514132301),(0x39,0,0x575b177bab397989674514132301)] [] []
+    (by decide +kernel) ⟨d1096 lb,d1088 lb,trivial⟩
+
+private theorem d708 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x575bab177a7989674514132301 :=
+  GapBounds.node lb full 0x575bab177a7989674514132301 0 [(0x39,0,0x575bab177a397989674514132301)] [] []
+    (by decide +kernel) ⟨d1083 lb,trivial⟩
+
+private theorem d707 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab7b177a7989674514132301 :=
+  GapBounds.node lb full 0x5bab7b177a7989674514132301 0 [(0x39,0,0x5bab7b177a397989674514132301)] [] [(0x5a,20,20,false,[])]
+    (by decide +kernel) ⟨d1081 lb,trivial⟩
+
+private theorem d706 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab7b177a7989674514132301 :=
+  GapBounds.node lb full 0x3bab7b177a7989674514132301 0 [(0x59,0,0x3bab7b177a597989674514132301)] [] [(0x3a,16,16,false,[])]
+    (by decide +kernel) ⟨d1089 lb,trivial⟩
+
+private theorem d705 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x57177bab597989674514132301 :=
+  GapBounds.node lb full 0x57177bab597989674514132301 0 [(0x37,0,0x3757177bab597989674514132301),(0x3b,0,0x573b177bab597989674514132301)] [] []
+    (by decide +kernel) ⟨d1095 lb,d1094 lb,trivial⟩
+
+private theorem d704 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b177bab597989674514132301 :=
+  GapBounds.node lb full 0x3b177bab597989674514132301 0 [(0x35,0,0x355b177bab397989674514132301),(0x57,0,0x573b177bab597989674514132301)] [] [(0x37,16,4,false,[])]
+    (by decide +kernel) ⟨d1087 lb,d1094 lb,trivial⟩
+
+private theorem d703 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x37575bab597989674514132301 :=
+  GapBounds.node lb full 0x37575bab597989674514132301 0 [(5,0,0x3705575bab597989674514132301),(0x15,0,0x3715575bab597989674514132301),(0x25,2,0x3705575bab597989674514132301)] [] [(0x35,16,16,false,[])]
+    (by decide +kernel) ⟨d1092 lb,d1093 lb,d1092 lb,trivial⟩
+
+private theorem d702 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x15575bab597989674514132301 :=
+  GapBounds.node lb full 0x15575bab597989674514132301 0 [(0x37,0,0x3715575bab597989674514132301),(0x3b,0,0x15573b5bab597989674514132301)] [] [(0x57,4,4,false,[])]
+    (by decide +kernel) ⟨d1093 lb,d1091 lb,trivial⟩
+
+private theorem d701 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5575bab597989674514132301 :=
+  GapBounds.node lb full 0x5575bab597989674514132301 1 [(0x37,0,0x3705575bab597989674514132301),(0x3b,0,0x5573b5bab597989674514132301)] [] [(0x57,0,0,false,[])]
+    (by decide +kernel) ⟨d1092 lb,d1090 lb,trivial⟩
+
+private theorem d700 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x573b5bab597989674514132301 :=
+  GapBounds.node lb full 0x573b5bab597989674514132301 0 [(5,0,0x5573b5bab597989674514132301),(0x15,0,0x15573b5bab597989674514132301),(0x25,2,0x5573b5bab597989674514132301)] [] [(0x35,16,16,false,[]),(0x37,22,22,true,[7])]
+    (by decide +kernel) ⟨d1090 lb,d1091 lb,d1090 lb,trivial⟩
+
+private theorem d699 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x373b5bab597989674514132301 :=
+  GapBounds.node lb full 0x373b5bab597989674514132301 0 [] [] [(0x35,6,7,false,[3,6]),(0x57,16,16,false,[])]
+    (by decide +kernel) trivial
+
+private theorem d698 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab177a597989674514132301 :=
+  GapBounds.node lb full 0x3bab177a597989674514132301 0 [(0x35,0,0x355bab177a397989674514132301)] [] [(0x37,16,4,false,[]),(0x57,22,10,false,[])]
+    (by decide +kernel) ⟨d1082 lb,trivial⟩
+
+private theorem d697 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab7b177a597989674514132301 :=
+  GapBounds.node lb full 0xab7b177a597989674514132301 0 [(0x3b,0,0x3bab7b177a597989674514132301)] [] [(0x5a,20,10,false,[])]
+    (by decide +kernel) ⟨d1089 lb,trivial⟩
+
+private theorem d696 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x373bab5a597989674514132301 :=
+  GapBounds.node lb full 0x373bab5a597989674514132301 0 [] [] []
+    (by decide +kernel) trivial
+
+private theorem d695 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x355b7bab397989674514132301 :=
+  GapBounds.node lb full 0x355b7bab397989674514132301 0 [(0x17,0,0x355b177bab397989674514132301)] [] [(0x37,6,7,false,[3,6]),(0x57,16,16,false,[])]
+    (by decide +kernel) ⟨d1087 lb,trivial⟩
+
+private theorem d694 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b177bab397989674514132301 :=
+  GapBounds.node lb full 0x5b177bab397989674514132301 0 [(0x35,0,0x355b177bab397989674514132301),(0x57,0,0x575b177bab397989674514132301)] [] [(0x37,16,4,false,[])]
+    (by decide +kernel) ⟨d1087 lb,d1088 lb,trivial⟩
+
+private theorem d693 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x575b3bab397989674514132301 :=
+  GapBounds.node lb full 0x575b3bab397989674514132301 0 [] [] [(0x35,6,7,false,[3,6]),(0x37,20,20,false,[])]
+    (by decide +kernel) trivial
+
+private theorem d692 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b373bab397989674514132301 :=
+  GapBounds.node lb full 0x5b373bab397989674514132301 0 [(0x13,0,0x5b13373bab397989674514132301),(0x34,0,0x5b34373bab397989674514132301)] [] [(0x35,20,20,false,[]),(0x57,22,22,true,[7])]
+    (by decide +kernel) ⟨d1085 lb,d1086 lb,trivial⟩
+
+private theorem d691 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x57373bab397989674514132301 :=
+  GapBounds.node lb full 0x57373bab397989674514132301 0 [(0x13,0,0x5713373bab397989674514132301),(0x34,0x2312,0x5713373bab397989674514132301)] [] [(0x35,20,20,false,[])]
+    (by decide +kernel) ⟨d1084 lb,d1084 lb,trivial⟩
+
+private theorem d690 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x34373bab397989674514132301 :=
+  GapBounds.node lb full 0x34373bab397989674514132301 0 [(0x57,0x2312,0x5713373bab397989674514132301),(0x5b,0,0x5b34373bab397989674514132301)] [] [(0x47,5,5,false,[])]
+    (by decide +kernel) ⟨d1084 lb,d1086 lb,trivial⟩
+
+private theorem d689 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x13373bab397989674514132301 :=
+  GapBounds.node lb full 0x13373bab397989674514132301 0 [(0x57,0,0x5713373bab397989674514132301),(0x5b,0,0x5b13373bab397989674514132301)] [] [(0x37,4,4,false,[])]
+    (by decide +kernel) ⟨d1084 lb,d1085 lb,trivial⟩
+
+private theorem d688 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x355bab7a397989674514132301 :=
+  GapBounds.node lb full 0x355bab7a397989674514132301 0 [(0x17,0,0x355bab177a397989674514132301)] [] []
+    (by decide +kernel) ⟨d1082 lb,trivial⟩
+
+private theorem d687 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab177a397989674514132301 :=
+  GapBounds.node lb full 0x5bab177a397989674514132301 0 [(0x35,0,0x355bab177a397989674514132301),(0x57,0,0x575bab177a397989674514132301)] [] [(0x37,16,4,false,[])]
+    (by decide +kernel) ⟨d1082 lb,d1083 lb,trivial⟩
+
+private theorem d686 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab7b177a397989674514132301 :=
+  GapBounds.node lb full 0xab7b177a397989674514132301 0 [(0x5b,0,0x5bab7b177a397989674514132301)] [] [(0x3a,16,10,false,[])]
+    (by decide +kernel) ⟨d1081 lb,trivial⟩
+
+private theorem d685 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b7b177a397989674514132301 :=
+  GapBounds.node lb full 0x3b7b177a397989674514132301 0 [(0x3a,0,0x3a3b7b177a397989674514132301),(0x5b,0,0x5b3b7b177a397989674514132301)] [] []
+    (by decide +kernel) ⟨d1079 lb,d1080 lb,trivial⟩
+
+private theorem d684 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x575bab3a397989674514132301 :=
+  GapBounds.node lb full 0x575bab3a397989674514132301 0 [] [] []
+    (by decide +kernel) trivial
+
+private theorem d683 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x48242b6b6a8a9a784656341201 :=
+  GapBounds.node lb full 0x48242b6b6a8a9a784656341201 0 [] [] [(0x24,3,4,false,[2,3])]
+    (by decide +kernel) trivial
+
+private theorem d682 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x262b8b6a488a9a784656341201 :=
+  GapBounds.node lb full 0x262b8b6a488a9a784656341201 0 [(4,0,0x262b8b6a04488a9a784656341201),(0x14,1,0x262b8b6a04488a9a784656341201)] [] [(0x24,16,16,false,[])]
+    (by decide +kernel) ⟨d1077 lb,d1077 lb,trivial⟩
+
+private theorem d681 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x282b6b6a488a9a784656341201 :=
+  GapBounds.node lb full 0x282b6b6a488a9a784656341201 0 [(4,0,0x282b6b6a04488a9a784656341201),(0x14,1,0x282b6b6a04488a9a784656341201)] [] [(0x24,16,16,false,[])]
+    (by decide +kernel) ⟨d1075 lb,d1075 lb,trivial⟩
+
+private theorem d680 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x2b6b686a488a9a784656341201 :=
+  GapBounds.node lb full 0x2b6b686a488a9a784656341201 0 [(4,0,0x2b6b686a04488a9a784656341201),(6,0x46,0x2b6b686a04488a9a784656341201),(0x14,1,0x2b6b686a04488a9a784656341201),(0x16,0x4601,0x2b6b686a04488a9a784656341201)] [] [(0x24,16,16,false,[]),(0x28,11,11,false,[6])]
+    (by decide +kernel) ⟨d1073 lb,d1073 lb,d1073 lb,d1073 lb,trivial⟩
+
+private theorem d679 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b28686a488a9a784656341201 :=
+  GapBounds.node lb full 0x6b28686a488a9a784656341201 0 [(4,0,0x6b28686a04488a9a784656341201),(6,0x46,0x6b28686a04488a9a784656341201),(0x14,1,0x6b28686a04488a9a784656341201),(0x16,0x4601,0x6b28686a04488a9a784656341201)] [] [(0x24,16,16,false,[]),(0x2b,16,11,false,[6])]
+    (by decide +kernel) ⟨d1071 lb,d1071 lb,d1071 lb,d1071 lb,trivial⟩
+
+private theorem d678 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x2b28686a488a9a784656341201 :=
+  GapBounds.node lb full 0x2b28686a488a9a784656341201 0 [(4,0,0x2b28686a04488a9a784656341201),(0x14,1,0x2b28686a04488a9a784656341201),(0x24,0,0x242b28686a488a9a784656341201)] [] [(0x4b,16,16,false,[]),(0x6b,16,16,false,[])]
+    (by decide +kernel) ⟨d1070 lb,d1070 lb,d1078 lb,trivial⟩
+
+private theorem d677 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x242b8b04488a9a784656341201 :=
+  GapBounds.node lb full 0x242b8b04488a9a784656341201 1 [(0x6a,0,0x242b8b6a04488a9a784656341201)] [] []
+    (by decide +kernel) ⟨d1076 lb,trivial⟩
+
+private theorem d676 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x2b8b6a04488a9a784656341201 :=
+  GapBounds.node lb full 0x2b8b6a04488a9a784656341201 1 [(0x24,0,0x242b8b6a04488a9a784656341201),(0x26,0,0x262b8b6a04488a9a784656341201)] [] [(0x46,0,0,false,[])]
+    (by decide +kernel) ⟨d1076 lb,d1077 lb,trivial⟩
+
+private theorem d675 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x2b6b6a04488a9a784656341201 :=
+  GapBounds.node lb full 0x2b6b6a04488a9a784656341201 1 [(0x24,0,0x242b6b6a04488a9a784656341201),(0x28,0,0x282b6b6a04488a9a784656341201)] [] [(0x48,0,0,false,[])]
+    (by decide +kernel) ⟨d1074 lb,d1075 lb,trivial⟩
+
+private theorem d674 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b686a04488a9a784656341201 :=
+  GapBounds.node lb full 0x6b686a04488a9a784656341201 1 [(0x16,0,0x166b686a04488a9a784656341201),(0x28,0,0x6b28686a04488a9a784656341201),(0x2b,0,0x2b6b686a04488a9a784656341201)] [] [(0x48,0,0,false,[]),(0x4b,0,0,false,[]),(0x8b,0,0,true,[11])]
+    (by decide +kernel) ⟨d1072 lb,d1071 lb,d1073 lb,trivial⟩
+
+private theorem d673 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x28686a04488a9a784656341201 :=
+  GapBounds.node lb full 0x28686a04488a9a784656341201 1 [(0x24,0,0x2428686a04488a9a784656341201),(0x2b,0,0x2b28686a04488a9a784656341201),(0x4b,0,0x28686a4b04488a9a784656341201),(0x6b,0,0x6b28686a04488a9a784656341201)] [] [(0x26,16,16,false,[]),(0x46,0,0,false,[])]
+    (by decide +kernel) ⟨d1069 lb,d1070 lb,d1062 lb,d1071 lb,trivial⟩
+
+private theorem d672 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b8b4b04488a9a784656341201 :=
+  GapBounds.node lb full 0x6b8b4b04488a9a784656341201 1 [(0x6a,0,0x6b8b6a4b04488a9a784656341201)] [] [(0x68,19,19,false,[])]
+    (by decide +kernel) ⟨d1068 lb,trivial⟩
+
+private theorem d671 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x2b8b4b04488a9a784656341201 :=
+  GapBounds.node lb full 0x2b8b4b04488a9a784656341201 1 [(0x6a,0,0x2b8b6a4b04488a9a784656341201)] [] [(0x28,16,16,false,[])]
+    (by decide +kernel) ⟨d1067 lb,trivial⟩
+
+private theorem d670 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b6a4b04488a9a784656341201 :=
+  GapBounds.node lb full 0x8b6a4b04488a9a784656341201 1 [(0x2b,0,0x2b8b6a4b04488a9a784656341201),(0x6b,0,0x6b8b6a4b04488a9a784656341201)] [] [(0x68,0,11,false,[4])]
+    (by decide +kernel) ⟨d1067 lb,d1068 lb,trivial⟩
+
+private theorem d669 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b6a4b04488a9a784656341201 :=
+  GapBounds.node lb full 0x6b6a4b04488a9a784656341201 1 [(0x2b,0,0x2b6b6a4b04488a9a784656341201),(0x8b,0,0x8b6b6a4b04488a9a784656341201)] [] [(0x68,0,11,false,[4])]
+    (by decide +kernel) ⟨d1065 lb,d1066 lb,trivial⟩
+
+private theorem d668 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x686a4b04488a9a784656341201 :=
+  GapBounds.node lb full 0x686a4b04488a9a784656341201 1 [(0x28,0,0x28686a4b04488a9a784656341201),(0x6b,0,0x6b686a4b04488a9a784656341201),(0x8b,0,0x8b686a4b04488a9a784656341201)] [] []
+    (by decide +kernel) ⟨d1062 lb,d1063 lb,d1064 lb,trivial⟩
+
+private theorem d667 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x2629796b9bab89474656341201 :=
+  GapBounds.node lb full 0x2629796b9bab89474656341201 0 [] [] [(0x27,16,7,false,[4]),(0x67,16,16,false,[])]
+    (by decide +kernel) trivial
+
+private theorem d666 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b272bab297989474656341201 :=
+  GapBounds.node lb full 0x6b272bab297989474656341201 0 [(0x23,0,0x6b23272bab297989474656341201),(0x24,0,0x6b24272bab297989474656341201),(0x25,0x35,0x6b23272bab297989474656341201),(0x67,0,0x676b272bab297989474656341201)] [] [(0x26,19,19,false,[])]
+    (by decide +kernel) ⟨d1059 lb,d1060 lb,d1059 lb,d1061 lb,trivial⟩
+
+private theorem d665 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x24272bab297989474656341201 :=
+  GapBounds.node lb full 0x24272bab297989474656341201 0 [(0x6b,0,0x6b24272bab297989474656341201)] [] [(0x47,7,7,false,[])]
+    (by decide +kernel) ⟨d1060 lb,trivial⟩
+
+private theorem d664 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x23272bab297989474656341201 :=
+  GapBounds.node lb full 0x23272bab297989474656341201 0 [(0x6b,0,0x6b23272bab297989474656341201)] [] [(0x37,3,3,false,[])]
+    (by decide +kernel) ⟨d1059 lb,trivial⟩
+
+private theorem d663 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b7b6a2a297989474656341201 :=
+  GapBounds.node lb full 0x6b7b6a2a297989474656341201 0 [] [] []
+    (by decide +kernel) trivial
+
+private theorem d662 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x199bab398937576745132301 :=
+  GapBounds.node lb full 0x199bab398937576745132301 0 [(0x35,0x35261504,0x599bab13398937576745132301),(0x39,0,0x199bab3a398937576745132301),(0x59,0,0x59199bab398937576745132301)] [] [(0x13,0,1,false,[0,1]),(0x15,24,24,false,[1])]
+    (by decide +kernel) ⟨d1056 lb,d1057 lb,d1058 lb,trivial⟩
+
+private theorem d661 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab3a398937576745132301 :=
+  GapBounds.node lb full 0x9bab3a398937576745132301 0 [(0x15,0,0x9bab3a39893715576745132301),(0x19,0,0x199bab3a398937576745132301),(0x59,0x35261504,0x199bab3a398937576745132301)] [] []
+    (by decide +kernel) ⟨d999 lb,d1057 lb,d1057 lb,trivial⟩
+
+private theorem d660 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab13398937576745132301 :=
+  GapBounds.node lb full 0x9bab13398937576745132301 0 [(0x1a,0,0x9b1aab13398937576745132301),(0x35,0,0x9bab3513398937576745132301),(0x39,0,0x399bab13398937576745132301),(0x59,0,0x599bab13398937576745132301)] [] [(0x15,0,1,false,[0,1]),(0x19,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d1051 lb,d1048 lb,d1055 lb,d1056 lb,trivial⟩
+
+private theorem d659 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab13398937576745132301 :=
+  GapBounds.node lb full 0x3bab13398937576745132301 0 [(0x1a,0,0x3b1aab13398937576745132301),(0x35,0,0x353bab13398937576745132301),(0x5b,0,0x5b3bab13398937576745132301),(0x9b,0,0x9b3bab13398937576745132301)] [] [(0x13,26,26,true,[11]),(0x15,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d1049 lb,d1052 lb,d1053 lb,d1054 lb,trivial⟩
+
+private theorem d658 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x1aab13398937576745132301 :=
+  GapBounds.node lb full 0x1aab13398937576745132301 0 [(0x35,0,0x1aab3513398937576745132301),(0x3b,0,0x3b1aab13398937576745132301),(0x5a,0,0x5a1aab13398937576745132301),(0x5b,0x9b8a7968574637281306,0x34373bab397989671545132301),(0x9b,0,0x9b1aab13398937576745132301)] [] [(0x3a,10,10,false,[]),(0xab,0,1,false,[0])]
+    (by decide +kernel) ⟨d1046 lb,d1049 lb,d1050 lb,d836 lb,d1051 lb,trivial⟩
+
+private theorem d657 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3513398937576745132301 :=
+  GapBounds.node lb full 0xab3513398937576745132301 0 [(0x1a,0,0x1aab3513398937576745132301),(0x3a,0x13,0x1aab3513398937576745132301),(0x59,0,0xab598938353715576745132301),(0x5b,0,0x5bab3513398937576745132301),(0x9b,0,0x9bab3513398937576745132301)] [] [(0x13,0,1,false,[0,1]),(0x1b,0,1,false,[0,1]),(0x3b,4,5,false,[3,4])]
+    (by decide +kernel) ⟨d1046 lb,d1046 lb,d854 lb,d1047 lb,d1048 lb,trivial⟩
+
+private theorem d656 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a3513398937576745132301 :=
+  GapBounds.node lb full 0x5a3513398937576745132301 0 [(0x9a,0,0x9a5a3513398937576745132301),(0xab,0x9b8a,0xab3a3989583715576745132301)] [] [(0x13,0,1,false,[0,1]),(0x1b,0,1,false,[0,1]),(0x3b,4,5,false,[3,4])]
+    (by decide +kernel) ⟨d1045 lb,d926 lb,trivial⟩
+
+private theorem d655 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x58188a9a3837576745132301 :=
+  GapBounds.node lb full 0x58188a9a3837576745132301 0 [] [] [(0x15,0,1,false,[0,1]),(0x1b,0,1,false,[0,1]),(0x5b,4,5,false,[4,5]),(0x8a,0,18,false,[0]),(0x8b,25,25,true,[10,11]),(0xab,0,18,false,[0])]
+    (by decide +kernel) trivial
+
+private theorem d654 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x199bab893837576745132301 :=
+  GapBounds.node lb full 0x199bab893837576745132301 0 [(0x59,0x9b,0xab5a5989383715576745132301)] [] [(0x15,24,24,false,[1])]
+    (by decide +kernel) ⟨d901 lb,trivial⟩
+
+private theorem d653 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x39599bab8915576745132301 :=
+  GapBounds.node lb full 0x39599bab8915576745132301 0 [(0x15,0x9b8a79685a45392805,0x9bab155a598915576745132301),(0x18,0,0x39599bab188915576745132301),(0x1a,0x8a,0x39599bab188915576745132301),(0x37,0,0xab5a5989353715576745132301),(0x3b,0,0x3bab5a39598915576745132301),(0x7b,0x372604,0x79593b9bab8915576745132301)] [] [(0x35,16,16,false,[])]
+    (by decide +kernel) ⟨d1042 lb,d1035 lb,d1035 lb,d886 lb,d1038 lb,d1044 lb,trivial⟩
+
+private theorem d652 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x593b9bab8915576745132301 :=
+  GapBounds.node lb full 0x593b9bab8915576745132301 0 [(0x15,0x7b6a48,0x59199bab893715576745132301),(0x18,0,0x593b9bab188915576745132301),(0x1a,0x8a,0x593b9bab188915576745132301),(0x37,0,0x593b9bab893715576745132301),(0x39,0,0x3bab5a39598915576745132301),(0x79,0,0x79593b9bab8915576745132301)] [] [(0x13,24,24,false,[]),(0x35,16,16,false,[])]
+    (by decide +kernel) ⟨d1017 lb,d1034 lb,d1034 lb,d1019 lb,d1038 lb,d1044 lb,trivial⟩
+
+private theorem d651 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x59199bab8915576745132301 :=
+  GapBounds.node lb full 0x59199bab8915576745132301 0 [(0x37,0,0x59199bab893715576745132301),(0x39,0x9b8a79685a45392805,0x9bab155a598915576745132301),(0x3b,0x7b6a48,0x59199bab893715576745132301),(0x79,0x9b796a5845,0x9bab155a598915576745132301),(0x7b,0x7b6a483b2a08,0x59199bab893715576745132301),(0x9b,0,0x9bab155a598915576745132301)] [] []
+    (by decide +kernel) ⟨d1017 lb,d1042 lb,d1017 lb,d1042 lb,d1017 lb,d1042 lb,trivial⟩
+
+private theorem d650 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b199bab8915576745132301 :=
+  GapBounds.node lb full 0x3b199bab8915576745132301 0 [(0x37,0,0x3b9bab18893715576745132301),(0x39,0,0x393b199bab8915576745132301),(0x59,0x7b6a48,0x59199bab893715576745132301)] [] [(0x35,16,16,true,[5])]
+    (by decide +kernel) ⟨d985 lb,d1043 lb,d1017 lb,trivial⟩
+
+private theorem d649 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab5a598915576745132301 :=
+  GapBounds.node lb full 0x9bab5a598915576745132301 0 [(0x15,0,0x9bab155a598915576745132301),(0x18,0x796846,0x575b177bab7989671545132301),(0x1a,0x796846,0x575b177bab7989671545132301),(0x37,0,0x9bab5a59893715576745132301),(0x39,0,0x3bab5a39598915576745132301),(0x79,0x372604,0x3bab5a39598915576745132301)] [] [(0x19,24,24,false,[])]
+    (by decide +kernel) ⟨d1042 lb,d851 lb,d851 lb,d1015 lb,d1038 lb,d1038 lb,trivial⟩
+
+private theorem d648 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab5a598915576745132301 :=
+  GapBounds.node lb full 0x3bab5a598915576745132301 0 [(0x15,0,0x3bab155a598915576745132301),(0x18,0,0x3bab5a59188915576745132301),(0x1a,0x9b8a,0x39595bab188915576745132301),(0x37,0,0x3bab5a59893715576745132301),(0x39,0,0x3bab5a39598915576745132301),(0x79,0x372604,0x7bab5a39598915576745132301)] [] [(0x13,24,24,true,[9])]
+    (by decide +kernel) ⟨d1041 lb,d1028 lb,d1033 lb,d1014 lb,d1038 lb,d1039 lb,trivial⟩
+
+private theorem d647 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab155a598915576745132301 :=
+  GapBounds.node lb full 0xab155a598915576745132301 0 [(0x37,0,0xab155a59893715576745132301),(0x39,0,0xab155a39598915576745132301),(0x3b,0,0x3bab155a598915576745132301),(0x79,0x372604,0xab155a39598915576745132301),(0x7b,0x372604,0x3bab155a598915576745132301),(0x9b,0,0x9bab155a598915576745132301)] [] []
+    (by decide +kernel) ⟨d1010 lb,d1037 lb,d1041 lb,d1037 lb,d1041 lb,d1042 lb,trivial⟩
+
+private theorem d646 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b155a598915576745132301 :=
+  GapBounds.node lb full 0x5b155a598915576745132301 0 [(0x37,0,0x5b155a59893715576745132301),(0xab,0,0xab5b155a598915576745132301)] [] [(5,24,10,true,[9]),(0x25,24,10,true,[9]),(0x39,24,10,false,[5]),(0x45,24,10,true,[9]),(0x56,24,10,true,[9]),(0x58,24,10,true,[9]),(0x79,24,10,false,[5])]
+    (by decide +kernel) ⟨d1009 lb,d1040 lb,trivial⟩
+
+private theorem d645 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab5a39598915576745132301 :=
+  GapBounds.node lb full 0xab5a39598915576745132301 0 [(0x15,0,0xab155a39598915576745132301),(0x18,0,0xab5a3959188915576745132301),(0x1a,0x9b8a,0x593b5bab188915576745132301),(0x37,0x35,0xab593a39893715576745132301),(0x3b,0,0x3bab5a39598915576745132301),(0x7b,0,0x7bab5a39598915576745132301)] [] []
+    (by decide +kernel) ⟨d1037 lb,d1027 lb,d1032 lb,d994 lb,d1038 lb,d1039 lb,trivial⟩
+
+private theorem d644 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x155a39598915576745132301 :=
+  GapBounds.node lb full 0x155a39598915576745132301 0 [(0x37,0x35,0x59133a39893715576745132301),(0xab,0,0xab155a39598915576745132301)] [] [(0x35,16,16,false,[]),(0x3a,16,10,false,[]),(0x3b,16,10,true,[11]),(0x5a,24,24,false,[]),(0x5b,24,10,false,[5])]
+    (by decide +kernel) ⟨d992 lb,d1037 lb,trivial⟩
+
+private theorem d643 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7a3a39598915576745132301 :=
+  GapBounds.node lb full 0x7a3a39598915576745132301 0 [(0x18,0,0x7a3a3959188915576745132301),(0x57,0,0x577a3a39598915576745132301)] [] [(0x15,24,24,false,[]),(0x1b,24,24,false,[1]),(0x5b,16,11,false,[5]),(0x7b,16,11,false,[7])]
+    (by decide +kernel) ⟨d1026 lb,d1036 lb,trivial⟩
+
+private theorem d642 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b3a39598915576745132301 :=
+  GapBounds.node lb full 0x5b3a39598915576745132301 0 [(0x18,0,0x5b3a3959188915576745132301)] [] [(0x15,16,11,true,[10]),(0x1b,24,24,false,[]),(0x7a,16,11,false,[5]),(0xab,16,11,false,[5])]
+    (by decide +kernel) ⟨d1025 lb,trivial⟩
+
+private theorem d641 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b9bab188915576745132301 :=
+  GapBounds.node lb full 0x5b9bab188915576745132301 0 [(0x37,0,0x5b9bab18893715576745132301),(0x59,0x796846,0x575b177bab7989671545132301)] [] [(0x58,8,26,false,[]),(0x89,8,8,false,[8])]
+    (by decide +kernel) ⟨d987 lb,d851 lb,trivial⟩
+
+private theorem d640 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x599bab188915576745132301 :=
+  GapBounds.node lb full 0x599bab188915576745132301 0 [(0x37,0,0x599bab18893715576745132301),(0x39,0,0x39599bab188915576745132301),(0x3b,0,0x593b9bab188915576745132301),(0x79,0x372604,0x39599bab188915576745132301),(0x7b,0x372604,0x593b9bab188915576745132301),(0x9b,0x796846,0x575b177bab7989671545132301)] [] [(0x58,8,8,false,[5]),(0x89,8,8,false,[])]
+    (by decide +kernel) ⟨d986 lb,d1035 lb,d1034 lb,d1035 lb,d1034 lb,d851 lb,trivial⟩
+
+private theorem d639 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b9bab188915576745132301 :=
+  GapBounds.node lb full 0x3b9bab188915576745132301 0 [(0x37,0,0x3b9bab18893715576745132301),(0x59,0,0x593b9bab188915576745132301)] [] [(0x35,16,16,true,[5]),(0x38,8,26,false,[]),(0x39,16,16,false,[]),(0x58,8,8,false,[]),(0x89,8,8,false,[8])]
+    (by decide +kernel) ⟨d985 lb,d1034 lb,trivial⟩
+
+private theorem d638 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b5bab188915576745132301 :=
+  GapBounds.node lb full 0x9b5bab188915576745132301 0 [(0x37,0,0x9b5bab18893715576745132301),(0x59,0x796846,0x575b177bab7989671545132301)] [] [(0x58,8,26,false,[]),(0x89,8,26,false,[8])]
+    (by decide +kernel) ⟨d983 lb,d851 lb,trivial⟩
+
+private theorem d637 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x595bab188915576745132301 :=
+  GapBounds.node lb full 0x595bab188915576745132301 0 [(0x37,0,0x595bab18893715576745132301),(0x39,0,0x39595bab188915576745132301),(0x3b,0,0x593b5bab188915576745132301),(0x79,0x372604,0x39595bab188915576745132301),(0x7b,0x372604,0x593b5bab188915576745132301),(0x9b,0x796846,0x575b177bab7989671545132301)] [] [(0x58,8,8,false,[5])]
+    (by decide +kernel) ⟨d982 lb,d1033 lb,d1032 lb,d1033 lb,d1032 lb,d851 lb,trivial⟩
+
+private theorem d636 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b5bab188915576745132301 :=
+  GapBounds.node lb full 0x3b5bab188915576745132301 0 [(0x37,0,0x3b5bab18893715576745132301),(0x59,0,0x593b5bab188915576745132301)] [] [(0x35,16,16,false,[]),(0x38,8,8,false,[]),(0x39,16,16,true,[9]),(0x58,8,26,false,[]),(0x89,0,1,false,[0])]
+    (by decide +kernel) ⟨d981 lb,d1032 lb,trivial⟩
+
+private theorem d635 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b9a8a188915576745132301 :=
+  GapBounds.node lb full 0x9b9a8a188915576745132301 0 [(0x37,0,0x9b9a8a18893715576745132301),(0x5b,0xab,0x9b898a199a5815576745132301)] [] []
+    (by decide +kernel) ⟨d975 lb,d1020 lb,trivial⟩
+
+private theorem d634 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b5a8a188915576745132301 :=
+  GapBounds.node lb full 0x5b5a8a188915576745132301 0 [(0x37,0,0x5b5a8a18893715576745132301),(0x3a,0,0x5b3a5a8a188915576745132301),(0x58,0x9a786745,0x466b4a49166968785614132301),(0x7a,0x372604,0x5b3a5a8a188915576745132301),(0x9b,0x9a786745,0xab6b4a49166968785614132301)] [] []
+    (by decide +kernel) ⟨d974 lb,d1031 lb,d824 lb,d1031 lb,d825 lb,trivial⟩
+
+private theorem d633 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a5a8a188915576745132301 :=
+  GapBounds.node lb full 0x3a5a8a188915576745132301 0 [(0x37,0,0x3a5a8a18893715576745132301),(0x39,0,0x393a5a8a188915576745132301),(0x3b,0,0x3b3a5a8a188915576745132301),(0x59,0x9a786745,0x6a463949166968785614132301),(0x5b,0,0x5b3a5a8a188915576745132301),(0x9b,0xab8a7a69584736251303,0x6b8b4b04488a9a784656341201)] [] [(0x35,16,16,false,[])]
+    (by decide +kernel) ⟨d973 lb,d1029 lb,d1030 lb,d816 lb,d1031 lb,d672 lb,trivial⟩
+
+private theorem d632 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab59188915576745132301 :=
+  GapBounds.node lb full 0x9bab59188915576745132301 0 [(0x37,0,0x9bab5918893715576745132301),(0x58,0x786745,0x9bab4649166968785614132301),(0x59,0x796846,0x575b177bab7989671545132301),(0x89,0x9a7a69584736251303,0x242b8b04488a9a784656341201)] [] []
+    (by decide +kernel) ⟨d970 lb,d823 lb,d851 lb,d677 lb,trivial⟩
+
+private theorem d631 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab5a59188915576745132301 :=
+  GapBounds.node lb full 0xab5a59188915576745132301 0 [(0x37,0,0xab5a5918893715576745132301),(0x39,0,0xab5a3959188915576745132301),(0x3b,0,0x3bab5a59188915576745132301),(0x79,0x372604,0xab5a3959188915576745132301),(0x7b,0x372604,0x3bab5a59188915576745132301),(0x9b,0x796846,0x575b177bab7989671545132301)] [] []
+    (by decide +kernel) ⟨d969 lb,d1027 lb,d1028 lb,d1027 lb,d1028 lb,d851 lb,trivial⟩
+
+private theorem d630 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3959188915576745132301 :=
+  GapBounds.node lb full 0xab3959188915576745132301 0 [(0x37,0xab3b,0x3a395918893715576745132301),(0x58,0x786745,0xab463949166968785614132301),(0x5b,0,0xab5a3959188915576745132301),(0x8b,0x78675645,0xab4a3949166968785614132301)] [] [(0x35,16,16,false,[]),(0x38,16,16,false,[]),(0x3b,16,16,true,[11])]
+    (by decide +kernel) ⟨d968 lb,d817 lb,d1027 lb,d819 lb,trivial⟩
+
+private theorem d629 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a3959188915576745132301 :=
+  GapBounds.node lb full 0x5a3959188915576745132301 0 [(0x37,0x9a8935,0x5a199a38353715576745132301),(0x3b,0xab,0x5b3a3959188915576745132301),(0x8a,0x786745,0x6a463949166968785614132301),(0x8b,0x786745,0x6b4a3949166968785614132301),(0xab,0,0xab5a3959188915576745132301)] [] [(0x38,16,16,false,[]),(0x3a,16,10,false,[5])]
+    (by decide +kernel) ⟨d858 lb,d1025 lb,d816 lb,d818 lb,d1027 lb,trivial⟩
+
+private theorem d628 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a3959188915576745132301 :=
+  GapBounds.node lb full 0x3a3959188915576745132301 0 [(0x58,0x786745,0x463a3949166968785614132301),(0x5b,0,0x5b3a3959188915576745132301),(0x7a,0,0x7a3a3959188915576745132301),(0x8b,0x78675645,0x4b3a3949166968785614132301)] [] [(0x5a,16,16,false,[]),(0x8a,16,16,false,[]),(0xab,16,16,true,[11])]
+    (by decide +kernel) ⟨d813 lb,d1025 lb,d1026 lb,d814 lb,trivial⟩
+
+private theorem d627 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab9b199a5815576745132301 :=
+  GapBounds.node lb full 0xab9b199a5815576745132301 0 [(0x37,0,0xab9b199a583715576745132301),(0x59,0,0xab599b199a5815576745132301),(0x8a,0,0x8b9b8a199a5815576745132301),(0x8b,0,0x8bab9b199a5815576745132301)] [] []
+    (by decide +kernel) ⟨d945 lb,d1023 lb,d1021 lb,d1024 lb,trivial⟩
+
+private theorem d626 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b9b199a5815576745132301 :=
+  GapBounds.node lb full 0x8b9b199a5815576745132301 0 [(0x37,0,0x8b9b199a583715576745132301),(0x8a,0xab,0x8b9b8a199a5815576745132301)] [] [(0x3b,24,9,false,[9]),(0x59,24,9,true,[11]),(0x7b,24,9,false,[9]),(0xab,24,9,false,[9])]
+    (by decide +kernel) ⟨d944 lb,d1021 lb,trivial⟩
+
+private theorem d625 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x599b199a5815576745132301 :=
+  GapBounds.node lb full 0x599b199a5815576745132301 0 [(0x37,0,0x599b199a583715576745132301),(0x9a,0,0x9a599b199a5815576745132301),(0xab,0,0xab599b199a5815576745132301)] [] [(0x89,9,9,false,[]),(0x8a,11,11,true,[10]),(0x8b,24,9,true,[11]),(0x9b,8,8,false,[])]
+    (by decide +kernel) ⟨d943 lb,d1022 lb,d1023 lb,trivial⟩
+
+private theorem d624 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab8a199a5815576745132301 :=
+  GapBounds.node lb full 0xab8a199a5815576745132301 0 [(0x37,0,0xab8a199a583715576745132301)] [] [(0x89,24,9,false,[8])]
+    (by decide +kernel) ⟨d941 lb,trivial⟩
+
+private theorem d623 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b8a199a5815576745132301 :=
+  GapBounds.node lb full 0x9b8a199a5815576745132301 0 [(0x37,0,0x9b8a199a583715576745132301),(0x8b,0,0x8b9b8a199a5815576745132301)] [] [(0x3a,11,11,false,[9]),(0x59,11,11,true,[10]),(0x7a,11,11,false,[9]),(0xab,11,11,false,[9])]
+    (by decide +kernel) ⟨d940 lb,d1021 lb,trivial⟩
+
+private theorem d622 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b8a199a5815576745132301 :=
+  GapBounds.node lb full 0x8b8a199a5815576745132301 0 [(0x37,0,0x8b8a199a583715576745132301),(0x9b,0,0x9b898a199a5815576745132301)] [] [(0x3a,11,11,false,[8]),(0x7a,11,11,false,[8]),(0xab,11,11,false,[8])]
+    (by decide +kernel) ⟨d939 lb,d1020 lb,trivial⟩
+
+private theorem d621 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x898a199a5815576745132301 :=
+  GapBounds.node lb full 0x898a199a5815576745132301 0 [(0x37,0,0x898a199a583715576745132301),(0x9b,0,0x9b898a199a5815576745132301)] [] [(0x3a,24,9,false,[8]),(0x7a,24,9,false,[8]),(0x8b,9,9,false,[8]),(0xab,24,9,false,[8])]
+    (by decide +kernel) ⟨d938 lb,d1020 lb,trivial⟩
+
+private theorem d620 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a8a199a5815576745132301 :=
+  GapBounds.node lb full 0x3a8a199a5815576745132301 0 [(0x37,0,0x3a8a199a583715576745132301)] [] [(0x38,16,16,false,[]),(0x39,16,16,false,[]),(0x3b,16,16,true,[11]),(0x89,24,9,false,[8]),(0x8b,11,11,false,[8]),(0x9b,11,11,false,[9])]
+    (by decide +kernel) ⟨d937 lb,trivial⟩
+
+private theorem d619 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b1aab895815576745132301 :=
+  GapBounds.node lb full 0x9b1aab895815576745132301 0 [(0x37,0,0x9b1aab89583715576745132301)] [] [(0x9a,24,10,false,[9])]
+    (by decide +kernel) ⟨d929 lb,trivial⟩
+
+private theorem d618 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x1aab39895815576745132301 :=
+  GapBounds.node lb full 0x1aab39895815576745132301 0 [(0x37,0,0x1aab3989583715576745132301)] [] [(0x3a,10,10,false,[]),(0x3b,16,16,true,[11]),(0xab,0,1,false,[0])]
+    (by decide +kernel) ⟨d927 lb,trivial⟩
+
+private theorem d617 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b9bab893715576745132301 :=
+  GapBounds.node lb full 0x5b9bab893715576745132301 0 [(0x18,0,0x5b9bab18893715576745132301),(0x19,0,0x5b9bab18893715576745132301),(0x1a,0,0x5b9bab18893715576745132301),(0x35,0,0x3b9bab89353715576745132301),(0x39,0,0x5b399bab893715576745132301),(0x59,0,0x9bab5a59893715576745132301)] [] [(0x15,24,24,false,[])]
+    (by decide +kernel) ⟨d987 lb,d987 lb,d987 lb,d889 lb,d1018 lb,d1015 lb,trivial⟩
+
+private theorem d616 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x599bab893715576745132301 :=
+  GapBounds.node lb full 0x599bab893715576745132301 0 [(0x15,0,0x59199bab893715576745132301),(0x18,0,0x599bab18893715576745132301),(0x1a,0x8a,0x599bab18893715576745132301),(0x39,0,0xab5a5989353715576745132301),(0x3b,0,0x593b9bab893715576745132301),(0x9b,0,0x9bab5a59893715576745132301)] [] [(0x35,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d1017 lb,d986 lb,d986 lb,d886 lb,d1019 lb,d1015 lb,trivial⟩
+
+private theorem d615 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b9bab893715576745132301 :=
+  GapBounds.node lb full 0x3b9bab893715576745132301 0 [(0x18,0,0x3b9bab18893715576745132301),(0x19,0,0x3b9bab18893715576745132301),(0x1a,0,0x3b9bab18893715576745132301),(0x35,0,0x3b9bab89353715576745132301),(0x39,0,0x9bab3a39893715576745132301),(0x59,0,0x593b9bab893715576745132301)] [] [(0x13,24,24,false,[])]
+    (by decide +kernel) ⟨d985 lb,d985 lb,d985 lb,d889 lb,d999 lb,d1019 lb,trivial⟩
+
+private theorem d614 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x399bab893715576745132301 :=
+  GapBounds.node lb full 0x399bab893715576745132301 0 [(0x13,0,0x39199bab893715576745132301),(0x18,0,0x399bab18893715576745132301),(0x1a,0x8a,0x399bab18893715576745132301),(0x59,0x35,0xab5a5989353715576745132301),(0x5b,0,0x5b399bab893715576745132301),(0x9b,0,0x9bab3a39893715576745132301)] [] [(0x35,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d1016 lb,d984 lb,d984 lb,d886 lb,d1018 lb,d999 lb,trivial⟩
+
+private theorem d613 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x199bab893715576745132301 :=
+  GapBounds.node lb full 0x199bab893715576745132301 0 [(0x35,0,0x199bab89353715576745132301),(0x39,0,0x39199bab893715576745132301),(0x3b,0,0x3b9bab18893715576745132301),(0x59,0,0x59199bab893715576745132301),(0x5b,0,0x5b9bab18893715576745132301)] [] []
+    (by decide +kernel) ⟨d887 lb,d1016 lb,d985 lb,d1017 lb,d987 lb,trivial⟩
+
+private theorem d612 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab59893715576745132301 :=
+  GapBounds.node lb full 0x9bab59893715576745132301 0 [(0x18,0,0x9bab5918893715576745132301),(0x1a,0x8a,0x9b5bab18893715576745132301),(0x35,0,0x9bab3559893715576745132301),(0x39,0x8a,0x3b5bab39893715576745132301),(0x59,0,0x9bab5a59893715576745132301)] [] [(0x15,24,24,false,[]),(0x19,24,24,false,[1])]
+    (by decide +kernel) ⟨d970 lb,d983 lb,d1007 lb,d1003 lb,d1015 lb,trivial⟩
+
+private theorem d611 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab5a59893715576745132301 :=
+  GapBounds.node lb full 0xab5a59893715576745132301 0 [(0x15,0,0xab155a59893715576745132301),(0x18,0,0xab5a5918893715576745132301),(0x1a,0x9b8a,0x595bab18893715576745132301),(0x39,0x35,0xab593a39893715576745132301),(0x3b,0,0x3bab5a59893715576745132301),(0x9b,0,0x9bab5a59893715576745132301)] [] []
+    (by decide +kernel) ⟨d1010 lb,d969 lb,d982 lb,d994 lb,d1014 lb,d1015 lb,trivial⟩
+
+private theorem d610 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a5a59893715576745132301 :=
+  GapBounds.node lb full 0x3a5a59893715576745132301 0 [(0x15,0x9a89,0x585a199a383715576745132301),(0x18,0x9a89,0x585a199a383715576745132301),(0x3b,0,0x3b3a5a59893715576745132301),(0x9a,0,0x9a3a5a59893715576745132301),(0xab,0,0xab3a5a59893715576745132301)] [] [(0x13,24,24,true,[9]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d907 lb,d907 lb,d1011 lb,d1012 lb,d1013 lb,trivial⟩
+
+private theorem d609 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x155a59893715576745132301 :=
+  GapBounds.node lb full 0x155a59893715576745132301 0 [(0x39,0x35,0x59133a39893715576745132301),(0x3a,0x9a89,0x585a199a383715576745132301),(0x3b,0xab9a89,0x155b5a9a383715576745132301),(0x5b,0,0x5b155a59893715576745132301),(0xab,0,0xab155a59893715576745132301)] [] [(0x35,10,10,false,[]),(0x5a,24,24,true,[9])]
+    (by decide +kernel) ⟨d992 lb,d907 lb,d919 lb,d1009 lb,d1010 lb,trivial⟩
+
+private theorem d608 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3959893715576745132301 :=
+  GapBounds.node lb full 0xab3959893715576745132301 0 [(0x18,0xab3b,0x3a395918893715576745132301),(0x1a,0x9b8a,0x3b5bab18893715576745132301),(0x35,0,0xab593989353715576745132301),(0x3b,0x9b8a,0x3b5bab39893715576745132301),(0x5b,0x35,0xab593a39893715576745132301)] [] [(0x15,24,24,false,[]),(0x1b,24,24,false,[1])]
+    (by decide +kernel) ⟨d968 lb,d981 lb,d880 lb,d1003 lb,d994 lb,trivial⟩
+
+private theorem d607 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a3959893715576745132301 :=
+  GapBounds.node lb full 0x3a3959893715576745132301 0 [(0x18,0,0x3a395918893715576745132301),(0x5a,0,0x5a593989353715576745132301),(0x5b,0x5a,0xab593989353715576745132301),(0xab,0,0xab3a3959893715576745132301)] [] [(0x15,24,24,false,[]),(0x1b,24,24,false,[1])]
+    (by decide +kernel) ⟨d968 lb,d879 lb,d880 lb,d1008 lb,trivial⟩
+
+private theorem d606 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3559893715576745132301 :=
+  GapBounds.node lb full 0xab3559893715576745132301 0 [(0x18,0,0xab355918893715576745132301),(0x1a,0x9b8a,0x355bab18893715576745132301),(0x3a,0,0x3aab3559893715576745132301),(0x59,0,0xab593989353715576745132301),(0x5b,0,0x5bab3559893715576745132301),(0x9b,0,0x9bab3559893715576745132301)] [] [(0x13,24,24,true,[9]),(0x1b,0,1,false,[0,1]),(0x3b,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d967 lb,d980 lb,d1005 lb,d880 lb,d1006 lb,d1007 lb,trivial⟩
+
+private theorem d605 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab39893715576745132301 :=
+  GapBounds.node lb full 0x9bab39893715576745132301 0 [(0x18,0,0x9bab3918893715576745132301),(0x1a,0x8a,0x9b3bab18893715576745132301),(0x35,0,0x9bab3539893715576745132301),(0x39,0,0x9bab3a39893715576745132301),(0x59,0x9b,0x5bab5939893715576745132301)] [] [(0x13,24,24,false,[]),(0x19,24,24,false,[1])]
+    (by decide +kernel) ⟨d965 lb,d979 lb,d990 lb,d999 lb,d1001 lb,trivial⟩
+
+private theorem d604 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab39893715576745132301 :=
+  GapBounds.node lb full 0x5bab39893715576745132301 0 [(0x18,0,0x5bab3918893715576745132301),(0x1a,0,0x5bab3918893715576745132301),(0x35,0,0x355bab39893715576745132301),(0x3b,0,0x3b5bab39893715576745132301),(0x59,0,0x5bab5939893715576745132301),(0x9b,0,0x9b5bab39893715576745132301)] [] [(0x13,24,24,true,[9]),(0x15,26,26,true,[11])]
+    (by decide +kernel) ⟨d964 lb,d964 lb,d1002 lb,d1003 lb,d1001 lb,d1004 lb,trivial⟩
+
+private theorem d603 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab5939893715576745132301 :=
+  GapBounds.node lb full 0xab5939893715576745132301 0 [(0x18,0xab5b,0x5a593918893715576745132301),(0x1a,0x9b8a,0x5b3bab18893715576745132301),(0x35,0,0xab593989353715576745132301),(0x3b,0,0xab593a39893715576745132301),(0x5b,0,0x5bab5939893715576745132301)] [] [(0x13,24,24,false,[]),(0x1b,24,24,false,[1])]
+    (by decide +kernel) ⟨d960 lb,d978 lb,d880 lb,d994 lb,d1001 lb,trivial⟩
+
+private theorem d602 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a5939893715576745132301 :=
+  GapBounds.node lb full 0x5a5939893715576745132301 0 [(0x18,0,0x5a593918893715576745132301),(0x3a,0,0x5a593989353715576745132301),(0x3b,0x5a3a,0xab593989353715576745132301),(0xab,0,0xab5a5939893715576745132301)] [] [(0x13,24,24,false,[]),(0x1b,24,24,false,[1])]
+    (by decide +kernel) ⟨d960 lb,d879 lb,d880 lb,d1000 lb,trivial⟩
+
+private theorem d601 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3a39893715576745132301 :=
+  GapBounds.node lb full 0xab3a39893715576745132301 0 [(0x13,0,0xab133a39893715576745132301),(0x18,0,0xab3a3918893715576745132301),(0x1a,0x9b8a,0x393bab18893715576745132301),(0x59,0,0xab593a39893715576745132301),(0x5b,0,0x5bab3a39893715576745132301),(0x9b,0,0x9bab3a39893715576745132301)] [] []
+    (by decide +kernel) ⟨d993 lb,d959 lb,d977 lb,d994 lb,d998 lb,d999 lb,trivial⟩
+
+private theorem d600 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a3a39893715576745132301 :=
+  GapBounds.node lb full 0x5a3a39893715576745132301 0 [(0x13,0x9a89,0x383a199a583715576745132301),(0x18,0x9a89,0x383a199a583715576745132301),(0x5b,0,0x5b5a3a39893715576745132301),(0x9a,0,0x9a5a3a39893715576745132301),(0xab,0,0xab5a3a39893715576745132301)] [] [(0x15,24,24,true,[9]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d931 lb,d931 lb,d995 lb,d996 lb,d997 lb,trivial⟩
+
+private theorem d599 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x593a39893715576745132301 :=
+  GapBounds.node lb full 0x593a39893715576745132301 0 [(0x13,0,0x59133a39893715576745132301),(0x18,0x9a89,0x5a199a38353715576745132301),(0x5a,0x35,0x3a5a5989353715576745132301),(0x5b,0xab5a3a,0xab593989353715576745132301),(0xab,0,0xab593a39893715576745132301)] [] [(0x1a,24,24,false,[]),(0x1b,24,24,false,[1])]
+    (by decide +kernel) ⟨d992 lb,d858 lb,d885 lb,d880 lb,d994 lb,trivial⟩
+
+private theorem d598 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x133a39893715576745132301 :=
+  GapBounds.node lb full 0x133a39893715576745132301 0 [(0x3b,0,0x3b133a39893715576745132301),(0x59,0,0x59133a39893715576745132301),(0x5a,0x9a89,0x383a199a583715576745132301),(0x5b,0xab9a89,0x133b3a9a583715576745132301),(0xab,0,0xab133a39893715576745132301)] [] [(0x35,10,10,false,[]),(0x3a,24,24,true,[9])]
+    (by decide +kernel) ⟨d991 lb,d992 lb,d931 lb,d947 lb,d993 lb,trivial⟩
+
+private theorem d597 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3539893715576745132301 :=
+  GapBounds.node lb full 0xab3539893715576745132301 0 [(0x18,0,0xab353918893715576745132301),(0x1a,0x9b8a,0x353bab18893715576745132301),(0x3a,0,0x3aab3539893715576745132301),(0x59,0,0xab593989353715576745132301),(0x5b,0,0x5bab3539893715576745132301),(0x9b,0,0x9bab3539893715576745132301)] [] [(0x13,24,24,true,[9]),(0x1b,0,1,false,[0,1]),(0x3b,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d954 lb,d976 lb,d988 lb,d880 lb,d989 lb,d990 lb,trivial⟩
+
+private theorem d596 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab18893715576745132301 :=
+  GapBounds.node lb full 0x9bab18893715576745132301 0 [(0x35,0,0x9bab1889353715576745132301),(0x39,0,0x399bab18893715576745132301),(0x3b,0,0x3b9bab18893715576745132301),(0x59,0,0x599bab18893715576745132301),(0x5b,0,0x5b9bab18893715576745132301)] [] [(0x38,8,8,false,[]),(0x58,8,8,false,[]),(0x89,8,8,false,[8])]
+    (by decide +kernel) ⟨d876 lb,d984 lb,d985 lb,d986 lb,d987 lb,trivial⟩
+
+private theorem d595 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab18893715576745132301 :=
+  GapBounds.node lb full 0x5bab18893715576745132301 0 [(0x35,0,0x355bab18893715576745132301),(0x39,0,0x5bab3918893715576745132301),(0x3b,0,0x3b5bab18893715576745132301),(0x59,0,0x595bab18893715576745132301),(0x9b,0,0x9b5bab18893715576745132301)] [] [(0x38,8,8,false,[]),(0x58,8,26,true,[11]),(0x89,0,1,false,[0])]
+    (by decide +kernel) ⟨d980 lb,d964 lb,d981 lb,d982 lb,d983 lb,trivial⟩
+
+private theorem d594 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab18893715576745132301 :=
+  GapBounds.node lb full 0x3bab18893715576745132301 0 [(0x35,0,0x353bab18893715576745132301),(0x39,0,0x393bab18893715576745132301),(0x59,0x9b8a,0x5bab3918893715576745132301),(0x5b,0,0x5b3bab18893715576745132301),(0x9b,0,0x9b3bab18893715576745132301)] [] [(0x38,8,26,true,[11]),(0x58,8,8,false,[]),(0x89,0,1,false,[0])]
+    (by decide +kernel) ⟨d976 lb,d977 lb,d964 lb,d978 lb,d979 lb,trivial⟩
+
+private theorem d593 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab8a18893715576745132301 :=
+  GapBounds.node lb full 0xab8a18893715576745132301 0 [(0x35,0,0xab8a1889353715576745132301),(0x39,0,0xab8a3918893715576745132301),(0x59,0x78675645,0xab4a4916693868785614132301)] [] []
+    (by decide +kernel) ⟨d873 lb,d963 lb,d783 lb,trivial⟩
+
+private theorem d592 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a8a18893715576745132301 :=
+  GapBounds.node lb full 0x9a8a18893715576745132301 0 [(0x35,0,0x9a8a1889353715576745132301),(0x39,0,0x8a383918893715576745132301),(0x3b,0xab9a89,0xab9b199a383715576745132301),(0x59,0x786745,0x6a464916693868785614132301),(0x5b,0xab9a89,0xab9b199a583715576745132301),(0x9b,0,0x9b9a8a18893715576745132301)] [] []
+    (by decide +kernel) ⟨d872 lb,d956 lb,d917 lb,d779 lb,d945 lb,d975 lb,trivial⟩
+
+private theorem d591 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a8a18893715576745132301 :=
+  GapBounds.node lb full 0x5a8a18893715576745132301 0 [(0x39,0x9a78675645,0x3a4a4916693868785614132301),(0x3a,0,0x3a5a8a18893715576745132301),(0x3b,0xab9a89,0x5b9b199a383715576745132301),(0x59,0x9a786745,0x6a464916693868785614132301),(0x5b,0,0x5b5a8a18893715576745132301),(0x9b,0xab8a7a69584736251303,0x8b6a4b04488a9a784656341201)] [] [(0x35,8,10,false,[8])]
+    (by decide +kernel) ⟨d781 lb,d973 lb,d915 lb,d779 lb,d974 lb,d670 lb,trivial⟩
+
+private theorem d590 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a8a18893715576745132301 :=
+  GapBounds.node lb full 0x3a8a18893715576745132301 0 [(0x39,0x9a,0x8a383918893715576745132301),(0x3b,0,0x3b3a8a18893715576745132301),(0x59,0x78675645,0x3a4a4916693868785614132301),(0x5a,0,0x5a3a8a18893715576745132301),(0x5b,0xab9a89,0x3b9b199a583715576745132301),(0x9b,0xab8a7a69584736251303,0x6b6a4b04488a9a784656341201)] [] [(0x35,8,10,false,[8])]
+    (by decide +kernel) ⟨d956 lb,d971 lb,d781 lb,d972 lb,d942 lb,d669 lb,trivial⟩
+
+private theorem d589 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab5918893715576745132301 :=
+  GapBounds.node lb full 0xab5918893715576745132301 0 [(0x35,0,0xab355918893715576745132301),(0x39,0xab3b,0x3a395918893715576745132301),(0x3b,0x9b8a,0x5bab3918893715576745132301),(0x58,0x786745,0xab464916693868785614132301),(0x5b,0,0xab5a5918893715576745132301),(0x8b,0x78675645,0xab4a4916693868785614132301),(0x9b,0,0x9bab5918893715576745132301)] [] [(0x38,8,8,false,[])]
+    (by decide +kernel) ⟨d967 lb,d968 lb,d964 lb,d780 lb,d969 lb,d783 lb,d970 lb,trivial⟩
+
+private theorem d588 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a5918893715576745132301 :=
+  GapBounds.node lb full 0x5a5918893715576745132301 0 [(0x39,0x9a8935,0x5a199a38353715576745132301),(0x3a,0x9a89,0x585a199a383715576745132301),(0x3b,0xab9a89,0x5b5a199a383715576745132301),(0x8a,0x786745,0x6a464916693868785614132301),(0x8b,0x786745,0x6b4a4916693868785614132301),(0xab,0,0xab5a5918893715576745132301)] [] [(0x38,8,8,false,[])]
+    (by decide +kernel) ⟨d858 lb,d907 lb,d908 lb,d779 lb,d782 lb,d969 lb,trivial⟩
+
+private theorem d587 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x395918893715576745132301 :=
+  GapBounds.node lb full 0x395918893715576745132301 0 [(0x35,0x9a8958,0x5a199a38353715576745132301),(0x3a,0,0x3a395918893715576745132301),(0x3b,0xab,0x3a395918893715576745132301),(0x58,0x786745,0x46394916693868785614132301),(0x5a,0x9a8935,0x5a199a38353715576745132301),(0x5b,0xab9a8935,0x5a199a38353715576745132301),(0x8a,0x78675645,0x4a394916693868785614132301),(0x8b,0xab78675645,0x4a394916693868785614132301),(0xab,0xab3b,0x3a395918893715576745132301)] [] [(0x38,8,8,false,[])]
+    (by decide +kernel) ⟨d858 lb,d968 lb,d968 lb,d777 lb,d858 lb,d858 lb,d778 lb,d778 lb,d968 lb,trivial⟩
+
+private theorem d586 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x355918893715576745132301 :=
+  GapBounds.node lb full 0x355918893715576745132301 0 [(0x59,0x9a8958,0x5a199a38353715576745132301),(0x5a,0x9a8935,0x585a199a383715576745132301),(0x5b,0xab9a8935,0x585a199a383715576745132301),(0x8a,0,0x8a355918893715576745132301),(0x8b,0xab,0x8a355918893715576745132301),(0xab,0,0xab355918893715576745132301)] [] [(0x38,8,9,false,[3]),(0x3a,8,9,false,[3]),(0x3b,8,9,false,[3]),(0x58,8,8,false,[])]
+    (by decide +kernel) ⟨d858 lb,d907 lb,d907 lb,d966 lb,d966 lb,d967 lb,trivial⟩
+
+private theorem d585 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3918893715576745132301 :=
+  GapBounds.node lb full 0xab3918893715576745132301 0 [(0x35,0,0xab353918893715576745132301),(0x38,0,0xab383918893715576745132301),(0x3b,0,0xab3a3918893715576745132301),(0x59,0xab5b,0x5a593918893715576745132301),(0x5b,0,0x5bab3918893715576745132301),(0x8b,0,0xab8a3918893715576745132301),(0x9b,0,0x9bab3918893715576745132301)] [] [(0x58,8,8,false,[])]
+    (by decide +kernel) ⟨d954 lb,d957 lb,d959 lb,d960 lb,d964 lb,d963 lb,d965 lb,trivial⟩
+
+private theorem d584 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a3918893715576745132301 :=
+  GapBounds.node lb full 0x8a3918893715576745132301 0 [(0x35,0,0x8a353918893715576745132301),(0x3a,0,0x8a383918893715576745132301),(0x3b,0,0x3b8a3918893715576745132301),(0x59,0,0x8a593918893715576745132301),(0x5a,0x9a78675645,0x3a4a4916693868785614132301),(0x5b,0xab9a89,0x9b3a199a583715576745132301),(0xab,0,0xab8a3918893715576745132301)] [] []
+    (by decide +kernel) ⟨d953 lb,d956 lb,d962 lb,d961 lb,d781 lb,d935 lb,d963 lb,trivial⟩
+
+private theorem d583 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x593918893715576745132301 :=
+  GapBounds.node lb full 0x593918893715576745132301 0 [(0x35,0x9a8958,0x5a199a38353715576745132301),(0x38,0,0x59383918893715576745132301),(0x3a,0x9a89,0x5a199a38353715576745132301),(0x3b,0xab9a89,0x5a199a38353715576745132301),(0x5a,0,0x5a593918893715576745132301),(0x5b,0xab,0x5a593918893715576745132301),(0x8a,0,0x8a593918893715576745132301),(0x8b,0xab,0x8a593918893715576745132301),(0xab,0xab5b,0x5a593918893715576745132301)] [] [(0x58,8,8,false,[])]
+    (by decide +kernel) ⟨d858 lb,d955 lb,d858 lb,d858 lb,d960 lb,d960 lb,d961 lb,d961 lb,d960 lb,trivial⟩
+
+private theorem d582 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a3918893715576745132301 :=
+  GapBounds.node lb full 0x3a3918893715576745132301 0 [(0x59,0x9a89,0x5a199a38353715576745132301),(0x5a,0x9a89,0x383a199a583715576745132301),(0x5b,0xab9a89,0x3b3a199a583715576745132301),(0x8a,0,0x8a383918893715576745132301),(0x8b,0,0x8b3a3918893715576745132301),(0xab,0,0xab3a3918893715576745132301)] [] [(0x58,8,8,false,[])]
+    (by decide +kernel) ⟨d858 lb,d931 lb,d933 lb,d956 lb,d958 lb,d959 lb,trivial⟩
+
+private theorem d581 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x383918893715576745132301 :=
+  GapBounds.node lb full 0x383918893715576745132301 0 [(0x59,0,0x59383918893715576745132301),(0x5a,0x9a89,0x393a199a583715576745132301),(0x5b,0xab9a89,0x393a199a583715576745132301),(0x8a,0,0x8a383918893715576745132301),(0x8b,0xab,0x8a383918893715576745132301),(0xab,0,0xab383918893715576745132301)] [] [(0x35,8,8,false,[]),(0x3a,8,8,false,[3]),(0x3b,8,8,false,[3]),(0x58,8,9,false,[3])]
+    (by decide +kernel) ⟨d955 lb,d932 lb,d932 lb,d956 lb,d956 lb,d957 lb,trivial⟩
+
+private theorem d580 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x353918893715576745132301 :=
+  GapBounds.node lb full 0x353918893715576745132301 0 [(0x59,0x9a8958,0x5a199a38353715576745132301),(0x5a,0x9a89,0x383a199a583715576745132301),(0x5b,0xab9a89,0x383a199a583715576745132301),(0x8a,0,0x8a353918893715576745132301),(0x8b,0xab,0x8a353918893715576745132301),(0xab,0,0xab353918893715576745132301)] [] [(0x38,8,9,false,[3]),(0x3a,8,9,false,[3]),(0x3b,8,9,false,[3]),(0x58,8,8,false,[])]
+    (by decide +kernel) ⟨d858 lb,d931 lb,d931 lb,d953 lb,d953 lb,d954 lb,trivial⟩
+
+private theorem d579 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab8a9a583715576745132301 :=
+  GapBounds.node lb full 0xab8a9a583715576745132301 0 [(0x19,0,0xab8a199a583715576745132301),(0x38,0,0xab388a9a583715576745132301)] [] [(0x18,24,24,false,[1])]
+    (by decide +kernel) ⟨d941 lb,d952 lb,trivial⟩
+
+private theorem d578 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b8a9a583715576745132301 :=
+  GapBounds.node lb full 0x8b8a9a583715576745132301 0 [(0x19,0,0x8b8a199a583715576745132301)] [] [(0x18,11,11,true,[10]),(0x1b,25,25,true,[10]),(0x3a,11,11,false,[8]),(0x3b,25,25,true,[10,11]),(0xab,11,11,false,[8])]
+    (by decide +kernel) ⟨d939 lb,trivial⟩
+
+private theorem d577 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a8a9a583715576745132301 :=
+  GapBounds.node lb full 0x3a8a9a583715576745132301 0 [(0x19,0,0x3a8a199a583715576745132301),(0x38,0,0x8a383a9a583715576745132301)] [] [(0x18,24,24,false,[1]),(0x1b,24,24,false,[1]),(0x3b,11,11,false,[3]),(0x8b,11,11,false,[8])]
+    (by decide +kernel) ⟨d937 lb,d946 lb,trivial⟩
+
+private theorem d576 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x388a9a583715576745132301 :=
+  GapBounds.node lb full 0x388a9a583715576745132301 0 [(0x19,0,0x388a199a583715576745132301),(0x8a,0,0x8a383a9a583715576745132301),(0xab,0,0xab388a9a583715576745132301)] [] [(0x13,25,25,true,[10]),(0x1b,0,1,false,[0,1]),(0x3b,9,10,false,[3,9]),(0x8b,25,25,true,[10,11])]
+    (by decide +kernel) ⟨d936 lb,d946 lb,d952 lb,trivial⟩
+
+private theorem d575 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a3a9a583715576745132301 :=
+  GapBounds.node lb full 0x8a3a9a583715576745132301 0 [(0x19,0,0x8a3a199a583715576745132301),(0x38,0,0x8a383a9a583715576745132301),(0x3b,0,0x8a3b3a9a583715576745132301),(0x8b,0,0x8b8a3a9a583715576745132301)] [] [(0x13,25,25,false,[]),(0x1b,25,25,false,[1])]
+    (by decide +kernel) ⟨d934 lb,d946 lb,d949 lb,d951 lb,trivial⟩
+
+private theorem d574 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b3a9a583715576745132301 :=
+  GapBounds.node lb full 0x3b3a9a583715576745132301 0 [(0x13,0,0x133b3a9a583715576745132301),(0x19,0,0x3b3a199a583715576745132301),(0x35,0,0x353b3a9a583715576745132301),(0x8a,0,0x8a3b3a9a583715576745132301),(0x8b,0,0x8b3b3a9a583715576745132301)] [] [(0x1b,25,25,true,[10])]
+    (by decide +kernel) ⟨d947 lb,d933 lb,d948 lb,d949 lb,d950 lb,trivial⟩
+
+private theorem d573 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x383a9a583715576745132301 :=
+  GapBounds.node lb full 0x383a9a583715576745132301 0 [(0x19,0,0x383a199a583715576745132301),(0x8a,0,0x8a383a9a583715576745132301),(0x8b,0xab9a,0x3bab3989583715576745132301)] [] [(0x13,25,25,true,[10]),(0x1b,0,1,false,[0,1]),(0x3b,9,10,false,[3,9])]
+    (by decide +kernel) ⟨d931 lb,d946 lb,d928 lb,trivial⟩
+
+private theorem d572 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b199a583715576745132301 :=
+  GapBounds.node lb full 0x9b199a583715576745132301 0 [(0x3a,0,0x9b3a199a583715576745132301),(0x3b,0,0x3b9b199a583715576745132301),(0x59,0,0x599b199a583715576745132301),(0x8a,0,0x9b8a199a583715576745132301),(0x8b,0,0x8b9b199a583715576745132301),(0xab,0,0xab9b199a583715576745132301)] [] [(0x38,9,9,true,[8])]
+    (by decide +kernel) ⟨d935 lb,d942 lb,d943 lb,d940 lb,d944 lb,d945 lb,trivial⟩
+
+private theorem d571 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a199a583715576745132301 :=
+  GapBounds.node lb full 0x8a199a583715576745132301 0 [(0x38,0,0x388a199a583715576745132301),(0x3a,0,0x3a8a199a583715576745132301),(0x3b,0xab9a89,0x9b1aab59383715576745132301),(0x89,0,0x898a199a583715576745132301),(0x8b,0,0x8b8a199a583715576745132301),(0x9b,0,0x9b8a199a583715576745132301),(0xab,0,0xab8a199a583715576745132301)] [] [(0x39,9,9,false,[])]
+    (by decide +kernel) ⟨d936 lb,d937 lb,d900 lb,d938 lb,d939 lb,d940 lb,d941 lb,trivial⟩
+
+private theorem d570 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a199a583715576745132301 :=
+  GapBounds.node lb full 0x3a199a583715576745132301 0 [(0x38,0,0x383a199a583715576745132301),(0x39,0,0x393a199a583715576745132301),(0x3b,0,0x3b3a199a583715576745132301),(0x8a,0,0x8a3a199a583715576745132301),(0x8b,0xab9a786745,0x3bab4916693868785614132301),(0x9b,0,0x9b3a199a583715576745132301)] [] [(0x89,9,9,false,[])]
+    (by decide +kernel) ⟨d931 lb,d932 lb,d933 lb,d934 lb,d784 lb,d935 lb,trivial⟩
+
+private theorem d569 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab89583715576745132301 :=
+  GapBounds.node lb full 0x9bab89583715576745132301 0 [(0x1a,0,0x9b1aab89583715576745132301),(0x39,0x9b,0x3bab3989583715576745132301)] [] [(0x19,24,24,false,[1])]
+    (by decide +kernel) ⟨d929 lb,d928 lb,trivial⟩
+
+private theorem d568 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab89583715576745132301 :=
+  GapBounds.node lb full 0x3bab89583715576745132301 0 [(0x1a,0x786745,0x3bab4916693868785614132301),(0x39,0,0x3bab3989583715576745132301),(0x9b,0,0x9b3bab89583715576745132301)] [] [(0x13,26,26,true,[11])]
+    (by decide +kernel) ⟨d784 lb,d928 lb,d930 lb,trivial⟩
+
+private theorem d567 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x1aab89583715576745132301 :=
+  GapBounds.node lb full 0x1aab89583715576745132301 0 [(0x39,0,0x1aab3989583715576745132301),(0x3b,0x786745,0x3bab4916693868785614132301),(0x9b,0,0x9b1aab89583715576745132301)] [] [(0x3a,10,10,false,[]),(0xab,0,1,false,[0])]
+    (by decide +kernel) ⟨d927 lb,d784 lb,d929 lb,trivial⟩
+
+private theorem d566 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3989583715576745132301 :=
+  GapBounds.node lb full 0xab3989583715576745132301 0 [(0x1a,0,0x1aab3989583715576745132301),(0x3b,0,0x3bab3989583715576745132301)] [] [(0x1b,24,24,false,[1])]
+    (by decide +kernel) ⟨d927 lb,d928 lb,trivial⟩
+
+private theorem d565 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a3989583715576745132301 :=
+  GapBounds.node lb full 0x3a3989583715576745132301 0 [(0xab,0,0xab3a3989583715576745132301)] [] [(0x1b,24,24,false,[1])]
+    (by decide +kernel) ⟨d926 lb,trivial⟩
+
+private theorem d564 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a9a38583715576745132301 :=
+  GapBounds.node lb full 0x3a9a38583715576745132301 0 [(0x3b,0,0x3b3a9a38583715576745132301)] [] [(0x13,25,25,true,[10]),(0x19,9,9,true,[8]),(0x1b,0,1,false,[0,1]),(0x8a,9,9,false,[9]),(0x8b,9,9,false,[9])]
+    (by decide +kernel) ⟨d925 lb,trivial⟩
+
+private theorem d563 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3938583715576745132301 :=
+  GapBounds.node lb full 0xab3938583715576745132301 0 [(0x9b,0,0x9bab3938583715576745132301)] [] [(0x1a,10,10,true,[8]),(0x1b,0,1,false,[0,1]),(0x3a,9,9,true,[8]),(0x89,9,9,false,[3]),(0x8b,9,9,false,[3])]
+    (by decide +kernel) ⟨d924 lb,trivial⟩
+
+private theorem d562 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a3938583715576745132301 :=
+  GapBounds.node lb full 0x9a3938583715576745132301 0 [] [] [(0x1b,0,1,false,[0,1]),(0x8a,9,9,false,[3]),(0x8b,9,9,false,[3])]
+    (by decide +kernel) trivial
+
+private theorem d561 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b8a9a383715576745132301 :=
+  GapBounds.node lb full 0x8b8a9a383715576745132301 0 [(0x19,0,0x8b8a199a383715576745132301)] [] [(0x18,11,11,true,[10]),(0x1b,25,25,true,[10]),(0x5a,11,11,false,[8]),(0x5b,25,25,true,[10,11]),(0xab,11,11,false,[8])]
+    (by decide +kernel) ⟨d912 lb,trivial⟩
+
+private theorem d560 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x588a9a383715576745132301 :=
+  GapBounds.node lb full 0x588a9a383715576745132301 0 [(0x19,0,0x588a199a383715576745132301)] [] [(0x15,25,25,true,[10]),(0x1b,0,1,false,[0,1]),(0x5b,9,10,false,[5,9]),(0x8a,0,18,false,[0]),(0x8b,25,25,true,[10,11]),(0xab,0,18,false,[0])]
+    (by decide +kernel) ⟨d910 lb,trivial⟩
+
+private theorem d559 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a5a9a383715576745132301 :=
+  GapBounds.node lb full 0x8a5a9a383715576745132301 0 [(0x19,0,0x8a5a199a383715576745132301),(0x58,0,0x8a585a9a383715576745132301),(0x5b,0,0x8a5b5a9a383715576745132301),(0x8b,0,0x8b8a5a9a383715576745132301)] [] [(0x15,25,25,false,[]),(0x1b,25,25,false,[1])]
+    (by decide +kernel) ⟨d909 lb,d918 lb,d921 lb,d923 lb,trivial⟩
+
+private theorem d558 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b5a9a383715576745132301 :=
+  GapBounds.node lb full 0x5b5a9a383715576745132301 0 [(0x15,0,0x155b5a9a383715576745132301),(0x19,0,0x5b5a199a383715576745132301),(0x35,0,0x355b5a9a383715576745132301),(0x8a,0,0x8a5b5a9a383715576745132301),(0x8b,0,0x8b5b5a9a383715576745132301)] [] [(0x1b,25,25,true,[10])]
+    (by decide +kernel) ⟨d919 lb,d908 lb,d920 lb,d921 lb,d922 lb,trivial⟩
+
+private theorem d557 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x585a9a383715576745132301 :=
+  GapBounds.node lb full 0x585a9a383715576745132301 0 [(0x19,0,0x585a199a383715576745132301),(0x8a,0,0x8a585a9a383715576745132301),(0x8b,0xab9a,0x5bab5989383715576745132301)] [] [(0x15,25,25,true,[10]),(0x1b,0,1,false,[0,1]),(0x5b,9,10,false,[5,9])]
+    (by decide +kernel) ⟨d907 lb,d918 lb,d903 lb,trivial⟩
+
+private theorem d556 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b199a383715576745132301 :=
+  GapBounds.node lb full 0x9b199a383715576745132301 0 [(0x39,0,0x399b199a383715576745132301),(0x5a,0x8978675645,0x4b4a166a393868785614132301),(0x5b,0,0x5b9b199a383715576745132301),(0x8a,0,0x9b8a199a383715576745132301),(0x8b,0,0x8b9b199a383715576745132301),(0xab,0,0xab9b199a383715576745132301)] [] [(0x58,9,9,true,[8])]
+    (by decide +kernel) ⟨d914 lb,d762 lb,d915 lb,d913 lb,d916 lb,d917 lb,trivial⟩
+
+private theorem d555 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a199a383715576745132301 :=
+  GapBounds.node lb full 0x8a199a383715576745132301 0 [(0x58,0,0x588a199a383715576745132301),(0x5b,0xab9a,0x8b1aab59383715576745132301),(0x89,0,0x898a199a383715576745132301),(0x8b,0,0x8b8a199a383715576745132301),(0x9b,0,0x9b8a199a383715576745132301)] [] [(0x59,9,9,false,[]),(0x5a,0,18,false,[0]),(0xab,0,18,false,[0])]
+    (by decide +kernel) ⟨d910 lb,d899 lb,d911 lb,d912 lb,d913 lb,trivial⟩
+
+private theorem d554 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a199a383715576745132301 :=
+  GapBounds.node lb full 0x5a199a383715576745132301 0 [(0x58,0,0x585a199a383715576745132301),(0x59,0x89786745,0x464a166a393868785614132301),(0x5b,0,0x5b5a199a383715576745132301),(0x8a,0,0x8a5a199a383715576745132301),(0x8b,0xab9a,0x5b1aab89383715576745132301),(0x9b,0x8978675645,0x4b4a166a393868785614132301)] [] [(0x89,9,9,false,[])]
+    (by decide +kernel) ⟨d907 lb,d761 lb,d908 lb,d909 lb,d904 lb,d762 lb,trivial⟩
+
+private theorem d553 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab89383715576745132301 :=
+  GapBounds.node lb full 0x9bab89383715576745132301 0 [(0x1a,0,0x9b1aab89383715576745132301),(0x59,0x9b,0x5bab5989383715576745132301)] [] [(0x19,24,24,false,[1])]
+    (by decide +kernel) ⟨d905 lb,d903 lb,trivial⟩
+
+private theorem d552 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab89383715576745132301 :=
+  GapBounds.node lb full 0x5bab89383715576745132301 0 [(0x1a,0,0x5b1aab89383715576745132301),(0x59,0,0x5bab5989383715576745132301),(0x9b,0,0x9b5bab89383715576745132301)] [] [(0x15,26,26,true,[11])]
+    (by decide +kernel) ⟨d904 lb,d903 lb,d906 lb,trivial⟩
+
+private theorem d551 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x1aab89383715576745132301 :=
+  GapBounds.node lb full 0x1aab89383715576745132301 0 [(0x59,0,0x1aab5989383715576745132301),(0x5b,0,0x5b1aab89383715576745132301),(0x9b,0,0x9b1aab89383715576745132301)] [] [(0x5a,10,10,false,[]),(0xab,0,1,false,[0])]
+    (by decide +kernel) ⟨d902 lb,d904 lb,d905 lb,trivial⟩
+
+private theorem d550 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab5989383715576745132301 :=
+  GapBounds.node lb full 0xab5989383715576745132301 0 [(0x1a,0,0x1aab5989383715576745132301),(0x5b,0,0x5bab5989383715576745132301)] [] [(0x1b,24,24,false,[1])]
+    (by decide +kernel) ⟨d902 lb,d903 lb,trivial⟩
+
+private theorem d549 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a5989383715576745132301 :=
+  GapBounds.node lb full 0x5a5989383715576745132301 0 [(0xab,0,0xab5a5989383715576745132301)] [] [(0x1b,24,24,false,[1])]
+    (by decide +kernel) ⟨d901 lb,trivial⟩
+
+private theorem d548 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab59383715576745132301 :=
+  GapBounds.node lb full 0x9bab59383715576745132301 0 [(0x1a,0,0x9b1aab59383715576745132301)] [] [(0x19,26,26,true,[11]),(0x89,26,26,true,[9,11]),(0x8b,8,8,false,[3])]
+    (by decide +kernel) ⟨d900 lb,trivial⟩
+
+private theorem d547 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8bab59383715576745132301 :=
+  GapBounds.node lb full 0x8bab59383715576745132301 0 [(0x1a,0,0x8b1aab59383715576745132301)] [] [(0x18,26,26,true,[11]),(0x89,26,26,true,[9,11]),(0x9b,9,9,false,[5])]
+    (by decide +kernel) ⟨d899 lb,trivial⟩
+
+private theorem d546 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x1aab59383715576745132301 :=
+  GapBounds.node lb full 0x1aab59383715576745132301 0 [(0x89,0,0x1aab8959383715576745132301),(0x8b,0,0x8b1aab59383715576745132301),(0x9b,0,0x9b1aab59383715576745132301)] [] [(0x8a,10,10,false,[]),(0x9a,10,10,false,[]),(0xab,0,1,false,[0])]
+    (by decide +kernel) ⟨d894 lb,d899 lb,d900 lb,trivial⟩
+
+private theorem d545 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a9a59383715576745132301 :=
+  GapBounds.node lb full 0x8a9a59383715576745132301 0 [(0x8b,0,0x8b8a9a59383715576745132301)] [] [(0x1b,25,25,false,[1])]
+    (by decide +kernel) ⟨d898 lb,trivial⟩
+
+private theorem d544 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b8a59383715576745132301 :=
+  GapBounds.node lb full 0x9b8a59383715576745132301 0 [(0xab,0,0xab9b8a59383715576745132301)] [] []
+    (by decide +kernel) ⟨d897 lb,trivial⟩
+
+private theorem d543 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a8a59383715576745132301 :=
+  GapBounds.node lb full 0x9a8a59383715576745132301 0 [(0x9b,0,0x9b9a8a59383715576745132301)] [] [(0x1b,24,24,false,[1])]
+    (by decide +kernel) ⟨d896 lb,trivial⟩
+
+private theorem d542 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab8959383715576745132301 :=
+  GapBounds.node lb full 0xab8959383715576745132301 0 [(0x1a,0,0x1aab8959383715576745132301),(0x8b,0,0x8bab8959383715576745132301)] [] [(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d894 lb,d895 lb,trivial⟩
+
+private theorem d541 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a8959383715576745132301 :=
+  GapBounds.node lb full 0x8a8959383715576745132301 0 [(0xab,0,0xab8a8959383715576745132301)] [] [(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d893 lb,trivial⟩
+
+private theorem d540 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a9a58383715576745132301 :=
+  GapBounds.node lb full 0x5a9a58383715576745132301 0 [(0x5b,0,0x5b5a9a58383715576745132301)] [] [(0x15,25,25,true,[10]),(0x19,9,9,true,[8]),(0x1b,0,1,false,[0,1]),(0x8a,9,9,false,[9]),(0x8b,9,9,false,[9])]
+    (by decide +kernel) ⟨d892 lb,trivial⟩
+
+private theorem d539 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab5958383715576745132301 :=
+  GapBounds.node lb full 0xab5958383715576745132301 0 [(0x9b,0,0x9bab5958383715576745132301)] [] [(0x1a,10,10,true,[8]),(0x1b,0,1,false,[0,1]),(0x5a,9,9,true,[8]),(0x89,9,9,false,[5]),(0x8b,9,9,false,[5])]
+    (by decide +kernel) ⟨d891 lb,trivial⟩
+
+private theorem d538 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a5958383715576745132301 :=
+  GapBounds.node lb full 0x9a5958383715576745132301 0 [] [] [(0x1b,0,1,false,[0,1]),(0x8a,9,9,false,[5]),(0x8b,9,9,false,[5])]
+    (by decide +kernel) trivial
+
+private theorem d537 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab89353715576745132301 :=
+  GapBounds.node lb full 0x9bab89353715576745132301 0 [(0x18,0,0x9bab1889353715576745132301),(0x19,0,0x199bab89353715576745132301),(0x1a,0x8a,0x9bab1889353715576745132301),(0x39,0,0x399bab89353715576745132301),(0x3b,0,0x3b9bab89353715576745132301),(0x59,0,0xab5a5989353715576745132301),(0x5b,0,0x5b9bab89353715576745132301)] [] []
+    (by decide +kernel) ⟨d876 lb,d887 lb,d876 lb,d888 lb,d889 lb,d886 lb,d890 lb,trivial⟩
+
+private theorem d536 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab5989353715576745132301 :=
+  GapBounds.node lb full 0xab5989353715576745132301 0 [(0x18,0xab9a895b35,0x5a199a38353715576745132301),(0x1a,0x9b8a,0x5bab1889353715576745132301),(0x35,0,0xab593989353715576745132301),(0x3b,0x9b8a,0x5bab3989353715576745132301),(0x5b,0,0xab5a5989353715576745132301)] [] [(0x15,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d858 lb,d875 lb,d880 lb,d882 lb,d886 lb,trivial⟩
+
+private theorem d535 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a5989353715576745132301 :=
+  GapBounds.node lb full 0x5a5989353715576745132301 0 [(0x15,0,0x155a5989353715576745132301),(0x18,0x9a8935,0x5a199a38353715576745132301),(0x3a,0,0x3a5a5989353715576745132301),(0x3b,0xab9a89,0x5b5a9a38353715576745132301),(0xab,0,0xab5a5989353715576745132301)] [] [(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d884 lb,d858 lb,d885 lb,d861 lb,d886 lb,trivial⟩
+
+private theorem d534 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3989353715576745132301 :=
+  GapBounds.node lb full 0xab3989353715576745132301 0 [(0x18,0,0xab391889353715576745132301),(0x1a,0x9b8a,0x3bab1889353715576745132301),(0x3a,0,0x3aab3989353715576745132301),(0x3b,0,0xab3a3989353715576745132301),(0x59,0,0xab593989353715576745132301),(0x5b,0,0x5bab3989353715576745132301),(0x9b,0,0x9bab3989353715576745132301)] [] [(0x13,24,24,true,[9]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d868 lb,d874 lb,d881 lb,d878 lb,d880 lb,d882 lb,d883 lb,trivial⟩
+
+private theorem d533 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x593989353715576745132301 :=
+  GapBounds.node lb full 0x593989353715576745132301 0 [(0x18,0x9a8958,0x5a199a38353715576745132301),(0x5a,0,0x5a593989353715576745132301),(0x5b,0xab,0x5a593989353715576745132301),(0xab,0,0xab593989353715576745132301)] [] [(0x13,24,24,false,[]),(0x1a,24,24,false,[1]),(0x1b,24,24,false,[1]),(0x3a,8,9,false,[3,8]),(0x3b,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d858 lb,d879 lb,d879 lb,d880 lb,trivial⟩
+
+private theorem d532 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a3989353715576745132301 :=
+  GapBounds.node lb full 0x3a3989353715576745132301 0 [(3,0,0x33a3989353715576745132301),(0x13,0x231202,0x33a3989353715576745132301),(0x18,0,0x3a391889353715576745132301),(0x23,2,0x33a3989353715576745132301),(0x34,0x2302,0x33a3989353715576745132301),(0x36,0x2302,0x33a3989353715576745132301),(0x38,0x2302,0x33a3989353715576745132301),(0x3b,0x2302,0x33a3989353715576745132301),(0xab,0,0xab3a3989353715576745132301)] [] [(0x1a,24,24,true,[9]),(0x1b,0,1,false,[0,1]),(0x59,8,9,false,[3,8]),(0x5a,10,10,false,[3]),(0x5b,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d877 lb,d877 lb,d866 lb,d877 lb,d877 lb,d877 lb,d877 lb,d877 lb,d878 lb,trivial⟩
+
+private theorem d531 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab1889353715576745132301 :=
+  GapBounds.node lb full 0xab1889353715576745132301 0 [(0x39,0,0xab391889353715576745132301),(0x3b,0,0x3bab1889353715576745132301),(0x59,0xab9a895b35,0x5a199a38353715576745132301),(0x5b,0,0x5bab1889353715576745132301),(0x8b,0,0xab8a1889353715576745132301),(0x9b,0,0x9bab1889353715576745132301)] [] [(0x38,8,8,false,[]),(0x58,8,8,false,[]),(0x89,0,1,false,[0])]
+    (by decide +kernel) ⟨d868 lb,d874 lb,d858 lb,d875 lb,d873 lb,d876 lb,trivial⟩
+
+private theorem d530 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a1889353715576745132301 :=
+  GapBounds.node lb full 0x8a1889353715576745132301 0 [(0x39,0,0x8a391889353715576745132301),(0x3a,0,0x3a8a1889353715576745132301),(0x3b,0xab9a89,0x9b199a38353715576745132301),(0x59,0x8a5a,0x58591889353715576745132301),(0x5a,0,0x5a8a1889353715576745132301),(0x9a,0,0x9a8a1889353715576745132301),(0x9b,0xab8a7a69584736251303,0x686a4b04488a9a784656341201),(0xab,0,0xab8a1889353715576745132301)] [] [(0x5b,8,8,true,[11])]
+    (by decide +kernel) ⟨d867 lb,d870 lb,d860 lb,d869 lb,d871 lb,d872 lb,d668 lb,d873 lb,trivial⟩
+
+private theorem d529 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x591889353715576745132301 :=
+  GapBounds.node lb full 0x591889353715576745132301 0 [(0x35,0x9a8958,0x5a199a38353715576745132301),(0x3a,0x9a89,0x5a199a38353715576745132301),(0x3b,0xab9a89,0x5a199a38353715576745132301),(0x58,0,0x58591889353715576745132301),(0x5a,0x9a8935,0x5a199a38353715576745132301),(0x5b,0xab9a8935,0x5a199a38353715576745132301),(0x8a,0x8a5a,0x58591889353715576745132301),(0x8b,0xab8a5a,0x58591889353715576745132301),(0xab,0xab9a895b35,0x5a199a38353715576745132301)] [] [(0x38,8,8,false,[])]
+    (by decide +kernel) ⟨d858 lb,d858 lb,d858 lb,d869 lb,d858 lb,d858 lb,d869 lb,d869 lb,d858 lb,trivial⟩
+
+private theorem d528 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x391889353715576745132301 :=
+  GapBounds.node lb full 0x391889353715576745132301 0 [(0x38,0,0x38391889353715576745132301),(0x3a,0,0x3a391889353715576745132301),(0x3b,0xab,0x3a391889353715576745132301),(0x59,0x9a8958,0x5a199a38353715576745132301),(0x8a,0,0x8a391889353715576745132301),(0x8b,0xab,0x8a391889353715576745132301),(0xab,0,0xab391889353715576745132301)] [] [(0x58,8,8,false,[]),(0x5a,8,8,true,[10]),(0x5b,8,8,true,[11])]
+    (by decide +kernel) ⟨d865 lb,d866 lb,d866 lb,d858 lb,d867 lb,d867 lb,d868 lb,trivial⟩
+
+private theorem d527 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a9a58353715576745132301 :=
+  GapBounds.node lb full 0x3a9a58353715576745132301 0 [] [] [(0x13,25,25,true,[10]),(0x19,9,9,true,[8]),(0x1b,0,1,false,[0,1]),(0x3b,9,10,false,[3,9]),(0x8a,9,9,false,[9]),(0x8b,9,9,false,[9])]
+    (by decide +kernel) trivial
+
+private theorem d526 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a9a38353715576745132301 :=
+  GapBounds.node lb full 0x8a9a38353715576745132301 0 [(0x19,0,0x8a199a38353715576745132301),(0x39,0x13,0x8a199a38353715576745132301),(0x5a,0,0x5a8a9a38353715576745132301),(0x5b,0xab9a,0x8bab5938353715576745132301),(0x8b,0,0x8b8a9a38353715576745132301),(0xab,0,0xab8a9a38353715576745132301)] [] [(0x18,25,25,true,[10]),(0x1b,0,1,false,[0,1]),(0x58,24,24,true,[8,10])]
+    (by decide +kernel) ⟨d859 lb,d859 lb,d862 lb,d852 lb,d863 lb,d864 lb,trivial⟩
+
+private theorem d525 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a9a38353715576745132301 :=
+  GapBounds.node lb full 0x5a9a38353715576745132301 0 [(0x19,0,0x5a199a38353715576745132301),(0x39,0x13,0x5a199a38353715576745132301),(0x58,0xab9a8958,0x5bab8938353715576745132301),(0x5b,0,0x5b5a9a38353715576745132301),(0x8b,0xab9a,0x5bab8938353715576745132301)] [] [(0x15,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d858 lb,d858 lb,d856 lb,d861 lb,d856 lb,trivial⟩
+
+private theorem d524 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x199a38353715576745132301 :=
+  GapBounds.node lb full 0x199a38353715576745132301 0 [(0x5a,0,0x5a199a38353715576745132301),(0x8a,0,0x8a199a38353715576745132301),(0x8b,0xab9a,0x1aab8938353715576745132301),(0x9b,0,0x9b199a38353715576745132301),(0xab,0x9a8b7a69584736251303,0x6b686a04488a9a784656341201)] [] [(0x58,8,8,false,[3]),(0x59,9,9,false,[]),(0x5b,9,9,true,[11]),(0x89,9,9,false,[]),(0x9a,0,1,false,[0])]
+    (by decide +kernel) ⟨d858 lb,d859 lb,d855 lb,d860 lb,d674 lb,trivial⟩
+
+private theorem d523 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab8938353715576745132301 :=
+  GapBounds.node lb full 0xab8938353715576745132301 0 [(0x1a,0,0x1aab8938353715576745132301),(0x3a,0x13,0x1aab8938353715576745132301),(0x59,0,0xab598938353715576745132301),(0x5b,0,0x5bab8938353715576745132301),(0x9b,0,0x9bab8938353715576745132301)] [] [(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d855 lb,d855 lb,d854 lb,d856 lb,d857 lb,trivial⟩
+
+private theorem d522 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x598938353715576745132301 :=
+  GapBounds.node lb full 0x598938353715576745132301 0 [(0x5a,0,0x5a598938353715576745132301),(0x5b,0xab,0x5a598938353715576745132301),(0xab,0,0xab598938353715576745132301)] [] [(0x1a,24,24,false,[1]),(0x1b,24,24,false,[1])]
+    (by decide +kernel) ⟨d853 lb,d853 lb,d854 lb,trivial⟩
+
+private theorem d521 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab5938353715576745132301 :=
+  GapBounds.node lb full 0xab5938353715576745132301 0 [(0x8b,0,0x8bab5938353715576745132301)] [] [(0x1a,10,10,true,[9]),(0x1b,0,1,false,[0,1]),(0x3a,8,8,true,[9]),(0x89,8,8,false,[3]),(0x9b,8,8,false,[3])]
+    (by decide +kernel) ⟨d852 lb,trivial⟩
+
+private theorem d520 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a5938353715576745132301 :=
+  GapBounds.node lb full 0x8a5938353715576745132301 0 [] [] [(0x1b,0,1,false,[0,1]),(0x9a,8,8,false,[3]),(0x9b,8,8,false,[3])]
+    (by decide +kernel) trivial
+
+private theorem d519 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b177bab7989671545132301 :=
+  GapBounds.node lb full 0x5b177bab7989671545132301 0 [(0x39,0,0x5b177bab397989671545132301),(0x57,0,0x575b177bab7989671545132301)] [] []
+    (by decide +kernel) ⟨d841 lb,d851 lb,trivial⟩
+
+private theorem d518 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b7bab597989671545132301 :=
+  GapBounds.node lb full 0x3b7bab597989671545132301 0 [(0x17,0,0x3b177bab597989671545132301),(0x35,0,0x355b7bab397989671545132301)] [] [(0x13,26,26,false,[]),(0x15,22,22,false,[]),(0x37,16,16,false,[]),(0x57,20,20,false,[])]
+    (by decide +kernel) ⟨d849 lb,d842 lb,trivial⟩
+
+private theorem d517 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x177bab597989671545132301 :=
+  GapBounds.node lb full 0x177bab597989671545132301 0 [(0x3b,0,0x3b177bab597989671545132301),(0x57,0,0x57177bab597989671545132301)] [] []
+    (by decide +kernel) ⟨d849 lb,d850 lb,trivial⟩
+
+private theorem d516 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x575bab597989671545132301 :=
+  GapBounds.node lb full 0x575bab597989671545132301 0 [(5,0,0x5575bab597989671545132301),(0x15,0,0x15575bab597989671545132301),(0x25,2,0x5575bab597989671545132301),(0x37,0,0x37575bab597989671545132301),(0x3b,0,0x573b5bab597989671545132301)] [] [(0x17,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d846 lb,d847 lb,d846 lb,d848 lb,d845 lb,trivial⟩
+
+private theorem d515 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b5bab597989671545132301 :=
+  GapBounds.node lb full 0x3b5bab597989671545132301 0 [(0x37,0,0x373b5bab597989671545132301),(0x57,0,0x573b5bab597989671545132301)] [] [(0x13,22,22,false,[]),(0x15,0,1,false,[0,1]),(0x17,26,26,false,[1]),(0x35,16,16,false,[])]
+    (by decide +kernel) ⟨d844 lb,d845 lb,trivial⟩
+
+private theorem d514 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab5a597989671545132301 :=
+  GapBounds.node lb full 0x3bab5a597989671545132301 0 [(0x37,0,0x373bab5a597989671545132301)] [] [(0x13,22,22,false,[]),(0x17,26,26,false,[1])]
+    (by decide +kernel) ⟨d843 lb,trivial⟩
+
+private theorem d513 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b7bab397989671545132301 :=
+  GapBounds.node lb full 0x5b7bab397989671545132301 0 [(0x17,0,0x5b177bab397989671545132301),(0x35,0,0x355b7bab397989671545132301)] [] [(0x13,22,22,false,[]),(0x15,26,26,false,[]),(0x37,16,16,false,[]),(0x57,20,20,false,[])]
+    (by decide +kernel) ⟨d841 lb,d842 lb,trivial⟩
+
+private theorem d512 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x177bab397989671545132301 :=
+  GapBounds.node lb full 0x177bab397989671545132301 0 [(0x37,0,0x37177bab397989671545132301),(0x5b,0,0x5b177bab397989671545132301)] [] []
+    (by decide +kernel) ⟨d840 lb,d841 lb,trivial⟩
+
+private theorem d511 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b3bab397989671545132301 :=
+  GapBounds.node lb full 0x5b3bab397989671545132301 0 [(0x37,0,0x5b373bab397989671545132301),(0x57,0,0x575b3bab397989671545132301)] [] [(0x13,0,1,false,[0,1]),(0x15,22,22,false,[]),(0x17,26,26,false,[1]),(0x35,20,20,false,[])]
+    (by decide +kernel) ⟨d838 lb,d839 lb,trivial⟩
+
+private theorem d510 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x373bab397989671545132301 :=
+  GapBounds.node lb full 0x373bab397989671545132301 0 [(0x13,0,0x13373bab397989671545132301),(0x34,0,0x34373bab397989671545132301),(0x57,0,0x57373bab397989671545132301),(0x5b,0,0x5b373bab397989671545132301)] [] [(0x17,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d835 lb,d836 lb,d837 lb,d838 lb,trivial⟩
+
+private theorem d509 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab3a397989671545132301 :=
+  GapBounds.node lb full 0x5bab3a397989671545132301 0 [(0x57,0,0x575bab3a397989671545132301)] [] [(0x15,22,22,false,[]),(0x17,26,26,false,[1])]
+    (by decide +kernel) ⟨d834 lb,trivial⟩
+
+private theorem d508 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4b6b166a9a68785614132301 :=
+  GapBounds.node lb full 0x4b6b166a9a68785614132301 0 [(0x38,0,0x4b6b166a9a3868785614132301),(0x3a,0,0x4b6b3a166a9a68785614132301),(0x3b,0,0x3b4b6b166a9a68785614132301),(0x8b,0,0x8b4b6b166a9a68785614132301),(0xab,0,0xab4b6b166a9a68785614132301)] [] []
+    (by decide +kernel) ⟨d812 lb,d830 lb,d831 lb,d832 lb,d833 lb,trivial⟩
+
+private theorem d507 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b3a166a9a68785614132301 :=
+  GapBounds.node lb full 0x6b3a166a9a68785614132301 0 [(0x4b,0,0x4b6b3a166a9a68785614132301)] [] [(0x34,4,25,false,[]),(0x3b,4,25,true,[11])]
+    (by decide +kernel) ⟨d830 lb,trivial⟩
+
+private theorem d506 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b3a166a9a68785614132301 :=
+  GapBounds.node lb full 0x3b3a166a9a68785614132301 0 [] [] [(0x46,5,6,false,[5]),(0x4b,16,16,true,[11]),(0x6b,16,4,false,[])]
+    (by decide +kernel) trivial
+
+private theorem d505 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab4a39496968785614132301 :=
+  GapBounds.node lb full 0xab4a39496968785614132301 0 [(0x16,0,0xab4a3949166968785614132301),(0x38,0,0xab4a3949693868785614132301)] [] []
+    (by decide +kernel) ⟨d819 lb,d795 lb,trivial⟩
+
+private theorem d504 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a3a39496968785614132301 :=
+  GapBounds.node lb full 0x8a3a39496968785614132301 0 [(0x16,0,0x8a3a3949166968785614132301)] [] [(0x48,4,21,false,[1]),(0x4b,16,11,false,[4]),(0x8b,16,11,false,[8])]
+    (by decide +kernel) ⟨d815 lb,trivial⟩
+
+private theorem d503 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4b3a39496968785614132301 :=
+  GapBounds.node lb full 0x4b3a39496968785614132301 0 [(0x16,0,0x4b3a3949166968785614132301)] [] [(0x8a,16,11,false,[4]),(0xab,16,16,true,[11])]
+    (by decide +kernel) ⟨d814 lb,trivial⟩
+
+private theorem d502 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a4a6a166968785614132301 :=
+  GapBounds.node lb full 0x8a4a6a166968785614132301 0 [(0x49,0x9a382705,0x39494a6a166968785614132301),(0x4b,0,0x8a4b4a6a166968785614132301),(0x8b,0,0x8b8a4a6a166968785614132301),(0x9b,0xab9a897867564a392806,0x3bab7b177a7989674514132301)] [] [(0x48,21,21,false,[]),(0x89,20,9,false,[])]
+    (by decide +kernel) ⟨d826 lb,d827 lb,d829 lb,d706 lb,trivial⟩
+
+private theorem d501 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4b4a6a166968785614132301 :=
+  GapBounds.node lb full 0x4b4a6a166968785614132301 0 [(0x38,0,0x4b4a6a16693868785614132301),(0x8a,0,0x8a4b4a6a166968785614132301),(0x9b,0,0x9b4b4a6a166968785614132301)] [] []
+    (by decide +kernel) ⟨d789 lb,d827 lb,d828 lb,trivial⟩
+
+private theorem d500 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x494a6a166968785614132301 :=
+  GapBounds.node lb full 0x494a6a166968785614132301 0 [(0x38,0,0x494a6a16693868785614132301),(0x39,0,0x39494a6a166968785614132301),(0x8a,0x9a382705,0x39494a6a166968785614132301)] [] [(0x4b,4,9,false,[4,6])]
+    (by decide +kernel) ⟨d788 lb,d826 lb,d826 lb,trivial⟩
+
+private theorem d499 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab49166968785614132301 :=
+  GapBounds.node lb full 0x9bab49166968785614132301 0 [(0x38,0,0x9bab4916693868785614132301),(0x46,0,0x9bab4649166968785614132301),(0x49,0x8a7968574536251303,0x242b8b04488a9a784656341201),(0x69,0x9a8a7967574836251303,0x242b8b04488a9a784656341201)] [] []
+    (by decide +kernel) ⟨d785 lb,d823 lb,d677 lb,d677 lb,trivial⟩
+
+private theorem d498 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab4a49166968785614132301 :=
+  GapBounds.node lb full 0xab4a49166968785614132301 0 [(0x38,0,0xab4a4916693868785614132301),(0x39,0,0xab4a3949166968785614132301),(0x89,0x382705,0xab4a3949166968785614132301),(0x9b,0x8a7968574536251303,0x242b8b04488a9a784656341201)] [] []
+    (by decide +kernel) ⟨d783 lb,d819 lb,d819 lb,d677 lb,trivial⟩
+
+private theorem d497 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b4a49166968785614132301 :=
+  GapBounds.node lb full 0x6b4a49166968785614132301 0 [(0x38,0,0x6b4a4916693868785614132301),(0x39,0,0x6b4a3949166968785614132301),(0x46,0,0x466b4a49166968785614132301),(0x89,0x382705,0x6b4a3949166968785614132301),(0xab,0,0xab6b4a49166968785614132301)] [] []
+    (by decide +kernel) ⟨d782 lb,d818 lb,d824 lb,d818 lb,d825 lb,trivial⟩
+
+private theorem d496 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab4649166968785614132301 :=
+  GapBounds.node lb full 0xab4649166968785614132301 0 [(0x38,0,0xab464916693868785614132301),(0x39,0,0xab463949166968785614132301),(0x4a,0,0x4aab4649166968785614132301),(0x6b,0,0x6bab4649166968785614132301),(0x89,0x382705,0xab463949166968785614132301),(0x9b,0,0x9bab4649166968785614132301)] [] [(0x4b,4,4,false,[4])]
+    (by decide +kernel) ⟨d780 lb,d817 lb,d821 lb,d822 lb,d817 lb,d823 lb,trivial⟩
+
+private theorem d495 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a4649166968785614132301 :=
+  GapBounds.node lb full 0x6a4649166968785614132301 0 [(0x38,0,0x6a464916693868785614132301),(0x39,0,0x6a463949166968785614132301),(0x89,0x382705,0x6a463949166968785614132301),(0xab,0,0xab6a4649166968785614132301)] [] [(0x4b,4,4,false,[4])]
+    (by decide +kernel) ⟨d779 lb,d816 lb,d816 lb,d820 lb,trivial⟩
+
+private theorem d494 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3949166968785614132301 :=
+  GapBounds.node lb full 0xab3949166968785614132301 0 [(0x38,0xab3b,0x3a394916693868785614132301),(0x46,0,0xab463949166968785614132301),(0x4b,0,0xab4a3949166968785614132301),(0x6b,0x46,0xab4a3949166968785614132301)] [] [(0x34,16,16,false,[]),(0x36,16,16,false,[]),(0x3b,16,16,true,[11])]
+    (by decide +kernel) ⟨d776 lb,d817 lb,d819 lb,d819 lb,trivial⟩
+
+private theorem d493 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4a3949166968785614132301 :=
+  GapBounds.node lb full 0x4a3949166968785614132301 0 [(0x38,0,0x4a394916693868785614132301),(0x3b,0xab,0x4b3a3949166968785614132301),(0x6a,0,0x6a463949166968785614132301),(0x6b,0,0x6b4a3949166968785614132301),(0xab,0,0xab4a3949166968785614132301)] [] [(0x36,16,16,false,[]),(0x3a,20,20,true,[10])]
+    (by decide +kernel) ⟨d778 lb,d814 lb,d816 lb,d818 lb,d819 lb,trivial⟩
+
+private theorem d492 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x463949166968785614132301 :=
+  GapBounds.node lb full 0x463949166968785614132301 0 [(0x38,0,0x46394916693868785614132301),(0x3a,0,0x463a3949166968785614132301),(0x3b,0xab,0x463a3949166968785614132301),(0x6a,0,0x6a463949166968785614132301),(0x6b,0xab,0x6a463949166968785614132301),(0xab,0,0xab463949166968785614132301)] [] [(0x34,16,16,false,[]),(0x36,16,16,false,[]),(0x4a,4,4,false,[4]),(0x4b,4,4,false,[4])]
+    (by decide +kernel) ⟨d777 lb,d813 lb,d813 lb,d816 lb,d816 lb,d817 lb,trivial⟩
+
+private theorem d491 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a3949166968785614132301 :=
+  GapBounds.node lb full 0x3a3949166968785614132301 0 [(0x46,0,0x463a3949166968785614132301),(0x4b,0,0x4b3a3949166968785614132301),(0x6b,0x46,0x4b3a3949166968785614132301),(0x8a,0,0x8a3a3949166968785614132301)] [] [(0x4a,16,16,false,[]),(0x6a,16,16,false,[]),(0xab,16,16,true,[11])]
+    (by decide +kernel) ⟨d813 lb,d814 lb,d814 lb,d815 lb,trivial⟩
+
+private theorem d490 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b166a9a3868785614132301 :=
+  GapBounds.node lb full 0x6b166a9a3868785614132301 0 [(0x4b,0,0x4b6b166a9a3868785614132301)] [] [(0x34,4,21,false,[]),(0x3b,4,21,true,[11])]
+    (by decide +kernel) ⟨d812 lb,trivial⟩
+
+private theorem d489 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4b3b3a9a3868785614132301 :=
+  GapBounds.node lb full 0x4b3b3a9a3868785614132301 0 [(0x13,0,0x4b133b3a9a3868785614132301),(0x46,0,0x464b3b3a9a3868785614132301),(0x6b,0,0x6b4b3b3a9a3868785614132301),(0xab,0,0xab4b3b3a9a3868785614132301)] [] []
+    (by decide +kernel) ⟨d808 lb,d809 lb,d810 lb,d811 lb,trivial⟩
+
+private theorem d488 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x133b3a9a3868785614132301 :=
+  GapBounds.node lb full 0x133b3a9a3868785614132301 0 [(0x36,0,0x36133b3a9a3868785614132301),(0x46,0,0x133b3a9a463868785614132301),(0x4b,0,0x4b133b3a9a3868785614132301),(0x6b,0xab9a4936271305,0x36343bab693868785614132301)] [] [(0x34,11,11,false,[]),(0x3b,4,4,false,[])]
+    (by decide +kernel) ⟨d807 lb,d772 lb,d808 lb,d800 lb,trivial⟩
+
+private theorem d487 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x46363a9a3868785614132301 :=
+  GapBounds.node lb full 0x46363a9a3868785614132301 0 [(0x13,0,0x4613363a9a3868785614132301),(0x4b,0,0x4b46363a9a3868785614132301),(0x6a,0,0x6a46363a9a3868785614132301),(0x6b,0,0x6b46363a9a3868785614132301)] [] [(0x34,20,20,true,[6]),(0x3b,5,6,false,[3,5])]
+    (by decide +kernel) ⟨d803 lb,d804 lb,d805 lb,d806 lb,trivial⟩
+
+private theorem d486 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x13363a9a3868785614132301 :=
+  GapBounds.node lb full 0x13363a9a3868785614132301 0 [(0x3b,0,0x3b13363a9a3868785614132301),(0x46,0,0x4613363a9a3868785614132301),(0x4b,0xab9a89786756,0x13373bab397989674514132301),(0x6b,0xab9a4936271305,0x36343bab693868785614132301)] [] [(0x34,5,6,false,[5]),(0x36,4,4,false,[])]
+    (by decide +kernel) ⟨d802 lb,d803 lb,d689 lb,d800 lb,trivial⟩
+
+private theorem d485 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x343bab693868785614132301 :=
+  GapBounds.node lb full 0x343bab693868785614132301 0 [(0x16,0,0x343bab16693868785614132301),(0x36,0,0x36343bab693868785614132301),(0x49,0,0x49343bab693868785614132301)] [] [(0x39,10,11,false,[3,10])]
+    (by decide +kernel) ⟨d790 lb,d800 lb,d801 lb,trivial⟩
+
+private theorem d484 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab49693868785614132301 :=
+  GapBounds.node lb full 0x9bab49693868785614132301 0 [(0x16,0,0x9bab4916693868785614132301),(0x39,0x9b,0xab3a3949693868785614132301),(0x49,0x9a897a6758,0x69793b9bab8947465614132301)] [] [(0x34,4,21,false,[1])]
+    (by decide +kernel) ⟨d785 lb,d793 lb,d727 lb,trivial⟩
+
+private theorem d483 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab49693868785614132301 :=
+  GapBounds.node lb full 0x3bab49693868785614132301 0 [(0x16,0,0x3bab4916693868785614132301),(0x34,0,0x343bab49693868785614132301),(0x39,0,0xab3a3949693868785614132301),(0x9b,0,0x9b3bab49693868785614132301)] [] []
+    (by decide +kernel) ⟨d784 lb,d798 lb,d793 lb,d799 lb,trivial⟩
+
+private theorem d482 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab4a49693868785614132301 :=
+  GapBounds.node lb full 0xab4a49693868785614132301 0 [(0x16,0,0xab4a4916693868785614132301),(0x39,0,0xab4a3949693868785614132301),(0x9b,0x9a897a6758,0x69793b9bab8947465614132301)] [] []
+    (by decide +kernel) ⟨d783 lb,d795 lb,d727 lb,trivial⟩
+
+private theorem d481 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a4a49693868785614132301 :=
+  GapBounds.node lb full 0x3a4a49693868785614132301 0 [(0x16,0,0x3a4a4916693868785614132301),(0x3b,0,0x3b3a4a49693868785614132301),(0x9a,0,0x9a3a4a49693868785614132301)] [] []
+    (by decide +kernel) ⟨d781 lb,d796 lb,d797 lb,trivial⟩
+
+private theorem d480 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3949693868785614132301 :=
+  GapBounds.node lb full 0xab3949693868785614132301 0 [(0x16,0xab3b,0x3a394916693868785614132301),(0x3b,0,0xab3a3949693868785614132301),(0x4b,0,0xab4a3949693868785614132301)] [] [(0x34,4,21,false,[1])]
+    (by decide +kernel) ⟨d776 lb,d793 lb,d795 lb,trivial⟩
+
+private theorem d479 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4a3949693868785614132301 :=
+  GapBounds.node lb full 0x4a3949693868785614132301 0 [(0x16,0,0x4a394916693868785614132301),(0x3a,0,0x3a4a3949693868785614132301),(0x3b,0xab,0x4b3a3949693868785614132301),(0xab,0,0xab4a3949693868785614132301)] [] []
+    (by decide +kernel) ⟨d778 lb,d794 lb,d792 lb,d795 lb,trivial⟩
+
+private theorem d478 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a3949693868785614132301 :=
+  GapBounds.node lb full 0x3a3949693868785614132301 0 [(0x16,0,0x3a394916693868785614132301),(0x4b,0,0x4b3a3949693868785614132301),(0xab,0,0xab3a3949693868785614132301)] [] [(0x4a,4,21,false,[1])]
+    (by decide +kernel) ⟨d776 lb,d792 lb,d793 lb,trivial⟩
+
+private theorem d477 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab16693868785614132301 :=
+  GapBounds.node lb full 0x3bab16693868785614132301 0 [(0x34,0,0x343bab16693868785614132301),(0x36,0,0x363bab16693868785614132301),(0x39,0x492705,0x343bab16693868785614132301),(0x49,0,0x3bab4916693868785614132301)] [] [(0x46,9,9,false,[]),(0x69,4,4,false,[])]
+    (by decide +kernel) ⟨d790 lb,d791 lb,d790 lb,d784 lb,trivial⟩
+
+private theorem d476 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab6a16693868785614132301 :=
+  GapBounds.node lb full 0xab6a16693868785614132301 0 [(0x49,0x46,0xab4a4916693868785614132301)] [] [(0x34,4,21,false,[]),(0x39,4,21,true,[9])]
+    (by decide +kernel) ⟨d783 lb,trivial⟩
+
+private theorem d475 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4a6a16693868785614132301 :=
+  GapBounds.node lb full 0x4a6a16693868785614132301 0 [(0x3b,0xab9a,0x4b6b166a393868785614132301),(0x49,0,0x494a6a16693868785614132301),(0x4b,0,0x4b4a6a16693868785614132301),(0x9b,0xab9a897867564a2806,0xab7b177a397989674514132301)] [] [(0x34,4,21,false,[]),(0x39,4,21,true,[9])]
+    (by decide +kernel) ⟨d766 lb,d788 lb,d789 lb,d686 lb,trivial⟩
+
+private theorem d474 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a6a16693868785614132301 :=
+  GapBounds.node lb full 0x3a6a16693868785614132301 0 [(0x34,0,0x343a6a16693868785614132301),(0x39,0x492705,0x343a6a16693868785614132301),(0x3b,0,0x3b3a6a16693868785614132301),(0x49,0x46,0x3a4a4916693868785614132301),(0x4b,0xab9a89786756,0x3b7b177a397989674514132301),(0x9b,0xab9a897867564a2806,0x3b7b177a397989674514132301)] [] []
+    (by decide +kernel) ⟨d786 lb,d786 lb,d787 lb,d781 lb,d685 lb,d685 lb,trivial⟩
+
+private theorem d473 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab4916693868785614132301 :=
+  GapBounds.node lb full 0xab4916693868785614132301 0 [(0x39,0xab3b,0x3a394916693868785614132301),(0x3b,0,0x3bab4916693868785614132301),(0x46,0,0xab464916693868785614132301),(0x4b,0,0xab4a4916693868785614132301),(0x6b,0x46,0xab4a4916693868785614132301),(0x9b,0,0x9bab4916693868785614132301)] [] [(0x34,4,21,false,[]),(0x36,16,4,false,[])]
+    (by decide +kernel) ⟨d776 lb,d784 lb,d780 lb,d783 lb,d783 lb,d785 lb,trivial⟩
+
+private theorem d472 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4a4916693868785614132301 :=
+  GapBounds.node lb full 0x4a4916693868785614132301 0 [(0x39,0,0x4a394916693868785614132301),(0x3a,0,0x3a4a4916693868785614132301),(0x3b,0xab9a,0x4b4a166a393868785614132301),(0x6a,0,0x6a464916693868785614132301),(0x6b,0,0x6b4a4916693868785614132301),(0xab,0,0xab4a4916693868785614132301)] [] [(0x36,16,4,false,[])]
+    (by decide +kernel) ⟨d778 lb,d781 lb,d762 lb,d779 lb,d782 lb,d783 lb,trivial⟩
+
+private theorem d471 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x464916693868785614132301 :=
+  GapBounds.node lb full 0x464916693868785614132301 0 [(0x39,0,0x46394916693868785614132301),(0x3a,0x9a,0x464a166a393868785614132301),(0x3b,0xab9a,0x464a166a393868785614132301),(0x6a,0,0x6a464916693868785614132301),(0x6b,0xab,0x6a464916693868785614132301),(0xab,0,0xab464916693868785614132301)] [] [(0x34,4,4,false,[]),(0x36,4,9,false,[4]),(0x4a,4,4,false,[4]),(0x4b,4,4,false,[4])]
+    (by decide +kernel) ⟨d777 lb,d761 lb,d761 lb,d779 lb,d779 lb,d780 lb,trivial⟩
+
+private theorem d470 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x394916693868785614132301 :=
+  GapBounds.node lb full 0x394916693868785614132301 0 [(0x3a,0,0x3a394916693868785614132301),(0x3b,0xab,0x3a394916693868785614132301),(0x46,0,0x46394916693868785614132301),(0x4a,0,0x4a394916693868785614132301),(0x4b,0xab,0x4a394916693868785614132301),(0x6a,0x46,0x4a394916693868785614132301),(0x6b,0xab46,0x4a394916693868785614132301),(0xab,0xab3b,0x3a394916693868785614132301)] [] [(0x34,4,21,false,[]),(0x36,16,4,false,[])]
+    (by decide +kernel) ⟨d776 lb,d776 lb,d777 lb,d778 lb,d778 lb,d778 lb,d778 lb,d776 lb,trivial⟩
+
+private theorem d469 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a3a9a463868785614132301 :=
+  GapBounds.node lb full 0x6a3a9a463868785614132301 0 [(0x3b,0,0x6a3b3a9a463868785614132301),(0x6b,0,0x6b6a3a9a463868785614132301)] [] [(0x34,5,6,false,[3,5]),(0x36,20,20,false,[]),(0x46,16,16,false,[]),(0x4b,5,6,false,[4,5])]
+    (by decide +kernel) ⟨d773 lb,d775 lb,trivial⟩
+
+private theorem d468 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b3a9a463868785614132301 :=
+  GapBounds.node lb full 0x3b3a9a463868785614132301 0 [(0x13,0,0x133b3a9a463868785614132301),(0x34,0x34271405,0x133b3a9a463868785614132301),(0x6a,0,0x6a3b3a9a463868785614132301),(0x6b,0,0x6b3b3a9a463868785614132301)] [] [(0x4b,5,6,false,[4,5])]
+    (by decide +kernel) ⟨d772 lb,d772 lb,d773 lb,d774 lb,trivial⟩
+
+private theorem d467 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x699bab393868785614132301 :=
+  GapBounds.node lb full 0x699bab393868785614132301 0 [] [] [(0x16,4,4,true,[11]),(0x46,5,6,false,[4,5]),(0x49,26,26,true,[9,11]),(0x4b,4,4,false,[1])]
+    (by decide +kernel) trivial
+
+private theorem d466 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x499bab393868785614132301 :=
+  GapBounds.node lb full 0x499bab393868785614132301 0 [] [] [(0x46,10,11,false,[4,10]),(0x9b,4,4,false,[1])]
+    (by decide +kernel) trivial
+
+private theorem d465 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x166bab393868785614132301 :=
+  GapBounds.node lb full 0x166bab393868785614132301 0 [] [] [(0x46,5,6,false,[5]),(0x49,16,16,true,[9]),(0x69,16,4,false,[])]
+    (by decide +kernel) trivial
+
+private theorem d464 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b4a6a393868785614132301 :=
+  GapBounds.node lb full 0x9b4a6a393868785614132301 0 [(0x16,0,0x9b4a166a393868785614132301),(0xab,0,0xab9b4a6a393868785614132301)] [] []
+    (by decide +kernel) ⟨d764 lb,d771 lb,trivial⟩
+
+private theorem d463 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a4a6a393868785614132301 :=
+  GapBounds.node lb full 0x9a4a6a393868785614132301 0 [(0x16,0,0x9a4a166a393868785614132301),(0x4b,0,0x9a4b4a6a393868785614132301),(0x9b,0,0x9b9a4a6a393868785614132301)] [] [(0x49,4,21,false,[1])]
+    (by decide +kernel) ⟨d763 lb,d768 lb,d770 lb,trivial⟩
+
+private theorem d462 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4b4a6a393868785614132301 :=
+  GapBounds.node lb full 0x4b4a6a393868785614132301 0 [(0x16,0,0x4b4a166a393868785614132301),(0x34,0,0x344b4a6a393868785614132301),(0x9a,0,0x9a4b4a6a393868785614132301),(0x9b,0,0x9b4b4a6a393868785614132301)] [] []
+    (by decide +kernel) ⟨d762 lb,d767 lb,d768 lb,d769 lb,trivial⟩
+
+private theorem d461 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b166a393868785614132301 :=
+  GapBounds.node lb full 0x9b166a393868785614132301 0 [(0x4a,0,0x9b4a166a393868785614132301)] [] [(0x46,10,10,false,[]),(0x6a,4,4,false,[])]
+    (by decide +kernel) ⟨d764 lb,trivial⟩
+
+private theorem d460 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b166a393868785614132301 :=
+  GapBounds.node lb full 0x6b166a393868785614132301 0 [(0x36,0,0x366b166a393868785614132301),(0x4a,0x46,0x4b4a166a393868785614132301),(0x4b,0,0x4b6b166a393868785614132301),(0xab,0x4a2705,0x4b6b166a393868785614132301)] [] [(0x49,16,16,true,[9]),(0x9a,21,21,true,[10]),(0x9b,4,21,true,[11])]
+    (by decide +kernel) ⟨d765 lb,d762 lb,d766 lb,d766 lb,trivial⟩
+
+private theorem d459 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4a166a393868785614132301 :=
+  GapBounds.node lb full 0x4a166a393868785614132301 0 [(0x46,0,0x464a166a393868785614132301),(0x4b,0,0x4b4a166a393868785614132301),(0x6b,0x46,0x4b4a166a393868785614132301),(0x9a,0,0x9a4a166a393868785614132301),(0x9b,0,0x9b4a166a393868785614132301)] [] [(0x49,4,21,false,[]),(0x69,16,4,false,[])]
+    (by decide +kernel) ⟨d761 lb,d762 lb,d762 lb,d763 lb,d764 lb,trivial⟩
+
+private theorem d458 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab46393868785614132301 :=
+  GapBounds.node lb full 0x9bab46393868785614132301 0 [] [] [(0x49,5,6,false,[4,5]),(0x6b,4,4,false,[1])]
+    (by decide +kernel) trivial
+
+private theorem d457 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a9a46393868785614132301 :=
+  GapBounds.node lb full 0x6a9a46393868785614132301 0 [(0x6b,0,0x6b6a9a46393868785614132301)] [] [(0x46,16,16,false,[]),(0x4b,5,6,false,[4,5])]
+    (by decide +kernel) ⟨d760 lb,trivial⟩
+
+private theorem d456 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab6946393868785614132301 :=
+  GapBounds.node lb full 0xab6946393868785614132301 0 [(0x6b,0,0xab6a6946393868785614132301)] [] [(0x46,16,16,false,[]),(0x4b,5,6,false,[4,5])]
+    (by decide +kernel) ⟨d759 lb,trivial⟩
+
+private theorem d455 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a6946393868785614132301 :=
+  GapBounds.node lb full 0x6a6946393868785614132301 0 [(0xab,0,0xab6a6946393868785614132301)] [] [(0x4a,16,16,false,[]),(0x4b,5,6,false,[4,5])]
+    (by decide +kernel) ⟨d759 lb,trivial⟩
+
+private theorem d454 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b188b8a9a78465614132301 :=
+  GapBounds.node lb full 0x6b188b8a9a78465614132301 0 [(0x3a,0,0x6b188b3a8a9a78465614132301),(0x46,0x564536251303,0x242b8b04488a9a784656341201)] [] [(0x48,4,4,false,[4]),(0x68,4,21,false,[])]
+    (by decide +kernel) ⟨d741 lb,d677 lb,trivial⟩
+
+private theorem d453 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x188b6a8a9a78465614132301 :=
+  GapBounds.node lb full 0x188b6a8a9a78465614132301 0 [(0x4b,0xab9a78,0x17796b9bab8947465614132301)] [] [(0x46,23,23,false,[]),(0x48,4,4,false,[4]),(0x68,4,21,false,[]),(0x6b,23,23,true,[11]),(0x8b,4,4,false,[])]
+    (by decide +kernel) ⟨d728 lb,trivial⟩
+
+private theorem d452 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b6b6a8a9a78465614132301 :=
+  GapBounds.node lb full 0x3b6b6a8a9a78465614132301 0 [(0x38,0,0x383b6b6a8a9a78465614132301),(0x48,0,0x3b6b6a488a9a78465614132301)] [] [(0x34,4,23,false,[1])]
+    (by decide +kernel) ⟨d758 lb,d756 lb,trivial⟩
+
+private theorem d451 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b8b488a9a78465614132301 :=
+  GapBounds.node lb full 0x6b8b488a9a78465614132301 0 [(4,0,0x6b8b04488a9a78465614132301),(0x14,0,0x6b8b14488a9a78465614132301),(0x24,2,0x6b8b04488a9a78465614132301),(0x3a,0,0x6b8b483a8a9a78465614132301)] [] []
+    (by decide +kernel) ⟨d748 lb,d753 lb,d748 lb,d740 lb,trivial⟩
+
+private theorem d450 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b8b488a9a78465614132301 :=
+  GapBounds.node lb full 0x3b8b488a9a78465614132301 0 [(4,0,0x3b8b04488a9a78465614132301),(0x14,0,0x3b8b14488a9a78465614132301),(0x24,2,0x3b8b04488a9a78465614132301),(0x6a,0,0x3b8b6a488a9a78465614132301)] [] [(0x34,16,16,false,[])]
+    (by decide +kernel) ⟨d747 lb,d752 lb,d747 lb,d757 lb,trivial⟩
+
+private theorem d449 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b6a488a9a78465614132301 :=
+  GapBounds.node lb full 0x8b6a488a9a78465614132301 0 [(4,0,0x8b6a04488a9a78465614132301),(0x14,0,0x8b6a14488a9a78465614132301),(0x24,2,0x8b6a04488a9a78465614132301),(0x3b,0,0x3b8b6a488a9a78465614132301)] [] [(0x6b,21,21,true,[11])]
+    (by decide +kernel) ⟨d746 lb,d751 lb,d746 lb,d757 lb,trivial⟩
+
+private theorem d448 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b6a488a9a78465614132301 :=
+  GapBounds.node lb full 0x6b6a488a9a78465614132301 0 [(4,0,0x6b6a04488a9a78465614132301),(0x14,0,0x6b6a14488a9a78465614132301),(0x24,2,0x6b6a04488a9a78465614132301),(0x3b,0,0x3b6b6a488a9a78465614132301)] [] [(0x8b,21,21,true,[11])]
+    (by decide +kernel) ⟨d745 lb,d750 lb,d745 lb,d756 lb,trivial⟩
+
+private theorem d447 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x686a488a9a78465614132301 :=
+  GapBounds.node lb full 0x686a488a9a78465614132301 0 [(4,0,0x686a04488a9a78465614132301),(0x14,0,0x686a14488a9a78465614132301),(0x24,2,0x686a04488a9a78465614132301),(0x38,0,0x38686a488a9a78465614132301),(0x6b,0,0x6b686a488a9a78465614132301)] [] [(0x4b,4,4,false,[1,4]),(0x8b,21,21,true,[11])]
+    (by decide +kernel) ⟨d744 lb,d749 lb,d744 lb,d754 lb,d755 lb,trivial⟩
+
+private theorem d446 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b14488a9a78465614132301 :=
+  GapBounds.node lb full 0x8b14488a9a78465614132301 0 [(0x3a,0,0x8b14483a8a9a78465614132301),(0x3b,0,0x3b8b14488a9a78465614132301),(0x6a,0,0x8b6a14488a9a78465614132301),(0x6b,0,0x6b8b14488a9a78465614132301)] [] [(0x4b,4,4,false,[])]
+    (by decide +kernel) ⟨d738 lb,d752 lb,d751 lb,d753 lb,trivial⟩
+
+private theorem d445 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a14488a9a78465614132301 :=
+  GapBounds.node lb full 0x6a14488a9a78465614132301 0 [(0x68,0,0x686a14488a9a78465614132301),(0x6b,0,0x6b6a14488a9a78465614132301),(0x8b,0,0x8b6a14488a9a78465614132301)] [] [(0x46,4,4,false,[]),(0x48,4,4,false,[]),(0x4b,4,4,false,[4])]
+    (by decide +kernel) ⟨d749 lb,d750 lb,d751 lb,trivial⟩
+
+private theorem d444 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b04488a9a78465614132301 :=
+  GapBounds.node lb full 0x8b04488a9a78465614132301 1 [(0x3a,0,0x8b04483a8a9a78465614132301),(0x3b,0,0x3b8b04488a9a78465614132301),(0x6a,0,0x8b6a04488a9a78465614132301),(0x6b,0,0x6b8b04488a9a78465614132301)] [] [(0x4b,0,0,false,[])]
+    (by decide +kernel) ⟨d737 lb,d747 lb,d746 lb,d748 lb,trivial⟩
+
+private theorem d443 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a04488a9a78465614132301 :=
+  GapBounds.node lb full 0x6a04488a9a78465614132301 1 [(0x4b,0,0x6a4b04488a9a78465614132301),(0x68,0,0x686a04488a9a78465614132301),(0x6b,0,0x6b6a04488a9a78465614132301),(0x8b,0,0x8b6a04488a9a78465614132301)] [] [(0x46,0,0,false,[]),(0x48,0,0,false,[])]
+    (by decide +kernel) ⟨d742 lb,d744 lb,d745 lb,d746 lb,trivial⟩
+
+private theorem d442 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4b04488a9a78465614132301 :=
+  GapBounds.node lb full 0x4b04488a9a78465614132301 1 [(0x6a,0,0x6a4b04488a9a78465614132301),(0x8b,0,0x8b4b04488a9a78465614132301)] [] [(0x3a,0,18,false,[4])]
+    (by decide +kernel) ⟨d742 lb,d743 lb,trivial⟩
+
+private theorem d441 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b8b3a8a9a78465614132301 :=
+  GapBounds.node lb full 0x6b8b3a8a9a78465614132301 0 [(0x18,0,0x6b188b3a8a9a78465614132301),(0x46,0x9a78,0x69793b9bab8947465614132301)] [] [(0x34,4,23,false,[1]),(0x36,16,11,false,[8])]
+    (by decide +kernel) ⟨d741 lb,d727 lb,trivial⟩
+
+private theorem d440 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x188b3a8a9a78465614132301 :=
+  GapBounds.node lb full 0x188b3a8a9a78465614132301 0 [(0x4b,0xab9a78,0x17793b9bab8947465614132301),(0x6b,0,0x6b188b3a8a9a78465614132301)] [] [(0x34,4,23,false,[]),(0x38,16,4,false,[]),(0x3b,4,23,true,[11]),(0x48,4,4,false,[4]),(0x8b,4,4,false,[])]
+    (by decide +kernel) ⟨d726 lb,d741 lb,trivial⟩
+
+private theorem d439 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b483a8a9a78465614132301 :=
+  GapBounds.node lb full 0x8b483a8a9a78465614132301 0 [(4,0,0x8b04483a8a9a78465614132301),(0x14,0,0x8b14483a8a9a78465614132301),(0x24,2,0x8b04483a8a9a78465614132301),(0x6b,0,0x6b8b483a8a9a78465614132301)] [] [(0x34,16,16,false,[]),(0x3b,21,21,true,[6,11])]
+    (by decide +kernel) ⟨d737 lb,d738 lb,d737 lb,d740 lb,trivial⟩
+
+private theorem d438 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x38483a8a9a78465614132301 :=
+  GapBounds.node lb full 0x38483a8a9a78465614132301 0 [(4,0,0x3804483a8a9a78465614132301),(0x14,0x241202,0x3804483a8a9a78465614132301),(0x24,2,0x3804483a8a9a78465614132301),(0x3b,0,0x3b38483a8a9a78465614132301)] [] [(0x34,16,16,false,[]),(0x4b,16,16,false,[4]),(0x68,5,23,false,[5]),(0x8b,21,21,true,[6,11])]
+    (by decide +kernel) ⟨d736 lb,d736 lb,d736 lb,d739 lb,trivial⟩
+
+private theorem d437 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x14483a8a9a78465614132301 :=
+  GapBounds.node lb full 0x14483a8a9a78465614132301 0 [(0x38,0x241202,0x3804483a8a9a78465614132301),(0x3b,0,0x14483b3a8a9a78465614132301),(0x8b,0,0x8b14483a8a9a78465614132301)] [] [(0x34,4,4,false,[]),(0x48,4,4,false,[]),(0x4b,4,4,false,[4])]
+    (by decide +kernel) ⟨d736 lb,d732 lb,d738 lb,trivial⟩
+
+private theorem d436 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4483a8a9a78465614132301 :=
+  GapBounds.node lb full 0x4483a8a9a78465614132301 1 [(0x38,0,0x3804483a8a9a78465614132301),(0x3b,0,0x4483b3a8a9a78465614132301),(0x8b,0,0x8b04483a8a9a78465614132301)] [] [(0x34,0,18,false,[]),(0x48,0,0,false,[]),(0x4b,0,18,false,[4])]
+    (by decide +kernel) ⟨d736 lb,d731 lb,d737 lb,trivial⟩
+
+private theorem d435 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b3b3a8a9a78465614132301 :=
+  GapBounds.node lb full 0x6b3b3a8a9a78465614132301 0 [(0x48,0,0x6b483b3a8a9a78465614132301),(0x68,0,0x686b3b3a8a9a78465614132301)] [] [(0x46,4,23,false,[1])]
+    (by decide +kernel) ⟨d734 lb,d735 lb,trivial⟩
+
+private theorem d434 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x483b3a8a9a78465614132301 :=
+  GapBounds.node lb full 0x483b3a8a9a78465614132301 0 [(4,0,0x4483b3a8a9a78465614132301),(0x14,0,0x14483b3a8a9a78465614132301),(0x24,2,0x4483b3a8a9a78465614132301),(0x34,0,0x34483b3a8a9a78465614132301),(0x6b,0,0x6b483b3a8a9a78465614132301)] [] [(0x4b,16,16,false,[]),(0x8b,21,21,true,[6,11])]
+    (by decide +kernel) ⟨d731 lb,d732 lb,d731 lb,d733 lb,d734 lb,trivial⟩
+
+private theorem d433 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x69799bab8947465614132301 :=
+  GapBounds.node lb full 0x69799bab8947465614132301 0 [(0x17,0xab9b78564536251303,0x242b8b04488a9a784656341201),(0x3b,0,0x69793b9bab8947465614132301)] [] [(0x67,20,20,false,[])]
+    (by decide +kernel) ⟨d677 lb,d727 lb,trivial⟩
+
+private theorem d432 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x39799bab8947465614132301 :=
+  GapBounds.node lb full 0x39799bab8947465614132301 0 [(0x17,0,0x3917799bab8947465614132301),(0x6b,0,0x39796b9bab8947465614132301)] [] [(0x37,16,16,false,[])]
+    (by decide +kernel) ⟨d730 lb,d729 lb,trivial⟩
+
+private theorem d431 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x17799bab8947465614132301 :=
+  GapBounds.node lb full 0x17799bab8947465614132301 0 [(0x39,0,0x3917799bab8947465614132301),(0x3b,0,0x17793b9bab8947465614132301),(0x69,0xab9b78564536251303,0x242b8b04488a9a784656341201),(0x6b,0,0x17796b9bab8947465614132301)] [] []
+    (by decide +kernel) ⟨d730 lb,d726 lb,d677 lb,d728 lb,trivial⟩
+
+private theorem d430 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x796b9bab8947465614132301 :=
+  GapBounds.node lb full 0x796b9bab8947465614132301 0 [(0x17,0,0x17796b9bab8947465614132301),(0x39,0,0x39796b9bab8947465614132301)] [] [(0x67,20,20,false,[])]
+    (by decide +kernel) ⟨d728 lb,d729 lb,trivial⟩
+
+private theorem d429 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x793b9bab8947465614132301 :=
+  GapBounds.node lb full 0x793b9bab8947465614132301 0 [(0x17,0,0x17793b9bab8947465614132301),(0x69,0,0x69793b9bab8947465614132301)] [] [(0x37,16,16,false,[])]
+    (by decide +kernel) ⟨d726 lb,d727 lb,trivial⟩
+
+private theorem d428 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x373b9bab8947465614132301 :=
+  GapBounds.node lb full 0x373b9bab8947465614132301 0 [(0x39,0,0x39373b9bab8947465614132301)] [] [(0x67,0,18,false,[0])]
+    (by decide +kernel) ⟨d725 lb,trivial⟩
+
+private theorem d427 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6bab7a798947465614132301 :=
+  GapBounds.node lb full 0x6bab7a798947465614132301 0 [(0x17,0,0x6bab177a798947465614132301),(0x39,0,0x6bab7a39798947465614132301)] [] []
+    (by decide +kernel) ⟨d724 lb,d715 lb,trivial⟩
+
+private theorem d426 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab7a798947465614132301 :=
+  GapBounds.node lb full 0x3bab7a798947465614132301 0 [(0x17,0,0x3bab177a798947465614132301),(0x69,0,0x3bab7a69798947465614132301)] [] []
+    (by decide +kernel) ⟨d723 lb,d719 lb,trivial⟩
+
+private theorem d425 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab177a798947465614132301 :=
+  GapBounds.node lb full 0xab177a798947465614132301 0 [(0x39,0,0xab177a39798947465614132301),(0x3b,0,0x3bab177a798947465614132301),(0x69,0,0xab177a69798947465614132301),(0x6b,0,0x6bab177a798947465614132301)] [] []
+    (by decide +kernel) ⟨d714 lb,d723 lb,d718 lb,d724 lb,trivial⟩
+
+private theorem d424 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7b177a798947465614132301 :=
+  GapBounds.node lb full 0x7b177a798947465614132301 0 [(0x39,0,0x7b177a39798947465614132301),(0x47,0,0x477b177a798947465614132301),(0x57,0,0x577b177a798947465614132301),(0x69,0,0x7b177a69798947465614132301),(0xab,0,0xab7b177a798947465614132301)] [] []
+    (by decide +kernel) ⟨d713 lb,d720 lb,d721 lb,d717 lb,d722 lb,trivial⟩
+
+private theorem d423 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab7a69798947465614132301 :=
+  GapBounds.node lb full 0xab7a69798947465614132301 0 [(0x17,0,0xab177a69798947465614132301),(0x3b,0,0x3bab7a69798947465614132301)] [] []
+    (by decide +kernel) ⟨d718 lb,d719 lb,trivial⟩
+
+private theorem d422 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x177a69798947465614132301 :=
+  GapBounds.node lb full 0x177a69798947465614132301 0 [(0x7b,0,0x7b177a69798947465614132301),(0xab,0,0xab177a69798947465614132301)] [] [(0x67,21,21,false,[]),(0x6a,23,23,true,[10]),(0x6b,21,10,true,[11]),(0x7a,4,4,false,[])]
+    (by decide +kernel) ⟨d717 lb,d718 lb,trivial⟩
+
+private theorem d421 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7b6a69798947465614132301 :=
+  GapBounds.node lb full 0x7b6a69798947465614132301 0 [] [] [(0x17,21,11,true,[10]),(0x3a,21,11,false,[7]),(0xab,21,21,true,[11])]
+    (by decide +kernel) trivial
+
+private theorem d420 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a6a69798947465614132301 :=
+  GapBounds.node lb full 0x3a6a69798947465614132301 0 [] [] [(0x37,16,7,false,[4]),(0x3b,21,11,false,[3]),(0x7b,21,11,false,[7])]
+    (by decide +kernel) trivial
+
+private theorem d419 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab39798947465614132301 :=
+  GapBounds.node lb full 0x3bab39798947465614132301 0 [(0x37,0,0x373bab39798947465614132301)] [] [(0x6b,0,18,false,[0])]
+    (by decide +kernel) ⟨d716 lb,trivial⟩
+
+private theorem d418 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab7a39798947465614132301 :=
+  GapBounds.node lb full 0xab7a39798947465614132301 0 [(0x17,0,0xab177a39798947465614132301),(0x6b,0,0x6bab7a39798947465614132301)] [] []
+    (by decide +kernel) ⟨d714 lb,d715 lb,trivial⟩
+
+private theorem d417 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x177a39798947465614132301 :=
+  GapBounds.node lb full 0x177a39798947465614132301 0 [(0x3b,0xab,0x177b3a39798947465614132301),(0x7b,0,0x7b177a39798947465614132301),(0xab,0,0xab177a39798947465614132301)] [] [(0x37,16,4,false,[]),(0x3a,4,23,true,[10]),(0x7a,4,4,false,[])]
+    (by decide +kernel) ⟨d712 lb,d713 lb,d714 lb,trivial⟩
+
+private theorem d416 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3a39798947465614132301 :=
+  GapBounds.node lb full 0xab3a39798947465614132301 0 [] [] [(0x6b,0,18,false,[0])]
+    (by decide +kernel) trivial
+
+private theorem d415 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7b3a39798947465614132301 :=
+  GapBounds.node lb full 0x7b3a39798947465614132301 0 [(0x17,0,0x177b3a39798947465614132301),(0x6a,0,0x7b6a3a39798947465614132301)] [] [(0xab,21,21,true,[6,11])]
+    (by decide +kernel) ⟨d712 lb,d711 lb,trivial⟩
+
+private theorem d414 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a3a39798947465614132301 :=
+  GapBounds.node lb full 0x6a3a39798947465614132301 0 [(0x6b,0,0x6b6a3a39798947465614132301),(0x7b,0,0x7b6a3a39798947465614132301)] [] [(0x67,16,7,false,[4])]
+    (by decide +kernel) ⟨d710 lb,d711 lb,trivial⟩
+
+private theorem d413 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b177bab7989674514132301 :=
+  GapBounds.node lb full 0x5b177bab7989674514132301 0 [(0x39,0,0x5b177bab397989674514132301),(0x57,0,0x575b177bab7989674514132301)] [] []
+    (by decide +kernel) ⟨d694 lb,d709 lb,trivial⟩
+
+private theorem d412 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b177bab7989674514132301 :=
+  GapBounds.node lb full 0x3b177bab7989674514132301 0 [(0x59,0,0x3b177bab597989674514132301)] [] [(0x37,16,4,false,[])]
+    (by decide +kernel) ⟨d704 lb,trivial⟩
+
+private theorem d411 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab177a7989674514132301 :=
+  GapBounds.node lb full 0x5bab177a7989674514132301 0 [(0x39,0,0x5bab177a397989674514132301),(0x57,0,0x575bab177a7989674514132301)] [] []
+    (by decide +kernel) ⟨d687 lb,d708 lb,trivial⟩
+
+private theorem d410 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab7b177a7989674514132301 :=
+  GapBounds.node lb full 0xab7b177a7989674514132301 0 [(0x39,0,0xab7b177a397989674514132301),(0x3b,0,0x3bab7b177a7989674514132301),(0x59,0,0xab7b177a597989674514132301),(0x5b,0,0x5bab7b177a7989674514132301)] [] []
+    (by decide +kernel) ⟨d686 lb,d706 lb,d697 lb,d707 lb,trivial⟩
+
+private theorem d409 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b7bab597989674514132301 :=
+  GapBounds.node lb full 0x3b7bab597989674514132301 0 [(0x17,0,0x3b177bab597989674514132301),(0x35,0,0x355b7bab397989674514132301)] [] [(0x37,16,16,false,[]),(0x57,20,20,false,[])]
+    (by decide +kernel) ⟨d704 lb,d695 lb,trivial⟩
+
+private theorem d408 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x177bab597989674514132301 :=
+  GapBounds.node lb full 0x177bab597989674514132301 0 [(0x3b,0,0x3b177bab597989674514132301),(0x57,0,0x57177bab597989674514132301)] [] []
+    (by decide +kernel) ⟨d704 lb,d705 lb,trivial⟩
+
+private theorem d407 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x575bab597989674514132301 :=
+  GapBounds.node lb full 0x575bab597989674514132301 0 [(5,0,0x5575bab597989674514132301),(0x15,0,0x15575bab597989674514132301),(0x25,2,0x5575bab597989674514132301),(0x37,0,0x37575bab597989674514132301),(0x3b,0,0x573b5bab597989674514132301)] [] []
+    (by decide +kernel) ⟨d701 lb,d702 lb,d701 lb,d703 lb,d700 lb,trivial⟩
+
+private theorem d406 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b5bab597989674514132301 :=
+  GapBounds.node lb full 0x3b5bab597989674514132301 0 [(0x37,0,0x373b5bab597989674514132301),(0x57,0,0x573b5bab597989674514132301)] [] [(0x35,16,16,false,[])]
+    (by decide +kernel) ⟨d699 lb,d700 lb,trivial⟩
+
+private theorem d405 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab7a597989674514132301 :=
+  GapBounds.node lb full 0x3bab7a597989674514132301 0 [(0x17,0,0x3bab177a597989674514132301),(0x35,0,0x355bab7a397989674514132301)] [] []
+    (by decide +kernel) ⟨d698 lb,d688 lb,trivial⟩
+
+private theorem d404 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab177a597989674514132301 :=
+  GapBounds.node lb full 0xab177a597989674514132301 0 [(0x3b,0,0x3bab177a597989674514132301)] [] [(0x57,22,10,false,[])]
+    (by decide +kernel) ⟨d698 lb,trivial⟩
+
+private theorem d403 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7b177a597989674514132301 :=
+  GapBounds.node lb full 0x7b177a597989674514132301 0 [(0xab,0,0xab7b177a597989674514132301)] [] [(0x5a,20,10,false,[]),(0x5b,20,10,true,[11])]
+    (by decide +kernel) ⟨d697 lb,trivial⟩
+
+private theorem d402 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab5a597989674514132301 :=
+  GapBounds.node lb full 0x3bab5a597989674514132301 0 [(0x37,0,0x373bab5a597989674514132301)] [] []
+    (by decide +kernel) ⟨d696 lb,trivial⟩
+
+private theorem d401 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x177b5a597989674514132301 :=
+  GapBounds.node lb full 0x177b5a597989674514132301 0 [] [] [(0x7a,20,11,true,[10]),(0x7b,4,4,false,[]),(0xab,22,22,true,[11])]
+    (by decide +kernel) trivial
+
+private theorem d400 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b7bab397989674514132301 :=
+  GapBounds.node lb full 0x5b7bab397989674514132301 0 [(0x17,0,0x5b177bab397989674514132301),(0x35,0,0x355b7bab397989674514132301)] [] [(0x37,16,16,false,[]),(0x57,20,20,false,[])]
+    (by decide +kernel) ⟨d694 lb,d695 lb,trivial⟩
+
+private theorem d399 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x177bab397989674514132301 :=
+  GapBounds.node lb full 0x177bab397989674514132301 0 [(0x5b,0,0x5b177bab397989674514132301)] [] [(0x37,16,4,false,[])]
+    (by decide +kernel) ⟨d694 lb,trivial⟩
+
+private theorem d398 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b3bab397989674514132301 :=
+  GapBounds.node lb full 0x5b3bab397989674514132301 0 [(0x37,0,0x5b373bab397989674514132301),(0x57,0,0x575b3bab397989674514132301)] [] [(0x35,20,20,false,[])]
+    (by decide +kernel) ⟨d692 lb,d693 lb,trivial⟩
+
+private theorem d397 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x373bab397989674514132301 :=
+  GapBounds.node lb full 0x373bab397989674514132301 0 [(0x13,0,0x13373bab397989674514132301),(0x34,0,0x34373bab397989674514132301),(0x57,0,0x57373bab397989674514132301),(0x5b,0,0x5b373bab397989674514132301)] [] []
+    (by decide +kernel) ⟨d689 lb,d690 lb,d691 lb,d692 lb,trivial⟩
+
+private theorem d396 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab7a397989674514132301 :=
+  GapBounds.node lb full 0x5bab7a397989674514132301 0 [(0x17,0,0x5bab177a397989674514132301),(0x35,0,0x355bab7a397989674514132301)] [] []
+    (by decide +kernel) ⟨d687 lb,d688 lb,trivial⟩
+
+private theorem d395 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab177a397989674514132301 :=
+  GapBounds.node lb full 0xab177a397989674514132301 0 [(0x5b,0,0x5bab177a397989674514132301)] [] [(0x37,16,4,false,[])]
+    (by decide +kernel) ⟨d687 lb,trivial⟩
+
+private theorem d394 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7b177a397989674514132301 :=
+  GapBounds.node lb full 0x7b177a397989674514132301 0 [(0x3b,0,0x3b7b177a397989674514132301),(0xab,0,0xab7b177a397989674514132301)] [] [(0x3a,4,22,true,[10])]
+    (by decide +kernel) ⟨d685 lb,d686 lb,trivial⟩
+
+private theorem d393 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab3a397989674514132301 :=
+  GapBounds.node lb full 0x5bab3a397989674514132301 0 [(0x57,0,0x575bab3a397989674514132301)] [] []
+    (by decide +kernel) ⟨d684 lb,trivial⟩
+
+private theorem d392 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x177b3a397989674514132301 :=
+  GapBounds.node lb full 0x177b3a397989674514132301 0 [] [] [(0x7a,16,4,false,[]),(0x7b,4,4,false,[]),(0xab,22,22,true,[11])]
+    (by decide +kernel) trivial
+
+private theorem d391 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x242b6b6a8a9a784656341201 :=
+  GapBounds.node lb full 0x242b6b6a8a9a784656341201 0 [(0x48,0,0x48242b6b6a8a9a784656341201)] [] [(0x28,3,4,false,[2,3])]
+    (by decide +kernel) ⟨d683 lb,trivial⟩
+
+private theorem d390 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b8b6a488a9a784656341201 :=
+  GapBounds.node lb full 0x6b8b6a488a9a784656341201 0 [] [] [(4,0,0,true,[11]),(0x14,2,2,true,[11]),(0x2b,0,0,false,[0])]
+    (by decide +kernel) trivial
+
+private theorem d389 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x2b8b6a488a9a784656341201 :=
+  GapBounds.node lb full 0x2b8b6a488a9a784656341201 0 [(4,0,0x2b8b6a04488a9a784656341201),(0x14,1,0x2b8b6a04488a9a784656341201),(0x26,0,0x262b8b6a488a9a784656341201)] [] [(0x24,16,16,false,[])]
+    (by decide +kernel) ⟨d676 lb,d676 lb,d682 lb,trivial⟩
+
+private theorem d388 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b6b6a488a9a784656341201 :=
+  GapBounds.node lb full 0x8b6b6a488a9a784656341201 0 [] [] [(4,0,0,true,[11]),(0x14,2,2,true,[11]),(0x2b,0,0,false,[0])]
+    (by decide +kernel) trivial
+
+private theorem d387 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x2b6b6a488a9a784656341201 :=
+  GapBounds.node lb full 0x2b6b6a488a9a784656341201 0 [(4,0,0x2b6b6a04488a9a784656341201),(0x14,1,0x2b6b6a04488a9a784656341201),(0x28,0,0x282b6b6a488a9a784656341201)] [] [(0x24,16,16,false,[])]
+    (by decide +kernel) ⟨d675 lb,d675 lb,d681 lb,trivial⟩
+
+private theorem d386 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b686a488a9a784656341201 :=
+  GapBounds.node lb full 0x8b686a488a9a784656341201 0 [] [] [(4,0,0,true,[11]),(0x14,2,2,true,[11]),(0x2b,0,0,false,[0])]
+    (by decide +kernel) trivial
+
+private theorem d385 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b686a488a9a784656341201 :=
+  GapBounds.node lb full 0x6b686a488a9a784656341201 0 [(4,0,0x6b686a04488a9a784656341201),(6,0x46,0x6b686a04488a9a784656341201),(0x14,1,0x6b686a04488a9a784656341201),(0x16,0x4601,0x6b686a04488a9a784656341201),(0x28,0,0x6b28686a488a9a784656341201),(0x2b,0,0x2b6b686a488a9a784656341201)] [] [(0x8b,11,11,false,[6])]
+    (by decide +kernel) ⟨d674 lb,d674 lb,d674 lb,d674 lb,d679 lb,d680 lb,trivial⟩
+
+private theorem d384 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x28686a488a9a784656341201 :=
+  GapBounds.node lb full 0x28686a488a9a784656341201 0 [(4,0,0x28686a04488a9a784656341201),(0x14,1,0x28686a04488a9a784656341201),(0x2b,0,0x2b28686a488a9a784656341201),(0x6b,0,0x6b28686a488a9a784656341201)] [] [(0x24,16,16,false,[]),(0x26,16,16,false,[]),(0x4b,16,16,false,[4])]
+    (by decide +kernel) ⟨d673 lb,d673 lb,d678 lb,d679 lb,trivial⟩
+
+private theorem d383 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x2b8b04488a9a784656341201 :=
+  GapBounds.node lb full 0x2b8b04488a9a784656341201 1 [(0x24,0,0x242b8b04488a9a784656341201),(0x6a,0,0x2b8b6a04488a9a784656341201)] [] []
+    (by decide +kernel) ⟨d677 lb,d676 lb,trivial⟩
+
+private theorem d382 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b6a04488a9a784656341201 :=
+  GapBounds.node lb full 0x8b6a04488a9a784656341201 1 [(0x2b,0,0x2b8b6a04488a9a784656341201)] [] [(0x46,0,0,false,[]),(0x4b,0,0,false,[]),(0x6b,0,0,true,[11])]
+    (by decide +kernel) ⟨d676 lb,trivial⟩
+
+private theorem d381 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b6a04488a9a784656341201 :=
+  GapBounds.node lb full 0x6b6a04488a9a784656341201 1 [(0x2b,0,0x2b6b6a04488a9a784656341201)] [] [(0x48,0,0,false,[]),(0x4b,0,0,false,[]),(0x8b,0,0,true,[11])]
+    (by decide +kernel) ⟨d675 lb,trivial⟩
+
+private theorem d380 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x686a04488a9a784656341201 :=
+  GapBounds.node lb full 0x686a04488a9a784656341201 1 [(0x28,0,0x28686a04488a9a784656341201),(0x4b,0,0x686a4b04488a9a784656341201),(0x6b,0,0x6b686a04488a9a784656341201)] [] [(0x46,0,0,false,[]),(0x48,0,0,false,[]),(0x8b,0,0,true,[11])]
+    (by decide +kernel) ⟨d673 lb,d668 lb,d674 lb,trivial⟩
+
+private theorem d379 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b4b04488a9a784656341201 :=
+  GapBounds.node lb full 0x8b4b04488a9a784656341201 1 [(0x2b,0,0x2b8b4b04488a9a784656341201),(0x6a,0,0x8b6a4b04488a9a784656341201),(0x6b,0,0x6b8b4b04488a9a784656341201),(0xab,0x6a5937,0x6b8b4b04488a9a784656341201)] [] []
+    (by decide +kernel) ⟨d671 lb,d670 lb,d672 lb,d672 lb,trivial⟩
+
+private theorem d378 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a4b04488a9a784656341201 :=
+  GapBounds.node lb full 0x6a4b04488a9a784656341201 1 [(0x68,0,0x686a4b04488a9a784656341201),(0x6b,0,0x6b6a4b04488a9a784656341201),(0x8b,0,0x8b6a4b04488a9a784656341201)] [] []
+    (by decide +kernel) ⟨d668 lb,d669 lb,d670 lb,trivial⟩
+
+private theorem d377 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x29796b9bab89474656341201 :=
+  GapBounds.node lb full 0x29796b9bab89474656341201 0 [(0x26,0,0x2629796b9bab89474656341201)] [] [(0x27,16,16,false,[]),(0x67,19,19,false,[])]
+    (by decide +kernel) ⟨d667 lb,trivial⟩
+
+private theorem d376 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b2bab297989474656341201 :=
+  GapBounds.node lb full 0x6b2bab297989474656341201 0 [(0x27,0,0x6b272bab297989474656341201)] [] [(0x26,19,19,false,[]),(0x67,16,7,false,[4])]
+    (by decide +kernel) ⟨d666 lb,trivial⟩
+
+private theorem d375 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x272bab297989474656341201 :=
+  GapBounds.node lb full 0x272bab297989474656341201 0 [(0x23,0,0x23272bab297989474656341201),(0x24,0,0x24272bab297989474656341201),(0x25,0x35,0x23272bab297989474656341201),(0x6b,0,0x6b272bab297989474656341201)] [] []
+    (by decide +kernel) ⟨d664 lb,d665 lb,d664 lb,d666 lb,trivial⟩
+
+private theorem d374 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6bab2a297989474656341201 :=
+  GapBounds.node lb full 0x6bab2a297989474656341201 0 [] [] [(0x67,16,7,false,[4])]
+    (by decide +kernel) trivial
+
+private theorem d373 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7b6a2a297989474656341201 :=
+  GapBounds.node lb full 0x7b6a2a297989474656341201 0 [(0x6b,0,0x6b7b6a2a297989474656341201)] [] []
+    (by decide +kernel) ⟨d663 lb,trivial⟩
+
+private theorem d372 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b6a2a297989474656341201 :=
+  GapBounds.node lb full 0x6b6a2a297989474656341201 0 [] [] [(0x7b,16,7,false,[4])]
+    (by decide +kernel) trivial
+
+private theorem d371 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b9bab8937576745132301 :=
+  GapBounds.node lb full 0x3b9bab8937576745132301 0 [(0x13,0x6a5948392a1308,0x9bab3a398937576745132301),(0x15,0,0x3b9bab893715576745132301),(0x19,0x6a5948,0x3b9bab893715576745132301),(0x35,0x6a5948,0x9bab3a398937576745132301),(0x39,0,0x9bab3a398937576745132301),(0x59,0x6a59482a1908,0x3b9bab893715576745132301)] [] []
+    (by decide +kernel) ⟨d661 lb,d615 lb,d615 lb,d661 lb,d661 lb,d615 lb,trivial⟩
+
+private theorem d370 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x399bab8937576745132301 :=
+  GapBounds.node lb full 0x399bab8937576745132301 0 [(0x15,0,0x399bab893715576745132301),(0x9b,0,0x9bab3a398937576745132301)] [] [(0x13,8,9,false,[1,8]),(0x19,16,16,true,[9]),(0x35,8,9,false,[3,8]),(0x59,16,16,false,[])]
+    (by decide +kernel) ⟨d614 lb,d661 lb,trivial⟩
+
+private theorem d369 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab398937576745132301 :=
+  GapBounds.node lb full 0x9bab398937576745132301 0 [(0x13,0,0x9bab13398937576745132301),(0x15,0,0x9bab39893715576745132301),(0x19,0,0x199bab398937576745132301),(0x35,0x35261504,0x9bab13398937576745132301),(0x39,0,0x9bab3a398937576745132301),(0x59,0x261504,0x199bab398937576745132301)] [] []
+    (by decide +kernel) ⟨d660 lb,d605 lb,d662 lb,d660 lb,d661 lb,d662 lb,trivial⟩
+
+private theorem d368 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3a398937576745132301 :=
+  GapBounds.node lb full 0xab3a398937576745132301 0 [(0x15,0,0xab3a39893715576745132301),(0x9b,0,0x9bab3a398937576745132301)] [] []
+    (by decide +kernel) ⟨d601 lb,d661 lb,trivial⟩
+
+private theorem d367 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab13398937576745132301 :=
+  GapBounds.node lb full 0xab13398937576745132301 0 [(0x1a,0,0x1aab13398937576745132301),(0x35,0,0xab3513398937576745132301),(0x3b,0,0x3bab13398937576745132301),(0x5b,0x9b8a7968574637281306,0x373bab397989671545132301),(0x9b,0,0x9bab13398937576745132301)] [] [(0x15,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d658 lb,d657 lb,d659 lb,d510 lb,d660 lb,trivial⟩
+
+private theorem d366 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3513398937576745132301 :=
+  GapBounds.node lb full 0x3513398937576745132301 0 [(0x59,0,0x598938353715576745132301),(0x5a,0,0x5a3513398937576745132301),(0x5b,0xab,0x5a3513398937576745132301),(0xab,0,0xab3513398937576745132301)] [] [(0x13,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1]),(0x3a,4,5,false,[3,4]),(0x3b,4,5,false,[3,4])]
+    (by decide +kernel) ⟨d522 lb,d656 lb,d656 lb,d657 lb,trivial⟩
+
+private theorem d365 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b8a9a3837576745132301 :=
+  GapBounds.node lb full 0x8b8a9a3837576745132301 0 [(0x15,0,0x8b8a9a383715576745132301),(0x1b,0xab9a78675645,0x499bab393868785614132301),(0x5b,0xab9a78675645271605,0x499bab393868785614132301)] [] [(0xab,11,11,false,[8])]
+    (by decide +kernel) ⟨d561 lb,d466 lb,d466 lb,trivial⟩
+
+private theorem d364 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x188a9a3837576745132301 :=
+  GapBounds.node lb full 0x188a9a3837576745132301 0 [(0x58,0,0x58188a9a3837576745132301),(0x5b,0xab9a8978675645271605,0x699bab393868785614132301),(0x8b,0xab9a7867564514,0x499bab393868785614132301)] [] [(0x15,0,1,false,[0,1]),(0x1b,0,1,false,[0,1]),(0xab,0,18,false,[0])]
+    (by decide +kernel) ⟨d655 lb,d467 lb,d466 lb,trivial⟩
+
+private theorem d363 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab893837576745132301 :=
+  GapBounds.node lb full 0x9bab893837576745132301 0 [(0x15,0,0x9bab89383715576745132301),(0x19,0,0x199bab893837576745132301),(0x59,0x261504,0x199bab893837576745132301)] [] []
+    (by decide +kernel) ⟨d553 lb,d654 lb,d654 lb,trivial⟩
+
+private theorem d362 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b9bab8915576745132301 :=
+  GapBounds.node lb full 0x5b9bab8915576745132301 0 [(0x18,0,0x5b9bab188915576745132301),(0x19,0,0x5b9bab188915576745132301),(0x1a,0,0x5b9bab188915576745132301),(0x37,0,0x5b9bab893715576745132301),(0x59,0,0x9bab5a598915576745132301)] [] [(0x15,24,24,false,[])]
+    (by decide +kernel) ⟨d641 lb,d641 lb,d641 lb,d617 lb,d649 lb,trivial⟩
+
+private theorem d361 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x599bab8915576745132301 :=
+  GapBounds.node lb full 0x599bab8915576745132301 0 [(0x15,0,0x59199bab8915576745132301),(0x18,0,0x599bab188915576745132301),(0x1a,0x8a,0x599bab188915576745132301),(0x37,0,0x599bab893715576745132301),(0x39,0,0x39599bab8915576745132301),(0x3b,0,0x593b9bab8915576745132301),(0x79,0x372604,0x39599bab8915576745132301),(0x7b,0x372604,0x593b9bab8915576745132301),(0x9b,0,0x9bab5a598915576745132301)] [] []
+    (by decide +kernel) ⟨d651 lb,d640 lb,d640 lb,d616 lb,d653 lb,d652 lb,d653 lb,d652 lb,d649 lb,trivial⟩
+
+private theorem d360 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b9bab8915576745132301 :=
+  GapBounds.node lb full 0x3b9bab8915576745132301 0 [(0x18,0,0x3b9bab188915576745132301),(0x19,0,0x3b199bab8915576745132301),(0x1a,0x8a,0x3b9bab188915576745132301),(0x37,0,0x3b9bab893715576745132301),(0x59,0,0x593b9bab8915576745132301)] [] [(0x13,24,24,false,[]),(0x35,16,16,true,[5]),(0x39,16,16,false,[])]
+    (by decide +kernel) ⟨d639 lb,d650 lb,d639 lb,d615 lb,d652 lb,trivial⟩
+
+private theorem d359 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x199bab8915576745132301 :=
+  GapBounds.node lb full 0x199bab8915576745132301 0 [(0x37,0,0x199bab893715576745132301),(0x3b,0,0x3b199bab8915576745132301),(0x59,0,0x59199bab8915576745132301),(0x5b,0,0x5b9bab188915576745132301),(0x7b,0x372604,0x3b199bab8915576745132301)] [] []
+    (by decide +kernel) ⟨d613 lb,d650 lb,d651 lb,d641 lb,d650 lb,trivial⟩
+
+private theorem d358 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab598915576745132301 :=
+  GapBounds.node lb full 0x9bab598915576745132301 0 [(0x18,0,0x9bab59188915576745132301),(0x1a,0x8a,0x9b5bab188915576745132301),(0x37,0,0x9bab59893715576745132301),(0x59,0,0x9bab5a598915576745132301)] [] [(0x15,24,24,false,[]),(0x19,24,24,false,[1])]
+    (by decide +kernel) ⟨d632 lb,d638 lb,d612 lb,d649 lb,trivial⟩
+
+private theorem d357 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab5a598915576745132301 :=
+  GapBounds.node lb full 0xab5a598915576745132301 0 [(0x15,0,0xab155a598915576745132301),(0x18,0,0xab5a59188915576745132301),(0x1a,0x9b8a,0x595bab188915576745132301),(0x37,0,0xab5a59893715576745132301),(0x39,0,0xab5a39598915576745132301),(0x3b,0,0x3bab5a598915576745132301),(0x79,0x372604,0xab5a39598915576745132301),(0x7b,0x372604,0x3bab5a598915576745132301),(0x9b,0,0x9bab5a598915576745132301)] [] []
+    (by decide +kernel) ⟨d647 lb,d631 lb,d637 lb,d611 lb,d645 lb,d648 lb,d645 lb,d648 lb,d649 lb,trivial⟩
+
+private theorem d356 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x155a598915576745132301 :=
+  GapBounds.node lb full 0x155a598915576745132301 0 [(0x37,0,0x155a59893715576745132301),(0x39,0,0x155a39598915576745132301),(0x5b,0,0x5b155a598915576745132301),(0x79,0x372604,0x155a39598915576745132301),(0xab,0,0xab155a598915576745132301)] [] [(0x5a,24,24,true,[9])]
+    (by decide +kernel) ⟨d609 lb,d644 lb,d646 lb,d644 lb,d647 lb,trivial⟩
+
+private theorem d355 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab39598915576745132301 :=
+  GapBounds.node lb full 0xab39598915576745132301 0 [(0x18,0,0xab3959188915576745132301),(0x1a,0x9b8a,0x3b5bab188915576745132301),(0x37,0,0xab3959893715576745132301),(0x5b,0,0xab5a39598915576745132301)] [] [(0x15,24,24,false,[]),(0x1b,24,24,false,[1]),(0x35,16,16,false,[]),(0x3b,16,16,true,[11])]
+    (by decide +kernel) ⟨d630 lb,d636 lb,d608 lb,d645 lb,trivial⟩
+
+private theorem d354 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a39598915576745132301 :=
+  GapBounds.node lb full 0x5a39598915576745132301 0 [(0x15,0,0x155a39598915576745132301),(0x18,0,0x5a3959188915576745132301),(0x37,0x35,0x593a39893715576745132301),(0x3b,0xab,0x5b3a39598915576745132301),(0xab,0,0xab5a39598915576745132301)] [] [(0x1a,24,24,false,[]),(0x1b,24,24,false,[1]),(0x3a,16,10,false,[5])]
+    (by decide +kernel) ⟨d644 lb,d629 lb,d599 lb,d642 lb,d645 lb,trivial⟩
+
+private theorem d353 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a39598915576745132301 :=
+  GapBounds.node lb full 0x3a39598915576745132301 0 [(0x18,0,0x3a3959188915576745132301),(0x5b,0,0x5b3a39598915576745132301),(0x7a,0,0x7a3a39598915576745132301)] [] [(0x15,24,24,false,[]),(0x1b,24,24,false,[1]),(0x5a,16,16,false,[]),(0xab,16,16,true,[11])]
+    (by decide +kernel) ⟨d628 lb,d642 lb,d643 lb,trivial⟩
+
+private theorem d352 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab188915576745132301 :=
+  GapBounds.node lb full 0x9bab188915576745132301 0 [(0x37,0,0x9bab18893715576745132301),(0x3b,0,0x3b9bab188915576745132301),(0x59,0,0x599bab188915576745132301),(0x5b,0,0x5b9bab188915576745132301),(0x7b,0x372604,0x3b9bab188915576745132301)] [] [(0x58,8,8,false,[]),(0x89,8,8,false,[8])]
+    (by decide +kernel) ⟨d596 lb,d639 lb,d640 lb,d641 lb,d639 lb,trivial⟩
+
+private theorem d351 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab188915576745132301 :=
+  GapBounds.node lb full 0x5bab188915576745132301 0 [(0x37,0,0x5bab18893715576745132301),(0x3b,0,0x3b5bab188915576745132301),(0x59,0,0x595bab188915576745132301),(0x7b,0x372604,0x3b5bab188915576745132301),(0x9b,0,0x9b5bab188915576745132301)] [] [(0x58,8,26,true,[11]),(0x89,0,1,false,[0])]
+    (by decide +kernel) ⟨d595 lb,d636 lb,d637 lb,d636 lb,d638 lb,trivial⟩
+
+private theorem d350 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab8a188915576745132301 :=
+  GapBounds.node lb full 0xab8a188915576745132301 0 [(0x37,0,0xab8a18893715576745132301),(0x59,0x78675645,0xab4a49166968785614132301)] [] []
+    (by decide +kernel) ⟨d593 lb,d498 lb,trivial⟩
+
+private theorem d349 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a8a188915576745132301 :=
+  GapBounds.node lb full 0x9a8a188915576745132301 0 [(0x37,0,0x9a8a18893715576745132301),(0x59,0x786745,0x6a4649166968785614132301),(0x5b,0xab9a89,0xab9b199a5815576745132301),(0x9b,0,0x9b9a8a188915576745132301)] [] []
+    (by decide +kernel) ⟨d592 lb,d495 lb,d627 lb,d635 lb,trivial⟩
+
+private theorem d348 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a8a188915576745132301 :=
+  GapBounds.node lb full 0x5a8a188915576745132301 0 [(0x37,0,0x5a8a18893715576745132301),(0x3a,0,0x3a5a8a188915576745132301),(0x59,0x9a786745,0x6a4649166968785614132301),(0x5b,0,0x5b5a8a188915576745132301),(0x7a,0x372604,0x3a5a8a188915576745132301),(0x9b,0xab8a7a69584736251303,0x8b4b04488a9a784656341201)] [] []
+    (by decide +kernel) ⟨d591 lb,d633 lb,d495 lb,d634 lb,d633 lb,d379 lb,trivial⟩
+
+private theorem d347 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab59188915576745132301 :=
+  GapBounds.node lb full 0xab59188915576745132301 0 [(0x37,0,0xab5918893715576745132301),(0x39,0,0xab3959188915576745132301),(0x58,0x786745,0xab4649166968785614132301),(0x5b,0,0xab5a59188915576745132301),(0x79,0x372604,0xab3959188915576745132301),(0x8b,0x78675645,0xab4a49166968785614132301),(0x9b,0,0x9bab59188915576745132301)] [] []
+    (by decide +kernel) ⟨d589 lb,d630 lb,d496 lb,d631 lb,d630 lb,d498 lb,d632 lb,trivial⟩
+
+private theorem d346 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a59188915576745132301 :=
+  GapBounds.node lb full 0x5a59188915576745132301 0 [(0x37,0,0x5a5918893715576745132301),(0x39,0,0x5a3959188915576745132301),(0x79,0x372604,0x5a3959188915576745132301),(0x8a,0x786745,0x6a4649166968785614132301),(0x8b,0x786745,0x6b4a49166968785614132301),(0xab,0,0xab5a59188915576745132301)] [] []
+    (by decide +kernel) ⟨d588 lb,d629 lb,d629 lb,d495 lb,d497 lb,d631 lb,trivial⟩
+
+private theorem d345 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3959188915576745132301 :=
+  GapBounds.node lb full 0x3959188915576745132301 0 [(0x37,0,0x395918893715576745132301),(0x3a,0,0x3a3959188915576745132301),(0x3b,0xab,0x3a3959188915576745132301),(0x58,0x786745,0x463949166968785614132301),(0x5a,0,0x5a3959188915576745132301),(0x5b,0xab,0x5a3959188915576745132301),(0x8a,0x78675645,0x4a3949166968785614132301),(0x8b,0xab78675645,0x4a3949166968785614132301),(0xab,0,0xab3959188915576745132301)] [] [(0x35,16,16,false,[]),(0x38,16,16,false,[])]
+    (by decide +kernel) ⟨d587 lb,d628 lb,d628 lb,d492 lb,d629 lb,d629 lb,d493 lb,d493 lb,d630 lb,trivial⟩
+
+private theorem d344 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab8a9a5815576745132301 :=
+  GapBounds.node lb full 0xab8a9a5815576745132301 0 [(0x19,0,0xab8a199a5815576745132301),(0x37,0,0xab8a9a583715576745132301)] [] [(0x18,24,24,false,[1])]
+    (by decide +kernel) ⟨d624 lb,d579 lb,trivial⟩
+
+private theorem d343 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b8a9a5815576745132301 :=
+  GapBounds.node lb full 0x8b8a9a5815576745132301 0 [(0x19,0,0x8b8a199a5815576745132301),(0x37,0,0x8b8a9a583715576745132301)] [] [(0x18,11,11,true,[10]),(0x1b,25,25,true,[10]),(0x3a,11,11,false,[8]),(0x7a,11,11,false,[8]),(0xab,11,11,false,[8])]
+    (by decide +kernel) ⟨d622 lb,d578 lb,trivial⟩
+
+private theorem d342 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a8a9a5815576745132301 :=
+  GapBounds.node lb full 0x3a8a9a5815576745132301 0 [(0x19,0,0x3a8a199a5815576745132301),(0x37,0,0x3a8a9a583715576745132301)] [] [(0x18,24,24,false,[1]),(0x1b,24,24,false,[1]),(0x38,16,16,false,[]),(0x3b,16,16,true,[11]),(0x8b,11,11,false,[8])]
+    (by decide +kernel) ⟨d620 lb,d577 lb,trivial⟩
+
+private theorem d341 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b199a5815576745132301 :=
+  GapBounds.node lb full 0x9b199a5815576745132301 0 [(0x37,0,0x9b199a583715576745132301),(0x59,0,0x599b199a5815576745132301),(0x8a,0,0x9b8a199a5815576745132301),(0x8b,0,0x8b9b199a5815576745132301),(0xab,0,0xab9b199a5815576745132301)] [] []
+    (by decide +kernel) ⟨d572 lb,d625 lb,d623 lb,d626 lb,d627 lb,trivial⟩
+
+private theorem d340 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a199a5815576745132301 :=
+  GapBounds.node lb full 0x8a199a5815576745132301 0 [(0x37,0,0x8a199a583715576745132301),(0x3a,0,0x3a8a199a5815576745132301),(0x7a,0x372604,0x3a8a199a5815576745132301),(0x89,0,0x898a199a5815576745132301),(0x8b,0,0x8b8a199a5815576745132301),(0x9b,0,0x9b8a199a5815576745132301),(0xab,0,0xab8a199a5815576745132301)] [] []
+    (by decide +kernel) ⟨d571 lb,d620 lb,d620 lb,d621 lb,d622 lb,d623 lb,d624 lb,trivial⟩
+
+private theorem d339 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab895815576745132301 :=
+  GapBounds.node lb full 0x9bab895815576745132301 0 [(0x1a,0,0x9b1aab895815576745132301),(0x37,0,0x9bab89583715576745132301)] [] [(0x19,24,24,false,[1])]
+    (by decide +kernel) ⟨d619 lb,d569 lb,trivial⟩
+
+private theorem d338 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x1aab895815576745132301 :=
+  GapBounds.node lb full 0x1aab895815576745132301 0 [(0x37,0,0x1aab89583715576745132301),(0x39,0,0x1aab39895815576745132301),(0x79,0x372604,0x1aab39895815576745132301),(0x9b,0,0x9b1aab895815576745132301)] [] [(0xab,0,1,false,[0])]
+    (by decide +kernel) ⟨d567 lb,d618 lb,d618 lb,d619 lb,trivial⟩
+
+private theorem d337 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab39895815576745132301 :=
+  GapBounds.node lb full 0xab39895815576745132301 0 [(0x1a,0,0x1aab39895815576745132301),(0x37,0,0xab3989583715576745132301)] [] [(0x1b,24,24,false,[1]),(0x3b,16,16,true,[11])]
+    (by decide +kernel) ⟨d618 lb,d566 lb,trivial⟩
+
+private theorem d336 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab893715576745132301 :=
+  GapBounds.node lb full 0x9bab893715576745132301 0 [(0x18,0,0x9bab18893715576745132301),(0x19,0,0x199bab893715576745132301),(0x1a,0x8a,0x9bab18893715576745132301),(0x35,0,0x9bab89353715576745132301),(0x39,0,0x399bab893715576745132301),(0x3b,0,0x3b9bab893715576745132301),(0x59,0,0x599bab893715576745132301),(0x5b,0,0x5b9bab893715576745132301)] [] []
+    (by decide +kernel) ⟨d596 lb,d613 lb,d596 lb,d537 lb,d614 lb,d615 lb,d616 lb,d617 lb,trivial⟩
+
+private theorem d335 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab59893715576745132301 :=
+  GapBounds.node lb full 0xab59893715576745132301 0 [(0x18,0,0xab5918893715576745132301),(0x1a,0x9b8a,0x5bab18893715576745132301),(0x35,0,0xab3559893715576745132301),(0x39,0,0xab3959893715576745132301),(0x3b,0x9b8a,0x5bab39893715576745132301),(0x5b,0,0xab5a59893715576745132301),(0x9b,0,0x9bab59893715576745132301)] [] [(0x15,24,24,true,[9]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d589 lb,d595 lb,d606 lb,d608 lb,d604 lb,d611 lb,d612 lb,trivial⟩
+
+private theorem d334 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a59893715576745132301 :=
+  GapBounds.node lb full 0x5a59893715576745132301 0 [(0x15,0,0x155a59893715576745132301),(0x18,0,0x5a5918893715576745132301),(0x39,0x35,0x593a39893715576745132301),(0x3a,0,0x3a5a59893715576745132301),(0x3b,0xab9a89,0x5b5a9a383715576745132301),(0xab,0,0xab5a59893715576745132301)] [] [(0x1a,24,24,true,[9]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d609 lb,d588 lb,d599 lb,d610 lb,d558 lb,d611 lb,trivial⟩
+
+private theorem d333 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3959893715576745132301 :=
+  GapBounds.node lb full 0x3959893715576745132301 0 [(0x18,0,0x395918893715576745132301),(0x35,0,0x593989353715576745132301),(0x3a,0,0x3a3959893715576745132301),(0x3b,0xab,0x3a3959893715576745132301),(0x5a,0x35,0x593a39893715576745132301),(0x5b,0xab35,0x593a39893715576745132301),(0xab,0,0xab3959893715576745132301)] [] [(0x15,24,24,false,[]),(0x1a,24,24,false,[1]),(0x1b,24,24,false,[1])]
+    (by decide +kernel) ⟨d587 lb,d533 lb,d607 lb,d607 lb,d599 lb,d599 lb,d608 lb,trivial⟩
+
+private theorem d332 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3559893715576745132301 :=
+  GapBounds.node lb full 0x3559893715576745132301 0 [(0x18,0,0x355918893715576745132301),(0x59,0,0x593989353715576745132301),(0x5a,0x9a8935,0x585a9a383715576745132301),(0x5b,0xab9a8935,0x585a9a383715576745132301),(0xab,0,0xab3559893715576745132301)] [] [(0x13,24,24,true,[9]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1]),(0x3a,8,9,false,[3,8]),(0x3b,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d586 lb,d533 lb,d557 lb,d557 lb,d606 lb,trivial⟩
+
+private theorem d331 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab39893715576745132301 :=
+  GapBounds.node lb full 0xab39893715576745132301 0 [(0x18,0,0xab3918893715576745132301),(0x1a,0x9b8a,0x3bab18893715576745132301),(0x35,0,0xab3539893715576745132301),(0x3b,0,0xab3a39893715576745132301),(0x59,0,0xab5939893715576745132301),(0x5b,0,0x5bab39893715576745132301),(0x9b,0,0x9bab39893715576745132301)] [] [(0x13,24,24,true,[9]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d585 lb,d594 lb,d597 lb,d601 lb,d603 lb,d604 lb,d605 lb,trivial⟩
+
+private theorem d330 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5939893715576745132301 :=
+  GapBounds.node lb full 0x5939893715576745132301 0 [(0x18,0,0x593918893715576745132301),(0x35,0,0x593989353715576745132301),(0x3a,0,0x593a39893715576745132301),(0x3b,0xab,0x593a39893715576745132301),(0x5a,0,0x5a5939893715576745132301),(0x5b,0xab,0x5a5939893715576745132301),(0xab,0,0xab5939893715576745132301)] [] [(0x13,24,24,false,[]),(0x1a,24,24,false,[1]),(0x1b,24,24,false,[1])]
+    (by decide +kernel) ⟨d583 lb,d533 lb,d599 lb,d599 lb,d602 lb,d602 lb,d603 lb,trivial⟩
+
+private theorem d329 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a39893715576745132301 :=
+  GapBounds.node lb full 0x3a39893715576745132301 0 [(0x13,0,0x133a39893715576745132301),(0x18,0,0x3a3918893715576745132301),(0x59,0,0x593a39893715576745132301),(0x5a,0,0x5a3a39893715576745132301),(0x5b,0xab9a89,0x3b3a9a583715576745132301),(0xab,0,0xab3a39893715576745132301)] [] [(0x1a,24,24,true,[9]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d598 lb,d582 lb,d599 lb,d600 lb,d574 lb,d601 lb,trivial⟩
+
+private theorem d328 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3539893715576745132301 :=
+  GapBounds.node lb full 0x3539893715576745132301 0 [(0x18,0,0x353918893715576745132301),(0x59,0,0x593989353715576745132301),(0x5a,0x9a89,0x383a9a583715576745132301),(0x5b,0xab9a89,0x383a9a583715576745132301),(0xab,0,0xab3539893715576745132301)] [] [(0x13,24,24,true,[9]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1]),(0x3a,8,9,false,[3,8]),(0x3b,8,9,false,[3,8])]
+    (by decide +kernel) ⟨d580 lb,d533 lb,d573 lb,d573 lb,d597 lb,trivial⟩
+
+private theorem d327 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab18893715576745132301 :=
+  GapBounds.node lb full 0xab18893715576745132301 0 [(0x35,0,0xab1889353715576745132301),(0x39,0,0xab3918893715576745132301),(0x3b,0,0x3bab18893715576745132301),(0x59,0,0xab5918893715576745132301),(0x5b,0,0x5bab18893715576745132301),(0x8b,0,0xab8a18893715576745132301),(0x9b,0,0x9bab18893715576745132301)] [] [(0x38,8,8,false,[]),(0x58,8,8,false,[]),(0x89,0,1,false,[0])]
+    (by decide +kernel) ⟨d531 lb,d585 lb,d594 lb,d589 lb,d595 lb,d593 lb,d596 lb,trivial⟩
+
+private theorem d326 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a18893715576745132301 :=
+  GapBounds.node lb full 0x8a18893715576745132301 0 [(0x35,0,0x8a1889353715576745132301),(0x39,0,0x8a3918893715576745132301),(0x3a,0,0x3a8a18893715576745132301),(0x3b,0xab9a89,0x9b199a383715576745132301),(0x59,0x78675645,0x4a4916693868785614132301),(0x5a,0,0x5a8a18893715576745132301),(0x5b,0xab9a89,0x9b199a583715576745132301),(0x9a,0,0x9a8a18893715576745132301),(0x9b,0xab8a7a69584736251303,0x6a4b04488a9a784656341201),(0xab,0,0xab8a18893715576745132301)] [] []
+    (by decide +kernel) ⟨d530 lb,d584 lb,d590 lb,d556 lb,d472 lb,d591 lb,d572 lb,d592 lb,d378 lb,d593 lb,trivial⟩
+
+private theorem d325 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5918893715576745132301 :=
+  GapBounds.node lb full 0x5918893715576745132301 0 [(0x35,0,0x355918893715576745132301),(0x39,0,0x395918893715576745132301),(0x3a,0x9a89,0x5a199a383715576745132301),(0x3b,0xab9a89,0x5a199a383715576745132301),(0x58,0x786745,0x464916693868785614132301),(0x5a,0,0x5a5918893715576745132301),(0x5b,0xab,0x5a5918893715576745132301),(0x8a,0x78675645,0x4a4916693868785614132301),(0x8b,0xab78675645,0x4a4916693868785614132301),(0xab,0,0xab5918893715576745132301)] [] [(0x38,8,8,false,[])]
+    (by decide +kernel) ⟨d586 lb,d587 lb,d554 lb,d554 lb,d471 lb,d588 lb,d588 lb,d472 lb,d472 lb,d589 lb,trivial⟩
+
+private theorem d324 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3918893715576745132301 :=
+  GapBounds.node lb full 0x3918893715576745132301 0 [(0x35,0,0x353918893715576745132301),(0x38,0,0x383918893715576745132301),(0x3a,0,0x3a3918893715576745132301),(0x3b,0xab,0x3a3918893715576745132301),(0x59,0,0x593918893715576745132301),(0x5a,0x9a89,0x3a199a583715576745132301),(0x5b,0xab9a89,0x3a199a583715576745132301),(0x8a,0,0x8a3918893715576745132301),(0x8b,0xab,0x8a3918893715576745132301),(0xab,0,0xab3918893715576745132301)] [] [(0x58,8,8,false,[])]
+    (by decide +kernel) ⟨d580 lb,d581 lb,d582 lb,d582 lb,d583 lb,d570 lb,d570 lb,d584 lb,d584 lb,d585 lb,trivial⟩
+
+private theorem d323 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a9a583715576745132301 :=
+  GapBounds.node lb full 0x8a9a583715576745132301 0 [(0x19,0,0x8a199a583715576745132301),(0x38,0,0x388a9a583715576745132301),(0x3a,0,0x3a8a9a583715576745132301),(0x3b,0xab9a89,0x9bab59383715576745132301),(0x8b,0,0x8b8a9a583715576745132301),(0xab,0,0xab8a9a583715576745132301)] [] [(0x18,25,25,true,[10]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d571 lb,d576 lb,d577 lb,d548 lb,d578 lb,d579 lb,trivial⟩
+
+private theorem d322 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a9a583715576745132301 :=
+  GapBounds.node lb full 0x3a9a583715576745132301 0 [(0x19,0,0x3a199a583715576745132301),(0x38,0,0x383a9a583715576745132301),(0x3b,0,0x3b3a9a583715576745132301),(0x8a,0,0x8a3a9a583715576745132301),(0x8b,0xab9a,0x3bab89583715576745132301)] [] [(0x13,25,25,true,[10]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d570 lb,d573 lb,d574 lb,d575 lb,d568 lb,trivial⟩
+
+private theorem d321 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x199a583715576745132301 :=
+  GapBounds.node lb full 0x199a583715576745132301 0 [(0x3a,0,0x3a199a583715576745132301),(0x3b,0xab9a89,0x1aab59383715576745132301),(0x8a,0,0x8a199a583715576745132301),(0x8b,0xab9a,0x1aab89583715576745132301),(0x9b,0,0x9b199a583715576745132301),(0xab,0x9a8b7a69584736251303,0x8b6a04488a9a784656341201)] [] [(0x38,9,9,true,[8]),(0x39,9,9,false,[]),(0x89,9,9,false,[]),(0x9a,0,1,false,[0])]
+    (by decide +kernel) ⟨d570 lb,d546 lb,d571 lb,d567 lb,d572 lb,d382 lb,trivial⟩
+
+private theorem d320 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab89583715576745132301 :=
+  GapBounds.node lb full 0xab89583715576745132301 0 [(0x1a,0,0x1aab89583715576745132301),(0x39,0,0xab3989583715576745132301),(0x3b,0,0x3bab89583715576745132301),(0x9b,0,0x9bab89583715576745132301)] [] [(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d567 lb,d566 lb,d568 lb,d569 lb,trivial⟩
+
+private theorem d319 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3989583715576745132301 :=
+  GapBounds.node lb full 0x3989583715576745132301 0 [(0x3a,0,0x3a3989583715576745132301),(0x3b,0xab,0x3a3989583715576745132301),(0xab,0,0xab3989583715576745132301)] [] [(0x1a,24,24,false,[1]),(0x1b,24,24,false,[1])]
+    (by decide +kernel) ⟨d565 lb,d565 lb,d566 lb,trivial⟩
+
+private theorem d318 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a38583715576745132301 :=
+  GapBounds.node lb full 0x9a38583715576745132301 0 [(0x3a,0,0x3a9a38583715576745132301),(0x3b,0xab9a,0xab3938583715576745132301),(0xab,0x8b7a69584736251403,0x6b8b6a488a9a784656341201)] [] [(0x19,9,9,true,[8]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1]),(0x8a,9,9,false,[9]),(0x8b,9,9,false,[9])]
+    (by decide +kernel) ⟨d564 lb,d563 lb,d390 lb,trivial⟩
+
+private theorem d317 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8938583715576745132301 :=
+  GapBounds.node lb full 0x8938583715576745132301 0 [] [] [(0x1a,24,24,false,[1]),(0x1b,24,24,false,[1]),(0x3a,10,10,false,[3]),(0x3b,11,11,false,[3]),(0xab,10,10,false,[10])]
+    (by decide +kernel) trivial
+
+private theorem d316 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3938583715576745132301 :=
+  GapBounds.node lb full 0x3938583715576745132301 0 [(0x9a,0,0x9a3938583715576745132301),(0x9b,0xab,0x9a3938583715576745132301),(0xab,0,0xab3938583715576745132301)] [] [(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1]),(0x89,9,9,false,[3]),(0x8a,9,9,false,[3]),(0x8b,9,9,false,[3])]
+    (by decide +kernel) ⟨d562 lb,d562 lb,d563 lb,trivial⟩
+
+private theorem d315 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a9a383715576745132301 :=
+  GapBounds.node lb full 0x8a9a383715576745132301 0 [(0x19,0,0x8a199a383715576745132301),(0x58,0,0x588a9a383715576745132301),(0x5b,0xab9a,0x8bab59383715576745132301),(0x8b,0,0x8b8a9a383715576745132301)] [] [(0x18,25,25,true,[10]),(0x1b,0,1,false,[0,1]),(0x5a,0,18,false,[0]),(0xab,0,18,false,[0])]
+    (by decide +kernel) ⟨d555 lb,d560 lb,d547 lb,d561 lb,trivial⟩
+
+private theorem d314 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a9a383715576745132301 :=
+  GapBounds.node lb full 0x5a9a383715576745132301 0 [(0x19,0,0x5a199a383715576745132301),(0x58,0,0x585a9a383715576745132301),(0x5b,0,0x5b5a9a383715576745132301),(0x8a,0,0x8a5a9a383715576745132301),(0x8b,0xab9a,0x5bab89383715576745132301)] [] [(0x15,25,25,true,[10]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d554 lb,d557 lb,d558 lb,d559 lb,d552 lb,trivial⟩
+
+private theorem d313 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x199a383715576745132301 :=
+  GapBounds.node lb full 0x199a383715576745132301 0 [(0x5a,0,0x5a199a383715576745132301),(0x5b,0xab9a,0x1aab59383715576745132301),(0x8a,0,0x8a199a383715576745132301),(0x8b,0xab9a,0x1aab89383715576745132301),(0x9b,0,0x9b199a383715576745132301),(0xab,0x9a8b7a69584736251303,0x6b6a04488a9a784656341201)] [] [(0x58,9,9,true,[8]),(0x59,9,9,false,[]),(0x89,9,9,false,[]),(0x9a,0,1,false,[0])]
+    (by decide +kernel) ⟨d554 lb,d546 lb,d555 lb,d551 lb,d556 lb,d381 lb,trivial⟩
+
+private theorem d312 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab89383715576745132301 :=
+  GapBounds.node lb full 0xab89383715576745132301 0 [(0x1a,0,0x1aab89383715576745132301),(0x59,0,0xab5989383715576745132301),(0x5b,0,0x5bab89383715576745132301),(0x9b,0,0x9bab89383715576745132301)] [] [(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d551 lb,d550 lb,d552 lb,d553 lb,trivial⟩
+
+private theorem d311 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5989383715576745132301 :=
+  GapBounds.node lb full 0x5989383715576745132301 0 [(0x5a,0,0x5a5989383715576745132301),(0x5b,0xab,0x5a5989383715576745132301),(0xab,0,0xab5989383715576745132301)] [] [(0x1a,24,24,false,[1]),(0x1b,24,24,false,[1])]
+    (by decide +kernel) ⟨d549 lb,d549 lb,d550 lb,trivial⟩
+
+private theorem d310 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab59383715576745132301 :=
+  GapBounds.node lb full 0xab59383715576745132301 0 [(0x1a,0,0x1aab59383715576745132301),(0x89,0,0xab8959383715576745132301),(0x8b,0,0x8bab59383715576745132301),(0x9b,0,0x9bab59383715576745132301)] [] [(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d546 lb,d542 lb,d547 lb,d548 lb,trivial⟩
+
+private theorem d309 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a59383715576745132301 :=
+  GapBounds.node lb full 0x9a59383715576745132301 0 [(0x8a,0,0x8a9a59383715576745132301),(0x8b,0xab,0x9b8a59383715576745132301)] [] [(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d545 lb,d544 lb,trivial⟩
+
+private theorem d308 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a59383715576745132301 :=
+  GapBounds.node lb full 0x8a59383715576745132301 0 [(0x9a,0,0x9a8a59383715576745132301),(0x9b,0,0x9b8a59383715576745132301)] [] [(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d543 lb,d544 lb,trivial⟩
+
+private theorem d307 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8959383715576745132301 :=
+  GapBounds.node lb full 0x8959383715576745132301 0 [(0x8a,0,0x8a8959383715576745132301),(0x8b,0xab,0x8a8959383715576745132301),(0xab,0,0xab8959383715576745132301)] [] [(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d541 lb,d541 lb,d542 lb,trivial⟩
+
+private theorem d306 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a58383715576745132301 :=
+  GapBounds.node lb full 0x9a58383715576745132301 0 [(0x5a,0,0x5a9a58383715576745132301),(0x5b,0xab9a,0xab5958383715576745132301),(0xab,0x8b7a69584736251403,0x8b6b6a488a9a784656341201)] [] [(0x19,9,9,true,[8]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1]),(0x8a,9,9,false,[9]),(0x8b,9,9,false,[9])]
+    (by decide +kernel) ⟨d540 lb,d539 lb,d388 lb,trivial⟩
+
+private theorem d305 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8958383715576745132301 :=
+  GapBounds.node lb full 0x8958383715576745132301 0 [] [] [(0x1a,24,24,false,[1]),(0x1b,24,24,false,[1]),(0x5a,10,10,false,[5]),(0x5b,11,11,false,[5]),(0xab,10,10,false,[10])]
+    (by decide +kernel) trivial
+
+private theorem d304 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5958383715576745132301 :=
+  GapBounds.node lb full 0x5958383715576745132301 0 [(0x9a,0,0x9a5958383715576745132301),(0x9b,0xab,0x9a5958383715576745132301),(0xab,0,0xab5958383715576745132301)] [] [(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1]),(0x89,9,9,false,[5]),(0x8a,9,9,false,[5]),(0x8b,9,9,false,[5])]
+    (by decide +kernel) ⟨d538 lb,d538 lb,d539 lb,trivial⟩
+
+private theorem d303 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab89353715576745132301 :=
+  GapBounds.node lb full 0xab89353715576745132301 0 [(0x18,0,0xab1889353715576745132301),(0x1a,0x9b8a,0xab1889353715576745132301),(0x39,0,0xab3989353715576745132301),(0x3b,0x9b8a,0xab3989353715576745132301),(0x59,0,0xab5989353715576745132301),(0x5b,0x9b8a,0xab5989353715576745132301),(0x9b,0,0x9bab89353715576745132301)] [] [(0x19,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d531 lb,d531 lb,d534 lb,d534 lb,d536 lb,d536 lb,d537 lb,trivial⟩
+
+private theorem d302 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5989353715576745132301 :=
+  GapBounds.node lb full 0x5989353715576745132301 0 [(0x18,0,0x591889353715576745132301),(0x35,0,0x593989353715576745132301),(0x3a,0x9a89,0x5a9a38353715576745132301),(0x3b,0xab9a89,0x5a9a38353715576745132301),(0x5a,0,0x5a5989353715576745132301),(0x5b,0xab,0x5a5989353715576745132301),(0xab,0,0xab5989353715576745132301)] [] [(0x15,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d529 lb,d533 lb,d525 lb,d525 lb,d535 lb,d535 lb,d536 lb,trivial⟩
+
+private theorem d301 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3989353715576745132301 :=
+  GapBounds.node lb full 0x3989353715576745132301 0 [(0x18,0,0x391889353715576745132301),(0x3a,0,0x3a3989353715576745132301),(0x3b,0xab,0x3a3989353715576745132301),(0x59,0,0x593989353715576745132301),(0x5a,0x9a89,0x3a9a58353715576745132301),(0x5b,0xab9a89,0x3a9a58353715576745132301),(0xab,0,0xab3989353715576745132301)] [] [(0x13,24,24,true,[9]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d528 lb,d532 lb,d532 lb,d533 lb,d527 lb,d527 lb,d534 lb,trivial⟩
+
+private theorem d300 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x1889353715576745132301 :=
+  GapBounds.node lb full 0x1889353715576745132301 0 [(0x39,0,0x391889353715576745132301),(0x3a,0x9a89,0x199a38353715576745132301),(0x3b,0xab9a89,0x199a38353715576745132301),(0x59,0,0x591889353715576745132301),(0x8a,0,0x8a1889353715576745132301),(0x8b,0xab,0x8a1889353715576745132301),(0x9a,0x8a7a69584736251303,0x686a04488a9a784656341201),(0x9b,0xab8a7a69584736251303,0x686a04488a9a784656341201),(0xab,0,0xab1889353715576745132301)] [] [(0x38,8,8,false,[]),(0x58,8,8,false,[]),(0x5a,8,8,true,[10]),(0x5b,8,8,true,[11]),(0x89,0,1,false,[0])]
+    (by decide +kernel) ⟨d528 lb,d524 lb,d524 lb,d529 lb,d530 lb,d530 lb,d380 lb,d380 lb,d531 lb,trivial⟩
+
+private theorem d299 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a58353715576745132301 :=
+  GapBounds.node lb full 0x9a58353715576745132301 0 [(0x3a,0,0x3a9a58353715576745132301),(0x3b,0xab9a89,0xab5938353715576745132301),(0xab,0x8b7a69584736251403,0x8b686a488a9a784656341201)] [] [(0x19,9,9,true,[8]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1]),(0x8a,9,9,false,[9]),(0x8b,9,9,false,[9])]
+    (by decide +kernel) ⟨d527 lb,d521 lb,d386 lb,trivial⟩
+
+private theorem d298 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8958353715576745132301 :=
+  GapBounds.node lb full 0x8958353715576745132301 0 [] [] [(0x1a,10,10,false,[1]),(0x1b,11,11,false,[1]),(0x3a,10,10,false,[3]),(0x3b,11,11,false,[3]),(0xab,10,10,false,[10])]
+    (by decide +kernel) trivial
+
+private theorem d297 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a38353715576745132301 :=
+  GapBounds.node lb full 0x9a38353715576745132301 0 [(0x19,0,0x199a38353715576745132301),(0x39,0x13,0x199a38353715576745132301),(0x5a,0,0x5a9a38353715576745132301),(0x5b,0xab9a,0xab5938353715576745132301),(0x8a,0,0x8a9a38353715576745132301),(0x8b,0xab9a,0xab8938353715576745132301),(0xab,0x8b7a69584736251403,0x6b686a488a9a784656341201)] [] [(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1]),(0x58,8,8,false,[3])]
+    (by decide +kernel) ⟨d524 lb,d524 lb,d525 lb,d521 lb,d526 lb,d523 lb,d385 lb,trivial⟩
+
+private theorem d296 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8938353715576745132301 :=
+  GapBounds.node lb full 0x8938353715576745132301 0 [(0x59,0,0x598938353715576745132301),(0x5a,0x9a,0x8a5938353715576745132301),(0x5b,0xab9a,0x8a5938353715576745132301),(0xab,0,0xab8938353715576745132301)] [] [(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d522 lb,d520 lb,d520 lb,d523 lb,trivial⟩
+
+private theorem d295 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5938353715576745132301 :=
+  GapBounds.node lb full 0x5938353715576745132301 0 [(0x8a,0,0x8a5938353715576745132301),(0x8b,0xab,0x8a5938353715576745132301),(0xab,0,0xab5938353715576745132301)] [] [(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1]),(0x89,8,8,false,[3]),(0x9a,8,8,false,[3]),(0x9b,8,8,false,[3])]
+    (by decide +kernel) ⟨d520 lb,d520 lb,d521 lb,trivial⟩
+
+private theorem d294 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b7bab7989671545132301 :=
+  GapBounds.node lb full 0x5b7bab7989671545132301 0 [(0x17,0,0x5b177bab7989671545132301),(0x39,0,0x5b7bab397989671545132301)] [] [(0x15,26,26,false,[]),(0x57,20,20,false,[])]
+    (by decide +kernel) ⟨d519 lb,d513 lb,trivial⟩
+
+private theorem d293 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x177bab7989671545132301 :=
+  GapBounds.node lb full 0x177bab7989671545132301 0 [(0x39,0,0x177bab397989671545132301),(0x3b,0x9b5b4a352806,0x177bab597989671545132301),(0x59,0,0x177bab597989671545132301),(0x5b,0,0x5b177bab7989671545132301)] [] []
+    (by decide +kernel) ⟨d512 lb,d517 lb,d517 lb,d519 lb,trivial⟩
+
+private theorem d292 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7bab597989671545132301 :=
+  GapBounds.node lb full 0x7bab597989671545132301 0 [(0x17,0,0x177bab597989671545132301),(0x3b,0,0x3b7bab597989671545132301)] [] [(0x15,22,22,false,[]),(0x57,20,20,false,[])]
+    (by decide +kernel) ⟨d517 lb,d518 lb,trivial⟩
+
+private theorem d291 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab597989671545132301 :=
+  GapBounds.node lb full 0x5bab597989671545132301 0 [(0x3b,0,0x3b5bab597989671545132301),(0x57,0,0x575bab597989671545132301)] [] [(0x15,0,1,false,[0,1]),(0x17,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d515 lb,d516 lb,trivial⟩
+
+private theorem d290 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab5a597989671545132301 :=
+  GapBounds.node lb full 0xab5a597989671545132301 0 [(0x3b,0,0x3bab5a597989671545132301)] [] [(0x17,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d514 lb,trivial⟩
+
+private theorem d289 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7bab397989671545132301 :=
+  GapBounds.node lb full 0x7bab397989671545132301 0 [(0x17,0,0x177bab397989671545132301),(0x5b,0,0x5b7bab397989671545132301)] [] [(0x13,22,22,false,[]),(0x37,16,16,false,[])]
+    (by decide +kernel) ⟨d512 lb,d513 lb,trivial⟩
+
+private theorem d288 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab397989671545132301 :=
+  GapBounds.node lb full 0x3bab397989671545132301 0 [(0x37,0,0x373bab397989671545132301),(0x5b,0,0x5b3bab397989671545132301)] [] [(0x13,0,1,false,[0,1]),(0x17,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d510 lb,d511 lb,trivial⟩
+
+private theorem d287 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3a397989671545132301 :=
+  GapBounds.node lb full 0xab3a397989671545132301 0 [(0x5b,0,0x5bab3a397989671545132301)] [] [(0x17,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d509 lb,trivial⟩
+
+private theorem d286 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b3a6a9a68785614132301 :=
+  GapBounds.node lb full 0x3b3a6a9a68785614132301 0 [(0x16,0,0x3b3a166a9a68785614132301)] [] [(0x46,5,6,false,[4,5]),(0x4b,16,16,true,[11]),(0x6b,16,16,false,[])]
+    (by decide +kernel) ⟨d506 lb,trivial⟩
+
+private theorem d285 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b166a9a68785614132301 :=
+  GapBounds.node lb full 0x6b166a9a68785614132301 0 [(0x38,0,0x6b166a9a3868785614132301),(0x3a,0,0x6b3a166a9a68785614132301),(0x4b,0,0x4b6b166a9a68785614132301)] [] []
+    (by decide +kernel) ⟨d490 lb,d507 lb,d508 lb,trivial⟩
+
+private theorem d284 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a166a9a68785614132301 :=
+  GapBounds.node lb full 0x3a166a9a68785614132301 0 [(0x3b,0,0x3b3a166a9a68785614132301),(0x4b,0xab9a89786756,0x3b177bab7989674514132301),(0x6b,0,0x6b3a166a9a68785614132301)] [] [(0x34,4,25,false,[]),(0x36,16,4,false,[]),(0x46,5,6,false,[5])]
+    (by decide +kernel) ⟨d506 lb,d412 lb,d507 lb,trivial⟩
+
+private theorem d283 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab496968785614132301 :=
+  GapBounds.node lb full 0x9bab496968785614132301 0 [(0x16,0,0x9bab49166968785614132301),(0x38,0,0x9bab49693868785614132301),(0x49,0xab9a8b7a6758,0x69799bab8947465614132301)] [] []
+    (by decide +kernel) ⟨d499 lb,d484 lb,d433 lb,trivial⟩
+
+private theorem d282 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab4a496968785614132301 :=
+  GapBounds.node lb full 0xab4a496968785614132301 0 [(0x16,0,0xab4a49166968785614132301),(0x38,0,0xab4a49693868785614132301),(0x39,0,0xab4a39496968785614132301),(0x89,0x38271605,0xab4a39496968785614132301),(0x9b,0xab9a8b7a6758,0x69799bab8947465614132301)] [] []
+    (by decide +kernel) ⟨d498 lb,d482 lb,d505 lb,d505 lb,d433 lb,trivial⟩
+
+private theorem d281 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab39496968785614132301 :=
+  GapBounds.node lb full 0xab39496968785614132301 0 [(0x16,0,0xab3949166968785614132301),(0x38,0,0xab3949693868785614132301),(0x4b,0,0xab4a39496968785614132301)] [] [(0x34,16,16,false,[]),(0x3b,16,16,true,[11])]
+    (by decide +kernel) ⟨d494 lb,d480 lb,d505 lb,trivial⟩
+
+private theorem d280 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4a39496968785614132301 :=
+  GapBounds.node lb full 0x4a39496968785614132301 0 [(0x16,0,0x4a3949166968785614132301),(0x38,0,0x4a3949693868785614132301),(0x3b,0xab,0x4b3a39496968785614132301),(0xab,0,0xab4a39496968785614132301)] [] [(0x3a,20,20,true,[10])]
+    (by decide +kernel) ⟨d493 lb,d479 lb,d503 lb,d505 lb,trivial⟩
+
+private theorem d279 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a39496968785614132301 :=
+  GapBounds.node lb full 0x3a39496968785614132301 0 [(0x16,0,0x3a3949166968785614132301),(0x4b,0,0x4b3a39496968785614132301),(0x8a,0,0x8a3a39496968785614132301)] [] [(0x4a,16,16,false,[]),(0xab,16,16,true,[11])]
+    (by decide +kernel) ⟨d491 lb,d503 lb,d504 lb,trivial⟩
+
+private theorem d278 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab6a166968785614132301 :=
+  GapBounds.node lb full 0xab6a166968785614132301 0 [(0x38,0,0xab6a16693868785614132301),(0x49,0x46,0xab4a49166968785614132301)] [] []
+    (by decide +kernel) ⟨d476 lb,d498 lb,trivial⟩
+
+private theorem d277 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4a6a166968785614132301 :=
+  GapBounds.node lb full 0x4a6a166968785614132301 0 [(0x38,0,0x4a6a16693868785614132301),(0x49,0,0x494a6a166968785614132301),(0x4b,0,0x4b4a6a166968785614132301),(0x8a,0,0x8a4a6a166968785614132301),(0x9b,0xab9a897867564a392806,0xab7b177a7989674514132301)] [] []
+    (by decide +kernel) ⟨d475 lb,d500 lb,d501 lb,d502 lb,d410 lb,trivial⟩
+
+private theorem d276 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab49166968785614132301 :=
+  GapBounds.node lb full 0xab49166968785614132301 0 [(0x38,0,0xab4916693868785614132301),(0x39,0,0xab3949166968785614132301),(0x46,0,0xab4649166968785614132301),(0x4b,0,0xab4a49166968785614132301),(0x6b,0x46,0xab4a49166968785614132301),(0x89,0x382705,0xab3949166968785614132301),(0x9b,0,0x9bab49166968785614132301)] [] []
+    (by decide +kernel) ⟨d473 lb,d494 lb,d496 lb,d498 lb,d498 lb,d494 lb,d499 lb,trivial⟩
+
+private theorem d275 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4a49166968785614132301 :=
+  GapBounds.node lb full 0x4a49166968785614132301 0 [(0x38,0,0x4a4916693868785614132301),(0x39,0,0x4a3949166968785614132301),(0x6a,0,0x6a4649166968785614132301),(0x6b,0,0x6b4a49166968785614132301),(0x89,0x382705,0x4a3949166968785614132301),(0xab,0,0xab4a49166968785614132301)] [] []
+    (by decide +kernel) ⟨d472 lb,d493 lb,d495 lb,d497 lb,d493 lb,d498 lb,trivial⟩
+
+private theorem d274 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4649166968785614132301 :=
+  GapBounds.node lb full 0x4649166968785614132301 0 [(0x38,0,0x464916693868785614132301),(0x39,0,0x463949166968785614132301),(0x6a,0,0x6a4649166968785614132301),(0x6b,0xab,0x6a4649166968785614132301),(0x89,0x382705,0x463949166968785614132301),(0xab,0,0xab4649166968785614132301)] [] [(0x4a,4,4,false,[4]),(0x4b,4,4,false,[4])]
+    (by decide +kernel) ⟨d471 lb,d492 lb,d495 lb,d495 lb,d492 lb,d496 lb,trivial⟩
+
+private theorem d273 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3949166968785614132301 :=
+  GapBounds.node lb full 0x3949166968785614132301 0 [(0x38,0,0x394916693868785614132301),(0x3a,0,0x3a3949166968785614132301),(0x3b,0xab,0x3a3949166968785614132301),(0x46,0,0x463949166968785614132301),(0x4a,0,0x4a3949166968785614132301),(0x4b,0xab,0x4a3949166968785614132301),(0x6a,0x46,0x4a3949166968785614132301),(0x6b,0xab46,0x4a3949166968785614132301),(0xab,0,0xab3949166968785614132301)] [] [(0x34,16,16,false,[]),(0x36,16,16,false,[])]
+    (by decide +kernel) ⟨d470 lb,d491 lb,d491 lb,d492 lb,d493 lb,d493 lb,d493 lb,d493 lb,d494 lb,trivial⟩
+
+private theorem d272 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x166a9a3868785614132301 :=
+  GapBounds.node lb full 0x166a9a3868785614132301 0 [(0x3b,0xab9a,0x166bab393868785614132301),(0x4b,0xab9a89786756,0x177bab397989674514132301),(0x6b,0,0x6b166a9a3868785614132301)] [] [(0x34,4,21,false,[]),(0x36,16,4,false,[]),(0x46,5,6,false,[5])]
+    (by decide +kernel) ⟨d465 lb,d399 lb,d490 lb,trivial⟩
+
+private theorem d271 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b3a9a3868785614132301 :=
+  GapBounds.node lb full 0x3b3a9a3868785614132301 0 [(0x13,0,0x133b3a9a3868785614132301),(0x46,0,0x3b3a9a463868785614132301),(0x4b,0,0x4b3b3a9a3868785614132301),(0x6b,0xab9a49271605,0x343bab693868785614132301)] [] []
+    (by decide +kernel) ⟨d488 lb,d468 lb,d489 lb,d485 lb,trivial⟩
+
+private theorem d270 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x363a9a3868785614132301 :=
+  GapBounds.node lb full 0x363a9a3868785614132301 0 [(0x13,0,0x13363a9a3868785614132301),(0x46,0,0x46363a9a3868785614132301),(0x4b,0xab9a89786756,0x373bab397989674514132301),(0x6b,0xab9a49271605,0x343bab693868785614132301)] [] [(0x34,5,6,false,[3,5]),(0x3b,5,6,false,[3,5])]
+    (by decide +kernel) ⟨d486 lb,d487 lb,d397 lb,d485 lb,trivial⟩
+
+private theorem d269 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x343a9a3868785614132301 :=
+  GapBounds.node lb full 0x343a9a3868785614132301 0 [(0x6b,0xab9a,0x343bab693868785614132301)] [] [(0x36,9,10,false,[3,9]),(0x3b,9,10,false,[3,9])]
+    (by decide +kernel) ⟨d485 lb,trivial⟩
+
+private theorem d268 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab693868785614132301 :=
+  GapBounds.node lb full 0x3bab693868785614132301 0 [(0x16,0,0x3bab16693868785614132301),(0x34,0,0x343bab693868785614132301),(0x39,0x49271605,0x343bab693868785614132301),(0x49,0,0x3bab49693868785614132301)] [] []
+    (by decide +kernel) ⟨d477 lb,d485 lb,d485 lb,d483 lb,trivial⟩
+
+private theorem d267 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab49693868785614132301 :=
+  GapBounds.node lb full 0xab49693868785614132301 0 [(0x16,0,0xab4916693868785614132301),(0x39,0,0xab3949693868785614132301),(0x3b,0,0x3bab49693868785614132301),(0x4b,0,0xab4a49693868785614132301),(0x9b,0,0x9bab49693868785614132301)] [] [(0x34,4,21,false,[1])]
+    (by decide +kernel) ⟨d473 lb,d480 lb,d483 lb,d482 lb,d484 lb,trivial⟩
+
+private theorem d266 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4a49693868785614132301 :=
+  GapBounds.node lb full 0x4a49693868785614132301 0 [(0x16,0,0x4a4916693868785614132301),(0x39,0,0x4a3949693868785614132301),(0x3a,0,0x3a4a49693868785614132301),(0x3b,0xab9a,0x4b4a6a393868785614132301),(0xab,0,0xab4a49693868785614132301)] [] []
+    (by decide +kernel) ⟨d472 lb,d479 lb,d481 lb,d462 lb,d482 lb,trivial⟩
+
+private theorem d265 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3949693868785614132301 :=
+  GapBounds.node lb full 0x3949693868785614132301 0 [(0x16,0,0x394916693868785614132301),(0x3a,0,0x3a3949693868785614132301),(0x3b,0xab,0x3a3949693868785614132301),(0x4a,0,0x4a3949693868785614132301),(0x4b,0xab,0x4a3949693868785614132301),(0xab,0,0xab3949693868785614132301)] [] [(0x34,4,21,false,[1])]
+    (by decide +kernel) ⟨d470 lb,d478 lb,d478 lb,d479 lb,d479 lb,d480 lb,trivial⟩
+
+private theorem d264 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab16693868785614132301 :=
+  GapBounds.node lb full 0xab16693868785614132301 0 [(0x3b,0,0x3bab16693868785614132301),(0x49,0,0xab4916693868785614132301),(0x4b,0xab9b8a796857,0x188b3a8a9a78465614132301),(0x6b,0,0xab6a16693868785614132301),(0x9b,0xab9b8a7968574b2907,0x188b3a8a9a78465614132301)] [] [(0x34,4,21,false,[]),(0x36,16,4,false,[]),(0x39,4,21,true,[9]),(0x46,9,9,false,[]),(0x69,4,4,false,[])]
+    (by decide +kernel) ⟨d477 lb,d473 lb,d440 lb,d476 lb,d440 lb,trivial⟩
+
+private theorem d263 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a16693868785614132301 :=
+  GapBounds.node lb full 0x6a16693868785614132301 0 [(0x3a,0,0x3a6a16693868785614132301),(0x3b,0xab9a,0x6b166a393868785614132301),(0x49,0x46,0x4a4916693868785614132301),(0x4a,0,0x4a6a16693868785614132301),(0x4b,0xab9a89786756,0x7b177a397989674514132301),(0x9a,0x492705,0x4a6a16693868785614132301),(0x9b,0xab9a897867564a2806,0x7b177a397989674514132301),(0xab,0,0xab6a16693868785614132301)] [] [(0x34,4,21,false,[]),(0x39,4,21,true,[9])]
+    (by decide +kernel) ⟨d474 lb,d460 lb,d472 lb,d475 lb,d394 lb,d475 lb,d394 lb,d476 lb,trivial⟩
+
+private theorem d262 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4916693868785614132301 :=
+  GapBounds.node lb full 0x4916693868785614132301 0 [(0x39,0,0x394916693868785614132301),(0x3a,0x9a,0x4a166a393868785614132301),(0x3b,0xab9a,0x4a166a393868785614132301),(0x46,0,0x464916693868785614132301),(0x4a,0,0x4a4916693868785614132301),(0x4b,0xab,0x4a4916693868785614132301),(0x6a,0x46,0x4a4916693868785614132301),(0x6b,0xab46,0x4a4916693868785614132301),(0xab,0,0xab4916693868785614132301)] [] [(0x34,4,21,false,[]),(0x36,16,4,false,[])]
+    (by decide +kernel) ⟨d470 lb,d459 lb,d459 lb,d471 lb,d472 lb,d472 lb,d472 lb,d472 lb,d473 lb,trivial⟩
+
+private theorem d261 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a9a463868785614132301 :=
+  GapBounds.node lb full 0x3a9a463868785614132301 0 [(0x3b,0,0x3b3a9a463868785614132301),(0x6a,0,0x6a3a9a463868785614132301)] [] [(0x34,5,6,false,[3,5]),(0x4b,5,6,false,[4,5])]
+    (by decide +kernel) ⟨d468 lb,d469 lb,trivial⟩
+
+private theorem d260 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab393868785614132301 :=
+  GapBounds.node lb full 0x9bab393868785614132301 0 [(0x46,0,0x9bab46393868785614132301),(0x49,0,0x499bab393868785614132301),(0x69,0,0x699bab393868785614132301)] [] [(0x4b,4,4,false,[1])]
+    (by decide +kernel) ⟨d458 lb,d466 lb,d467 lb,trivial⟩
+
+private theorem d259 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6bab393868785614132301 :=
+  GapBounds.node lb full 0x6bab393868785614132301 0 [(0x16,0,0x166bab393868785614132301)] [] [(0x46,5,6,false,[4,5]),(0x49,16,16,true,[9]),(0x69,16,16,false,[])]
+    (by decide +kernel) ⟨d465 lb,trivial⟩
+
+private theorem d258 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9b6a393868785614132301 :=
+  GapBounds.node lb full 0x9b6a393868785614132301 0 [(0x16,0,0x9b166a393868785614132301),(0x4a,0,0x9b4a6a393868785614132301)] [] []
+    (by decide +kernel) ⟨d461 lb,d464 lb,trivial⟩
+
+private theorem d257 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4a6a393868785614132301 :=
+  GapBounds.node lb full 0x4a6a393868785614132301 0 [(0x16,0,0x4a166a393868785614132301),(0x4b,0,0x4b4a6a393868785614132301),(0x9a,0,0x9a4a6a393868785614132301),(0x9b,0,0x9b4a6a393868785614132301)] [] [(0x49,4,21,false,[1])]
+    (by decide +kernel) ⟨d459 lb,d462 lb,d463 lb,d464 lb,trivial⟩
+
+private theorem d256 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x166a393868785614132301 :=
+  GapBounds.node lb full 0x166a393868785614132301 0 [(0x4a,0,0x4a166a393868785614132301),(0x4b,0xab9a89786756,0x177b3a397989674514132301),(0x6b,0,0x6b166a393868785614132301),(0x9b,0,0x9b166a393868785614132301),(0xab,0xab9a897867564b2806,0x177b3a397989674514132301)] [] [(0x46,10,10,false,[]),(0x49,16,16,true,[9]),(0x69,16,4,false,[]),(0x6a,4,4,false,[]),(0x9a,21,21,true,[10])]
+    (by decide +kernel) ⟨d459 lb,d392 lb,d460 lb,d461 lb,d392 lb,trivial⟩
+
+private theorem d255 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab46393868785614132301 :=
+  GapBounds.node lb full 0xab46393868785614132301 0 [(0x69,0,0xab6946393868785614132301),(0x9b,0,0x9bab46393868785614132301)] [] [(0x49,16,16,false,[]),(0x4b,5,6,false,[4,5])]
+    (by decide +kernel) ⟨d456 lb,d458 lb,trivial⟩
+
+private theorem d254 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a46393868785614132301 :=
+  GapBounds.node lb full 0x9a46393868785614132301 0 [(0x6a,0,0x6a9a46393868785614132301)] [] [(0x4b,5,6,false,[4,5])]
+    (by decide +kernel) ⟨d457 lb,trivial⟩
+
+private theorem d253 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6946393868785614132301 :=
+  GapBounds.node lb full 0x6946393868785614132301 0 [(0x6a,0,0x6a6946393868785614132301),(0x6b,0xab,0x6a6946393868785614132301),(0xab,0,0xab6946393868785614132301)] [] [(0x46,16,16,false,[]),(0x4a,5,6,false,[4,5]),(0x4b,5,6,false,[4,5])]
+    (by decide +kernel) ⟨d455 lb,d455 lb,d456 lb,trivial⟩
+
+private theorem d252 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b8b8a9a78465614132301 :=
+  GapBounds.node lb full 0x6b8b8a9a78465614132301 0 [(0x18,0,0x6b188b8a9a78465614132301),(0x3a,0,0x6b8b3a8a9a78465614132301),(0x46,0xab9a78,0x69799bab8947465614132301)] [] []
+    (by decide +kernel) ⟨d454 lb,d441 lb,d433 lb,trivial⟩
+
+private theorem d251 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x188b8a9a78465614132301 :=
+  GapBounds.node lb full 0x188b8a9a78465614132301 0 [(0x3a,0,0x188b3a8a9a78465614132301),(0x4b,0xab9a78,0x17799bab8947465614132301),(0x6a,0,0x188b6a8a9a78465614132301),(0x6b,0,0x6b188b8a9a78465614132301)] [] [(0x48,4,4,false,[4]),(0x8b,4,4,false,[])]
+    (by decide +kernel) ⟨d440 lb,d431 lb,d453 lb,d454 lb,trivial⟩
+
+private theorem d250 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b6a8a9a78465614132301 :=
+  GapBounds.node lb full 0x8b6a8a9a78465614132301 0 [(0x18,0,0x188b6a8a9a78465614132301),(0x4b,0xab9a78,0x796b9bab8947465614132301)] [] [(0x46,23,23,false,[]),(0x6b,23,23,true,[11])]
+    (by decide +kernel) ⟨d453 lb,d430 lb,trivial⟩
+
+private theorem d249 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b6a8a9a78465614132301 :=
+  GapBounds.node lb full 0x6b6a8a9a78465614132301 0 [(0x3b,0,0x3b6b6a8a9a78465614132301),(0x48,0,0x6b6a488a9a78465614132301)] [] [(0x4b,21,21,true,[11]),(0x8b,20,20,false,[])]
+    (by decide +kernel) ⟨d452 lb,d448 lb,trivial⟩
+
+private theorem d248 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b488a9a78465614132301 :=
+  GapBounds.node lb full 0x8b488a9a78465614132301 0 [(4,0,0x8b04488a9a78465614132301),(0x14,0,0x8b14488a9a78465614132301),(0x24,2,0x8b04488a9a78465614132301),(0x3a,0,0x8b483a8a9a78465614132301),(0x3b,0,0x3b8b488a9a78465614132301),(0x6a,0,0x8b6a488a9a78465614132301),(0x6b,0,0x6b8b488a9a78465614132301)] [] []
+    (by decide +kernel) ⟨d444 lb,d446 lb,d444 lb,d439 lb,d450 lb,d449 lb,d451 lb,trivial⟩
+
+private theorem d247 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a488a9a78465614132301 :=
+  GapBounds.node lb full 0x6a488a9a78465614132301 0 [(4,0,0x6a04488a9a78465614132301),(0x14,0,0x6a14488a9a78465614132301),(0x24,2,0x6a04488a9a78465614132301),(0x68,0,0x686a488a9a78465614132301),(0x6b,0,0x6b6a488a9a78465614132301),(0x8b,0,0x8b6a488a9a78465614132301)] [] [(0x4b,4,4,false,[1,4])]
+    (by decide +kernel) ⟨d443 lb,d445 lb,d443 lb,d447 lb,d448 lb,d449 lb,trivial⟩
+
+private theorem d246 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x14488a9a78465614132301 :=
+  GapBounds.node lb full 0x14488a9a78465614132301 0 [(0x3a,0,0x14483a8a9a78465614132301),(0x6a,0,0x6a14488a9a78465614132301),(0x8b,0,0x8b14488a9a78465614132301)] [] [(0x48,4,4,false,[]),(0x4b,4,4,false,[4])]
+    (by decide +kernel) ⟨d437 lb,d445 lb,d446 lb,trivial⟩
+
+private theorem d245 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4488a9a78465614132301 :=
+  GapBounds.node lb full 0x4488a9a78465614132301 1 [(0x3a,0,0x4483a8a9a78465614132301),(0x4b,0,0x4b04488a9a78465614132301),(0x6a,0,0x6a04488a9a78465614132301),(0x8b,0,0x8b04488a9a78465614132301)] [] [(0x48,0,0,false,[])]
+    (by decide +kernel) ⟨d436 lb,d442 lb,d443 lb,d444 lb,trivial⟩
+
+private theorem d244 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b3a8a9a78465614132301 :=
+  GapBounds.node lb full 0x8b3a8a9a78465614132301 0 [(0x18,0,0x188b3a8a9a78465614132301),(0x4b,0xab9a78,0x793b9bab8947465614132301),(0x6b,0,0x6b8b3a8a9a78465614132301)] [] [(0x34,4,23,false,[1]),(0x3b,16,11,false,[8])]
+    (by decide +kernel) ⟨d440 lb,d429 lb,d441 lb,trivial⟩
+
+private theorem d243 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x483a8a9a78465614132301 :=
+  GapBounds.node lb full 0x483a8a9a78465614132301 0 [(4,0,0x4483a8a9a78465614132301),(0x14,0,0x14483a8a9a78465614132301),(0x24,2,0x4483a8a9a78465614132301),(0x38,0,0x38483a8a9a78465614132301),(0x3b,0,0x483b3a8a9a78465614132301),(0x8b,0,0x8b483a8a9a78465614132301)] [] [(0x34,16,16,false,[]),(0x4b,16,16,false,[4])]
+    (by decide +kernel) ⟨d436 lb,d437 lb,d436 lb,d438 lb,d434 lb,d439 lb,trivial⟩
+
+private theorem d242 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b3a8a9a78465614132301 :=
+  GapBounds.node lb full 0x3b3a8a9a78465614132301 0 [(0x48,0,0x483b3a8a9a78465614132301),(0x6b,0,0x6b3b3a8a9a78465614132301)] [] [(0x4b,4,23,false,[1]),(0x8b,16,16,false,[])]
+    (by decide +kernel) ⟨d434 lb,d435 lb,trivial⟩
+
+private theorem d241 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x799bab8947465614132301 :=
+  GapBounds.node lb full 0x799bab8947465614132301 0 [(0x17,0,0x17799bab8947465614132301),(0x39,0,0x39799bab8947465614132301),(0x3b,0,0x793b9bab8947465614132301),(0x69,0,0x69799bab8947465614132301),(0x6b,0,0x796b9bab8947465614132301)] [] []
+    (by decide +kernel) ⟨d431 lb,d432 lb,d429 lb,d433 lb,d430 lb,trivial⟩
+
+private theorem d240 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b9bab8947465614132301 :=
+  GapBounds.node lb full 0x6b9bab8947465614132301 0 [(0x79,0,0x796b9bab8947465614132301)] [] [(0x67,21,21,true,[7]),(0x69,20,20,false,[])]
+    (by decide +kernel) ⟨d430 lb,trivial⟩
+
+private theorem d239 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b9bab8947465614132301 :=
+  GapBounds.node lb full 0x3b9bab8947465614132301 0 [(0x37,0,0x373b9bab8947465614132301),(0x79,0,0x793b9bab8947465614132301)] [] [(0x39,16,16,false,[])]
+    (by decide +kernel) ⟨d428 lb,d429 lb,trivial⟩
+
+private theorem d238 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab7a798947465614132301 :=
+  GapBounds.node lb full 0xab7a798947465614132301 0 [(0x17,0,0xab177a798947465614132301),(0x39,0,0xab7a39798947465614132301),(0x3b,0,0x3bab7a798947465614132301),(0x69,0,0xab7a69798947465614132301),(0x6b,0,0x6bab7a798947465614132301)] [] []
+    (by decide +kernel) ⟨d425 lb,d418 lb,d426 lb,d423 lb,d427 lb,trivial⟩
+
+private theorem d237 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x177a798947465614132301 :=
+  GapBounds.node lb full 0x177a798947465614132301 0 [(0x39,0,0x177a39798947465614132301),(0x69,0,0x177a69798947465614132301),(0x7b,0,0x7b177a798947465614132301),(0xab,0,0xab177a798947465614132301)] [] [(0x7a,4,4,false,[])]
+    (by decide +kernel) ⟨d417 lb,d422 lb,d424 lb,d425 lb,trivial⟩
+
+private theorem d236 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab69798947465614132301 :=
+  GapBounds.node lb full 0xab69798947465614132301 0 [(0x7b,0,0xab7a69798947465614132301)] [] [(0x67,20,20,false,[]),(0x6b,21,21,true,[11])]
+    (by decide +kernel) ⟨d423 lb,trivial⟩
+
+private theorem d235 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7a69798947465614132301 :=
+  GapBounds.node lb full 0x7a69798947465614132301 0 [(0x17,0,0x177a69798947465614132301),(0x6b,0xab,0x7b6a69798947465614132301),(0xab,0,0xab7a69798947465614132301)] [] [(0x6a,23,23,true,[10])]
+    (by decide +kernel) ⟨d422 lb,d421 lb,d423 lb,trivial⟩
+
+private theorem d234 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a69798947465614132301 :=
+  GapBounds.node lb full 0x6a69798947465614132301 0 [(0x3a,0,0x3a6a69798947465614132301),(0x7b,0,0x7b6a69798947465614132301)] [] [(0x7a,20,20,false,[]),(0xab,21,21,true,[11])]
+    (by decide +kernel) ⟨d420 lb,d421 lb,trivial⟩
+
+private theorem d233 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab39798947465614132301 :=
+  GapBounds.node lb full 0xab39798947465614132301 0 [(0x3b,0,0x3bab39798947465614132301),(0x7b,0,0xab7a39798947465614132301)] [] [(0x37,16,16,false,[])]
+    (by decide +kernel) ⟨d419 lb,d418 lb,trivial⟩
+
+private theorem d232 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7a39798947465614132301 :=
+  GapBounds.node lb full 0x7a39798947465614132301 0 [(0x17,0,0x177a39798947465614132301),(0x3b,0xab,0x7b3a39798947465614132301),(0xab,0,0xab7a39798947465614132301)] [] [(0x3a,16,10,false,[7])]
+    (by decide +kernel) ⟨d417 lb,d415 lb,d418 lb,trivial⟩
+
+private theorem d231 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a39798947465614132301 :=
+  GapBounds.node lb full 0x3a39798947465614132301 0 [(0x6a,0,0x6a3a39798947465614132301),(0x7b,0,0x7b3a39798947465614132301),(0xab,0,0xab3a39798947465614132301)] [] [(0x7a,16,16,false,[])]
+    (by decide +kernel) ⟨d414 lb,d415 lb,d416 lb,trivial⟩
+
+private theorem d230 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5b7bab7989674514132301 :=
+  GapBounds.node lb full 0x5b7bab7989674514132301 0 [(0x17,0,0x5b177bab7989674514132301),(0x39,0,0x5b7bab397989674514132301)] [] [(0x57,20,20,false,[])]
+    (by decide +kernel) ⟨d413 lb,d400 lb,trivial⟩
+
+private theorem d229 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3b7bab7989674514132301 :=
+  GapBounds.node lb full 0x3b7bab7989674514132301 0 [(0x17,0,0x3b177bab7989674514132301),(0x59,0,0x3b7bab597989674514132301)] [] [(0x37,16,16,false,[])]
+    (by decide +kernel) ⟨d412 lb,d409 lb,trivial⟩
+
+private theorem d228 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x177bab7989674514132301 :=
+  GapBounds.node lb full 0x177bab7989674514132301 0 [(0x39,0,0x177bab397989674514132301),(0x3b,0,0x3b177bab7989674514132301),(0x59,0,0x177bab597989674514132301),(0x5b,0,0x5b177bab7989674514132301)] [] []
+    (by decide +kernel) ⟨d399 lb,d412 lb,d408 lb,d413 lb,trivial⟩
+
+private theorem d227 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab7a7989674514132301 :=
+  GapBounds.node lb full 0x5bab7a7989674514132301 0 [(0x17,0,0x5bab177a7989674514132301),(0x39,0,0x5bab7a397989674514132301)] [] []
+    (by decide +kernel) ⟨d411 lb,d396 lb,trivial⟩
+
+private theorem d226 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab177a7989674514132301 :=
+  GapBounds.node lb full 0xab177a7989674514132301 0 [(0x39,0,0xab177a397989674514132301),(0x3b,0x9b5b4a352806,0xab177a597989674514132301),(0x59,0,0xab177a597989674514132301),(0x5b,0,0x5bab177a7989674514132301)] [] []
+    (by decide +kernel) ⟨d395 lb,d404 lb,d404 lb,d411 lb,trivial⟩
+
+private theorem d225 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7b177a7989674514132301 :=
+  GapBounds.node lb full 0x7b177a7989674514132301 0 [(0x39,0,0x7b177a397989674514132301),(0x59,0,0x7b177a597989674514132301),(0xab,0,0xab7b177a7989674514132301)] [] []
+    (by decide +kernel) ⟨d394 lb,d403 lb,d410 lb,trivial⟩
+
+private theorem d224 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7bab597989674514132301 :=
+  GapBounds.node lb full 0x7bab597989674514132301 0 [(0x17,0,0x177bab597989674514132301),(0x3b,0,0x3b7bab597989674514132301)] [] [(0x57,20,20,false,[])]
+    (by decide +kernel) ⟨d408 lb,d409 lb,trivial⟩
+
+private theorem d223 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5bab597989674514132301 :=
+  GapBounds.node lb full 0x5bab597989674514132301 0 [(0x3b,0,0x3b5bab597989674514132301),(0x57,0,0x575bab597989674514132301)] [] []
+    (by decide +kernel) ⟨d406 lb,d407 lb,trivial⟩
+
+private theorem d222 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab7a597989674514132301 :=
+  GapBounds.node lb full 0xab7a597989674514132301 0 [(0x17,0,0xab177a597989674514132301),(0x3b,0,0x3bab7a597989674514132301)] [] []
+    (by decide +kernel) ⟨d404 lb,d405 lb,trivial⟩
+
+private theorem d221 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x177a597989674514132301 :=
+  GapBounds.node lb full 0x177a597989674514132301 0 [(0x5b,0xab,0x177b5a597989674514132301),(0x7b,0,0x7b177a597989674514132301),(0xab,0,0xab177a597989674514132301)] [] [(0x57,22,10,false,[]),(0x5a,20,10,false,[]),(0x7a,4,4,false,[])]
+    (by decide +kernel) ⟨d401 lb,d403 lb,d404 lb,trivial⟩
+
+private theorem d220 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab5a597989674514132301 :=
+  GapBounds.node lb full 0xab5a597989674514132301 0 [(0x3b,0,0x3bab5a597989674514132301)] [] []
+    (by decide +kernel) ⟨d402 lb,trivial⟩
+
+private theorem d219 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7b5a597989674514132301 :=
+  GapBounds.node lb full 0x7b5a597989674514132301 0 [(0x17,0,0x177b5a597989674514132301)] [] [(0xab,22,22,true,[11])]
+    (by decide +kernel) ⟨d401 lb,trivial⟩
+
+private theorem d218 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7bab397989674514132301 :=
+  GapBounds.node lb full 0x7bab397989674514132301 0 [(0x17,0,0x177bab397989674514132301),(0x5b,0,0x5b7bab397989674514132301)] [] [(0x37,16,16,false,[])]
+    (by decide +kernel) ⟨d399 lb,d400 lb,trivial⟩
+
+private theorem d217 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3bab397989674514132301 :=
+  GapBounds.node lb full 0x3bab397989674514132301 0 [(0x37,0,0x373bab397989674514132301),(0x5b,0,0x5b3bab397989674514132301)] [] []
+    (by decide +kernel) ⟨d397 lb,d398 lb,trivial⟩
+
+private theorem d216 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab7a397989674514132301 :=
+  GapBounds.node lb full 0xab7a397989674514132301 0 [(0x17,0,0xab177a397989674514132301),(0x5b,0,0x5bab7a397989674514132301)] [] []
+    (by decide +kernel) ⟨d395 lb,d396 lb,trivial⟩
+
+private theorem d215 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x177a397989674514132301 :=
+  GapBounds.node lb full 0x177a397989674514132301 0 [(0x3b,0xab,0x177b3a397989674514132301),(0x7b,0,0x7b177a397989674514132301),(0xab,0,0xab177a397989674514132301)] [] [(0x37,16,4,false,[]),(0x3a,4,22,true,[10]),(0x7a,4,4,false,[])]
+    (by decide +kernel) ⟨d392 lb,d394 lb,d395 lb,trivial⟩
+
+private theorem d214 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab3a397989674514132301 :=
+  GapBounds.node lb full 0xab3a397989674514132301 0 [(0x5b,0,0x5bab3a397989674514132301)] [] []
+    (by decide +kernel) ⟨d393 lb,trivial⟩
+
+private theorem d213 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7b3a397989674514132301 :=
+  GapBounds.node lb full 0x7b3a397989674514132301 0 [(0x17,0,0x177b3a397989674514132301)] [] [(0xab,22,22,true,[11])]
+    (by decide +kernel) ⟨d392 lb,trivial⟩
+
+private theorem d212 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x2b6b6a8a9a784656341201 :=
+  GapBounds.node lb full 0x2b6b6a8a9a784656341201 0 [(0x24,0,0x242b6b6a8a9a784656341201),(0x28,0x594837,0x242b6b6a8a9a784656341201),(0x48,0,0x2b6b6a488a9a784656341201)] [] []
+    (by decide +kernel) ⟨d391 lb,d391 lb,d387 lb,trivial⟩
+
+private theorem d211 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x2b8b488a9a784656341201 :=
+  GapBounds.node lb full 0x2b8b488a9a784656341201 0 [(4,0,0x2b8b04488a9a784656341201),(0x14,1,0x2b8b04488a9a784656341201),(0x6a,0,0x2b8b6a488a9a784656341201)] [] [(0x24,16,16,false,[])]
+    (by decide +kernel) ⟨d383 lb,d383 lb,d389 lb,trivial⟩
+
+private theorem d210 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b6a488a9a784656341201 :=
+  GapBounds.node lb full 0x8b6a488a9a784656341201 0 [(4,0,0x8b6a04488a9a784656341201),(0x14,1,0x8b6a04488a9a784656341201),(0x2b,0,0x2b8b6a488a9a784656341201),(0x6b,0,0x6b8b6a488a9a784656341201)] [] []
+    (by decide +kernel) ⟨d382 lb,d382 lb,d389 lb,d390 lb,trivial⟩
+
+private theorem d209 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b6a488a9a784656341201 :=
+  GapBounds.node lb full 0x6b6a488a9a784656341201 0 [(4,0,0x6b6a04488a9a784656341201),(0x14,1,0x6b6a04488a9a784656341201),(0x2b,0,0x2b6b6a488a9a784656341201),(0x8b,0,0x8b6b6a488a9a784656341201)] [] []
+    (by decide +kernel) ⟨d381 lb,d381 lb,d387 lb,d388 lb,trivial⟩
+
+private theorem d208 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x686a488a9a784656341201 :=
+  GapBounds.node lb full 0x686a488a9a784656341201 0 [(4,0,0x686a04488a9a784656341201),(0x14,1,0x686a04488a9a784656341201),(0x28,0,0x28686a488a9a784656341201),(0x6b,0,0x6b686a488a9a784656341201),(0x8b,0,0x8b686a488a9a784656341201)] [] [(0x4b,3,4,false,[3,4])]
+    (by decide +kernel) ⟨d380 lb,d380 lb,d384 lb,d385 lb,d386 lb,trivial⟩
+
+private theorem d207 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b04488a9a784656341201 :=
+  GapBounds.node lb full 0x8b04488a9a784656341201 1 [(0x2b,0,0x2b8b04488a9a784656341201),(0x6a,0,0x8b6a04488a9a784656341201)] [] [(0x4b,0,0,false,[])]
+    (by decide +kernel) ⟨d383 lb,d382 lb,trivial⟩
+
+private theorem d206 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a04488a9a784656341201 :=
+  GapBounds.node lb full 0x6a04488a9a784656341201 1 [(0x4b,0,0x6a4b04488a9a784656341201),(0x68,0,0x686a04488a9a784656341201),(0x6b,0,0x6b6a04488a9a784656341201),(0x8b,0,0x8b6a04488a9a784656341201)] [] [(0x46,0,0,false,[]),(0x48,0,0,false,[])]
+    (by decide +kernel) ⟨d378 lb,d380 lb,d381 lb,d382 lb,trivial⟩
+
+private theorem d205 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4b04488a9a784656341201 :=
+  GapBounds.node lb full 0x4b04488a9a784656341201 1 [(0x6a,0,0x6a4b04488a9a784656341201),(0x8b,0,0x8b4b04488a9a784656341201)] [] []
+    (by decide +kernel) ⟨d378 lb,d379 lb,trivial⟩
+
+private theorem d204 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x29799bab89474656341201 :=
+  GapBounds.node lb full 0x29799bab89474656341201 0 [(0x6b,0,0x29796b9bab89474656341201)] [] [(0x27,16,16,false,[])]
+    (by decide +kernel) ⟨d377 lb,trivial⟩
+
+private theorem d203 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x796b9bab89474656341201 :=
+  GapBounds.node lb full 0x796b9bab89474656341201 0 [(0x29,0,0x29796b9bab89474656341201)] [] [(0x67,19,19,false,[])]
+    (by decide +kernel) ⟨d377 lb,trivial⟩
+
+private theorem d202 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x2bab297989474656341201 :=
+  GapBounds.node lb full 0x2bab297989474656341201 0 [(0x27,0,0x272bab297989474656341201),(0x6b,0,0x6b2bab297989474656341201)] [] []
+    (by decide +kernel) ⟨d375 lb,d376 lb,trivial⟩
+
+private theorem d201 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab7a297989474656341201 :=
+  GapBounds.node lb full 0xab7a297989474656341201 0 [] [] []
+    (by decide +kernel) trivial
+
+private theorem d200 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab2a297989474656341201 :=
+  GapBounds.node lb full 0xab2a297989474656341201 0 [(0x6b,0,0x6bab2a297989474656341201)] [] []
+    (by decide +kernel) ⟨d374 lb,trivial⟩
+
+private theorem d199 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7b2a297989474656341201 :=
+  GapBounds.node lb full 0x7b2a297989474656341201 0 [(0x6a,0,0x7b6a2a297989474656341201)] [] [(0xab,24,24,true,[11])]
+    (by decide +kernel) ⟨d373 lb,trivial⟩
+
+private theorem d198 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a2a297989474656341201 :=
+  GapBounds.node lb full 0x6a2a297989474656341201 0 [(0x6b,0,0x6b6a2a297989474656341201),(0x7b,0,0x7b6a2a297989474656341201)] [] [(0x67,16,7,false,[4])]
+    (by decide +kernel) ⟨d372 lb,d373 lb,trivial⟩
+
+private theorem d197 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab8937576745132301 :=
+  GapBounds.node lb full 0x9bab8937576745132301 0 [(0x15,0,0x9bab893715576745132301),(0x19,0x7b6a5948,0x3b9bab8915576745132301),(0x39,0,0x399bab8937576745132301),(0x3b,0,0x3b9bab8937576745132301),(0x59,0x7b6a59482a1908,0x3b9bab8915576745132301)] [] [(0x13,20,20,false,[]),(0x35,16,16,false,[])]
+    (by decide +kernel) ⟨d336 lb,d360 lb,d370 lb,d371 lb,d360 lb,trivial⟩
+
+private theorem d196 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab398937576745132301 :=
+  GapBounds.node lb full 0xab398937576745132301 0 [(0x13,0,0xab13398937576745132301),(0x15,0,0xab39893715576745132301),(0x1b,0x9b8a79685746,0x3bab397989671545132301),(0x35,0x35261504,0xab13398937576745132301),(0x3b,0,0xab3a398937576745132301),(0x5b,0x9b8a79685746281706,0x3bab397989671545132301),(0x9b,0,0x9bab398937576745132301)] [] []
+    (by decide +kernel) ⟨d367 lb,d331 lb,d288 lb,d367 lb,d368 lb,d288 lb,d369 lb,trivial⟩
+
+private theorem d195 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a398937576745132301 :=
+  GapBounds.node lb full 0x3a398937576745132301 0 [(0x15,0,0x3a39893715576745132301),(0x1a,0x9a8978675645,0x343a9a3868785614132301),(0x1b,0xab9a8978675645,0x3b3a9a3868785614132301),(0x5a,0x9a8978675645271605,0x343a9a3868785614132301),(0x5b,0xab9a8978675645271605,0x3b3a9a3868785614132301),(0xab,0,0xab3a398937576745132301)] [] []
+    (by decide +kernel) ⟨d329 lb,d269 lb,d271 lb,d269 lb,d271 lb,d368 lb,trivial⟩
+
+private theorem d194 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x13398937576745132301 :=
+  GapBounds.node lb full 0x13398937576745132301 0 [(0x35,0,0x3513398937576745132301),(0x3a,0x9a897867564513,0x343a9a3868785614132301),(0x3b,0xab9a897867564513,0x343a9a3868785614132301),(0x5a,0x9a897867564536271305,0x363a9a3868785614132301),(0x5b,0xab9a897867564536271305,0x363a9a3868785614132301),(0xab,0,0xab13398937576745132301)] [] [(0x15,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d366 lb,d269 lb,d269 lb,d270 lb,d270 lb,d367 lb,trivial⟩
+
+private theorem d193 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a9a3837576745132301 :=
+  GapBounds.node lb full 0x8a9a3837576745132301 0 [(0x15,0,0x8a9a383715576745132301),(0x18,0,0x188a9a3837576745132301),(0x1b,0xab9a8978675645,0x9bab393868785614132301),(0x58,0x261504,0x188a9a3837576745132301),(0x5b,0xab9a8978675645271605,0x9bab393868785614132301),(0x8b,0,0x8b8a9a3837576745132301)] [] [(0xab,0,18,false,[0])]
+    (by decide +kernel) ⟨d315 lb,d364 lb,d260 lb,d364 lb,d260 lb,d365 lb,trivial⟩
+
+private theorem d192 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab893837576745132301 :=
+  GapBounds.node lb full 0xab893837576745132301 0 [(0x15,0,0xab89383715576745132301),(0x1b,0x9b8a79685746,0xab3a397989671545132301),(0x5b,0x9b8a79685746281706,0xab3a397989671545132301),(0x9b,0,0x9bab893837576745132301)] [] []
+    (by decide +kernel) ⟨d312 lb,d287 lb,d287 lb,d363 lb,trivial⟩
+
+private theorem d191 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab8915576745132301 :=
+  GapBounds.node lb full 0x9bab8915576745132301 0 [(0x18,0,0x9bab188915576745132301),(0x19,0,0x199bab8915576745132301),(0x1a,0x8a,0x9bab188915576745132301),(0x37,0,0x9bab893715576745132301),(0x3b,0,0x3b9bab8915576745132301),(0x59,0,0x599bab8915576745132301),(0x5b,0,0x5b9bab8915576745132301),(0x7b,0x372604,0x3b9bab8915576745132301)] [] []
+    (by decide +kernel) ⟨d352 lb,d359 lb,d352 lb,d336 lb,d360 lb,d361 lb,d362 lb,d360 lb,trivial⟩
+
+private theorem d190 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab598915576745132301 :=
+  GapBounds.node lb full 0xab598915576745132301 0 [(0x18,0,0xab59188915576745132301),(0x1a,0x9b8a,0x5bab188915576745132301),(0x37,0,0xab59893715576745132301),(0x39,0,0xab39598915576745132301),(0x5b,0,0xab5a598915576745132301),(0x79,0x372604,0xab39598915576745132301),(0x9b,0,0x9bab598915576745132301)] [] [(0x15,24,24,true,[9]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d347 lb,d351 lb,d335 lb,d355 lb,d357 lb,d355 lb,d358 lb,trivial⟩
+
+private theorem d189 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a598915576745132301 :=
+  GapBounds.node lb full 0x5a598915576745132301 0 [(0x15,0,0x155a598915576745132301),(0x18,0,0x5a59188915576745132301),(0x37,0,0x5a59893715576745132301),(0x39,0,0x5a39598915576745132301),(0x79,0x372604,0x5a39598915576745132301),(0xab,0,0xab5a598915576745132301)] [] [(0x1a,24,24,true,[9]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d356 lb,d346 lb,d334 lb,d354 lb,d354 lb,d357 lb,trivial⟩
+
+private theorem d188 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x39598915576745132301 :=
+  GapBounds.node lb full 0x39598915576745132301 0 [(0x18,0,0x3959188915576745132301),(0x37,0,0x3959893715576745132301),(0x3a,0,0x3a39598915576745132301),(0x3b,0xab,0x3a39598915576745132301),(0x5a,0,0x5a39598915576745132301),(0x5b,0xab,0x5a39598915576745132301),(0xab,0,0xab39598915576745132301)] [] [(0x15,24,24,false,[]),(0x1a,24,24,false,[1]),(0x1b,24,24,false,[1]),(0x35,16,16,false,[])]
+    (by decide +kernel) ⟨d345 lb,d333 lb,d353 lb,d353 lb,d354 lb,d354 lb,d355 lb,trivial⟩
+
+private theorem d187 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab188915576745132301 :=
+  GapBounds.node lb full 0xab188915576745132301 0 [(0x37,0,0xab18893715576745132301),(0x59,0,0xab59188915576745132301),(0x5b,0,0x5bab188915576745132301),(0x8b,0,0xab8a188915576745132301),(0x9b,0,0x9bab188915576745132301)] [] [(0x58,8,8,false,[]),(0x89,0,1,false,[0])]
+    (by decide +kernel) ⟨d327 lb,d347 lb,d351 lb,d350 lb,d352 lb,trivial⟩
+
+private theorem d186 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a188915576745132301 :=
+  GapBounds.node lb full 0x8a188915576745132301 0 [(0x37,0,0x8a18893715576745132301),(0x59,0x78675645,0x4a49166968785614132301),(0x5a,0,0x5a8a188915576745132301),(0x5b,0xab9a89,0x9b199a5815576745132301),(0x9a,0,0x9a8a188915576745132301),(0x9b,0xab8a7a69584736251303,0x4b04488a9a784656341201),(0xab,0,0xab8a188915576745132301)] [] []
+    (by decide +kernel) ⟨d326 lb,d275 lb,d348 lb,d341 lb,d349 lb,d205 lb,d350 lb,trivial⟩
+
+private theorem d185 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x59188915576745132301 :=
+  GapBounds.node lb full 0x59188915576745132301 0 [(0x37,0,0x5918893715576745132301),(0x39,0,0x3959188915576745132301),(0x58,0x786745,0x4649166968785614132301),(0x5a,0,0x5a59188915576745132301),(0x5b,0xab,0x5a59188915576745132301),(0x79,0x372604,0x3959188915576745132301),(0x8a,0x78675645,0x4a49166968785614132301),(0x8b,0xab78675645,0x4a49166968785614132301),(0xab,0,0xab59188915576745132301)] [] []
+    (by decide +kernel) ⟨d325 lb,d345 lb,d274 lb,d346 lb,d346 lb,d345 lb,d275 lb,d275 lb,d347 lb,trivial⟩
+
+private theorem d184 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a9a5815576745132301 :=
+  GapBounds.node lb full 0x8a9a5815576745132301 0 [(0x19,0,0x8a199a5815576745132301),(0x37,0,0x8a9a583715576745132301),(0x3a,0,0x3a8a9a5815576745132301),(0x7a,0x372604,0x3a8a9a5815576745132301),(0x8b,0,0x8b8a9a5815576745132301),(0xab,0,0xab8a9a5815576745132301)] [] [(0x18,25,25,true,[10]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d340 lb,d323 lb,d342 lb,d342 lb,d343 lb,d344 lb,trivial⟩
+
+private theorem d183 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x199a5815576745132301 :=
+  GapBounds.node lb full 0x199a5815576745132301 0 [(0x37,0,0x199a583715576745132301),(0x8a,0,0x8a199a5815576745132301),(0x8b,0xab9a,0x1aab895815576745132301),(0x9b,0,0x9b199a5815576745132301),(0xab,0x9a8b7a69584736251303,0x8b04488a9a784656341201)] [] [(0x89,9,9,false,[]),(0x9a,0,1,false,[0])]
+    (by decide +kernel) ⟨d321 lb,d340 lb,d338 lb,d341 lb,d207 lb,trivial⟩
+
+private theorem d182 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab895815576745132301 :=
+  GapBounds.node lb full 0xab895815576745132301 0 [(0x1a,0,0x1aab895815576745132301),(0x37,0,0xab89583715576745132301),(0x39,0,0xab39895815576745132301),(0x79,0x372604,0xab39895815576745132301),(0x9b,0,0x9bab895815576745132301)] [] [(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d338 lb,d320 lb,d337 lb,d337 lb,d339 lb,trivial⟩
+
+private theorem d181 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x39895815576745132301 :=
+  GapBounds.node lb full 0x39895815576745132301 0 [(0x37,0,0x3989583715576745132301),(0xab,0,0xab39895815576745132301)] [] [(0x1a,24,24,false,[1]),(0x1b,24,24,false,[1]),(0x3a,16,18,true,[10]),(0x3b,16,18,true,[11])]
+    (by decide +kernel) ⟨d319 lb,d337 lb,trivial⟩
+
+private theorem d180 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab893715576745132301 :=
+  GapBounds.node lb full 0xab893715576745132301 0 [(0x18,0,0xab18893715576745132301),(0x1a,0x9b8a,0xab18893715576745132301),(0x35,0,0xab89353715576745132301),(0x39,0,0xab39893715576745132301),(0x3b,0x9b8a,0xab39893715576745132301),(0x59,0,0xab59893715576745132301),(0x5b,0x9b8a,0xab59893715576745132301),(0x9b,0,0x9bab893715576745132301)] [] [(0x19,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d327 lb,d327 lb,d303 lb,d331 lb,d331 lb,d335 lb,d335 lb,d336 lb,trivial⟩
+
+private theorem d179 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x59893715576745132301 :=
+  GapBounds.node lb full 0x59893715576745132301 0 [(0x18,0,0x5918893715576745132301),(0x35,0,0x3559893715576745132301),(0x39,0,0x3959893715576745132301),(0x3a,0x9a89,0x5a9a383715576745132301),(0x3b,0xab9a89,0x5a9a383715576745132301),(0x5a,0,0x5a59893715576745132301),(0x5b,0xab,0x5a59893715576745132301),(0xab,0,0xab59893715576745132301)] [] [(0x15,24,24,true,[9]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d325 lb,d332 lb,d333 lb,d314 lb,d314 lb,d334 lb,d334 lb,d335 lb,trivial⟩
+
+private theorem d178 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x39893715576745132301 :=
+  GapBounds.node lb full 0x39893715576745132301 0 [(0x18,0,0x3918893715576745132301),(0x35,0,0x3539893715576745132301),(0x3a,0,0x3a39893715576745132301),(0x3b,0xab,0x3a39893715576745132301),(0x59,0,0x5939893715576745132301),(0x5a,0x9a89,0x3a9a583715576745132301),(0x5b,0xab9a89,0x3a9a583715576745132301),(0xab,0,0xab39893715576745132301)] [] [(0x13,24,24,true,[9]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d324 lb,d328 lb,d329 lb,d329 lb,d330 lb,d322 lb,d322 lb,d331 lb,trivial⟩
+
+private theorem d177 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x18893715576745132301 :=
+  GapBounds.node lb full 0x18893715576745132301 0 [(0x35,0,0x1889353715576745132301),(0x39,0,0x3918893715576745132301),(0x3a,0x9a89,0x199a383715576745132301),(0x3b,0xab9a89,0x199a383715576745132301),(0x59,0,0x5918893715576745132301),(0x5a,0x9a89,0x199a583715576745132301),(0x5b,0xab9a89,0x199a583715576745132301),(0x8a,0,0x8a18893715576745132301),(0x8b,0xab,0x8a18893715576745132301),(0x9a,0x8a7a69584736251303,0x6a04488a9a784656341201),(0x9b,0xab8a7a69584736251303,0x6a04488a9a784656341201),(0xab,0,0xab18893715576745132301)] [] [(0x38,8,8,false,[]),(0x58,8,8,false,[]),(0x89,0,1,false,[0])]
+    (by decide +kernel) ⟨d300 lb,d324 lb,d313 lb,d313 lb,d325 lb,d321 lb,d321 lb,d326 lb,d326 lb,d206 lb,d206 lb,d327 lb,trivial⟩
+
+private theorem d176 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a583715576745132301 :=
+  GapBounds.node lb full 0x9a583715576745132301 0 [(0x19,0,0x199a583715576745132301),(0x38,0,0x9a38583715576745132301),(0x3a,0,0x3a9a583715576745132301),(0x3b,0xab9a89,0xab59383715576745132301),(0x8a,0,0x8a9a583715576745132301),(0x8b,0xab9a,0xab89583715576745132301),(0xab,0x8b7a69584736251403,0x8b6a488a9a784656341201)] [] [(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d321 lb,d318 lb,d322 lb,d310 lb,d323 lb,d320 lb,d210 lb,trivial⟩
+
+private theorem d175 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x89583715576745132301 :=
+  GapBounds.node lb full 0x89583715576745132301 0 [(0x39,0,0x3989583715576745132301),(0x3a,0x9a89,0x9a59383715576745132301),(0x3b,0xab9a89,0x9a59383715576745132301),(0xab,0,0xab89583715576745132301)] [] [(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d319 lb,d309 lb,d309 lb,d320 lb,trivial⟩
+
+private theorem d174 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x38583715576745132301 :=
+  GapBounds.node lb full 0x38583715576745132301 0 [(0x39,0,0x3938583715576745132301),(0x3a,0x9a,0x3938583715576745132301),(0x3b,0xab9a,0x3938583715576745132301),(0x89,0,0x8938583715576745132301),(0x8a,0x9a,0x8938583715576745132301),(0x8b,0xab9a,0x8938583715576745132301),(0x9a,0,0x9a38583715576745132301),(0x9b,0xab,0x9a38583715576745132301),(0xab,0xab9b,0x9a38583715576745132301)] [] [(0x19,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d316 lb,d316 lb,d316 lb,d317 lb,d317 lb,d317 lb,d318 lb,d318 lb,d318 lb,trivial⟩
+
+private theorem d173 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a383715576745132301 :=
+  GapBounds.node lb full 0x9a383715576745132301 0 [(0x19,0,0x199a383715576745132301),(0x58,0,0x9a58383715576745132301),(0x5a,0,0x5a9a383715576745132301),(0x5b,0xab9a,0xab59383715576745132301),(0x8a,0,0x8a9a383715576745132301),(0x8b,0xab9a,0xab89383715576745132301),(0xab,0x8b7a69584736251403,0x6b6a488a9a784656341201)] [] [(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d313 lb,d306 lb,d314 lb,d310 lb,d315 lb,d312 lb,d209 lb,trivial⟩
+
+private theorem d172 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x89383715576745132301 :=
+  GapBounds.node lb full 0x89383715576745132301 0 [(0x59,0,0x5989383715576745132301),(0x5a,0x9a,0x8a59383715576745132301),(0x5b,0xab9a,0x8a59383715576745132301),(0xab,0,0xab89383715576745132301)] [] [(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d311 lb,d308 lb,d308 lb,d312 lb,trivial⟩
+
+private theorem d171 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x59383715576745132301 :=
+  GapBounds.node lb full 0x59383715576745132301 0 [(0x89,0,0x8959383715576745132301),(0x8a,0,0x8a59383715576745132301),(0x8b,0xab,0x8a59383715576745132301),(0x9a,0,0x9a59383715576745132301),(0x9b,0xab,0x9a59383715576745132301),(0xab,0,0xab59383715576745132301)] [] [(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d307 lb,d308 lb,d308 lb,d309 lb,d309 lb,d310 lb,trivial⟩
+
+private theorem d170 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x58383715576745132301 :=
+  GapBounds.node lb full 0x58383715576745132301 0 [(0x59,0,0x5958383715576745132301),(0x5a,0x9a,0x5958383715576745132301),(0x5b,0xab9a,0x5958383715576745132301),(0x89,0,0x8958383715576745132301),(0x8a,0x9a,0x8958383715576745132301),(0x8b,0xab9a,0x8958383715576745132301),(0x9a,0,0x9a58383715576745132301),(0x9b,0xab,0x9a58383715576745132301),(0xab,0xab9b,0x9a58383715576745132301)] [] [(0x19,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d304 lb,d304 lb,d304 lb,d305 lb,d305 lb,d305 lb,d306 lb,d306 lb,d306 lb,trivial⟩
+
+private theorem d169 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x89353715576745132301 :=
+  GapBounds.node lb full 0x89353715576745132301 0 [(0x18,0,0x1889353715576745132301),(0x39,0,0x3989353715576745132301),(0x3a,0x9a89,0x9a38353715576745132301),(0x3b,0xab9a89,0x9a38353715576745132301),(0x59,0,0x5989353715576745132301),(0x5a,0x9a89,0x9a58353715576745132301),(0x5b,0xab9a89,0x9a58353715576745132301),(0x9a,0x9a897a69584736251403,0x686a488a9a784656341201),(0x9b,0xab9a897a69584736251403,0x686a488a9a784656341201),(0xab,0,0xab89353715576745132301)] [] [(0x19,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d300 lb,d301 lb,d297 lb,d297 lb,d302 lb,d299 lb,d299 lb,d208 lb,d208 lb,d303 lb,trivial⟩
+
+private theorem d168 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x58353715576745132301 :=
+  GapBounds.node lb full 0x58353715576745132301 0 [(0x39,0x89,0x5938353715576745132301),(0x3a,0x9a89,0x5938353715576745132301),(0x3b,0xab9a89,0x5938353715576745132301),(0x89,0,0x8958353715576745132301),(0x8a,0x9a,0x8958353715576745132301),(0x8b,0xab9a,0x8958353715576745132301),(0x9a,0,0x9a58353715576745132301),(0x9b,0xab,0x9a58353715576745132301),(0xab,0xab9b,0x9a58353715576745132301)] [] [(0x19,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d295 lb,d295 lb,d295 lb,d298 lb,d298 lb,d298 lb,d299 lb,d299 lb,d299 lb,trivial⟩
+
+private theorem d167 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x38353715576745132301 :=
+  GapBounds.node lb full 0x38353715576745132301 0 [(0x59,0,0x5938353715576745132301),(0x5a,0x9a,0x5938353715576745132301),(0x5b,0xab9a,0x5938353715576745132301),(0x89,0,0x8938353715576745132301),(0x8a,0x9a,0x8938353715576745132301),(0x8b,0xab9a,0x8938353715576745132301),(0x9a,0,0x9a38353715576745132301),(0x9b,0xab,0x9a38353715576745132301),(0xab,0xab9b,0x9a38353715576745132301)] [] [(0x19,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1]),(0x58,8,8,false,[3])]
+    (by decide +kernel) ⟨d295 lb,d295 lb,d295 lb,d296 lb,d296 lb,d296 lb,d297 lb,d297 lb,d297 lb,trivial⟩
+
+private theorem d166 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7bab7989671545132301 :=
+  GapBounds.node lb full 0x7bab7989671545132301 0 [(0x17,0,0x177bab7989671545132301),(0x39,0,0x7bab397989671545132301),(0x3b,0x9b5b4a35281706,0x7bab597989671545132301),(0x59,0,0x7bab597989671545132301),(0x5b,0,0x5b7bab7989671545132301)] [] []
+    (by decide +kernel) ⟨d293 lb,d289 lb,d292 lb,d292 lb,d294 lb,trivial⟩
+
+private theorem d165 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab597989671545132301 :=
+  GapBounds.node lb full 0xab597989671545132301 0 [(0x5b,0,0x5bab597989671545132301),(0x7b,0,0x7bab597989671545132301)] [] [(0x15,22,22,false,[]),(0x17,0,1,false,[0,1]),(0x1b,0,1,false,[0,1]),(0x57,20,20,false,[])]
+    (by decide +kernel) ⟨d291 lb,d292 lb,trivial⟩
+
+private theorem d164 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a597989671545132301 :=
+  GapBounds.node lb full 0x5a597989671545132301 0 [(0x7b,0xab9a7868584938271605,0x3b3a6a9a68785614132301),(0xab,0,0xab5a597989671545132301)] [] [(0x17,0,1,false,[0,1]),(0x1a,22,22,false,[]),(0x1b,0,1,false,[0,1]),(0x7a,20,20,false,[])]
+    (by decide +kernel) ⟨d286 lb,d290 lb,trivial⟩
+
+private theorem d163 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab397989671545132301 :=
+  GapBounds.node lb full 0xab397989671545132301 0 [(0x3b,0,0x3bab397989671545132301),(0x7b,0,0x7bab397989671545132301)] [] [(0x13,22,22,false,[]),(0x17,0,1,false,[0,1]),(0x1b,0,1,false,[0,1]),(0x37,16,16,false,[])]
+    (by decide +kernel) ⟨d288 lb,d289 lb,trivial⟩
+
+private theorem d162 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a397989671545132301 :=
+  GapBounds.node lb full 0x3a397989671545132301 0 [(0x7b,0xab9b8b7b6b5b4a271605,0x6bab393868785614132301),(0xab,0,0xab3a397989671545132301)] [] [(0x17,0,1,false,[0,1]),(0x1a,22,22,false,[]),(0x1b,0,1,false,[0,1]),(0x7a,16,16,false,[])]
+    (by decide +kernel) ⟨d259 lb,d287 lb,trivial⟩
+
+private theorem d161 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a6a9a68785614132301 :=
+  GapBounds.node lb full 0x3a6a9a68785614132301 0 [(0x16,0,0x3a166a9a68785614132301),(0x3b,0,0x3b3a6a9a68785614132301),(0x4b,0xab9a89786756,0x3b7bab7989674514132301)] [] [(0x34,4,25,false,[1]),(0x36,16,16,false,[]),(0x46,5,6,false,[4,5]),(0x6b,5,6,false,[5,6])]
+    (by decide +kernel) ⟨d284 lb,d286 lb,d229 lb,trivial⟩
+
+private theorem d160 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x166a9a68785614132301 :=
+  GapBounds.node lb full 0x166a9a68785614132301 0 [(0x38,0,0x166a9a3868785614132301),(0x3a,0,0x3a166a9a68785614132301),(0x4b,0xab9a89786756,0x177bab7989674514132301),(0x6b,0,0x6b166a9a68785614132301)] [] [(0x46,5,6,false,[5])]
+    (by decide +kernel) ⟨d272 lb,d284 lb,d228 lb,d285 lb,trivial⟩
+
+private theorem d159 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab496968785614132301 :=
+  GapBounds.node lb full 0xab496968785614132301 0 [(0x16,0,0xab49166968785614132301),(0x38,0,0xab49693868785614132301),(0x39,0,0xab39496968785614132301),(0x4b,0,0xab4a496968785614132301),(0x89,0x38271605,0xab39496968785614132301),(0x9b,0,0x9bab496968785614132301)] [] []
+    (by decide +kernel) ⟨d276 lb,d267 lb,d281 lb,d282 lb,d281 lb,d283 lb,trivial⟩
+
+private theorem d158 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4a496968785614132301 :=
+  GapBounds.node lb full 0x4a496968785614132301 0 [(0x16,0,0x4a49166968785614132301),(0x38,0,0x4a49693868785614132301),(0x39,0,0x4a39496968785614132301),(0x89,0x38271605,0x4a39496968785614132301),(0xab,0,0xab4a496968785614132301)] [] []
+    (by decide +kernel) ⟨d275 lb,d266 lb,d280 lb,d280 lb,d282 lb,trivial⟩
+
+private theorem d157 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x39496968785614132301 :=
+  GapBounds.node lb full 0x39496968785614132301 0 [(0x16,0,0x3949166968785614132301),(0x38,0,0x3949693868785614132301),(0x3a,0,0x3a39496968785614132301),(0x3b,0xab,0x3a39496968785614132301),(0x4a,0,0x4a39496968785614132301),(0x4b,0xab,0x4a39496968785614132301),(0xab,0,0xab39496968785614132301)] [] [(0x34,16,16,false,[])]
+    (by decide +kernel) ⟨d273 lb,d265 lb,d279 lb,d279 lb,d280 lb,d280 lb,d281 lb,trivial⟩
+
+private theorem d156 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab166968785614132301 :=
+  GapBounds.node lb full 0xab166968785614132301 0 [(0x38,0,0xab16693868785614132301),(0x49,0,0xab49166968785614132301),(0x4b,0xab9b8a796857,0x188b8a9a78465614132301),(0x6b,0,0xab6a166968785614132301),(0x9b,0xab9b8a7968574b3a2907,0x188b8a9a78465614132301)] [] [(0x46,9,9,false,[]),(0x69,4,4,false,[])]
+    (by decide +kernel) ⟨d264 lb,d276 lb,d251 lb,d278 lb,d251 lb,trivial⟩
+
+private theorem d155 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a166968785614132301 :=
+  GapBounds.node lb full 0x6a166968785614132301 0 [(0x38,0,0x6a16693868785614132301),(0x49,0x46,0x4a49166968785614132301),(0x4a,0,0x4a6a166968785614132301),(0x4b,0xab9a89786756,0x7b177a7989674514132301),(0x9a,0x49382705,0x4a6a166968785614132301),(0x9b,0xab9a897867564a392806,0x7b177a7989674514132301),(0xab,0,0xab6a166968785614132301)] [] []
+    (by decide +kernel) ⟨d263 lb,d275 lb,d277 lb,d225 lb,d277 lb,d225 lb,d278 lb,trivial⟩
+
+private theorem d154 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x49166968785614132301 :=
+  GapBounds.node lb full 0x49166968785614132301 0 [(0x38,0,0x4916693868785614132301),(0x39,0,0x3949166968785614132301),(0x46,0,0x4649166968785614132301),(0x4a,0,0x4a49166968785614132301),(0x4b,0xab,0x4a49166968785614132301),(0x6a,0x46,0x4a49166968785614132301),(0x6b,0xab46,0x4a49166968785614132301),(0x89,0x382705,0x3949166968785614132301),(0xab,0,0xab49166968785614132301)] [] []
+    (by decide +kernel) ⟨d262 lb,d273 lb,d274 lb,d275 lb,d275 lb,d275 lb,d275 lb,d273 lb,d276 lb,trivial⟩
+
+private theorem d153 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a9a3868785614132301 :=
+  GapBounds.node lb full 0x6a9a3868785614132301 0 [(0x16,0,0x166a9a3868785614132301),(0x3b,0xab9a,0x6bab393868785614132301),(0x4b,0xab9a89786756,0x7bab397989674514132301)] [] [(0x34,4,21,false,[1]),(0x36,16,16,false,[]),(0x46,5,6,false,[4,5]),(0x6b,5,6,false,[5,6])]
+    (by decide +kernel) ⟨d272 lb,d259 lb,d218 lb,trivial⟩
+
+private theorem d152 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a9a3868785614132301 :=
+  GapBounds.node lb full 0x3a9a3868785614132301 0 [(0x34,0,0x343a9a3868785614132301),(0x36,0,0x363a9a3868785614132301),(0x3b,0,0x3b3a9a3868785614132301),(0x46,0,0x3a9a463868785614132301),(0x4b,0xab9a89786756,0x3bab397989674514132301),(0x6b,0xab9a,0x3bab693868785614132301)] [] []
+    (by decide +kernel) ⟨d269 lb,d270 lb,d271 lb,d261 lb,d217 lb,d268 lb,trivial⟩
+
+private theorem d151 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab693868785614132301 :=
+  GapBounds.node lb full 0xab693868785614132301 0 [(0x16,0,0xab16693868785614132301),(0x3b,0,0x3bab693868785614132301),(0x49,0,0xab49693868785614132301),(0x4b,0xab9b8a796857,0x8b3a8a9a78465614132301),(0x9b,0xab9b8a7968574b291807,0x8b3a8a9a78465614132301)] [] [(0x34,4,21,false,[1]),(0x39,16,9,false,[6])]
+    (by decide +kernel) ⟨d264 lb,d268 lb,d267 lb,d244 lb,d244 lb,trivial⟩
+
+private theorem d150 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x49693868785614132301 :=
+  GapBounds.node lb full 0x49693868785614132301 0 [(0x16,0,0x4916693868785614132301),(0x39,0,0x3949693868785614132301),(0x3a,0x9a,0x4a6a393868785614132301),(0x3b,0xab9a,0x4a6a393868785614132301),(0x4a,0,0x4a49693868785614132301),(0x4b,0xab,0x4a49693868785614132301),(0xab,0,0xab49693868785614132301)] [] [(0x34,4,21,false,[1])]
+    (by decide +kernel) ⟨d262 lb,d265 lb,d257 lb,d257 lb,d266 lb,d266 lb,d267 lb,trivial⟩
+
+private theorem d149 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x16693868785614132301 :=
+  GapBounds.node lb full 0x16693868785614132301 0 [(0x3a,0x9a,0x166a393868785614132301),(0x3b,0xab9a,0x166a393868785614132301),(0x49,0,0x4916693868785614132301),(0x4a,0x9a89786756,0x177a397989674514132301),(0x4b,0xab9a89786756,0x177a397989674514132301),(0x6a,0,0x6a16693868785614132301),(0x6b,0xab,0x6a16693868785614132301),(0x9a,0x9a897867564a2806,0x177a397989674514132301),(0x9b,0xab9a897867564a2806,0x177a397989674514132301),(0xab,0,0xab16693868785614132301)] [] [(0x34,4,21,false,[]),(0x36,16,4,false,[]),(0x39,4,21,true,[9]),(0x46,9,9,false,[]),(0x69,4,4,false,[])]
+    (by decide +kernel) ⟨d256 lb,d256 lb,d262 lb,d215 lb,d215 lb,d263 lb,d263 lb,d215 lb,d215 lb,d264 lb,trivial⟩
+
+private theorem d148 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a463868785614132301 :=
+  GapBounds.node lb full 0x9a463868785614132301 0 [(0x3a,0,0x3a9a463868785614132301),(0x3b,0xab9a,0xab46393868785614132301),(0xab,0x8b7a69584736251403,0x796b9bab89474656341201)] [] [(0x34,16,16,false,[]),(0x4a,5,6,false,[4,5]),(0x4b,5,6,false,[4,5])]
+    (by decide +kernel) ⟨d261 lb,d255 lb,d203 lb,trivial⟩
+
+private theorem d147 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab393868785614132301 :=
+  GapBounds.node lb full 0xab393868785614132301 0 [(0x46,0,0xab46393868785614132301),(0x4b,0xab9b8a796857,0x3b3a8a9a78465614132301),(0x6b,0,0x6bab393868785614132301),(0x9b,0,0x9bab393868785614132301)] [] [(0x49,16,16,true,[9]),(0x69,16,16,false,[])]
+    (by decide +kernel) ⟨d255 lb,d242 lb,d259 lb,d260 lb,trivial⟩
+
+private theorem d146 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a393868785614132301 :=
+  GapBounds.node lb full 0x9a393868785614132301 0 [(0x46,0,0x9a46393868785614132301),(0x4b,0xab9a89786756,0xab3a397989674514132301),(0x6b,0xab,0x9b6a393868785614132301)] [] []
+    (by decide +kernel) ⟨d254 lb,d214 lb,d258 lb,trivial⟩
+
+private theorem d145 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a393868785614132301 :=
+  GapBounds.node lb full 0x6a393868785614132301 0 [(0x16,0,0x166a393868785614132301),(0x4a,0,0x4a6a393868785614132301),(0x4b,0xab9a89786756,0x7b3a397989674514132301),(0x9b,0,0x9b6a393868785614132301),(0xab,0xab9a897867564b281706,0x7b3a397989674514132301)] [] [(0x49,16,16,true,[9]),(0x9a,21,21,true,[10])]
+    (by decide +kernel) ⟨d256 lb,d257 lb,d213 lb,d258 lb,d213 lb,trivial⟩
+
+private theorem d144 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x46393868785614132301 :=
+  GapBounds.node lb full 0x46393868785614132301 0 [(0x69,0,0x6946393868785614132301),(0x9a,0,0x9a46393868785614132301),(0x9b,0xab,0x9a46393868785614132301),(0xab,0,0xab46393868785614132301)] [] [(0x49,16,16,false,[]),(0x4a,5,6,false,[4,5]),(0x4b,5,6,false,[4,5])]
+    (by decide +kernel) ⟨d253 lb,d254 lb,d254 lb,d255 lb,trivial⟩
+
+private theorem d143 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b8a9a78465614132301 :=
+  GapBounds.node lb full 0x8b8a9a78465614132301 0 [(0x18,0,0x188b8a9a78465614132301),(0x3a,0,0x8b3a8a9a78465614132301),(0x4b,0xab9a78,0x799bab8947465614132301),(0x6a,0,0x8b6a8a9a78465614132301),(0x6b,0,0x6b8b8a9a78465614132301)] [] []
+    (by decide +kernel) ⟨d251 lb,d244 lb,d241 lb,d250 lb,d252 lb,trivial⟩
+
+private theorem d142 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a8a9a78465614132301 :=
+  GapBounds.node lb full 0x6a8a9a78465614132301 0 [(0x48,0,0x6a488a9a78465614132301),(0x4b,0xab9a8978,0x6b9bab8947465614132301),(0x6b,0,0x6b6a8a9a78465614132301),(0x8b,0,0x8b6a8a9a78465614132301)] [] [(0x46,23,23,false,[]),(0x68,20,20,false,[])]
+    (by decide +kernel) ⟨d247 lb,d240 lb,d249 lb,d250 lb,trivial⟩
+
+private theorem d141 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x488a9a78465614132301 :=
+  GapBounds.node lb full 0x488a9a78465614132301 0 [(4,0,0x4488a9a78465614132301),(0x14,0,0x14488a9a78465614132301),(0x24,2,0x4488a9a78465614132301),(0x3a,0,0x483a8a9a78465614132301),(0x6a,0,0x6a488a9a78465614132301),(0x8b,0,0x8b488a9a78465614132301)] [] [(0x4b,4,4,false,[1,4])]
+    (by decide +kernel) ⟨d245 lb,d246 lb,d245 lb,d243 lb,d247 lb,d248 lb,trivial⟩
+
+private theorem d140 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a8a9a78465614132301 :=
+  GapBounds.node lb full 0x3a8a9a78465614132301 0 [(0x3b,0,0x3b3a8a9a78465614132301),(0x48,0,0x483a8a9a78465614132301),(0x4b,0xab9a8978,0x3b9bab8947465614132301),(0x8b,0,0x8b3a8a9a78465614132301)] [] [(0x34,4,23,false,[1]),(0x38,16,16,false,[])]
+    (by decide +kernel) ⟨d242 lb,d243 lb,d239 lb,d244 lb,trivial⟩
+
+private theorem d139 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab8947465614132301 :=
+  GapBounds.node lb full 0x9bab8947465614132301 0 [(0x3b,0,0x3b9bab8947465614132301),(0x6b,0,0x6b9bab8947465614132301),(0x79,0,0x799bab8947465614132301)] [] []
+    (by decide +kernel) ⟨d239 lb,d240 lb,d241 lb,trivial⟩
+
+private theorem d138 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab798947465614132301 :=
+  GapBounds.node lb full 0xab798947465614132301 0 [(0x39,0,0xab39798947465614132301),(0x69,0,0xab69798947465614132301),(0x7b,0,0xab7a798947465614132301)] [] []
+    (by decide +kernel) ⟨d233 lb,d236 lb,d238 lb,trivial⟩
+
+private theorem d137 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7a798947465614132301 :=
+  GapBounds.node lb full 0x7a798947465614132301 0 [(0x17,0,0x177a798947465614132301),(0x39,0,0x7a39798947465614132301),(0x69,0,0x7a69798947465614132301),(0xab,0,0xab7a798947465614132301)] [] []
+    (by decide +kernel) ⟨d237 lb,d232 lb,d235 lb,d238 lb,trivial⟩
+
+private theorem d136 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x69798947465614132301 :=
+  GapBounds.node lb full 0x69798947465614132301 0 [(0x6a,0,0x6a69798947465614132301),(0x6b,0xab,0x6a69798947465614132301),(0x7a,0,0x7a69798947465614132301),(0x7b,0xab,0x7a69798947465614132301),(0xab,0,0xab69798947465614132301)] [] [(0x67,20,20,false,[])]
+    (by decide +kernel) ⟨d234 lb,d234 lb,d235 lb,d235 lb,d236 lb,trivial⟩
+
+private theorem d135 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x39798947465614132301 :=
+  GapBounds.node lb full 0x39798947465614132301 0 [(0x3a,0,0x3a39798947465614132301),(0x3b,0xab,0x3a39798947465614132301),(0x7a,0,0x7a39798947465614132301),(0x7b,0xab,0x7a39798947465614132301),(0xab,0,0xab39798947465614132301)] [] [(0x37,16,16,false,[])]
+    (by decide +kernel) ⟨d231 lb,d231 lb,d232 lb,d232 lb,d233 lb,trivial⟩
+
+private theorem d134 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7bab7989674514132301 :=
+  GapBounds.node lb full 0x7bab7989674514132301 0 [(0x17,0,0x177bab7989674514132301),(0x39,0,0x7bab397989674514132301),(0x3b,0,0x3b7bab7989674514132301),(0x59,0,0x7bab597989674514132301),(0x5b,0,0x5b7bab7989674514132301)] [] []
+    (by decide +kernel) ⟨d228 lb,d218 lb,d229 lb,d224 lb,d230 lb,trivial⟩
+
+private theorem d133 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab7a7989674514132301 :=
+  GapBounds.node lb full 0xab7a7989674514132301 0 [(0x17,0,0xab177a7989674514132301),(0x39,0,0xab7a397989674514132301),(0x3b,0x9b5b4a35281706,0xab7a597989674514132301),(0x59,0,0xab7a597989674514132301),(0x5b,0,0x5bab7a7989674514132301)] [] []
+    (by decide +kernel) ⟨d226 lb,d216 lb,d222 lb,d222 lb,d227 lb,trivial⟩
+
+private theorem d132 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x177a7989674514132301 :=
+  GapBounds.node lb full 0x177a7989674514132301 0 [(0x39,0,0x177a397989674514132301),(0x59,0,0x177a597989674514132301),(0x7b,0,0x7b177a7989674514132301),(0xab,0,0xab177a7989674514132301)] [] [(0x7a,4,4,false,[])]
+    (by decide +kernel) ⟨d215 lb,d221 lb,d225 lb,d226 lb,trivial⟩
+
+private theorem d131 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab597989674514132301 :=
+  GapBounds.node lb full 0xab597989674514132301 0 [(0x5b,0,0x5bab597989674514132301),(0x7b,0,0x7bab597989674514132301)] [] [(0x57,20,20,false,[])]
+    (by decide +kernel) ⟨d223 lb,d224 lb,trivial⟩
+
+private theorem d130 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7a597989674514132301 :=
+  GapBounds.node lb full 0x7a597989674514132301 0 [(0x17,0,0x177a597989674514132301),(0x5b,0xab,0x7b5a597989674514132301),(0xab,0,0xab7a597989674514132301)] [] [(0x5a,20,10,false,[7])]
+    (by decide +kernel) ⟨d221 lb,d219 lb,d222 lb,trivial⟩
+
+private theorem d129 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5a597989674514132301 :=
+  GapBounds.node lb full 0x5a597989674514132301 0 [(0x7b,0,0x7b5a597989674514132301),(0xab,0,0xab5a597989674514132301)] [] [(0x7a,20,20,false,[])]
+    (by decide +kernel) ⟨d219 lb,d220 lb,trivial⟩
+
+private theorem d128 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab397989674514132301 :=
+  GapBounds.node lb full 0xab397989674514132301 0 [(0x3b,0,0x3bab397989674514132301),(0x7b,0,0x7bab397989674514132301)] [] [(0x37,16,16,false,[])]
+    (by decide +kernel) ⟨d217 lb,d218 lb,trivial⟩
+
+private theorem d127 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7a397989674514132301 :=
+  GapBounds.node lb full 0x7a397989674514132301 0 [(0x17,0,0x177a397989674514132301),(0x3b,0xab,0x7b3a397989674514132301),(0xab,0,0xab7a397989674514132301)] [] [(0x3a,16,10,false,[7])]
+    (by decide +kernel) ⟨d215 lb,d213 lb,d216 lb,trivial⟩
+
+private theorem d126 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3a397989674514132301 :=
+  GapBounds.node lb full 0x3a397989674514132301 0 [(0x7b,0,0x7b3a397989674514132301),(0xab,0,0xab3a397989674514132301)] [] [(0x7a,16,16,false,[])]
+    (by decide +kernel) ⟨d213 lb,d214 lb,trivial⟩
+
+private theorem d125 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b6a8a9a784656341201 :=
+  GapBounds.node lb full 0x6b6a8a9a784656341201 0 [(0x2b,0,0x2b6b6a8a9a784656341201),(0x48,0,0x6b6a488a9a784656341201)] [] [(0x4b,23,23,false,[]),(0x8b,19,19,false,[])]
+    (by decide +kernel) ⟨d212 lb,d209 lb,trivial⟩
+
+private theorem d124 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8b488a9a784656341201 :=
+  GapBounds.node lb full 0x8b488a9a784656341201 0 [(4,0,0x8b04488a9a784656341201),(0x14,1,0x8b04488a9a784656341201),(0x2b,0,0x2b8b488a9a784656341201),(0x6a,0,0x8b6a488a9a784656341201)] [] []
+    (by decide +kernel) ⟨d207 lb,d207 lb,d211 lb,d210 lb,trivial⟩
+
+private theorem d123 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a488a9a784656341201 :=
+  GapBounds.node lb full 0x6a488a9a784656341201 0 [(4,0,0x6a04488a9a784656341201),(0x14,1,0x6a04488a9a784656341201),(0x68,0,0x686a488a9a784656341201),(0x6b,0,0x6b6a488a9a784656341201),(0x8b,0,0x8b6a488a9a784656341201)] [] [(0x4b,3,4,false,[3,4])]
+    (by decide +kernel) ⟨d206 lb,d206 lb,d208 lb,d209 lb,d210 lb,trivial⟩
+
+private theorem d122 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4488a9a784656341201 :=
+  GapBounds.node lb full 0x4488a9a784656341201 1 [(0x4b,0,0x4b04488a9a784656341201),(0x6a,0,0x6a04488a9a784656341201),(0x8b,0,0x8b04488a9a784656341201)] [] [(0x48,0,0,false,[])]
+    (by decide +kernel) ⟨d205 lb,d206 lb,d207 lb,trivial⟩
+
+private theorem d121 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x799bab89474656341201 :=
+  GapBounds.node lb full 0x799bab89474656341201 0 [(0x29,0,0x29799bab89474656341201),(0x6b,0,0x796b9bab89474656341201)] [] []
+    (by decide +kernel) ⟨d204 lb,d203 lb,trivial⟩
+
+private theorem d120 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6b9bab89474656341201 :=
+  GapBounds.node lb full 0x6b9bab89474656341201 0 [(0x79,0,0x796b9bab89474656341201)] [] [(0x67,7,24,false,[4]),(0x69,19,19,false,[])]
+    (by decide +kernel) ⟨d203 lb,trivial⟩
+
+private theorem d119 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab7a7989474656341201 :=
+  GapBounds.node lb full 0xab7a7989474656341201 0 [(0x29,0,0xab7a297989474656341201)] [] []
+    (by decide +kernel) ⟨d201 lb,trivial⟩
+
+private theorem d118 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab297989474656341201 :=
+  GapBounds.node lb full 0xab297989474656341201 0 [(0x2b,0,0x2bab297989474656341201),(0x7b,0,0xab7a297989474656341201)] [] [(0x27,16,16,false,[])]
+    (by decide +kernel) ⟨d202 lb,d201 lb,trivial⟩
+
+private theorem d117 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7a297989474656341201 :=
+  GapBounds.node lb full 0x7a297989474656341201 0 [(0x2b,0xab,0x7b2a297989474656341201),(0xab,0,0xab7a297989474656341201)] [] [(0x2a,16,10,false,[7])]
+    (by decide +kernel) ⟨d199 lb,d201 lb,trivial⟩
+
+private theorem d116 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x2a297989474656341201 :=
+  GapBounds.node lb full 0x2a297989474656341201 0 [(0x6a,0,0x6a2a297989474656341201),(0x7b,0,0x7b2a297989474656341201),(0xab,0,0xab2a297989474656341201)] [] [(0x7a,16,16,false,[])]
+    (by decide +kernel) ⟨d198 lb,d199 lb,d200 lb,trivial⟩
+
+private theorem d115 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab89576745132301 :=
+  GapBounds.node lb full 0x9bab89576745132301 0 [(0x15,0,0x9bab8915576745132301),(0x19,0x7b6a5948,0x9bab8915576745132301),(0x37,0,0x9bab8937576745132301),(0x3b,0x7b6a5948,0x9bab8937576745132301),(0x59,0x7b6a59483b2a1908,0x9bab8915576745132301),(0x7b,0x7b6a59483b2a1908,0x9bab8937576745132301)] [] []
+    (by decide +kernel) ⟨d191 lb,d191 lb,d197 lb,d197 lb,d191 lb,d197 lb,trivial⟩
+
+private theorem d114 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab8937576745132301 :=
+  GapBounds.node lb full 0xab8937576745132301 0 [(0x15,0,0xab893715576745132301),(0x19,0x79685746,0xab397989671545132301),(0x1b,0x9b8a79685746,0xab397989671545132301),(0x39,0,0xab398937576745132301),(0x3b,0x9b8a,0xab398937576745132301),(0x59,0x79685746281706,0xab397989671545132301),(0x5b,0x9b8a79685746281706,0xab397989671545132301),(0x9b,0,0x9bab8937576745132301)] [] [(0x13,20,20,false,[]),(0x35,16,16,false,[])]
+    (by decide +kernel) ⟨d180 lb,d163 lb,d163 lb,d196 lb,d196 lb,d163 lb,d163 lb,d197 lb,trivial⟩
+
+private theorem d113 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x398937576745132301 :=
+  GapBounds.node lb full 0x398937576745132301 0 [(0x13,0,0x13398937576745132301),(0x15,0,0x39893715576745132301),(0x1a,0x9a8978675645,0x3a9a3868785614132301),(0x1b,0xab9a8978675645,0x3a9a3868785614132301),(0x35,0x35261504,0x13398937576745132301),(0x3a,0,0x3a398937576745132301),(0x3b,0xab,0x3a398937576745132301),(0x5a,0x9a8978675645271605,0x3a9a3868785614132301),(0x5b,0xab9a8978675645271605,0x3a9a3868785614132301),(0xab,0,0xab398937576745132301)] [] []
+    (by decide +kernel) ⟨d194 lb,d178 lb,d152 lb,d152 lb,d194 lb,d195 lb,d195 lb,d152 lb,d152 lb,d196 lb,trivial⟩
+
+private theorem d112 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a3837576745132301 :=
+  GapBounds.node lb full 0x9a3837576745132301 0 [(0x15,0,0x9a383715576745132301),(0x1a,0x9a8a79685746,0x3a397989671545132301),(0x1b,0xab9a8978675645,0xab393868785614132301),(0x5a,0x9a8a79685746281706,0x3a397989671545132301),(0x5b,0xab9a8978675645271605,0xab393868785614132301),(0x8a,0,0x8a9a3837576745132301),(0x8b,0xab9a,0xab893837576745132301),(0xab,0x8b7a69584736251403,0x6b6a8a9a784656341201)] [] [(0x18,20,20,false,[]),(0x58,16,16,false,[])]
+    (by decide +kernel) ⟨d173 lb,d162 lb,d147 lb,d162 lb,d147 lb,d193 lb,d192 lb,d125 lb,trivial⟩
+
+private theorem d111 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x893837576745132301 :=
+  GapBounds.node lb full 0x893837576745132301 0 [(0x15,0,0x89383715576745132301),(0x1a,0x9a8978675645,0x9a393868785614132301),(0x1b,0xab9a8978675645,0x9a393868785614132301),(0x5a,0x9a8978675645271605,0x9a393868785614132301),(0x5b,0xab9a8978675645271605,0x9a393868785614132301),(0xab,0,0xab893837576745132301)] [] []
+    (by decide +kernel) ⟨d172 lb,d146 lb,d146 lb,d146 lb,d146 lb,d192 lb,trivial⟩
+
+private theorem d110 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab8915576745132301 :=
+  GapBounds.node lb full 0xab8915576745132301 0 [(0x18,0,0xab188915576745132301),(0x1a,0x9b8a,0xab188915576745132301),(0x37,0,0xab893715576745132301),(0x59,0,0xab598915576745132301),(0x5b,0x9b8a,0xab598915576745132301),(0x9b,0,0x9bab8915576745132301)] [] [(0x19,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d187 lb,d187 lb,d180 lb,d190 lb,d190 lb,d191 lb,trivial⟩
+
+private theorem d109 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x598915576745132301 :=
+  GapBounds.node lb full 0x598915576745132301 0 [(0x18,0,0x59188915576745132301),(0x37,0,0x59893715576745132301),(0x39,0,0x39598915576745132301),(0x5a,0,0x5a598915576745132301),(0x5b,0xab,0x5a598915576745132301),(0x79,0x372604,0x39598915576745132301),(0xab,0,0xab598915576745132301)] [] [(0x15,24,24,true,[9]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d185 lb,d179 lb,d188 lb,d189 lb,d189 lb,d188 lb,d190 lb,trivial⟩
+
+private theorem d108 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x188915576745132301 :=
+  GapBounds.node lb full 0x188915576745132301 0 [(0x37,0,0x18893715576745132301),(0x59,0,0x59188915576745132301),(0x5a,0x9a89,0x199a5815576745132301),(0x5b,0xab9a89,0x199a5815576745132301),(0x8a,0,0x8a188915576745132301),(0x8b,0xab,0x8a188915576745132301),(0x9a,0x8a7a69584736251303,0x4488a9a784656341201),(0x9b,0xab8a7a69584736251303,0x4488a9a784656341201),(0xab,0,0xab188915576745132301)] [] [(0x58,8,8,false,[]),(0x89,0,1,false,[0])]
+    (by decide +kernel) ⟨d177 lb,d185 lb,d183 lb,d183 lb,d186 lb,d186 lb,d122 lb,d122 lb,d187 lb,trivial⟩
+
+private theorem d107 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a5815576745132301 :=
+  GapBounds.node lb full 0x9a5815576745132301 0 [(0x19,0,0x199a5815576745132301),(0x37,0,0x9a583715576745132301),(0x8a,0,0x8a9a5815576745132301),(0x8b,0xab9a,0xab895815576745132301),(0xab,0x8b7a69584736251403,0x8b488a9a784656341201)] [] [(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d183 lb,d176 lb,d184 lb,d182 lb,d124 lb,trivial⟩
+
+private theorem d106 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x895815576745132301 :=
+  GapBounds.node lb full 0x895815576745132301 0 [(0x37,0,0x89583715576745132301),(0x39,0,0x39895815576745132301),(0x79,0x372604,0x39895815576745132301),(0xab,0,0xab895815576745132301)] [] [(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d175 lb,d181 lb,d181 lb,d182 lb,trivial⟩
+
+private theorem d105 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x893715576745132301 :=
+  GapBounds.node lb full 0x893715576745132301 0 [(0x18,0,0x18893715576745132301),(0x35,0,0x89353715576745132301),(0x39,0,0x39893715576745132301),(0x3a,0x9a89,0x9a383715576745132301),(0x3b,0xab9a89,0x9a383715576745132301),(0x59,0,0x59893715576745132301),(0x5a,0x9a89,0x9a583715576745132301),(0x5b,0xab9a89,0x9a583715576745132301),(0x9a,0x9a897a69584736251403,0x6a488a9a784656341201),(0x9b,0xab9a897a69584736251403,0x6a488a9a784656341201),(0xab,0,0xab893715576745132301)] [] [(0x19,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d177 lb,d169 lb,d178 lb,d173 lb,d173 lb,d179 lb,d176 lb,d176 lb,d123 lb,d123 lb,d180 lb,trivial⟩
+
+private theorem d104 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x583715576745132301 :=
+  GapBounds.node lb full 0x583715576745132301 0 [(0x38,0,0x38583715576745132301),(0x39,0x89,0x59383715576745132301),(0x3a,0x9a89,0x59383715576745132301),(0x3b,0xab9a89,0x59383715576745132301),(0x89,0,0x89583715576745132301),(0x8a,0x9a,0x89583715576745132301),(0x8b,0xab9a,0x89583715576745132301),(0x9a,0,0x9a583715576745132301),(0x9b,0xab,0x9a583715576745132301),(0xab,0xab9b,0x9a583715576745132301)] [] [(0x19,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d174 lb,d171 lb,d171 lb,d171 lb,d175 lb,d175 lb,d175 lb,d176 lb,d176 lb,d176 lb,trivial⟩
+
+private theorem d103 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x383715576745132301 :=
+  GapBounds.node lb full 0x383715576745132301 0 [(0x58,0,0x58383715576745132301),(0x59,0,0x59383715576745132301),(0x5a,0x9a,0x59383715576745132301),(0x5b,0xab9a,0x59383715576745132301),(0x89,0,0x89383715576745132301),(0x8a,0x9a,0x89383715576745132301),(0x8b,0xab9a,0x89383715576745132301),(0x9a,0,0x9a383715576745132301),(0x9b,0xab,0x9a383715576745132301),(0xab,0xab9b,0x9a383715576745132301)] [] [(0x19,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d170 lb,d171 lb,d171 lb,d171 lb,d172 lb,d172 lb,d172 lb,d173 lb,d173 lb,d173 lb,trivial⟩
+
+private theorem d102 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x353715576745132301 :=
+  GapBounds.node lb full 0x353715576745132301 0 [(0x38,0,0x38353715576745132301),(0x39,0x89,0x38353715576745132301),(0x3a,0x9a89,0x38353715576745132301),(0x3b,0xab9a89,0x38353715576745132301),(0x58,0,0x58353715576745132301),(0x59,0x89,0x58353715576745132301),(0x5a,0x9a89,0x58353715576745132301),(0x5b,0xab9a89,0x58353715576745132301),(0x89,0,0x89353715576745132301),(0x8a,0x9a,0x89353715576745132301),(0x8b,0xab9a,0x89353715576745132301),(0x9a,0x9a8a,0x89353715576745132301),(0x9b,0xab9a8a,0x89353715576745132301),(0xab,0x9b8a,0x89353715576745132301)] [] [(0x18,0,1,false,[0,1]),(0x19,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d167 lb,d167 lb,d167 lb,d167 lb,d168 lb,d168 lb,d168 lb,d168 lb,d169 lb,d169 lb,d169 lb,d169 lb,d169 lb,d169 lb,trivial⟩
+
+private theorem d101 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab7989671545132301 :=
+  GapBounds.node lb full 0xab7989671545132301 0 [(0x39,0,0xab397989671545132301),(0x59,0,0xab597989671545132301),(0x7b,0,0x7bab7989671545132301)] [] [(0x17,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d163 lb,d165 lb,d166 lb,trivial⟩
+
+private theorem d100 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x597989671545132301 :=
+  GapBounds.node lb full 0x597989671545132301 0 [(0x5a,0,0x5a597989671545132301),(0x5b,0xab,0x5a597989671545132301),(0x7a,0x9a7868584938271605,0x3a6a9a68785614132301),(0x7b,0xab9a7868584938271605,0x3a6a9a68785614132301),(0xab,0,0xab597989671545132301)] [] [(0x15,22,22,false,[]),(0x17,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1]),(0x57,20,20,false,[])]
+    (by decide +kernel) ⟨d164 lb,d164 lb,d161 lb,d161 lb,d165 lb,trivial⟩
+
+private theorem d99 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x397989671545132301 :=
+  GapBounds.node lb full 0x397989671545132301 0 [(0x3a,0,0x3a397989671545132301),(0x3b,0xab,0x3a397989671545132301),(0x7a,0x9a8a7a6a5a49271605,0x6a9a3868785614132301),(0x7b,0xab9a8a7a6a5a49271605,0x6a9a3868785614132301),(0xab,0,0xab397989671545132301)] [] [(0x13,22,22,false,[]),(0x17,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1]),(0x37,16,16,false,[])]
+    (by decide +kernel) ⟨d162 lb,d162 lb,d153 lb,d153 lb,d163 lb,trivial⟩
+
+private theorem d98 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a9a68785614132301 :=
+  GapBounds.node lb full 0x6a9a68785614132301 0 [(0x16,0,0x166a9a68785614132301),(0x38,0,0x6a9a3868785614132301),(0x3a,0,0x3a6a9a68785614132301),(0x4b,0xab9a89786756,0x7bab7989674514132301)] [] [(0x46,5,6,false,[4,5]),(0x6b,5,6,false,[5,6])]
+    (by decide +kernel) ⟨d160 lb,d153 lb,d161 lb,d134 lb,trivial⟩
+
+private theorem d97 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab6968785614132301 :=
+  GapBounds.node lb full 0xab6968785614132301 0 [(0x16,0,0xab166968785614132301),(0x38,0,0xab693868785614132301),(0x49,0,0xab496968785614132301),(0x4b,0xab9b8a796857,0x8b8a9a78465614132301),(0x9b,0xab9b8a7968574b3a291807,0x8b8a9a78465614132301)] [] []
+    (by decide +kernel) ⟨d156 lb,d151 lb,d159 lb,d143 lb,d143 lb,trivial⟩
+
+private theorem d96 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x496968785614132301 :=
+  GapBounds.node lb full 0x496968785614132301 0 [(0x16,0,0x49166968785614132301),(0x38,0,0x49693868785614132301),(0x39,0,0x39496968785614132301),(0x4a,0,0x4a496968785614132301),(0x4b,0xab,0x4a496968785614132301),(0x89,0x38271605,0x39496968785614132301),(0xab,0,0xab496968785614132301)] [] []
+    (by decide +kernel) ⟨d154 lb,d150 lb,d157 lb,d158 lb,d158 lb,d157 lb,d159 lb,trivial⟩
+
+private theorem d95 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x166968785614132301 :=
+  GapBounds.node lb full 0x166968785614132301 0 [(0x38,0,0x16693868785614132301),(0x49,0,0x49166968785614132301),(0x4a,0x9a89786756,0x177a7989674514132301),(0x4b,0xab9a89786756,0x177a7989674514132301),(0x6a,0,0x6a166968785614132301),(0x6b,0xab,0x6a166968785614132301),(0x9a,0x9a897867564a392806,0x177a7989674514132301),(0x9b,0xab9a897867564a392806,0x177a7989674514132301),(0xab,0,0xab166968785614132301)] [] [(0x46,9,9,false,[]),(0x69,4,4,false,[])]
+    (by decide +kernel) ⟨d149 lb,d154 lb,d132 lb,d132 lb,d155 lb,d155 lb,d132 lb,d132 lb,d156 lb,trivial⟩
+
+private theorem d94 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a4668785614132301 :=
+  GapBounds.node lb full 0x9a4668785614132301 0 [(0x38,0,0x9a463868785614132301),(0xab,0x8b7a69584736251403,0x799bab89474656341201)] [] [(0x4a,5,6,false,[4,5]),(0x4b,5,6,false,[4,5])]
+    (by decide +kernel) ⟨d148 lb,d121 lb,trivial⟩
+
+private theorem d93 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a3868785614132301 :=
+  GapBounds.node lb full 0x9a3868785614132301 0 [(0x3a,0,0x3a9a3868785614132301),(0x3b,0xab9a,0xab393868785614132301),(0x46,0,0x9a463868785614132301),(0x4a,0x8a796857,0x3a8a9a78465614132301),(0x4b,0xab9a89786756,0xab397989674514132301),(0x6a,0,0x6a9a3868785614132301),(0x6b,0xab9a,0xab693868785614132301),(0xab,0x8b7a69584736251403,0x6b9bab89474656341201)] [] [(0x34,4,21,false,[1]),(0x36,16,16,false,[])]
+    (by decide +kernel) ⟨d152 lb,d147 lb,d148 lb,d140 lb,d128 lb,d153 lb,d151 lb,d120 lb,trivial⟩
+
+private theorem d92 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x693868785614132301 :=
+  GapBounds.node lb full 0x693868785614132301 0 [(0x16,0,0x16693868785614132301),(0x3a,0x9a,0x6a393868785614132301),(0x3b,0xab9a,0x6a393868785614132301),(0x49,0,0x49693868785614132301),(0x4a,0x9a89786756,0x7a397989674514132301),(0x4b,0xab9a89786756,0x7a397989674514132301),(0x9a,0x9a897867564a281706,0x7a397989674514132301),(0x9b,0xab9a897867564a281706,0x7a397989674514132301),(0xab,0,0xab693868785614132301)] [] [(0x34,4,21,false,[1]),(0x39,16,9,false,[6])]
+    (by decide +kernel) ⟨d149 lb,d145 lb,d145 lb,d150 lb,d127 lb,d127 lb,d127 lb,d127 lb,d151 lb,trivial⟩
+
+private theorem d91 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x463868785614132301 :=
+  GapBounds.node lb full 0x463868785614132301 0 [(0x39,0,0x46393868785614132301),(0x3a,0x9a,0x46393868785614132301),(0x3b,0xab9a,0x46393868785614132301),(0x9a,0,0x9a463868785614132301),(0x9b,0xab,0x9a463868785614132301),(0xab,0xab9b,0x9a463868785614132301)] [] [(0x34,16,16,false,[]),(0x49,5,6,false,[4,5]),(0x4a,5,6,false,[4,5]),(0x4b,5,6,false,[4,5])]
+    (by decide +kernel) ⟨d144 lb,d144 lb,d144 lb,d148 lb,d148 lb,d148 lb,trivial⟩
+
+private theorem d90 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x393868785614132301 :=
+  GapBounds.node lb full 0x393868785614132301 0 [(0x46,0,0x46393868785614132301),(0x4a,0x9a89786756,0x3a397989674514132301),(0x4b,0xab9a89786756,0x3a397989674514132301),(0x6a,0,0x6a393868785614132301),(0x6b,0xab,0x6a393868785614132301),(0x9a,0,0x9a393868785614132301),(0x9b,0xab,0x9a393868785614132301),(0xab,0,0xab393868785614132301)] [] [(0x49,16,16,true,[9]),(0x69,16,16,false,[])]
+    (by decide +kernel) ⟨d144 lb,d126 lb,d126 lb,d145 lb,d145 lb,d146 lb,d146 lb,d147 lb,trivial⟩
+
+private theorem d89 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a9a78465614132301 :=
+  GapBounds.node lb full 0x8a9a78465614132301 0 [(0x3a,0,0x3a8a9a78465614132301),(0x48,0,0x488a9a78465614132301),(0x4b,0xab9a8978,0x9bab8947465614132301),(0x6a,0,0x6a8a9a78465614132301),(0x8b,0,0x8b8a9a78465614132301)] [] []
+    (by decide +kernel) ⟨d140 lb,d141 lb,d139 lb,d142 lb,d143 lb,trivial⟩
+
+private theorem d88 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab8947465614132301 :=
+  GapBounds.node lb full 0xab8947465614132301 0 [(0x79,0,0xab798947465614132301),(0x7b,0x9b8a,0xab798947465614132301),(0x9b,0,0x9bab8947465614132301)] [] []
+    (by decide +kernel) ⟨d138 lb,d138 lb,d139 lb,trivial⟩
+
+private theorem d87 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x798947465614132301 :=
+  GapBounds.node lb full 0x798947465614132301 0 [(0x39,0,0x39798947465614132301),(0x69,0,0x69798947465614132301),(0x7a,0,0x7a798947465614132301),(0x7b,0xab,0x7a798947465614132301),(0xab,0,0xab798947465614132301)] [] []
+    (by decide +kernel) ⟨d135 lb,d136 lb,d137 lb,d137 lb,d138 lb,trivial⟩
+
+private theorem d86 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a7847465614132301 :=
+  GapBounds.node lb full 0x9a7847465614132301 0 [(0xab,0x8b7a69584736251403,0xab7a7989474656341201)] [] []
+    (by decide +kernel) ⟨d119 lb,trivial⟩
+
+private theorem d85 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab7989674514132301 :=
+  GapBounds.node lb full 0xab7989674514132301 0 [(0x39,0,0xab397989674514132301),(0x59,0,0xab597989674514132301),(0x7b,0,0x7bab7989674514132301)] [] []
+    (by decide +kernel) ⟨d128 lb,d131 lb,d134 lb,trivial⟩
+
+private theorem d84 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7a7989674514132301 :=
+  GapBounds.node lb full 0x7a7989674514132301 0 [(0x17,0,0x177a7989674514132301),(0x39,0,0x7a397989674514132301),(0x59,0,0x7a597989674514132301),(0xab,0,0xab7a7989674514132301)] [] []
+    (by decide +kernel) ⟨d132 lb,d127 lb,d130 lb,d133 lb,trivial⟩
+
+private theorem d83 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x597989674514132301 :=
+  GapBounds.node lb full 0x597989674514132301 0 [(0x5a,0,0x5a597989674514132301),(0x5b,0xab,0x5a597989674514132301),(0x7a,0,0x7a597989674514132301),(0x7b,0xab,0x7a597989674514132301),(0xab,0,0xab597989674514132301)] [] [(0x57,20,20,false,[])]
+    (by decide +kernel) ⟨d129 lb,d129 lb,d130 lb,d130 lb,d131 lb,trivial⟩
+
+private theorem d82 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x397989674514132301 :=
+  GapBounds.node lb full 0x397989674514132301 0 [(0x3a,0,0x3a397989674514132301),(0x3b,0xab,0x3a397989674514132301),(0x7a,0,0x7a397989674514132301),(0x7b,0xab,0x7a397989674514132301),(0xab,0,0xab397989674514132301)] [] [(0x37,16,16,false,[])]
+    (by decide +kernel) ⟨d126 lb,d126 lb,d127 lb,d127 lb,d128 lb,trivial⟩
+
+private theorem d81 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6a8a9a784656341201 :=
+  GapBounds.node lb full 0x6a8a9a784656341201 0 [(0x48,0,0x6a488a9a784656341201),(0x4b,0xab9a8978,0x6b9bab89474656341201),(0x6b,0,0x6b6a8a9a784656341201),(0x8b,0xab9a89785a4938,0x6b9bab89474656341201)] [] [(0x46,23,23,false,[]),(0x68,19,19,false,[])]
+    (by decide +kernel) ⟨d123 lb,d120 lb,d125 lb,d120 lb,trivial⟩
+
+private theorem d80 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x488a9a784656341201 :=
+  GapBounds.node lb full 0x488a9a784656341201 0 [(4,0,0x4488a9a784656341201),(0x14,1,0x4488a9a784656341201),(0x6a,0,0x6a488a9a784656341201),(0x8b,0,0x8b488a9a784656341201)] [] [(0x4b,3,4,false,[3,4])]
+    (by decide +kernel) ⟨d122 lb,d122 lb,d123 lb,d124 lb,trivial⟩
+
+private theorem d79 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9bab89474656341201 :=
+  GapBounds.node lb full 0x9bab89474656341201 0 [(0x6b,0,0x6b9bab89474656341201),(0x79,0,0x799bab89474656341201)] [] []
+    (by decide +kernel) ⟨d120 lb,d121 lb,trivial⟩
+
+private theorem d78 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab7989474656341201 :=
+  GapBounds.node lb full 0xab7989474656341201 0 [(0x29,0,0xab297989474656341201),(0x7b,0,0xab7a7989474656341201)] [] []
+    (by decide +kernel) ⟨d118 lb,d119 lb,trivial⟩
+
+private theorem d77 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7a7989474656341201 :=
+  GapBounds.node lb full 0x7a7989474656341201 0 [(0x29,0,0x7a297989474656341201),(0xab,0,0xab7a7989474656341201)] [] []
+    (by decide +kernel) ⟨d117 lb,d119 lb,trivial⟩
+
+private theorem d76 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x297989474656341201 :=
+  GapBounds.node lb full 0x297989474656341201 0 [(0x2a,0,0x2a297989474656341201),(0x2b,0xab,0x2a297989474656341201),(0x7a,0,0x7a297989474656341201),(0x7b,0xab,0x7a297989474656341201),(0xab,0,0xab297989474656341201)] [] [(0x27,16,16,false,[])]
+    (by decide +kernel) ⟨d116 lb,d116 lb,d117 lb,d117 lb,d118 lb,trivial⟩
+
+private theorem d75 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7bab79896745341201 :=
+  GapBounds.node lb full 0x7bab79896745341201 0 [] [] []
+    (by decide +kernel) trivial
+
+private theorem d74 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab7a79896745341201 :=
+  GapBounds.node lb full 0xab7a79896745341201 0 [] [] []
+    (by decide +kernel) trivial
+
+private theorem d73 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab89576745132301 :=
+  GapBounds.node lb full 0xab89576745132301 0 [(0x15,0,0xab8915576745132301),(0x19,0x79685746,0xab7989671545132301),(0x1b,0x9b8a79685746,0xab7989671545132301),(0x37,0,0xab8937576745132301),(0x59,0x7968574639281706,0xab7989671545132301),(0x5b,0x9b8a7968574639281706,0xab7989671545132301),(0x9b,0,0x9bab89576745132301)] [] []
+    (by decide +kernel) ⟨d110 lb,d101 lb,d101 lb,d114 lb,d101 lb,d101 lb,d115 lb,trivial⟩
+
+private theorem d72 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8937576745132301 :=
+  GapBounds.node lb full 0x8937576745132301 0 [(0x15,0,0x893715576745132301),(0x19,0x79685746,0x397989671545132301),(0x1a,0x9a8978675645,0x9a3868785614132301),(0x1b,0xab9a8978675645,0x9a3868785614132301),(0x39,0,0x398937576745132301),(0x3a,0x9a89,0x9a3837576745132301),(0x3b,0xab9a89,0x9a3837576745132301),(0x59,0x79685746281706,0x397989671545132301),(0x5a,0x9a8978675645271605,0x9a3868785614132301),(0x5b,0xab9a8978675645271605,0x9a3868785614132301),(0x9a,0x9a897a69584736251403,0x6a8a9a784656341201),(0x9b,0xab9a897a69584736251403,0x6a8a9a784656341201),(0xab,0,0xab8937576745132301)] [] [(0x13,20,20,false,[]),(0x35,16,16,false,[])]
+    (by decide +kernel) ⟨d105 lb,d99 lb,d93 lb,d93 lb,d113 lb,d112 lb,d112 lb,d99 lb,d93 lb,d93 lb,d81 lb,d81 lb,d114 lb,trivial⟩
+
+private theorem d71 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3837576745132301 :=
+  GapBounds.node lb full 0x3837576745132301 0 [(0x15,0,0x383715576745132301),(0x19,0x8978675645,0x393868785614132301),(0x1a,0x9a8978675645,0x393868785614132301),(0x1b,0xab9a8978675645,0x393868785614132301),(0x59,0x8978675645271605,0x393868785614132301),(0x5a,0x9a8978675645271605,0x393868785614132301),(0x5b,0xab9a8978675645271605,0x393868785614132301),(0x89,0,0x893837576745132301),(0x8a,0x9a,0x893837576745132301),(0x8b,0xab9a,0x893837576745132301),(0x9a,0,0x9a3837576745132301),(0x9b,0xab,0x9a3837576745132301),(0xab,0xab9b,0x9a3837576745132301)] [] [(0x18,20,20,false,[]),(0x58,16,16,false,[])]
+    (by decide +kernel) ⟨d103 lb,d90 lb,d90 lb,d90 lb,d90 lb,d90 lb,d90 lb,d111 lb,d111 lb,d111 lb,d112 lb,d112 lb,d112 lb,trivial⟩
+
+private theorem d70 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8915576745132301 :=
+  GapBounds.node lb full 0x8915576745132301 0 [(0x18,0,0x188915576745132301),(0x37,0,0x893715576745132301),(0x59,0,0x598915576745132301),(0x5a,0x9a89,0x9a5815576745132301),(0x5b,0xab9a89,0x9a5815576745132301),(0x9a,0x9a897a69584736251403,0x488a9a784656341201),(0x9b,0xab9a897a69584736251403,0x488a9a784656341201),(0xab,0,0xab8915576745132301)] [] [(0x19,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d108 lb,d105 lb,d109 lb,d107 lb,d107 lb,d80 lb,d80 lb,d110 lb,trivial⟩
+
+private theorem d69 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5815576745132301 :=
+  GapBounds.node lb full 0x5815576745132301 0 [(0x37,0,0x583715576745132301),(0x89,0,0x895815576745132301),(0x8a,0x9a,0x895815576745132301),(0x8b,0xab9a,0x895815576745132301),(0x9a,0,0x9a5815576745132301),(0x9b,0xab,0x9a5815576745132301),(0xab,0xab9b,0x9a5815576745132301)] [] [(0x19,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d104 lb,d106 lb,d106 lb,d106 lb,d107 lb,d107 lb,d107 lb,trivial⟩
+
+private theorem d68 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3715576745132301 :=
+  GapBounds.node lb full 0x3715576745132301 0 [(0x35,0,0x353715576745132301),(0x38,0,0x383715576745132301),(0x39,0x89,0x383715576745132301),(0x3a,0x9a89,0x383715576745132301),(0x3b,0xab9a89,0x383715576745132301),(0x58,0,0x583715576745132301),(0x59,0x89,0x583715576745132301),(0x5a,0x9a89,0x583715576745132301),(0x5b,0xab9a89,0x583715576745132301),(0x89,0,0x893715576745132301),(0x8a,0x9a,0x893715576745132301),(0x8b,0xab9a,0x893715576745132301),(0x9a,0x9a8a,0x893715576745132301),(0x9b,0xab9a8a,0x893715576745132301),(0xab,0x9b8a,0x893715576745132301)] [] [(0x18,0,1,false,[0,1]),(0x19,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d102 lb,d103 lb,d103 lb,d103 lb,d103 lb,d104 lb,d104 lb,d104 lb,d104 lb,d105 lb,d105 lb,d105 lb,d105 lb,d105 lb,d105 lb,trivial⟩
+
+private theorem d67 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab89671545132301 :=
+  GapBounds.node lb full 0xab89671545132301 0 [(0x79,0,0xab7989671545132301),(0x7b,0x9b8a,0xab7989671545132301),(0x9b,0x9b8a7b6a,0xab7989671545132301)] [] [(0x17,0,1,false,[0,1]),(0x19,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d101 lb,d101 lb,d101 lb,trivial⟩
+
+private theorem d66 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7989671545132301 :=
+  GapBounds.node lb full 0x7989671545132301 0 [(0x39,0,0x397989671545132301),(0x59,0,0x597989671545132301),(0x7a,0x9a8a7a6a5a4938271605,0x6a9a68785614132301),(0x7b,0xab9a8a7a6a5a4938271605,0x6a9a68785614132301),(0xab,0,0xab7989671545132301)] [] [(0x17,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d99 lb,d100 lb,d98 lb,d98 lb,d101 lb,trivial⟩
+
+private theorem d65 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a68785614132301 :=
+  GapBounds.node lb full 0x9a68785614132301 0 [(0x38,0,0x9a3868785614132301),(0x46,0,0x9a4668785614132301),(0x4a,0x8a796857,0x8a9a78465614132301),(0x4b,0xab9a89786756,0xab7989674514132301),(0x6a,0,0x6a9a68785614132301),(0x6b,0xab9a,0xab6968785614132301),(0xab,0x8b7a69584736251403,0x9bab89474656341201)] [] []
+    (by decide +kernel) ⟨d93 lb,d94 lb,d89 lb,d85 lb,d98 lb,d97 lb,d79 lb,trivial⟩
+
+private theorem d64 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6968785614132301 :=
+  GapBounds.node lb full 0x6968785614132301 0 [(0x16,0,0x166968785614132301),(0x38,0,0x693868785614132301),(0x49,0,0x496968785614132301),(0x4a,0x9a89786756,0x7a7989674514132301),(0x4b,0xab9a89786756,0x7a7989674514132301),(0x9a,0x9a897867564a39281706,0x7a7989674514132301),(0x9b,0xab9a897867564a39281706,0x7a7989674514132301),(0xab,0,0xab6968785614132301)] [] []
+    (by decide +kernel) ⟨d95 lb,d92 lb,d96 lb,d84 lb,d84 lb,d84 lb,d84 lb,d97 lb,trivial⟩
+
+private theorem d63 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4668785614132301 :=
+  GapBounds.node lb full 0x4668785614132301 0 [(0x38,0,0x463868785614132301),(0x9a,0,0x9a4668785614132301),(0x9b,0xab,0x9a4668785614132301),(0xab,0xab9b,0x9a4668785614132301)] [] [(0x49,5,6,false,[4,5]),(0x4a,5,6,false,[4,5]),(0x4b,5,6,false,[4,5])]
+    (by decide +kernel) ⟨d91 lb,d94 lb,d94 lb,d94 lb,trivial⟩
+
+private theorem d62 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x3868785614132301 :=
+  GapBounds.node lb full 0x3868785614132301 0 [(0x39,0,0x393868785614132301),(0x3a,0x9a,0x393868785614132301),(0x3b,0xab9a,0x393868785614132301),(0x46,0,0x463868785614132301),(0x49,0x89786756,0x397989674514132301),(0x4a,0x9a89786756,0x397989674514132301),(0x4b,0xab9a89786756,0x397989674514132301),(0x69,0,0x693868785614132301),(0x6a,0x9a,0x693868785614132301),(0x6b,0xab9a,0x693868785614132301),(0x9a,0,0x9a3868785614132301),(0x9b,0xab,0x9a3868785614132301),(0xab,0xab9b,0x9a3868785614132301)] [] [(0x34,4,21,false,[1]),(0x36,16,16,false,[])]
+    (by decide +kernel) ⟨d90 lb,d90 lb,d90 lb,d91 lb,d82 lb,d82 lb,d82 lb,d92 lb,d92 lb,d92 lb,d93 lb,d93 lb,d93 lb,trivial⟩
+
+private theorem d61 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a78465614132301 :=
+  GapBounds.node lb full 0x9a78465614132301 0 [(0x48,0,0x9a7847465614132301),(0x4a,0x8a79,0x9a7847465614132301),(0x4b,0xab9a8978,0xab8947465614132301),(0x8a,0,0x8a9a78465614132301),(0x8b,0xab9a897969584736251403,0xab7989474656341201),(0xab,0x8b7a69584736251403,0xab7989474656341201)] [] []
+    (by decide +kernel) ⟨d86 lb,d86 lb,d88 lb,d89 lb,d78 lb,d78 lb,trivial⟩
+
+private theorem d60 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8947465614132301 :=
+  GapBounds.node lb full 0x8947465614132301 0 [(0x79,0,0x798947465614132301),(0x7a,0x9a89,0x9a7847465614132301),(0x7b,0xab9a89,0x9a7847465614132301),(0x9a,0x9a897a69584736251403,0x7a7989474656341201),(0x9b,0xab9a897a69584736251403,0x7a7989474656341201),(0xab,0,0xab8947465614132301)] [] []
+    (by decide +kernel) ⟨d87 lb,d86 lb,d86 lb,d77 lb,d77 lb,d88 lb,trivial⟩
+
+private theorem d59 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7847465614132301 :=
+  GapBounds.node lb full 0x7847465614132301 0 [(0x9a,0,0x9a7847465614132301),(0x9b,0xab,0x9a7847465614132301),(0xab,0xab9b,0x9a7847465614132301)] [] []
+    (by decide +kernel) ⟨d86 lb,d86 lb,d86 lb,trivial⟩
+
+private theorem d58 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab89674514132301 :=
+  GapBounds.node lb full 0xab89674514132301 0 [(0x79,0,0xab7989674514132301),(0x7b,0x9b8a,0xab7989674514132301),(0x9b,0x9b8a7b6a,0xab7989674514132301)] [] []
+    (by decide +kernel) ⟨d85 lb,d85 lb,d85 lb,trivial⟩
+
+private theorem d57 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7989674514132301 :=
+  GapBounds.node lb full 0x7989674514132301 0 [(0x39,0,0x397989674514132301),(0x59,0,0x597989674514132301),(0x7a,0,0x7a7989674514132301),(0x7b,0xab,0x7a7989674514132301),(0xab,0,0xab7989674514132301)] [] []
+    (by decide +kernel) ⟨d82 lb,d83 lb,d84 lb,d84 lb,d85 lb,trivial⟩
+
+private theorem d56 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8a9a784656341201 :=
+  GapBounds.node lb full 0x8a9a784656341201 0 [(0x48,0,0x488a9a784656341201),(0x4b,0xab9a8978,0x9bab89474656341201),(0x6a,0,0x6a8a9a784656341201),(0x8b,0xab9a89786b5a4938,0x9bab89474656341201)] [] []
+    (by decide +kernel) ⟨d80 lb,d79 lb,d81 lb,d79 lb,trivial⟩
+
+private theorem d55 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a48784656341201 :=
+  GapBounds.node lb full 0x9a48784656341201 0 [(0xab,0x8b7a69584736,0x7bab79896745341201)] [] [(0x4a,3,4,false,[3,4]),(0x4b,3,4,false,[3,4])]
+    (by decide +kernel) ⟨d75 lb,trivial⟩
+
+private theorem d54 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab89474656341201 :=
+  GapBounds.node lb full 0xab89474656341201 0 [(0x79,0,0xab7989474656341201),(0x7b,0x9b8a,0xab7989474656341201),(0x9b,0,0x9bab89474656341201)] [] []
+    (by decide +kernel) ⟨d78 lb,d78 lb,d79 lb,trivial⟩
+
+private theorem d53 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7989474656341201 :=
+  GapBounds.node lb full 0x7989474656341201 0 [(0x29,0,0x297989474656341201),(0x7a,0,0x7a7989474656341201),(0x7b,0xab,0x7a7989474656341201),(0xab,0,0xab7989474656341201)] [] []
+    (by decide +kernel) ⟨d76 lb,d77 lb,d77 lb,d78 lb,trivial⟩
+
+private theorem d52 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a78474656341201 :=
+  GapBounds.node lb full 0x9a78474656341201 0 [(0xab,0x8b7a69584736,0xab7a79896745341201)] [] []
+    (by decide +kernel) ⟨d74 lb,trivial⟩
+
+private theorem d51 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab79896745341201 :=
+  GapBounds.node lb full 0xab79896745341201 0 [(0x7b,0,0x7bab79896745341201)] [] []
+    (by decide +kernel) ⟨d75 lb,trivial⟩
+
+private theorem d50 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7a79896745341201 :=
+  GapBounds.node lb full 0x7a79896745341201 0 [(0xab,0,0xab7a79896745341201)] [] []
+    (by decide +kernel) ⟨d74 lb,trivial⟩
+
+private theorem d49 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab9a786745341201 :=
+  GapBounds.node lb full 0xab9a786745341201 0 [] [] []
+    (by decide +kernel) trivial
+
+private theorem d48 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab896745132301 :=
+  GapBounds.node lb full 0xab896745132301 0 [(0x15,0,0xab89671545132301),(0x17,0x5746,0xab89671545132301),(0x19,0x79685746,0xab89671545132301),(0x1b,0x9b8a79685746,0xab89671545132301),(0x57,0,0xab89576745132301),(0x59,0x7968,0xab89576745132301),(0x5b,0x9b8a7968,0xab89576745132301),(0x79,0x79685948,0xab89576745132301),(0x7b,0x9b8a79685948,0xab89576745132301),(0x9b,0x7b6a5948,0xab89576745132301)] [] []
+    (by decide +kernel) ⟨d67 lb,d67 lb,d67 lb,d67 lb,d73 lb,d73 lb,d73 lb,d73 lb,d73 lb,d73 lb,trivial⟩
+
+private theorem d47 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x89576745132301 :=
+  GapBounds.node lb full 0x89576745132301 0 [(0x15,0,0x8915576745132301),(0x19,0x79685746,0x7989671545132301),(0x1a,0x9a8978675645,0x9a68785614132301),(0x1b,0xab9a8978675645,0x9a68785614132301),(0x37,0,0x8937576745132301),(0x59,0x7968574639281706,0x7989671545132301),(0x5a,0x9a897867564538271605,0x9a68785614132301),(0x5b,0xab9a897867564538271605,0x9a68785614132301),(0x9a,0x9a897a69584736251403,0x8a9a784656341201),(0x9b,0xab9a897a69584736251403,0x8a9a784656341201),(0xab,0,0xab89576745132301)] [] []
+    (by decide +kernel) ⟨d70 lb,d66 lb,d65 lb,d65 lb,d72 lb,d66 lb,d65 lb,d65 lb,d56 lb,d56 lb,d73 lb,trivial⟩
+
+private theorem d46 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x37576745132301 :=
+  GapBounds.node lb full 0x37576745132301 0 [(0x15,0,0x3715576745132301),(0x18,0x78675645,0x3868785614132301),(0x19,0x8978675645,0x3868785614132301),(0x1a,0x9a8978675645,0x3868785614132301),(0x1b,0xab9a8978675645,0x3868785614132301),(0x38,0,0x3837576745132301),(0x39,0x89,0x3837576745132301),(0x3a,0x9a89,0x3837576745132301),(0x3b,0xab9a89,0x3837576745132301),(0x58,0x78675645271605,0x3868785614132301),(0x59,0x8978675645271605,0x3868785614132301),(0x5a,0x9a8978675645271605,0x3868785614132301),(0x5b,0xab9a8978675645271605,0x3868785614132301),(0x89,0,0x8937576745132301),(0x8a,0x9a,0x8937576745132301),(0x8b,0xab9a,0x8937576745132301),(0x9a,0x9a8a,0x8937576745132301),(0x9b,0xab9a8a,0x8937576745132301),(0xab,0x9b8a,0x8937576745132301)] [] [(0x13,20,20,false,[]),(0x35,16,16,false,[])]
+    (by decide +kernel) ⟨d68 lb,d62 lb,d62 lb,d62 lb,d62 lb,d71 lb,d71 lb,d71 lb,d71 lb,d62 lb,d62 lb,d62 lb,d62 lb,d72 lb,d72 lb,d72 lb,d72 lb,d72 lb,d72 lb,trivial⟩
+
+private theorem d45 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x15576745132301 :=
+  GapBounds.node lb full 0x15576745132301 0 [(0x37,0,0x3715576745132301),(0x58,0,0x5815576745132301),(0x59,0x89,0x5815576745132301),(0x5a,0x9a89,0x5815576745132301),(0x5b,0xab9a89,0x5815576745132301),(0x89,0,0x8915576745132301),(0x8a,0x9a,0x8915576745132301),(0x8b,0xab9a,0x8915576745132301),(0x9a,0x9a8a,0x8915576745132301),(0x9b,0xab9a8a,0x8915576745132301),(0xab,0x9b8a,0x8915576745132301)] [] [(0x18,0,1,false,[0,1]),(0x19,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d68 lb,d69 lb,d69 lb,d69 lb,d69 lb,d70 lb,d70 lb,d70 lb,d70 lb,d70 lb,d70 lb,trivial⟩
+
+private theorem d44 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x89671545132301 :=
+  GapBounds.node lb full 0x89671545132301 0 [(0x79,0,0x7989671545132301),(0x7a,0x9a89584736251403,0x9a48784656341201),(0x7b,0xab9a89584736251403,0x9a48784656341201),(0x9a,0x9a897a69584736251403,0x9a48784656341201),(0x9b,0xab9a897a69584736251403,0x9a48784656341201),(0xab,0,0xab89671545132301)] [] [(0x17,0,1,false,[0,1]),(0x19,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d66 lb,d55 lb,d55 lb,d55 lb,d55 lb,d67 lb,trivial⟩
+
+private theorem d43 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a785614132301 :=
+  GapBounds.node lb full 0x9a785614132301 0 [(0x46,0,0x9a78465614132301),(0x48,0x6857,0x9a78465614132301),(0x4a,0x8a796857,0x9a78465614132301),(0x4b,0xab9a89786756,0xab89674514132301),(0x68,0,0x9a68785614132301),(0x6a,0x8a79,0x9a68785614132301),(0x6b,0xab9a897867564736251403,0xab89474656341201),(0x8a,0x8a796a59,0x9a68785614132301),(0x8b,0xab9a897969584736251403,0xab89474656341201),(0xab,0x8b7a69584736251403,0xab89474656341201)] [] []
+    (by decide +kernel) ⟨d61 lb,d61 lb,d61 lb,d58 lb,d65 lb,d65 lb,d54 lb,d65 lb,d54 lb,d54 lb,trivial⟩
+
+private theorem d42 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x68785614132301 :=
+  GapBounds.node lb full 0x68785614132301 0 [(0x38,0,0x3868785614132301),(0x46,0,0x4668785614132301),(0x49,0x89786756,0x7989674514132301),(0x4a,0x9a89786756,0x7989674514132301),(0x4b,0xab9a89786756,0x7989674514132301),(0x69,0,0x6968785614132301),(0x6a,0x9a,0x6968785614132301),(0x6b,0xab9a,0x6968785614132301),(0x9a,0,0x9a68785614132301),(0x9b,0xab,0x9a68785614132301),(0xab,0xab9b,0x9a68785614132301)] [] []
+    (by decide +kernel) ⟨d62 lb,d63 lb,d57 lb,d57 lb,d57 lb,d64 lb,d64 lb,d64 lb,d65 lb,d65 lb,d65 lb,trivial⟩
+
+private theorem d41 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x78465614132301 :=
+  GapBounds.node lb full 0x78465614132301 0 [(0x48,0,0x7847465614132301),(0x49,0x8978,0x8947465614132301),(0x4a,0x9a8978,0x8947465614132301),(0x4b,0xab9a8978,0x8947465614132301),(0x89,0x897969584736251403,0x7989474656341201),(0x8a,0x9a897969584736251403,0x7989474656341201),(0x8b,0xab9a897969584736251403,0x7989474656341201),(0x9a,0,0x9a78465614132301),(0x9b,0xab,0x9a78465614132301),(0xab,0xab9b,0x9a78465614132301)] [] []
+    (by decide +kernel) ⟨d59 lb,d60 lb,d60 lb,d60 lb,d53 lb,d53 lb,d53 lb,d61 lb,d61 lb,d61 lb,trivial⟩
+
+private theorem d40 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x47465614132301 :=
+  GapBounds.node lb full 0x47465614132301 0 [(0x78,0,0x7847465614132301),(0x79,0x89,0x7847465614132301),(0x7a,0x9a89,0x7847465614132301),(0x7b,0xab9a89,0x7847465614132301),(0x89,0,0x8947465614132301),(0x8a,0x9a,0x8947465614132301),(0x8b,0xab9a,0x8947465614132301),(0x9a,0x9a8a,0x8947465614132301),(0x9b,0xab9a8a,0x8947465614132301),(0xab,0x9b8a,0x8947465614132301)] [] []
+    (by decide +kernel) ⟨d59 lb,d59 lb,d59 lb,d59 lb,d60 lb,d60 lb,d60 lb,d60 lb,d60 lb,d60 lb,trivial⟩
+
+private theorem d39 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x89674514132301 :=
+  GapBounds.node lb full 0x89674514132301 0 [(0x79,0,0x7989674514132301),(0x7a,0x9a89584736251403,0x9a78474656341201),(0x7b,0xab9a89584736251403,0x9a78474656341201),(0x9a,0x9a897a69584736251403,0x9a78474656341201),(0x9b,0xab9a897a69584736251403,0x9a78474656341201),(0xab,0,0xab89674514132301)] [] []
+    (by decide +kernel) ⟨d57 lb,d52 lb,d52 lb,d52 lb,d52 lb,d58 lb,trivial⟩
+
+private theorem d38 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a784656341201 :=
+  GapBounds.node lb full 0x9a784656341201 0 [(0x48,0,0x9a48784656341201),(0x4a,0x8a79,0x9a48784656341201),(0x4b,0xab9a8978,0xab89474656341201),(0x8a,0,0x8a9a784656341201),(0x8b,0xab9a897969584736,0xab79896745341201),(0xab,0x8b7a69584736,0xab79896745341201)] [] []
+    (by decide +kernel) ⟨d55 lb,d55 lb,d54 lb,d56 lb,d51 lb,d51 lb,trivial⟩
+
+private theorem d37 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x48784656341201 :=
+  GapBounds.node lb full 0x48784656341201 0 [(0x9a,0,0x9a48784656341201),(0x9b,0xab,0x9a48784656341201),(0xab,0xab9b,0x9a48784656341201)] [] [(0x49,3,4,false,[3,4]),(0x4a,3,4,false,[3,4]),(0x4b,3,4,false,[3,4])]
+    (by decide +kernel) ⟨d55 lb,d55 lb,d55 lb,trivial⟩
+
+private theorem d36 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x89474656341201 :=
+  GapBounds.node lb full 0x89474656341201 0 [(0x79,0,0x7989474656341201),(0x7a,0x9a89,0x9a78474656341201),(0x7b,0xab9a89,0x9a78474656341201),(0x9a,0x9a897a69584736,0x7a79896745341201),(0x9b,0xab9a897a69584736,0x7a79896745341201),(0xab,0,0xab89474656341201)] [] []
+    (by decide +kernel) ⟨d53 lb,d52 lb,d52 lb,d50 lb,d50 lb,d54 lb,trivial⟩
+
+private theorem d35 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x78474656341201 :=
+  GapBounds.node lb full 0x78474656341201 0 [(0x9a,0,0x9a78474656341201),(0x9b,0xab,0x9a78474656341201),(0xab,0xab9b,0x9a78474656341201)] [] []
+    (by decide +kernel) ⟨d52 lb,d52 lb,d52 lb,trivial⟩
+
+private theorem d34 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab896745341201 :=
+  GapBounds.node lb full 0xab896745341201 0 [(0x79,0,0xab79896745341201),(0x7b,0x9b8a,0xab79896745341201),(0x9b,0x9b8a7b6a,0xab79896745341201)] [] []
+    (by decide +kernel) ⟨d51 lb,d51 lb,d51 lb,trivial⟩
+
+private theorem d33 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x79896745341201 :=
+  GapBounds.node lb full 0x79896745341201 0 [(0x7a,0,0x7a79896745341201),(0x7b,0xab,0x7a79896745341201),(0xab,0,0xab79896745341201)] [] []
+    (by decide +kernel) ⟨d50 lb,d50 lb,d51 lb,trivial⟩
+
+private theorem d32 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a786745341201 :=
+  GapBounds.node lb full 0x9a786745341201 0 [(0xab,0,0xab9a786745341201)] [] []
+    (by decide +kernel) ⟨d49 lb,trivial⟩
+
+private theorem d31 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0xab8967452301 :=
+  GapBounds.node lb full 0xab8967452301 0 [(0x13,0,0xab896745132301),(0x15,0x3524,0xab896745132301),(0x17,0x57463524,0xab896745132301),(0x19,0x796857463524,0xab896745132301),(0x1b,0x9b8a796857463524,0xab896745132301),(0x35,0x35241504,0xab896745132301),(0x37,0x574635241504,0xab896745132301),(0x39,0x7968574635241504,0xab896745132301),(0x3b,0x9b8a7968574635241504,0xab896745132301),(0x57,0x37261504,0xab896745132301),(0x59,0x796837261504,0xab896745132301),(0x5b,0x9b8a796837261504,0xab896745132301),(0x79,0x7968594837261504,0xab896745132301),(0x7b,0x9b8a7968594837261504,0xab896745132301),(0x9b,0x7b6a594837261504,0xab896745132301)] [] []
+    (by decide +kernel) ⟨d48 lb,d48 lb,d48 lb,d48 lb,d48 lb,d48 lb,d48 lb,d48 lb,d48 lb,d48 lb,d48 lb,d48 lb,d48 lb,d48 lb,d48 lb,trivial⟩
+
+private theorem d30 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x896745132301 :=
+  GapBounds.node lb full 0x896745132301 0 [(0x15,0,0x89671545132301),(0x17,0x5746,0x89671545132301),(0x19,0x79685746,0x89671545132301),(0x1a,0x9a8978675645,0x9a785614132301),(0x1b,0xab9a8978675645,0x9a785614132301),(0x57,0,0x89576745132301),(0x59,0x7968,0x89576745132301),(0x5a,0x9a897867564636251403,0x9a784656341201),(0x5b,0xab9a897867564636251403,0x9a784656341201),(0x79,0x79685948,0x89576745132301),(0x7a,0x9a89584736251403,0x9a784656341201),(0x7b,0xab9a89584736251403,0x9a784656341201),(0x9a,0x9a897a69584736251403,0x9a784656341201),(0x9b,0xab9a897a69584736251403,0x9a784656341201),(0xab,0,0xab896745132301)] [] []
+    (by decide +kernel) ⟨d44 lb,d44 lb,d44 lb,d43 lb,d43 lb,d47 lb,d47 lb,d38 lb,d38 lb,d47 lb,d38 lb,d38 lb,d38 lb,d38 lb,d48 lb,trivial⟩
+
+private theorem d29 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x576745132301 :=
+  GapBounds.node lb full 0x576745132301 0 [(0x15,0,0x15576745132301),(0x18,0x78675645,0x68785614132301),(0x19,0x8978675645,0x68785614132301),(0x1a,0x9a8978675645,0x68785614132301),(0x1b,0xab9a8978675645,0x68785614132301),(0x37,0,0x37576745132301),(0x58,0x7867564538271605,0x68785614132301),(0x59,0x897867564538271605,0x68785614132301),(0x5a,0x9a897867564538271605,0x68785614132301),(0x5b,0xab9a897867564538271605,0x68785614132301),(0x89,0,0x89576745132301),(0x8a,0x9a,0x89576745132301),(0x8b,0xab9a,0x89576745132301),(0x9a,0x9a8a,0x89576745132301),(0x9b,0xab9a8a,0x89576745132301),(0xab,0x9b8a,0x89576745132301)] [] []
+    (by decide +kernel) ⟨d45 lb,d42 lb,d42 lb,d42 lb,d42 lb,d46 lb,d42 lb,d42 lb,d42 lb,d42 lb,d47 lb,d47 lb,d47 lb,d47 lb,d47 lb,d47 lb,trivial⟩
+
+private theorem d28 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x671545132301 :=
+  GapBounds.node lb full 0x671545132301 0 [(0x78,0x584736251403,0x48784656341201),(0x79,0x89584736251403,0x48784656341201),(0x7a,0x9a89584736251403,0x48784656341201),(0x7b,0xab9a89584736251403,0x48784656341201),(0x89,0,0x89671545132301),(0x8a,0x9a,0x89671545132301),(0x8b,0xab9a,0x89671545132301),(0x9a,0x9a8a,0x89671545132301),(0x9b,0xab9a8a,0x89671545132301),(0xab,0x9b8a,0x89671545132301)] [] [(0x17,0,1,false,[0,1]),(0x18,0,1,false,[0,1]),(0x19,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d37 lb,d37 lb,d37 lb,d37 lb,d44 lb,d44 lb,d44 lb,d44 lb,d44 lb,d44 lb,trivial⟩
+
+private theorem d27 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x785614132301 :=
+  GapBounds.node lb full 0x785614132301 0 [(0x46,0,0x78465614132301),(0x48,0x6857,0x78465614132301),(0x49,0x89786756,0x89674514132301),(0x4a,0x9a89786756,0x89674514132301),(0x4b,0xab9a89786756,0x89674514132301),(0x68,0,0x68785614132301),(0x69,0x897867564736251403,0x89474656341201),(0x6a,0x9a897867564736251403,0x89474656341201),(0x6b,0xab9a897867564736251403,0x89474656341201),(0x89,0x897969584736251403,0x89474656341201),(0x8a,0x9a897969584736251403,0x89474656341201),(0x8b,0xab9a897969584736251403,0x89474656341201),(0x9a,0,0x9a785614132301),(0x9b,0xab,0x9a785614132301),(0xab,0xab9b,0x9a785614132301)] [] []
+    (by decide +kernel) ⟨d41 lb,d41 lb,d39 lb,d39 lb,d39 lb,d42 lb,d36 lb,d36 lb,d36 lb,d36 lb,d36 lb,d36 lb,d43 lb,d43 lb,d43 lb,trivial⟩
+
+private theorem d26 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x465614132301 :=
+  GapBounds.node lb full 0x465614132301 0 [(0x47,0,0x47465614132301),(0x48,0x78,0x47465614132301),(0x49,0x8978,0x47465614132301),(0x4a,0x9a8978,0x47465614132301),(0x4b,0xab9a8978,0x47465614132301),(0x78,0,0x78465614132301),(0x79,0x89,0x78465614132301),(0x7a,0x9a89,0x78465614132301),(0x7b,0xab9a89,0x78465614132301),(0x89,0x8979,0x78465614132301),(0x8a,0x9a8979,0x78465614132301),(0x8b,0xab9a8979,0x78465614132301),(0x9a,0x8a79,0x78465614132301),(0x9b,0xab8a79,0x78465614132301),(0xab,0xab9b8a79,0x78465614132301)] [] []
+    (by decide +kernel) ⟨d40 lb,d40 lb,d40 lb,d40 lb,d40 lb,d41 lb,d41 lb,d41 lb,d41 lb,d41 lb,d41 lb,d41 lb,d41 lb,d41 lb,d41 lb,trivial⟩
+
+private theorem d25 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x674514132301 :=
+  GapBounds.node lb full 0x674514132301 0 [(0x78,0x584736251403,0x78474656341201),(0x79,0x89584736251403,0x78474656341201),(0x7a,0x9a89584736251403,0x78474656341201),(0x7b,0xab9a89584736251403,0x78474656341201),(0x89,0,0x89674514132301),(0x8a,0x9a,0x89674514132301),(0x8b,0xab9a,0x89674514132301),(0x9a,0x9a8a,0x89674514132301),(0x9b,0xab9a8a,0x89674514132301),(0xab,0x9b8a,0x89674514132301)] [] []
+    (by decide +kernel) ⟨d35 lb,d35 lb,d35 lb,d35 lb,d39 lb,d39 lb,d39 lb,d39 lb,d39 lb,d39 lb,trivial⟩
+
+private theorem d24 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x9a7856341201 :=
+  GapBounds.node lb full 0x9a7856341201 0 [(0x46,0,0x9a784656341201),(0x48,0x6857,0x9a784656341201),(0x4a,0x8a796857,0x9a784656341201),(0x4b,0xab9a89786756,0xab896745341201),(0x68,0x68574837,0x9a784656341201),(0x6a,0x8a7968574837,0x9a784656341201),(0x6b,0xab9a897867564736,0xab896745341201),(0x8a,0x6a594837,0x9a784656341201),(0x8b,0xab9a897969584736,0xab896745341201),(0xab,0x8b7a69584736,0xab896745341201)] [] []
+    (by decide +kernel) ⟨d38 lb,d38 lb,d38 lb,d34 lb,d38 lb,d38 lb,d34 lb,d38 lb,d34 lb,d34 lb,trivial⟩
+
+private theorem d23 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x784656341201 :=
+  GapBounds.node lb full 0x784656341201 0 [(0x48,0,0x48784656341201),(0x49,0x8978,0x89474656341201),(0x4a,0x9a8978,0x89474656341201),(0x4b,0xab9a8978,0x89474656341201),(0x89,0x897969584736,0x79896745341201),(0x8a,0x9a897969584736,0x79896745341201),(0x8b,0xab9a897969584736,0x79896745341201),(0x9a,0,0x9a784656341201),(0x9b,0xab,0x9a784656341201),(0xab,0xab9b,0x9a784656341201)] [] []
+    (by decide +kernel) ⟨d37 lb,d36 lb,d36 lb,d36 lb,d33 lb,d33 lb,d33 lb,d38 lb,d38 lb,d38 lb,trivial⟩
+
+private theorem d22 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x474656341201 :=
+  GapBounds.node lb full 0x474656341201 0 [(0x78,0,0x78474656341201),(0x79,0x89,0x78474656341201),(0x7a,0x9a89,0x78474656341201),(0x7b,0xab9a89,0x78474656341201),(0x89,0,0x89474656341201),(0x8a,0x9a,0x89474656341201),(0x8b,0xab9a,0x89474656341201),(0x9a,0x9a8a,0x89474656341201),(0x9b,0xab9a8a,0x89474656341201),(0xab,0x9b8a,0x89474656341201)] [] []
+    (by decide +kernel) ⟨d35 lb,d35 lb,d35 lb,d35 lb,d36 lb,d36 lb,d36 lb,d36 lb,d36 lb,d36 lb,trivial⟩
+
+private theorem d21 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x896745341201 :=
+  GapBounds.node lb full 0x896745341201 0 [(0x79,0,0x79896745341201),(0x7a,0x9a89,0x9a786745341201),(0x7b,0xab9a89,0x9a786745341201),(0x9a,0x9a897a69,0x9a786745341201),(0x9b,0xab9a897a69,0x9a786745341201),(0xab,0,0xab896745341201)] [] []
+    (by decide +kernel) ⟨d33 lb,d32 lb,d32 lb,d32 lb,d32 lb,d34 lb,trivial⟩
+
+private theorem d20 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x786745341201 :=
+  GapBounds.node lb full 0x786745341201 0 [(0x9a,0,0x9a786745341201),(0x9b,0xab,0x9a786745341201),(0xab,0xab9b,0x9a786745341201)] [] []
+    (by decide +kernel) ⟨d32 lb,d32 lb,d32 lb,trivial⟩
+
+private theorem d19 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x8967452301 :=
+  GapBounds.node lb full 0x8967452301 0 [(0x13,0,0x896745132301),(0x15,0x3524,0x896745132301),(0x17,0x57463524,0x896745132301),(0x19,0x796857463524,0x896745132301),(0x1a,0x9a89786756453423,0x9a7856341201),(0x1b,0xab9a89786756453423,0x9a7856341201),(0x35,0x35241504,0x896745132301),(0x37,0x574635241504,0x896745132301),(0x39,0x7968574635241504,0x896745132301),(0x3a,0x9a897867564534231403,0x9a7856341201),(0x3b,0xab9a897867564534231403,0x9a7856341201),(0x57,0x37261504,0x896745132301),(0x59,0x796837261504,0x896745132301),(0x5a,0x9a897867564636251403,0x9a7856341201),(0x5b,0xab9a897867564636251403,0x9a7856341201),(0x79,0x7968594837261504,0x896745132301),(0x7a,0x9a89584736251403,0x9a7856341201),(0x7b,0xab9a89584736251403,0x9a7856341201),(0x9a,0x9a897a69584736251403,0x9a7856341201),(0x9b,0xab9a897a69584736251403,0x9a7856341201),(0xab,0,0xab8967452301)] [] []
+    (by decide +kernel) ⟨d30 lb,d30 lb,d30 lb,d30 lb,d24 lb,d24 lb,d30 lb,d30 lb,d30 lb,d24 lb,d24 lb,d30 lb,d30 lb,d24 lb,d24 lb,d30 lb,d24 lb,d24 lb,d24 lb,d24 lb,d31 lb,trivial⟩
+
+private theorem d18 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6745132301 :=
+  GapBounds.node lb full 0x6745132301 0 [(0x15,0,0x671545132301),(0x17,0x5746,0x671545132301),(0x18,0x78675645,0x785614132301),(0x19,0x8978675645,0x785614132301),(0x1a,0x9a8978675645,0x785614132301),(0x1b,0xab9a8978675645,0x785614132301),(0x57,0,0x576745132301),(0x58,0x7867564636251403,0x784656341201),(0x59,0x897867564636251403,0x784656341201),(0x5a,0x9a897867564636251403,0x784656341201),(0x5b,0xab9a897867564636251403,0x784656341201),(0x78,0x584736251403,0x784656341201),(0x79,0x89584736251403,0x784656341201),(0x7a,0x9a89584736251403,0x784656341201),(0x7b,0xab9a89584736251403,0x784656341201),(0x89,0,0x896745132301),(0x8a,0x9a,0x896745132301),(0x8b,0xab9a,0x896745132301),(0x9a,0x9a8a,0x896745132301),(0x9b,0xab9a8a,0x896745132301),(0xab,0x9b8a,0x896745132301)] [] []
+    (by decide +kernel) ⟨d28 lb,d28 lb,d27 lb,d27 lb,d27 lb,d27 lb,d29 lb,d23 lb,d23 lb,d23 lb,d23 lb,d23 lb,d23 lb,d23 lb,d23 lb,d30 lb,d30 lb,d30 lb,d30 lb,d30 lb,d30 lb,trivial⟩
+
+private theorem d17 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x1545132301 :=
+  GapBounds.node lb full 0x1545132301 0 [(0x67,0,0x671545132301),(0x68,0x78,0x671545132301),(0x69,0x8978,0x671545132301),(0x6a,0x9a8978,0x671545132301),(0x6b,0xab9a8978,0x671545132301),(0x78,0x7868,0x671545132301),(0x79,0x897868,0x671545132301),(0x7a,0x9a897868,0x671545132301),(0x7b,0xab9a897868,0x671545132301),(0x89,0x7968,0x671545132301),(0x8a,0x9a7968,0x671545132301),(0x8b,0xab9a7968,0x671545132301),(0x9a,0x9a8a7968,0x671545132301),(0x9b,0xab9a8a7968,0x671545132301),(0xab,0x9b8a7968,0x671545132301)] [] [(0x16,0,1,false,[0,1]),(0x17,0,1,false,[0,1]),(0x18,0,1,false,[0,1]),(0x19,0,1,false,[0,1]),(0x1a,0,1,false,[0,1]),(0x1b,0,1,false,[0,1])]
+    (by decide +kernel) ⟨d28 lb,d28 lb,d28 lb,d28 lb,d28 lb,d28 lb,d28 lb,d28 lb,d28 lb,d28 lb,d28 lb,d28 lb,d28 lb,d28 lb,d28 lb,trivial⟩
+
+private theorem d16 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x5614132301 :=
+  GapBounds.node lb full 0x5614132301 0 [(0x46,0,0x465614132301),(0x47,0x6756,0x674514132301),(0x48,0x786756,0x674514132301),(0x49,0x89786756,0x674514132301),(0x4a,0x9a89786756,0x674514132301),(0x4b,0xab9a89786756,0x674514132301),(0x67,0x67564736251403,0x474656341201),(0x68,0x7867564736251403,0x474656341201),(0x69,0x897867564736251403,0x474656341201),(0x6a,0x9a897867564736251403,0x474656341201),(0x6b,0xab9a897867564736251403,0x474656341201),(0x78,0,0x785614132301),(0x79,0x89,0x785614132301),(0x7a,0x9a89,0x785614132301),(0x7b,0xab9a89,0x785614132301),(0x89,0x8979,0x785614132301),(0x8a,0x9a8979,0x785614132301),(0x8b,0xab9a8979,0x785614132301),(0x9a,0x8a79,0x785614132301),(0x9b,0xab8a79,0x785614132301),(0xab,0xab9b8a79,0x785614132301)] [] []
+    (by decide +kernel) ⟨d26 lb,d25 lb,d25 lb,d25 lb,d25 lb,d25 lb,d22 lb,d22 lb,d22 lb,d22 lb,d22 lb,d27 lb,d27 lb,d27 lb,d27 lb,d27 lb,d27 lb,d27 lb,d27 lb,d27 lb,d27 lb,trivial⟩
+
+private theorem d15 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4514132301 :=
+  GapBounds.node lb full 0x4514132301 0 [(0x67,0,0x674514132301),(0x68,0x78,0x674514132301),(0x69,0x8978,0x674514132301),(0x6a,0x9a8978,0x674514132301),(0x6b,0xab9a8978,0x674514132301),(0x78,0x7868,0x674514132301),(0x79,0x897868,0x674514132301),(0x7a,0x9a897868,0x674514132301),(0x7b,0xab9a897868,0x674514132301),(0x89,0x7968,0x674514132301),(0x8a,0x9a7968,0x674514132301),(0x8b,0xab9a7968,0x674514132301),(0x9a,0x9a8a7968,0x674514132301),(0x9b,0xab9a8a7968,0x674514132301),(0xab,0x9b8a7968,0x674514132301)] [] []
+    (by decide +kernel) ⟨d25 lb,d25 lb,d25 lb,d25 lb,d25 lb,d25 lb,d25 lb,d25 lb,d25 lb,d25 lb,d25 lb,d25 lb,d25 lb,d25 lb,d25 lb,trivial⟩
+
+private theorem d14 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x7856341201 :=
+  GapBounds.node lb full 0x7856341201 0 [(0x46,0,0x784656341201),(0x48,0x6857,0x784656341201),(0x49,0x89786756,0x896745341201),(0x4a,0x9a89786756,0x896745341201),(0x4b,0xab9a89786756,0x896745341201),(0x68,0x68574837,0x784656341201),(0x69,0x897867564736,0x896745341201),(0x6a,0x9a897867564736,0x896745341201),(0x6b,0xab9a897867564736,0x896745341201),(0x89,0x897969584736,0x896745341201),(0x8a,0x9a897969584736,0x896745341201),(0x8b,0xab9a897969584736,0x896745341201),(0x9a,0,0x9a7856341201),(0x9b,0xab,0x9a7856341201),(0xab,0xab9b,0x9a7856341201)] [] []
+    (by decide +kernel) ⟨d23 lb,d23 lb,d21 lb,d21 lb,d21 lb,d23 lb,d21 lb,d21 lb,d21 lb,d21 lb,d21 lb,d21 lb,d24 lb,d24 lb,d24 lb,trivial⟩
+
+private theorem d13 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x4656341201 :=
+  GapBounds.node lb full 0x4656341201 0 [(0x47,0,0x474656341201),(0x48,0x78,0x474656341201),(0x49,0x8978,0x474656341201),(0x4a,0x9a8978,0x474656341201),(0x4b,0xab9a8978,0x474656341201),(0x78,0,0x784656341201),(0x79,0x89,0x784656341201),(0x7a,0x9a89,0x784656341201),(0x7b,0xab9a89,0x784656341201),(0x89,0x8979,0x784656341201),(0x8a,0x9a8979,0x784656341201),(0x8b,0xab9a8979,0x784656341201),(0x9a,0x8a79,0x784656341201),(0x9b,0xab8a79,0x784656341201),(0xab,0xab9b8a79,0x784656341201)] [] []
+    (by decide +kernel) ⟨d22 lb,d22 lb,d22 lb,d22 lb,d22 lb,d23 lb,d23 lb,d23 lb,d23 lb,d23 lb,d23 lb,d23 lb,d23 lb,d23 lb,d23 lb,trivial⟩
+
+private theorem d12 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x6745341201 :=
+  GapBounds.node lb full 0x6745341201 0 [(0x78,0,0x786745341201),(0x79,0x89,0x786745341201),(0x7a,0x9a89,0x786745341201),(0x7b,0xab9a89,0x786745341201),(0x89,0,0x896745341201),(0x8a,0x9a,0x896745341201),(0x8b,0xab9a,0x896745341201),(0x9a,0x9a8a,0x896745341201),(0x9b,0xab9a8a,0x896745341201),(0xab,0x9b8a,0x896745341201)] [] []
+    (by decide +kernel) ⟨d20 lb,d20 lb,d20 lb,d20 lb,d21 lb,d21 lb,d21 lb,d21 lb,d21 lb,d21 lb,trivial⟩
+
+private theorem d11 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x67452301 :=
+  GapBounds.node lb full 0x67452301 0 [(0x13,0,0x6745132301),(0x15,0x3524,0x6745132301),(0x17,0x57463524,0x6745132301),(0x18,0x786756453423,0x7856341201),(0x19,0x89786756453423,0x7856341201),(0x1a,0x9a89786756453423,0x7856341201),(0x1b,0xab9a89786756453423,0x7856341201),(0x35,0x35241504,0x6745132301),(0x37,0x574635241504,0x6745132301),(0x38,0x7867564534231403,0x7856341201),(0x39,0x897867564534231403,0x7856341201),(0x3a,0x9a897867564534231403,0x7856341201),(0x3b,0xab9a897867564534231403,0x7856341201),(0x57,0x37261504,0x6745132301),(0x58,0x7867564636251403,0x7856341201),(0x59,0x897867564636251403,0x7856341201),(0x5a,0x9a897867564636251403,0x7856341201),(0x5b,0xab9a897867564636251403,0x7856341201),(0x78,0x584736251403,0x7856341201),(0x79,0x89584736251403,0x7856341201),(0x7a,0x9a89584736251403,0x7856341201),(0x7b,0xab9a89584736251403,0x7856341201),(0x89,0,0x8967452301),(0x8a,0x9a,0x8967452301),(0x8b,0xab9a,0x8967452301),(0x9a,0x9a8a,0x8967452301),(0x9b,0xab9a8a,0x8967452301),(0xab,0x9b8a,0x8967452301)] [] []
+    (by decide +kernel) ⟨d18 lb,d18 lb,d18 lb,d14 lb,d14 lb,d14 lb,d14 lb,d18 lb,d18 lb,d14 lb,d14 lb,d14 lb,d14 lb,d18 lb,d14 lb,d14 lb,d14 lb,d14 lb,d14 lb,d14 lb,d14 lb,d14 lb,d19 lb,d19 lb,d19 lb,d19 lb,d19 lb,d19 lb,trivial⟩
+
+private theorem d10 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x45132301 :=
+  GapBounds.node lb full 0x45132301 0 [(0x15,0,0x1545132301),(0x16,0x5645,0x5614132301),(0x17,0x675645,0x5614132301),(0x18,0x78675645,0x5614132301),(0x19,0x8978675645,0x5614132301),(0x1a,0x9a8978675645,0x5614132301),(0x1b,0xab9a8978675645,0x5614132301),(0x56,0x564636251403,0x4656341201),(0x57,0x67564636251403,0x4656341201),(0x58,0x7867564636251403,0x4656341201),(0x59,0x897867564636251403,0x4656341201),(0x5a,0x9a897867564636251403,0x4656341201),(0x5b,0xab9a897867564636251403,0x4656341201),(0x67,0,0x6745132301),(0x68,0x78,0x6745132301),(0x69,0x8978,0x6745132301),(0x6a,0x9a8978,0x6745132301),(0x6b,0xab9a8978,0x6745132301),(0x78,0x7868,0x6745132301),(0x79,0x897868,0x6745132301),(0x7a,0x9a897868,0x6745132301),(0x7b,0xab9a897868,0x6745132301),(0x89,0x7968,0x6745132301),(0x8a,0x9a7968,0x6745132301),(0x8b,0xab9a7968,0x6745132301),(0x9a,0x9a8a7968,0x6745132301),(0x9b,0xab9a8a7968,0x6745132301),(0xab,0x9b8a7968,0x6745132301)] [] []
+    (by decide +kernel) ⟨d17 lb,d16 lb,d16 lb,d16 lb,d16 lb,d16 lb,d16 lb,d13 lb,d13 lb,d13 lb,d13 lb,d13 lb,d13 lb,d18 lb,d18 lb,d18 lb,d18 lb,d18 lb,d18 lb,d18 lb,d18 lb,d18 lb,d18 lb,d18 lb,d18 lb,d18 lb,d18 lb,d18 lb,trivial⟩
+
+private theorem d9 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x14132301 :=
+  GapBounds.node lb full 0x14132301 0 [(0x45,0,0x4514132301),(0x46,0x56,0x4514132301),(0x47,0x6756,0x4514132301),(0x48,0x786756,0x4514132301),(0x49,0x89786756,0x4514132301),(0x4a,0x9a89786756,0x4514132301),(0x4b,0xab9a89786756,0x4514132301),(0x56,0,0x5614132301),(0x57,0x67,0x5614132301),(0x58,0x7867,0x5614132301),(0x59,0x897867,0x5614132301),(0x5a,0x9a897867,0x5614132301),(0x5b,0xab9a897867,0x5614132301),(0x67,0x6757,0x5614132301),(0x68,0x786757,0x5614132301),(0x69,0x89786757,0x5614132301),(0x6a,0x9a89786757,0x5614132301),(0x6b,0xab9a89786757,0x5614132301),(0x78,0x6857,0x5614132301),(0x79,0x896857,0x5614132301),(0x7a,0x9a896857,0x5614132301),(0x7b,0xab9a896857,0x5614132301),(0x89,0x89796857,0x5614132301),(0x8a,0x9a89796857,0x5614132301),(0x8b,0xab9a89796857,0x5614132301),(0x9a,0x8a796857,0x5614132301),(0x9b,0xab8a796857,0x5614132301),(0xab,0xab9b8a796857,0x5614132301)] [] []
+    (by decide +kernel) ⟨d15 lb,d15 lb,d15 lb,d15 lb,d15 lb,d15 lb,d15 lb,d16 lb,d16 lb,d16 lb,d16 lb,d16 lb,d16 lb,d16 lb,d16 lb,d16 lb,d16 lb,d16 lb,d16 lb,d16 lb,d16 lb,d16 lb,d16 lb,d16 lb,d16 lb,d16 lb,d16 lb,d16 lb,trivial⟩
+
+private theorem d8 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x56341201 :=
+  GapBounds.node lb full 0x56341201 0 [(0x46,0,0x4656341201),(0x47,0x6756,0x6745341201),(0x48,0x786756,0x6745341201),(0x49,0x89786756,0x6745341201),(0x4a,0x9a89786756,0x6745341201),(0x4b,0xab9a89786756,0x6745341201),(0x67,0x67564736,0x6745341201),(0x68,0x7867564736,0x6745341201),(0x69,0x897867564736,0x6745341201),(0x6a,0x9a897867564736,0x6745341201),(0x6b,0xab9a897867564736,0x6745341201),(0x78,0,0x7856341201),(0x79,0x89,0x7856341201),(0x7a,0x9a89,0x7856341201),(0x7b,0xab9a89,0x7856341201),(0x89,0x8979,0x7856341201),(0x8a,0x9a8979,0x7856341201),(0x8b,0xab9a8979,0x7856341201),(0x9a,0x8a79,0x7856341201),(0x9b,0xab8a79,0x7856341201),(0xab,0xab9b8a79,0x7856341201)] [] []
+    (by decide +kernel) ⟨d13 lb,d12 lb,d12 lb,d12 lb,d12 lb,d12 lb,d12 lb,d12 lb,d12 lb,d12 lb,d12 lb,d14 lb,d14 lb,d14 lb,d14 lb,d14 lb,d14 lb,d14 lb,d14 lb,d14 lb,d14 lb,trivial⟩
+
+private theorem d7 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x45341201 :=
+  GapBounds.node lb full 0x45341201 0 [(0x67,0,0x6745341201),(0x68,0x78,0x6745341201),(0x69,0x8978,0x6745341201),(0x6a,0x9a8978,0x6745341201),(0x6b,0xab9a8978,0x6745341201),(0x78,0x7868,0x6745341201),(0x79,0x897868,0x6745341201),(0x7a,0x9a897868,0x6745341201),(0x7b,0xab9a897868,0x6745341201),(0x89,0x7968,0x6745341201),(0x8a,0x9a7968,0x6745341201),(0x8b,0xab9a7968,0x6745341201),(0x9a,0x9a8a7968,0x6745341201),(0x9b,0xab9a8a7968,0x6745341201),(0xab,0x9b8a7968,0x6745341201)] [] []
+    (by decide +kernel) ⟨d12 lb,d12 lb,d12 lb,d12 lb,d12 lb,d12 lb,d12 lb,d12 lb,d12 lb,d12 lb,d12 lb,d12 lb,d12 lb,d12 lb,d12 lb,trivial⟩
+
+private theorem d6 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x452301 :=
+  GapBounds.node lb full 0x452301 0 [(0x13,0,0x45132301),(0x15,0x3524,0x45132301),(0x16,0x56453423,0x56341201),(0x17,0x6756453423,0x56341201),(0x18,0x786756453423,0x56341201),(0x19,0x89786756453423,0x56341201),(0x1a,0x9a89786756453423,0x56341201),(0x1b,0xab9a89786756453423,0x56341201),(0x35,0x35241504,0x45132301),(0x36,0x564534231403,0x56341201),(0x37,0x67564534231403,0x56341201),(0x38,0x7867564534231403,0x56341201),(0x39,0x897867564534231403,0x56341201),(0x3a,0x9a897867564534231403,0x56341201),(0x3b,0xab9a897867564534231403,0x56341201),(0x56,0x564636251403,0x56341201),(0x57,0x67564636251403,0x56341201),(0x58,0x7867564636251403,0x56341201),(0x59,0x897867564636251403,0x56341201),(0x5a,0x9a897867564636251403,0x56341201),(0x5b,0xab9a897867564636251403,0x56341201),(0x67,0,0x67452301),(0x68,0x78,0x67452301),(0x69,0x8978,0x67452301),(0x6a,0x9a8978,0x67452301),(0x6b,0xab9a8978,0x67452301),(0x78,0x7868,0x67452301),(0x79,0x897868,0x67452301),(0x7a,0x9a897868,0x67452301),(0x7b,0xab9a897868,0x67452301),(0x89,0x7968,0x67452301),(0x8a,0x9a7968,0x67452301),(0x8b,0xab9a7968,0x67452301),(0x9a,0x9a8a7968,0x67452301),(0x9b,0xab9a8a7968,0x67452301),(0xab,0x9b8a7968,0x67452301)] [] []
+    (by decide +kernel) ⟨d10 lb,d10 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d10 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d11 lb,d11 lb,d11 lb,d11 lb,d11 lb,d11 lb,d11 lb,d11 lb,d11 lb,d11 lb,d11 lb,d11 lb,d11 lb,d11 lb,d11 lb,trivial⟩
+
+private theorem d5 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x132301 :=
+  GapBounds.node lb full 0x132301 0 [(0x14,0,0x14132301),(0x15,0x45,0x14132301),(0x16,0x5645,0x14132301),(0x17,0x675645,0x14132301),(0x18,0x78675645,0x14132301),(0x19,0x8978675645,0x14132301),(0x1a,0x9a8978675645,0x14132301),(0x1b,0xab9a8978675645,0x14132301),(0x45,0,0x45132301),(0x46,0x56,0x45132301),(0x47,0x6756,0x45132301),(0x48,0x786756,0x45132301),(0x49,0x89786756,0x45132301),(0x4a,0x9a89786756,0x45132301),(0x4b,0xab9a89786756,0x45132301),(0x56,0x5646,0x45132301),(0x57,0x675646,0x45132301),(0x58,0x78675646,0x45132301),(0x59,0x8978675646,0x45132301),(0x5a,0x9a8978675646,0x45132301),(0x5b,0xab9a8978675646,0x45132301),(0x67,0x5746,0x45132301),(0x68,0x785746,0x45132301),(0x69,0x89785746,0x45132301),(0x6a,0x9a89785746,0x45132301),(0x6b,0xab9a89785746,0x45132301),(0x78,0x78685746,0x45132301),(0x79,0x8978685746,0x45132301),(0x7a,0x9a8978685746,0x45132301),(0x7b,0xab9a8978685746,0x45132301),(0x89,0x79685746,0x45132301),(0x8a,0x9a79685746,0x45132301),(0x8b,0xab9a79685746,0x45132301),(0x9a,0x9a8a79685746,0x45132301),(0x9b,0xab9a8a79685746,0x45132301),(0xab,0x9b8a79685746,0x45132301)] [] []
+    (by decide +kernel) ⟨d9 lb,d9 lb,d9 lb,d9 lb,d9 lb,d9 lb,d9 lb,d9 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,d10 lb,trivial⟩
+
+private theorem d4 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x341201 :=
+  GapBounds.node lb full 0x341201 0 [(0x45,0,0x45341201),(0x46,0x56,0x45341201),(0x47,0x6756,0x45341201),(0x48,0x786756,0x45341201),(0x49,0x89786756,0x45341201),(0x4a,0x9a89786756,0x45341201),(0x4b,0xab9a89786756,0x45341201),(0x56,0,0x56341201),(0x57,0x67,0x56341201),(0x58,0x7867,0x56341201),(0x59,0x897867,0x56341201),(0x5a,0x9a897867,0x56341201),(0x5b,0xab9a897867,0x56341201),(0x67,0x6757,0x56341201),(0x68,0x786757,0x56341201),(0x69,0x89786757,0x56341201),(0x6a,0x9a89786757,0x56341201),(0x6b,0xab9a89786757,0x56341201),(0x78,0x6857,0x56341201),(0x79,0x896857,0x56341201),(0x7a,0x9a896857,0x56341201),(0x7b,0xab9a896857,0x56341201),(0x89,0x89796857,0x56341201),(0x8a,0x9a89796857,0x56341201),(0x8b,0xab9a89796857,0x56341201),(0x9a,0x8a796857,0x56341201),(0x9b,0xab8a796857,0x56341201),(0xab,0xab9b8a796857,0x56341201)] [] []
+    (by decide +kernel) ⟨d7 lb,d7 lb,d7 lb,d7 lb,d7 lb,d7 lb,d7 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,d8 lb,trivial⟩
+
+private theorem d3 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x2301 :=
+  GapBounds.node lb full 0x2301 0 [(0x13,0,0x132301),(0x14,0x3423,0x341201),(0x15,0x453423,0x341201),(0x16,0x56453423,0x341201),(0x17,0x6756453423,0x341201),(0x18,0x786756453423,0x341201),(0x19,0x89786756453423,0x341201),(0x1a,0x9a89786756453423,0x341201),(0x1b,0xab9a89786756453423,0x341201),(0x34,0x34231403,0x341201),(0x35,0x4534231403,0x341201),(0x36,0x564534231403,0x341201),(0x37,0x67564534231403,0x341201),(0x38,0x7867564534231403,0x341201),(0x39,0x897867564534231403,0x341201),(0x3a,0x9a897867564534231403,0x341201),(0x3b,0xab9a897867564534231403,0x341201),(0x45,0,0x452301),(0x46,0x56,0x452301),(0x47,0x6756,0x452301),(0x48,0x786756,0x452301),(0x49,0x89786756,0x452301),(0x4a,0x9a89786756,0x452301),(0x4b,0xab9a89786756,0x452301),(0x56,0x5646,0x452301),(0x57,0x675646,0x452301),(0x58,0x78675646,0x452301),(0x59,0x8978675646,0x452301),(0x5a,0x9a8978675646,0x452301),(0x5b,0xab9a8978675646,0x452301),(0x67,0x5746,0x452301),(0x68,0x785746,0x452301),(0x69,0x89785746,0x452301),(0x6a,0x9a89785746,0x452301),(0x6b,0xab9a89785746,0x452301),(0x78,0x78685746,0x452301),(0x79,0x8978685746,0x452301),(0x7a,0x9a8978685746,0x452301),(0x7b,0xab9a8978685746,0x452301),(0x89,0x79685746,0x452301),(0x8a,0x9a79685746,0x452301),(0x8b,0xab9a79685746,0x452301),(0x9a,0x9a8a79685746,0x452301),(0x9b,0xab9a8a79685746,0x452301),(0xab,0x9b8a79685746,0x452301)] [] []
+    (by decide +kernel) ⟨d5 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,d6 lb,trivial⟩
+
+private theorem d2 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0x1201 :=
+  GapBounds.node lb full 0x1201 0 [(0x34,0,0x341201),(0x35,0x45,0x341201),(0x36,0x5645,0x341201),(0x37,0x675645,0x341201),(0x38,0x78675645,0x341201),(0x39,0x8978675645,0x341201),(0x3a,0x9a8978675645,0x341201),(0x3b,0xab9a8978675645,0x341201),(0x45,0x4535,0x341201),(0x46,0x564535,0x341201),(0x47,0x67564535,0x341201),(0x48,0x7867564535,0x341201),(0x49,0x897867564535,0x341201),(0x4a,0x9a897867564535,0x341201),(0x4b,0xab9a897867564535,0x341201),(0x56,0x4635,0x341201),(0x57,0x674635,0x341201),(0x58,0x78674635,0x341201),(0x59,0x8978674635,0x341201),(0x5a,0x9a8978674635,0x341201),(0x5b,0xab9a8978674635,0x341201),(0x67,0x67574635,0x341201),(0x68,0x7867574635,0x341201),(0x69,0x897867574635,0x341201),(0x6a,0x9a897867574635,0x341201),(0x6b,0xab9a897867574635,0x341201),(0x78,0x68574635,0x341201),(0x79,0x8968574635,0x341201),(0x7a,0x9a8968574635,0x341201),(0x7b,0xab9a8968574635,0x341201),(0x89,0x897968574635,0x341201),(0x8a,0x9a897968574635,0x341201),(0x8b,0xab9a897968574635,0x341201),(0x9a,0x8a7968574635,0x341201),(0x9b,0xab8a7968574635,0x341201),(0xab,0xab9b8a7968574635,0x341201)] [] []
+    (by decide +kernel) ⟨d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,d4 lb,trivial⟩
+
+private theorem d1 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 1 :=
+  GapBounds.node lb full 1 0 [(0x12,0,0x1201),(0x13,0x23,0x1201),(0x14,0x3423,0x1201),(0x15,0x453423,0x1201),(0x16,0x56453423,0x1201),(0x17,0x6756453423,0x1201),(0x18,0x786756453423,0x1201),(0x19,0x89786756453423,0x1201),(0x1a,0x9a89786756453423,0x1201),(0x1b,0xab9a89786756453423,0x1201),(0x23,0,0x2301),(0x24,0x34,0x2301),(0x25,0x4534,0x2301),(0x26,0x564534,0x2301),(0x27,0x67564534,0x2301),(0x28,0x7867564534,0x2301),(0x29,0x897867564534,0x2301),(0x2a,0x9a897867564534,0x2301),(0x2b,0xab9a897867564534,0x2301),(0x34,0x3424,0x2301),(0x35,0x453424,0x2301),(0x36,0x56453424,0x2301),(0x37,0x6756453424,0x2301),(0x38,0x786756453424,0x2301),(0x39,0x89786756453424,0x2301),(0x3a,0x9a89786756453424,0x2301),(0x3b,0xab9a89786756453424,0x2301),(0x45,0x3524,0x2301),(0x46,0x563524,0x2301),(0x47,0x67563524,0x2301),(0x48,0x7867563524,0x2301),(0x49,0x897867563524,0x2301),(0x4a,0x9a897867563524,0x2301),(0x4b,0xab9a897867563524,0x2301),(0x56,0x56463524,0x2301),(0x57,0x6756463524,0x2301),(0x58,0x786756463524,0x2301),(0x59,0x89786756463524,0x2301),(0x5a,0x9a89786756463524,0x2301),(0x5b,0xab9a89786756463524,0x2301),(0x67,0x57463524,0x2301),(0x68,0x7857463524,0x2301),(0x69,0x897857463524,0x2301),(0x6a,0x9a897857463524,0x2301),(0x6b,0xab9a897857463524,0x2301),(0x78,0x786857463524,0x2301),(0x79,0x89786857463524,0x2301),(0x7a,0x9a89786857463524,0x2301),(0x7b,0xab9a89786857463524,0x2301),(0x89,0x796857463524,0x2301),(0x8a,0x9a796857463524,0x2301),(0x8b,0xab9a796857463524,0x2301),(0x9a,0x9a8a796857463524,0x2301),(0x9b,0xab9a8a796857463524,0x2301),(0xab,0x9b8a796857463524,0x2301)] [] []
+    (by decide +kernel) ⟨d2 lb,d2 lb,d2 lb,d2 lb,d2 lb,d2 lb,d2 lb,d2 lb,d2 lb,d2 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,d3 lb,trivial⟩
+
+private theorem d0 (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0 :=
+  GapBounds.node lb full 0 0 [(1,0,1),(2,0x12,1),(3,0x2312,1),(4,0x342312,1),(5,0x45342312,1),(6,0x5645342312,1),(7,0x675645342312,1),(8,0x78675645342312,1),(9,0x8978675645342312,1),(0xa,0x9a8978675645342312,1),(0xb,0xab9a8978675645342312,1),(0x12,0x1202,1),(0x13,0x231202,1),(0x14,0x34231202,1),(0x15,0x4534231202,1),(0x16,0x564534231202,1),(0x17,0x67564534231202,1),(0x18,0x7867564534231202,1),(0x19,0x897867564534231202,1),(0x1a,0x9a897867564534231202,1),(0x1b,0xab9a897867564534231202,1),(0x23,0x1302,1),(0x24,0x341302,1),(0x25,0x45341302,1),(0x26,0x5645341302,1),(0x27,0x675645341302,1),(0x28,0x78675645341302,1),(0x29,0x8978675645341302,1),(0x2a,0x9a8978675645341302,1),(0x2b,0xab9a8978675645341302,1),(0x34,0x34241302,1),(0x35,0x4534241302,1),(0x36,0x564534241302,1),(0x37,0x67564534241302,1),(0x38,0x7867564534241302,1),(0x39,0x897867564534241302,1),(0x3a,0x9a897867564534241302,1),(0x3b,0xab9a897867564534241302,1),(0x45,0x35241302,1),(0x46,0x5635241302,1),(0x47,0x675635241302,1),(0x48,0x78675635241302,1),(0x49,0x8978675635241302,1),(0x4a,0x9a8978675635241302,1),(0x4b,0xab9a8978675635241302,1),(0x56,0x564635241302,1),(0x57,0x67564635241302,1),(0x58,0x7867564635241302,1),(0x59,0x897867564635241302,1),(0x5a,0x9a897867564635241302,1),(0x5b,0xab9a897867564635241302,1),(0x67,0x574635241302,1),(0x68,0x78574635241302,1),(0x69,0x8978574635241302,1),(0x6a,0x9a8978574635241302,1),(0x6b,0xab9a8978574635241302,1),(0x78,0x7868574635241302,1),(0x79,0x897868574635241302,1),(0x7a,0x9a897868574635241302,1),(0x7b,0xab9a897868574635241302,1),(0x89,0x7968574635241302,1),(0x8a,0x9a7968574635241302,1),(0x8b,0xab9a7968574635241302,1),(0x9a,0x9a8a7968574635241302,1),(0x9b,0xab9a8a7968574635241302,1),(0xab,0x9b8a7968574635241302,1)] [] []
+    (by decide +kernel) ⟨d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,d1 lb,trivial⟩
+
+theorem certificate (lb : Valid 12 5 25 twelve) : Excludes 12 5 25 0 := d0 lb
+
+theorem activeBound {ι : Type} [DecidableEq ι] : Bound ι 12 5 26 :=
+  stepTwelve Order10.certificate certificate
+
+theorem lower26 (gs : Net (Fin 12)) (out : List (Fin 12)) (nd : out.Nodup)
+    (len : out.length = 5) (ok : Selects gs out) : 26 ≤ gs.length := by
+  have h := singleton gs out nd ok
+  rw [len] at h
+  have rich : Rich (Layer 5) (List.finRange 12) 5 := by
+    intro b hb l _
+    exact ⟨fun i => decide (i ∈ b),⟨b,hb,l,by simp⟩,by simp⟩
+  have en : EnumW 12 := by decide +kernel
+  exact activeBound _ _ gs en.1 List.length_finRange rich
+    (fun i hi => (hi (en.2 i)).elim) h
+
+#print axioms certificate
+#print axioms activeBound
+#print axioms lower26
+
+end Order12
