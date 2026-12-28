@@ -1,0 +1,1318 @@
+import TwelveA3
+
+/-! Shared exclusions on the twelve-wire balanced layer.
+Every branch uses the full image of the indicated prefix. -/
+
+set_option Elab.async false
+set_option maxRecDepth 4096
+set_option maxHeartbeats 12000000
+
+namespace JointLayer
+open Packed LastLayer StageCharges
+
+theorem s1285 : Excludes 12 6 26 0x7a277905599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x7a277905599a4668785624022301 1 [(104,0x79695a493a2a1808,0xa3a77541a191816486876514313210),(105,0x57,0x6907799a5925574668785624022301),(106,0x0,0x6a7a277905599a4668785624022301),(138,0x0,0x8a7a277905599a4668785624022301)] [] [(19,16,17,true,[3,6]),(20,5,6,false,[1]),(21,0,5,false,[1]),(23,2,7,false,[]),(25,16,17,true,[6,9]),(27,16,17,true,[6,11]),(52,5,6,false,[3]),(53,0,5,false,[3]),(55,0,7,false,[]),(57,18,19,true,[6,9]),(59,18,19,true,[6,11]),(69,0,5,false,[4]),(71,4,5,false,[4]),(73,5,6,false,[4]),(75,5,6,false,[4]),(87,0,5,false,[5]),(89,0,0,false,[]),(91,0,5,false,[5]),(121,0,2,false,[]),(123,4,7,false,[7]),(155,21,22,true,[8,11])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x3a7a57141a19184668785641132301 0xa3a77541a191816486876514313210 s611 (by decide +kernel),s812,s868,s869,trivial⟩
+
+theorem s1286 : Excludes 12 6 26 0x7b277905599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x7b277905599a4668785624022301 1 [(104,0x8b796b5b463b2b1808,0xb3b7ba547591816486876514313210),(105,0x8b79675b463b2b1808,0x74b3b7ba7591816486876514313210),(106,0x8b796a5b463b2b1808,0xb3b7a4ba7591816486876514313210),(171,0x0,0xab7b277905599a4668785624022301)] [] [(19,16,17,true,[3,6]),(20,5,6,false,[1]),(21,0,5,false,[1]),(23,2,7,false,[]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(27,16,17,true,[6,11]),(52,5,6,false,[3]),(53,0,5,false,[3]),(55,0,7,false,[]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(59,18,19,true,[6,11]),(69,0,5,false,[4]),(71,4,7,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(75,5,6,false,[4]),(87,0,0,false,[5]),(89,0,0,false,[]),(90,0,0,false,[]),(91,0,5,false,[5]),(121,0,2,false,[]),(122,4,7,false,[7]),(154,5,7,false,[]),(155,21,22,true,[8,11])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x3b7bab455719184668785641132301 0xb3b7ba547591816486876514313210 s641 (by decide +kernel),MirrorLayer.mirror 0x473b7bab5719184668785641132301 0x74b3b7ba7591816486876514313210 s675 (by decide +kernel),MirrorLayer.mirror 0x3b7b4aab5719184668785641132301 0xb3b7a4ba7591816486876514313210 s671 (by decide +kernel),s870,trivial⟩
+
+theorem s1287 : Excludes 12 6 26 0xab277905599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0xab277905599a4668785624022301 1 [(122,0,0x7aab277905599a4668785624022301),(104,0xab9a8a786a5a463a2a1808,0xb9a3a7a95475816486876514313210),(105,0xab9a8a78675a463a2a1808,0xb974a3a7a975816486876514313210),(107,0x0,0x6bab277905599a4668785624022301),(139,0x0,0x8bab277905599a4668785624022301)] [] [(19,16,17,true,[3,6]),(20,5,6,false,[1]),(21,0,5,false,[1]),(23,2,7,false,[]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(52,5,6,false,[3]),(53,0,5,false,[3]),(55,0,7,false,[]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(69,0,5,false,[4]),(71,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(87,0,5,false,[5]),(89,0,0,false,[]),(90,0,5,false,[5]),(121,0,2,false,[]),(154,21,22,true,[8,10])]
+    (by decide +kernel) ⟨charge validSix 0x7aab277905599a4668785624022301 9 10 false 7 6 (by decide +kernel),MirrorLayer.mirror 0x9b3a7a9a4557184668785641132301 0xb9a3a7a95475816486876514313210 s689 (by decide +kernel),MirrorLayer.mirror 0x9b473a7a9a57184668785641132301 0xb974a3a7a975816486876514313210 s739 (by decide +kernel),s871,s872,trivial⟩
+
+theorem s1288 : Excludes 12 6 26 0x6b697905599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x6b697905599a4668785624022301 1 [(39,0x57,0x6b6907799a25574668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,9,11,false,[1]),(26,16,17,true,[10]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,0,false,[2]),(38,0,2,false,[2]),(42,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,9,11,false,[3]),(58,18,19,true,[10]),(59,0,0,true,[11]),(69,0,5,false,[4]),(70,5,6,false,[4]),(74,5,6,false,[4]),(75,5,6,false,[4]),(86,0,5,false,[5]),(90,0,0,false,[]),(91,0,20,false,[]),(106,5,7,false,[7]),(171,21,22,true,[8,11])]
+    (by decide +kernel) ⟨s956,trivial⟩
+
+theorem s1289 : Excludes 12 6 26 0xab697905599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0xab697905599a4668785624022301 1 [(39,0xab9a8a78675a463a2a1808,0xb974a3a7a975816486876514313210),(139,0x0,0x8bab697905599a4668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(26,9,10,false,[1]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,0,false,[2]),(38,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,18,19,true,[6]),(58,9,10,false,[3]),(69,0,5,false,[4]),(70,5,6,false,[4]),(74,5,6,false,[4]),(86,0,20,false,[]),(90,0,5,false,[5]),(106,9,10,false,[6])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x9b473a7a9a57184668785641132301 0xb974a3a7a975816486876514313210 s739 (by decide +kernel),s873,trivial⟩
+
+theorem s1290 : Excludes 12 6 26 0x6bab7905599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x6bab7905599a4668785624022301 1 [(39,0x0,0x6bab277905599a4668785624022301),(104,0x0,0x6bab7905599a684668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(25,16,17,true,[9]),(26,9,10,false,[1]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,0,false,[2]),(38,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,18,19,true,[6]),(57,18,19,true,[9]),(58,9,10,false,[3]),(69,0,5,false,[4]),(70,0,25,false,[]),(73,5,6,false,[4]),(74,5,6,false,[4]),(86,0,20,false,[]),(89,0,0,false,[]),(90,0,5,false,[5]),(105,0,25,true,[9]),(106,0,20,false,[]),(154,9,10,false,[9])]
+    (by decide +kernel) ⟨s871,s840,trivial⟩
+
+theorem s1291 : Excludes 12 6 26 0x8bab7905599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x8bab7905599a4668785624022301 1 [(39,0x0,0x8bab277905599a4668785624022301),(104,0x0,0x6bab7905599a684668785624022301),(105,0x0,0x8bab697905599a4668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3,6]),(20,5,6,false,[1]),(21,0,5,false,[1]),(24,16,17,true,[6,8]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,0,false,[2]),(40,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(56,0,25,true,[8]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(69,0,5,false,[4]),(72,0,25,false,[]),(73,5,6,false,[4]),(74,5,6,false,[4]),(88,0,0,false,[]),(89,0,0,false,[]),(90,0,5,false,[5]),(137,21,22,true,[9]),(138,0,21,false,[]),(154,21,22,true,[10])]
+    (by decide +kernel) ⟨s872,s840,s873,trivial⟩
+
+theorem s1292 : Excludes 12 6 26 0x99ba625599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x99ba625599a4668785624022301 1 [(87,0x5747,0x45099ba625599a4668785624022301),(89,0x0,0x59099ba625599a4668785624022301),(90,0xab9a7a685a,0x56ab07796825574668785624022301),(121,0x47,0x49099ba625599a4668785624022301),(122,0x5747,0x5a099b24a6499a4668785624022301),(154,0x0,0x9a099ba625599a4668785624022301)] [] [(19,16,17,true,[3]),(20,5,6,false,[1]),(21,2,5,false,[]),(23,16,17,true,[7]),(25,5,9,false,[]),(26,16,17,true,[10]),(27,16,17,true,[11]),(52,5,6,false,[3]),(53,0,5,false,[]),(55,18,19,true,[7]),(57,5,9,false,[]),(58,18,19,true,[10]),(59,18,19,true,[11]),(69,5,6,false,[4]),(71,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(75,5,6,false,[4]),(91,0,2,false,[]),(123,21,22,true,[8,11]),(155,0,0,false,[]),(171,21,22,true,[8,11])]
+    (by decide +kernel) ⟨s924,s874,s909,s923,s922,s988,trivial⟩
+
+theorem s1293 : Excludes 12 6 26 0x8baba625599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x8baba625599a4668785624022301 0 [(87,0xab9b7b6849,0x5b6a9a685925574668785624022301),(88,0x9a7a6849,0x566bab9a6825574668785624022301),(121,0xab9a897a6b584b38281303,0x95b9a7a95475816486876514313210),(137,0x9a7a6849,0x676bab9a6825574668785624022301)] [] [(19,16,17,true,[3]),(20,5,6,false,[1]),(21,2,5,false,[0]),(23,16,17,true,[7]),(24,16,17,true,[8]),(25,16,17,true,[9]),(26,9,10,false,[1]),(52,5,6,false,[3]),(53,0,5,false,[0]),(55,18,19,true,[7]),(56,18,19,true,[8]),(57,18,19,true,[9]),(58,9,10,false,[3]),(69,5,6,false,[4]),(71,20,21,false,[]),(72,20,25,false,[]),(73,5,6,false,[4]),(74,5,6,false,[4]),(89,0,2,false,[0]),(90,9,10,false,[5]),(120,20,25,false,[]),(122,9,10,false,[7]),(138,0,21,false,[0]),(154,9,10,false,[9])]
+    (by decide +kernel) ⟨s899,s911,MirrorLayer.mirror 0x599b7a9a4557184668785641132301 0x95b9a7a95475816486876514313210 s690 (by decide +kernel),s910,trivial⟩
+
+theorem s1294 : Excludes 12 6 26 0x898b6b6a599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x898b6b6a599a4668785624022301 0 [(5,0x0,0x898b6b6a05599a4668785624022301),(8,0x0,0x8898b6b6a599a4668785624022301),(37,0x9a897a6949,0x676bab9a6825574668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,9,10,false,[1,5]),(23,16,17,true,[7]),(24,5,9,false,[1,5]),(25,16,17,true,[9]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(39,0,2,false,[0,2]),(40,0,2,false,[0,2]),(41,0,2,false,[0,2]),(52,5,6,false,[3,5]),(54,9,10,false,[3,5]),(55,18,19,true,[7]),(56,5,9,false,[3,5]),(57,18,19,true,[9]),(70,5,6,false,[4,5]),(71,20,21,false,[]),(72,5,6,false,[4,5]),(73,20,25,false,[]),(103,9,10,false,[5,6]),(104,5,9,false,[5,6]),(105,0,2,false,[0,2]),(120,5,9,false,[5,7]),(121,20,25,false,[])]
+    (by decide +kernel) ⟨s867,s989,s910,trivial⟩
+
+theorem s1295 : Excludes 12 6 26 0x69099b6a599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x69099b6a599a4668785624022301 1 [(37,0x9a69,0x9a099ba625599a4668785624022301),(137,0x0,0x8969099b6a599a4668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,0,11,false,[1]),(23,16,17,true,[7]),(25,16,17,true,[9]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3,5]),(54,0,11,false,[3]),(55,18,19,true,[7]),(57,18,19,true,[9]),(59,18,19,true,[11]),(70,0,11,false,[4]),(71,5,6,false,[4,5]),(73,5,6,false,[4,5]),(75,5,6,false,[4,5]),(103,0,11,false,[6]),(107,0,0,false,[]),(121,20,25,true,[9]),(123,21,22,true,[8,11]),(155,20,25,true,[11])]
+    (by decide +kernel) ⟨s988,s875,trivial⟩
+
+theorem s1296 : Excludes 12 6 26 0x25690779599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x25690779599a4668785624022301 1 [(86,0x0,0x5625690779599a4668785624022301),(91,0x0,0x5b25690779599a4668785624022301),(107,0x896957,0x9b27799a6805574668785624022301),(171,0x0,0xab25690779599a4668785624022301)] [] [(19,16,17,true,[3]),(20,5,6,false,[1]),(21,2,5,false,[]),(22,16,17,true,[6]),(23,0,7,false,[1]),(26,16,17,true,[10]),(27,16,17,true,[11]),(52,5,6,false,[3]),(53,0,5,false,[]),(54,18,19,true,[6]),(55,0,7,false,[3]),(58,18,19,true,[10]),(59,18,19,true,[11]),(69,5,6,false,[4]),(70,5,6,false,[4]),(71,0,7,false,[4]),(74,5,6,false,[4]),(75,5,6,false,[4]),(87,0,20,false,[5]),(90,0,2,false,[]),(103,0,20,false,[]),(106,5,7,false,[]),(122,0,5,false,[]),(123,0,7,false,[7])]
+    (by decide +kernel) ⟨s990,s876,s893,s877,trivial⟩
+
+theorem s1297 : Excludes 12 6 26 0xab690779599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0xab690779599a4668785624022301 1 [(37,0x0,0xab25690779599a4668785624022301),(139,0x0,0x8bab690779599a4668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(23,0,7,false,[1]),(26,9,10,false,[1,5]),(35,0,0,false,[]),(36,0,2,false,[2]),(38,0,2,false,[2]),(39,0,0,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(55,0,7,false,[3]),(58,9,10,false,[3,5]),(70,5,6,false,[4,5]),(71,0,7,false,[4]),(74,5,6,false,[4,5]),(103,0,20,false,[]),(106,9,10,false,[5,6]),(122,0,7,false,[7])]
+    (by decide +kernel) ⟨s877,s878,trivial⟩
+
+theorem s1298 : Excludes 12 6 26 0x25ab0779599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x25ab0779599a4668785624022301 1 [(90,0,0x5a25ab0779599a4668785624022301),(104,0x0,0xab077925599a684668785624022301),(105,0x0,0xab25690779599a4668785624022301),(107,0x0,0x6b25ab0779599a4668785624022301),(139,0x0,0x8b25ab0779599a4668785624022301)] [] [(19,16,17,true,[3,6]),(20,5,6,false,[1]),(21,2,5,false,[]),(23,0,7,false,[1]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(52,5,6,false,[3]),(53,0,5,false,[]),(55,0,7,false,[3]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(69,5,6,false,[4]),(71,0,7,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(87,0,5,false,[5]),(89,0,2,false,[]),(121,0,0,false,[]),(122,0,7,false,[7]),(154,21,22,true,[8,10])]
+    (by decide +kernel) ⟨charge validSix 0x5a25ab0779599a4668785624022301 9 10 false 5 6 (by decide +kernel),s849,s877,s879,s880,trivial⟩
+
+theorem s1299 : Excludes 12 6 26 0x6bab0779599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x6bab0779599a4668785624022301 1 [(37,0x0,0x6b25ab0779599a4668785624022301),(104,0x0,0x6bab0779599a684668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(23,0,7,false,[1]),(25,16,17,true,[9]),(26,9,10,false,[1,5]),(35,0,0,false,[]),(36,0,2,false,[2]),(38,0,2,false,[2]),(39,0,0,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(55,0,7,false,[3]),(57,18,19,true,[9]),(58,9,10,false,[3,5]),(70,0,25,false,[]),(71,0,7,false,[4]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(103,0,7,false,[6]),(105,0,25,true,[9]),(106,0,20,false,[]),(121,0,0,false,[]),(122,0,7,false,[7]),(154,9,10,false,[5,9])]
+    (by decide +kernel) ⟨s879,s852,trivial⟩
+
+theorem s1300 : Excludes 12 6 26 0x8bab0779599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x8bab0779599a4668785624022301 1 [(37,0x0,0x8b25ab0779599a4668785624022301),(104,0x0,0x6bab0779599a684668785624022301),(105,0x0,0x8bab690779599a4668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3,6]),(20,5,6,false,[1,5]),(23,0,7,false,[1]),(24,16,17,true,[6,8]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(35,0,0,false,[]),(36,0,2,false,[2]),(39,0,0,false,[2]),(40,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3,5]),(55,0,7,false,[3]),(56,0,25,true,[8]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(71,0,7,false,[4]),(72,0,25,false,[]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(120,0,5,false,[5]),(121,0,0,false,[]),(122,0,7,false,[7]),(137,21,22,true,[9]),(138,0,21,false,[]),(154,21,22,true,[10])]
+    (by decide +kernel) ⟨s880,s852,s878,trivial⟩
+
+theorem s1301 : Excludes 12 6 26 0x6a7a2779599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x6a7a2779599a4668785624022301 0 [(5,0x0,0x6a7a277905599a4668785624022301),(104,0x796a5a4638281303,0xa7547541a191816486876514313210)] [] [(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(23,2,7,false,[0]),(25,16,17,true,[9]),(27,16,17,true,[11]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(55,0,7,false,[0]),(57,18,19,true,[9]),(59,18,19,true,[11]),(70,0,25,false,[0]),(71,4,5,false,[4,5]),(73,5,6,false,[4,5]),(75,5,6,false,[4,5]),(103,0,20,false,[0]),(105,20,25,true,[9]),(107,20,25,true,[11]),(121,0,2,false,[0]),(123,4,7,false,[7]),(155,21,22,true,[8,11])]
+    (by decide +kernel) ⟨s868,MirrorLayer.mirror 0x7a4557141a19184668785641132301 0xa7547541a191816486876514313210 s608 (by decide +kernel),trivial⟩
+
+theorem s1302 : Excludes 12 6 26 0x8a7a2779599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x8a7a2779599a4668785624022301 0 [(5,0x0,0x8a7a277905599a4668785624022301),(104,0x796a5a4638281303,0xa7547541a191816486876514313210),(105,0x9a8a79675a4638281303,0x74a75175a191816486876514313210)] [] [(19,16,17,true,[3,6]),(20,5,6,false,[1,5]),(23,2,7,false,[0]),(24,16,17,true,[6,8]),(25,16,17,true,[6,9]),(27,16,17,true,[6,11]),(52,5,6,false,[3,5]),(55,0,7,false,[0]),(56,18,19,true,[6,8]),(57,18,19,true,[6,9]),(59,18,19,true,[6,11]),(71,4,5,false,[4,5]),(72,0,25,false,[0]),(73,5,6,false,[4,5]),(75,5,6,false,[4,5]),(120,0,2,false,[0]),(121,0,2,false,[0]),(123,4,7,false,[7]),(137,21,22,true,[9]),(139,21,25,true,[11]),(155,21,22,true,[11])]
+    (by decide +kernel) ⟨s869,MirrorLayer.mirror 0x7a4557141a19184668785641132301 0xa7547541a191816486876514313210 s608 (by decide +kernel),MirrorLayer.mirror 0x477a15571a19184668785641132301 0x74a75175a191816486876514313210 s615 (by decide +kernel),trivial⟩
+
+theorem s1303 : Excludes 12 6 26 0xab7b2779599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0xab7b2779599a4668785624022301 0 [(5,0x0,0xab7b277905599a4668785624022301),(27,0x0,0x1bab7b2779599a4668785624022301),(59,0x13,0x1bab7b2779599a4668785624022301),(87,0x8b795b4638281303,0xb9b7a1ba7591816486876514313210),(104,0x8b796b5b4638281303,0xb7a1ba547591816486876514313210),(105,0x8b79675b4638281303,0x74b7a1ba7591816486876514313210),(107,0x0,0x6bab7b2779599a4668785624022301),(139,0x0,0x8bab7b2779599a4668785624022301)] [] [(19,16,17,true,[3,6]),(20,5,6,false,[1,5]),(23,2,7,false,[0]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(52,5,6,false,[3,5]),(55,0,7,false,[0]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(71,4,7,false,[4]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(121,0,2,false,[0]),(122,4,7,false,[7]),(154,21,22,true,[8,10])]
+    (by decide +kernel) ⟨s870,s881,s881,MirrorLayer.mirror 0x9b7b1aab5719184668785641132301 0xb9b7a1ba7591816486876514313210 s665 (by decide +kernel),MirrorLayer.mirror 0x7b1aab455719184668785641132301 0xb7a1ba547591816486876514313210 s639 (by decide +kernel),MirrorLayer.mirror 0x477b1aab5719184668785641132301 0x74b7a1ba7591816486876514313210 s664 (by decide +kernel),s882,s883,trivial⟩
+
+theorem s1304 : Excludes 12 6 26 0x6bab2779599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x6bab2779599a4668785624022301 0 [(5,0x0,0x6bab277905599a4668785624022301),(104,0xab8978695a4638281303,0x95b9a7a95475816486876514313210)] [] [(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(23,2,7,false,[0]),(25,16,17,true,[9]),(26,9,10,false,[1,5]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(55,0,7,false,[0]),(57,18,19,true,[9]),(58,9,10,false,[3,5]),(70,0,25,false,[0]),(71,5,6,false,[4,5]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(103,7,25,false,[]),(105,20,25,true,[9]),(106,0,20,false,[0]),(121,0,2,false,[0]),(122,9,10,false,[5,7]),(154,9,10,false,[5,9])]
+    (by decide +kernel) ⟨s871,MirrorLayer.mirror 0x599b7a9a4557184668785641132301 0x95b9a7a95475816486876514313210 s690 (by decide +kernel),trivial⟩
+
+theorem s1305 : Excludes 12 6 26 0x8bab2779599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x8bab2779599a4668785624022301 0 [(5,0x0,0x8bab277905599a4668785624022301),(104,0xab8978695a4638281303,0x95b9a7a95475816486876514313210),(105,0xab8978675a4638281303,0x95b974a7a975816486876514313210),(122,0xab,0x7b8a7a2779599a4668785624022301)] [] [(19,16,17,true,[3,6]),(20,5,6,false,[1,5]),(23,2,7,false,[0]),(24,16,17,true,[6,8]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(52,5,6,false,[3,5]),(55,0,7,false,[0]),(56,18,19,true,[6,8]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(71,5,6,false,[4,5]),(72,0,25,false,[0]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(120,21,25,true,[8]),(121,0,2,false,[0]),(137,21,22,true,[9]),(138,0,21,false,[0]),(154,21,22,true,[10])]
+    (by decide +kernel) ⟨s872,MirrorLayer.mirror 0x599b7a9a4557184668785641132301 0x95b9a7a95475816486876514313210 s690 (by decide +kernel),MirrorLayer.mirror 0x599b477a9a57184668785641132301 0x95b974a7a975816486876514313210 s743 (by decide +kernel),s925,trivial⟩
+
+theorem s1306 : Excludes 12 6 26 0xab256979599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0xab256979599a4668785624022301 0 [(7,0x0,0xab25690779599a4668785624022301),(86,0x9b8b69574a,0x7927799bab68594668785624022301),(139,0x0,0x8bab256979599a4668785624022301)] [] [(19,16,17,true,[3]),(20,5,6,false,[1]),(21,2,5,false,[0]),(22,16,17,true,[6]),(26,9,10,false,[1]),(52,5,6,false,[3]),(53,0,5,false,[0]),(54,18,19,true,[6]),(58,9,10,false,[3]),(69,5,6,false,[4]),(70,5,6,false,[4]),(74,5,6,false,[4]),(90,9,10,false,[5]),(106,9,10,false,[6])]
+    (by decide +kernel) ⟨s877,s918,s885,trivial⟩
+
+theorem s1307 : Excludes 12 6 26 0x66b6979599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x66b6979599a4668785624022301 1 [(37,0x0,0x66b256979599a4668785624022301),(39,0xab9b8a786b5a463b2b1808,0xb3b774a7a975816486876514313210),(106,0x0,0x6a066b6979599a4668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,9,11,false,[5]),(26,16,17,true,[10]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(38,0,2,false,[2]),(42,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3,5]),(54,9,11,false,[5]),(58,18,19,true,[10]),(59,0,0,true,[11]),(70,5,6,false,[4,5]),(74,5,6,false,[4,5]),(75,5,6,false,[4,5]),(107,0,0,false,[]),(171,21,22,true,[8,11])]
+    (by decide +kernel) ⟨s884,MirrorLayer.mirror 0x3b7b477a9a57184668785641132301 0xb3b774a7a975816486876514313210 s742 (by decide +kernel),s886,trivial⟩
+
+theorem s1308 : Excludes 12 6 26 0x8bab6979599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x8bab6979599a4668785624022301 0 [(5,0x0,0x8bab697905599a4668785624022301),(7,0x0,0x8bab690779599a4668785624022301),(37,0x0,0x8bab256979599a4668785624022301),(39,0xab8978675a4638281303,0x95b974a7a975816486876514313210)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(24,16,17,true,[8]),(26,9,10,false,[1,5]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(40,0,2,false,[0,2]),(42,0,2,false,[0,2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(56,18,19,true,[8]),(58,9,10,false,[3,5]),(70,5,6,false,[4,5]),(72,0,25,false,[0]),(74,5,6,false,[4,5]),(104,21,22,true,[8]),(106,9,10,false,[5,6]),(138,0,21,false,[0])]
+    (by decide +kernel) ⟨s873,s878,s885,MirrorLayer.mirror 0x599b477a9a57184668785641132301 0x95b974a7a975816486876514313210 s743 (by decide +kernel),trivial⟩
+
+theorem s1309 : Excludes 12 6 26 0x341b9bab04494668785624022301 :=
+  early validSix 0x341b9bab04494668785624022301 0x1b9bab04494668785624022301 0 (52,5,6,false,[5]) (by decide +kernel)
+
+theorem s1310 : Excludes 12 6 26 0x5a79685925574668785624022301 :=
+  early validSix 0x5a79685925574668785624022301 0x79685925574668785624022301 0 (90,4,5,false,[5]) (by decide +kernel)
+
+theorem s1311 : Excludes 12 6 26 0x5b9a685925574668785624022301 :=
+  early validSix 0x5b9a685925574668785624022301 0x9a685925574668785624022301 0 (91,4,5,false,[5]) (by decide +kernel)
+
+theorem s1312 : Excludes 12 6 26 0x5a07795925574668785624022301 :=
+  early validSix 0x5a07795925574668785624022301 0x7795925574668785624022301 0 (90,4,5,false,[5]) (by decide +kernel)
+
+theorem s1313 : Excludes 12 6 26 0x5a69795925574668785624022301 :=
+  early validSix 0x5a69795925574668785624022301 0x69795925574668785624022301 0 (90,4,5,false,[5]) (by decide +kernel)
+
+theorem s1314 : Excludes 12 6 26 0x5b6a9a5925574668785624022301 :=
+  early validSix 0x5b6a9a5925574668785624022301 0x6a9a5925574668785624022301 0 (91,4,5,false,[5]) (by decide +kernel)
+
+theorem s1315 : Excludes 12 6 26 0x4b799a5925574668785624022301 :=
+  early validSix 0x4b799a5925574668785624022301 0x799a5925574668785624022301 0 (75,5,6,false,[4]) (by decide +kernel)
+
+theorem s1316 : Excludes 12 6 26 0x5b8a9a5925574668785624022301 :=
+  early validSix 0x5b8a9a5925574668785624022301 0x8a9a5925574668785624022301 0 (91,4,5,false,[5]) (by decide +kernel)
+
+theorem s1317 : Excludes 12 6 26 0x5b9b9a5925574668785624022301 :=
+  early validSix 0x5b9b9a5925574668785624022301 0x9b9a5925574668785624022301 0 (91,4,5,false,[5]) (by decide +kernel)
+
+theorem s1318 : Excludes 12 6 26 0x56ab796825574668785624022301 :=
+  early validSix 0x56ab796825574668785624022301 0xab796825574668785624022301 0 (86,0,2,false,[0]) (by decide +kernel)
+
+theorem s1319 : Excludes 12 6 26 0x9b27799a68574668785624022301 :=
+  early validSix 0x9b27799a68574668785624022301 0x27799a68574668785624022301 0 (155,21,22,true,[11]) (by decide +kernel)
+
+theorem s1320 : Excludes 12 6 26 0x4b6a690779574668785624022301 :=
+  early validSix 0x4b6a690779574668785624022301 0x6a690779574668785624022301 0 (75,5,6,false,[4,5]) (by decide +kernel)
+
+theorem s1321 : Excludes 12 6 26 0x476a690779574668785624022301 :=
+  early validSix 0x476a690779574668785624022301 0x6a690779574668785624022301 0 (71,5,6,false,[4,5]) (by decide +kernel)
+
+theorem s1322 : Excludes 12 6 26 0x594b24a6499a4668785624022301 :=
+  early validSix 0x594b24a6499a4668785624022301 0x4b24a6499a4668785624022301 0 (89,5,6,false,[5]) (by decide +kernel)
+
+theorem s1323 : Excludes 12 6 26 0x5a9b24a6499a4668785624022301 :=
+  early validSix 0x5a9b24a6499a4668785624022301 0x9b24a6499a4668785624022301 0 (90,5,6,false,[5]) (by decide +kernel)
+
+theorem s1324 : Excludes 12 6 26 0x469b6a05599a4668785624022301 :=
+  early validSix 0x469b6a05599a4668785624022301 0x9b6a05599a4668785624022301 0 (70,5,6,false,[4]) (by decide +kernel)
+
+theorem s1325 : Excludes 12 6 26 0x459ba625599a4668785624022301 :=
+  early validSix 0x459ba625599a4668785624022301 0x9ba625599a4668785624022301 0 (69,5,6,false,[4]) (by decide +kernel)
+
+theorem s1326 : Excludes 12 6 26 0x49099b6a599a4668785624022301 :=
+  early validSix 0x49099b6a599a4668785624022301 0x99b6a599a4668785624022301 0 (73,5,6,false,[4,5]) (by decide +kernel)
+
+theorem s1327 : Excludes 12 6 26 0x46099b6a599a4668785624022301 :=
+  early validSix 0x46099b6a599a4668785624022301 0x99b6a599a4668785624022301 0 (70,5,6,false,[4,5]) (by decide +kernel)
+
+theorem s1328 : Excludes 12 6 26 0x7b7a2779599a4668785624022301 :=
+  early validSix 0x7b7a2779599a4668785624022301 0x7a2779599a4668785624022301 0 (123,4,7,false,[7]) (by decide +kernel)
+
+theorem s1329 : Excludes 12 6 26 0x796b099b599a4668785624022301 :=
+  Frontier.carry false 0x496b099b599a4668785624022301 0 0x9a5747 0x796b099b599a4668785624022301 (early validSix 0x496b099b599a4668785624022301 0x6b099b599a4668785624022301 0 (73,5,6,false,[4,5]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1330 : Excludes 12 6 26 0x56256b9b599a4668785624022301 :=
+  Frontier.carry false 0x4b9b24a6499a4668785624022301 0 0x6b45 0x56256b9b599a4668785624022301 (early validSix 0x4b9b24a6499a4668785624022301 0x9b24a6499a4668785624022301 0 (75,0,2,false,[0]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1331 : Excludes 12 6 26 0x57256b9b599a4668785624022301 :=
+  Frontier.carry false 0x459ba625599a4668785624022301 0 0x6b5747 0x57256b9b599a4668785624022301 (early validSix 0x459ba625599a4668785624022301 0x9ba625599a4668785624022301 0 (69,5,6,false,[4]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1332 : Excludes 12 6 26 0x576b25ab599a4668785624022301 :=
+  Frontier.carry false 0x5b9a685925574668785624022301 0 0xab9b8a7b49 0x576b25ab599a4668785624022301 (early validSix 0x5b9a685925574668785624022301 0x9a685925574668785624022301 0 (91,4,5,false,[5]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1333 : Excludes 12 6 26 0x578b25ab599a4668785624022301 :=
+  ChargeStep.useChild 0x578b25ab599a4668785624022301 0x5b6a9a685925574668785624022301 0xab9b7b6849 22 (by decide +kernel) (early validSix 0x5b6a9a685925574668785624022301 0x6a9a685925574668785624022301 0 (91,4,5,false,[5]) (by decide +kernel))
+
+theorem s1334 : Excludes 12 6 26 0x5725566b6a9a4668785624022301 :=
+  Frontier.carry false 0x5b9a685925574668785624022301 0 0x8a7b6749 0x5725566b6a9a4668785624022301 (early validSix 0x5b9a685925574668785624022301 0x9a685925574668785624022301 0 (91,4,5,false,[5]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1335 : Excludes 12 6 26 0x9bb64aab04494668785624022301 :=
+  ChargeStep.useChild 0x9bb64aab04494668785624022301 0x54b8ba426a94a96486876542203210 0x9a7a68574b3a281706 4 (by decide +kernel) (MirrorLayer.mirror 0x458bab24a6499a4668785624022301 0x54b8ba426a94a96486876542203210 (early validSix 0x458bab24a6499a4668785624022301 0x8bab24a6499a4668785624022301 0 (69,5,6,false,[4]) (by decide +kernel)) (by decide +kernel))
+
+theorem s1336 : Excludes 12 6 26 0xabb64aab04494668785624022301 :=
+  ChargeStep.useChild 0xabb64aab04494668785624022301 0x56477a141519184668785641132301 0xab9b8a68593a271901 4 (by decide +kernel) (early validSix 0x56477a141519184668785641132301 0x477a141519184668785641132301 0 (86,23,9,false,[]) (by decide +kernel))
+
+theorem s1337 : Excludes 12 6 26 0x7b9b9a5925574668785624022301 :=
+  ChargeStep.useChild 0x7b9b9a5925574668785624022301 0x4a9ba6599a25574668785624022301 0xab5947 22 (by decide +kernel) (early validSix 0x4a9ba6599a25574668785624022301 0x9ba6599a25574668785624022301 0 (74,5,6,false,[4]) (by decide +kernel))
+
+theorem s1338 : Excludes 12 6 26 0x5aab796825574668785624022301 :=
+  ChargeStep.useChild 0x5aab796825574668785624022301 0x5945a6599a25574668785624022301 0xab685747 5 (by decide +kernel) (early validSix 0x5945a6599a25574668785624022301 0x45a6599a25574668785624022301 0 (89,5,6,false,[]) (by decide +kernel))
+
+theorem s1339 : Excludes 12 6 26 0x79599a6825574668785624022301 :=
+  ChargeStep.useChild 0x79599a6825574668785624022301 0x5945a6599a25574668785624022301 0x685747 5 (by decide +kernel) (early validSix 0x5945a6599a25574668785624022301 0x45a6599a25574668785624022301 0 (89,5,6,false,[]) (by decide +kernel))
+
+theorem s1340 : Excludes 12 6 26 0x9b7a9a6825574668785624022301 :=
+  Frontier.carry false 0x49a6599a25574668785624022301 0 0xab9b685b47 0x9b7a9a6825574668785624022301 (early validSix 0x49a6599a25574668785624022301 0xa6599a25574668785624022301 0 (73,5,6,false,[4]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1341 : Excludes 12 6 26 0x7aab077925574668785624022301 :=
+  ChargeStep.useChild 0x7aab077925574668785624022301 0x57077a685925574668785624022301 0xab9a7b685b 22 (by decide +kernel) (early validSix 0x57077a685925574668785624022301 0x77a685925574668785624022301 0 (87,0,20,false,[5]) (by decide +kernel))
+
+theorem s1342 : Excludes 12 6 26 0x566a697925574668785624022301 :=
+  Frontier.carry false 0x14a6599a25574668785624022301 0 0x9a796a473a1905 0x566a697925574668785624022301 (early validSix 0x14a6599a25574668785624022301 0xa6599a25574668785624022301 0 (20,5,6,false,[1]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1343 : Excludes 12 6 26 0x6b6a697925574668785624022301 :=
+  Frontier.carry false 0x14a6599a25574668785624022301 0 0xab9b796b5b473a1905 0x6b6a697925574668785624022301 (early validSix 0x14a6599a25574668785624022301 0xa6599a25574668785624022301 0 (20,5,6,false,[1]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1344 : Excludes 12 6 26 0x9b676a9a25574668785624022301 :=
+  Frontier.carry false 0x49a6599a25574668785624022301 0 0xab9b79675b47 0x9b676a9a25574668785624022301 (early validSix 0x49a6599a25574668785624022301 0xa6599a25574668785624022301 0 (73,5,6,false,[4]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1345 : Excludes 12 6 26 0x7b9b6a9a25574668785624022301 :=
+  Frontier.carry false 0x49a6599a25574668785624022301 0 0x9b6a5b47 0x7b9b6a9a25574668785624022301 (early validSix 0x49a6599a25574668785624022301 0xa6599a25574668785624022301 0 (73,5,6,false,[4]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1346 : Excludes 12 6 26 0x6b69799a25574668785624022301 :=
+  ChargeStep.useChild 0x6b69799a25574668785624022301 0x5945a6599a25574668785624022301 0x9b6b5b47 7 (by decide +kernel) (early validSix 0x5945a6599a25574668785624022301 0x45a6599a25574668785624022301 0 (89,5,6,false,[]) (by decide +kernel))
+
+theorem s1347 : Excludes 12 6 26 0x57077a9a25574668785624022301 :=
+  ChargeStep.useChild 0x57077a9a25574668785624022301 0x9a5707796825574668785624022301 0x68 22 (by decide +kernel) (early validSix 0x9a5707796825574668785624022301 0x5707796825574668785624022301 0 (154,21,22,true,[10]) (by decide +kernel))
+
+theorem s1348 : Excludes 12 6 26 0x9b6a7a9a25574668785624022301 :=
+  Frontier.carry false 0x49a6599a25574668785624022301 0 0xab9b695b47 0x9b6a7a9a25574668785624022301 (early validSix 0x49a6599a25574668785624022301 0xa6599a25574668785624022301 0 (73,5,6,false,[4]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1349 : Excludes 12 6 26 0x99b7a9a25574668785624022301 :=
+  ChargeStep.useChild 0x99b7a9a25574668785624022301 0x4905a6599a25574668785624022301 0xab9b5b47 22 (by decide +kernel) (early validSix 0x4905a6599a25574668785624022301 0x5a6599a25574668785624022301 0 (73,5,6,false,[4]) (by decide +kernel))
+
+theorem s1350 : Excludes 12 6 26 0x7aab9b9a25574668785624022301 :=
+  ChargeStep.useChild 0x7aab9b9a25574668785624022301 0x49696b6a9a25574668785624022301 0x9a6a47 22 (by decide +kernel) (early validSix 0x49696b6a9a25574668785624022301 0x696b6a9a25574668785624022301 0 (73,5,6,false,[4]) (by decide +kernel))
+
+theorem s1351 : Excludes 12 6 26 0x9b7aab6805594668785624022301 :=
+  Frontier.carry false 0x4a696bab05594668785624022301 0 0x8b796946 0x9b7aab6805594668785624022301 (early validSix 0x4a696bab05594668785624022301 0x696bab05594668785624022301 0 (74,5,6,false,[4]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1352 : Excludes 12 6 26 0x7a696bab05594668785624022301 :=
+  Frontier.carry false 0x4a696bab05594668785624022301 0 0x896746 0x7a696bab05594668785624022301 (early validSix 0x4a696bab05594668785624022301 0x696bab05594668785624022301 0 (74,5,6,false,[4]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1353 : Excludes 12 6 26 0x6b9b7aab05594668785624022301 :=
+  Frontier.carry false 0x4a696bab05594668785624022301 0 0x89786846 0x6b9b7aab05594668785624022301 (early validSix 0x4a696bab05594668785624022301 0x696bab05594668785624022301 0 (74,5,6,false,[4]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1354 : Excludes 12 6 26 0x8b9b7aab05594668785624022301 :=
+  ChargeStep.useChild 0x8b9b7aab05594668785624022301 0x4a89696bab05594668785624022301 0x796946 22 (by decide +kernel) (early validSix 0x4a89696bab05594668785624022301 0x89696bab05594668785624022301 0 (74,5,6,false,[4]) (by decide +kernel))
+
+theorem s1355 : Excludes 12 6 26 0x9b07799a68594668785624022301 :=
+  Frontier.carry false 0x5a9b04a6499a4668785624022301 0 0x6847 0x9b07799a68594668785624022301 (early validSix 0x5a9b04a6499a4668785624022301 0x9b04a6499a4668785624022301 0 (90,5,6,false,[5]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1356 : Excludes 12 6 26 0x7b27799a68594668785624022301 :=
+  Frontier.carry false 0x5a4b24a6499a4668785624022301 0 0x6847 0x7b27799a68594668785624022301 (early validSix 0x5a4b24a6499a4668785624022301 0x4b24a6499a4668785624022301 0 (90,5,6,false,[5]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1357 : Excludes 12 6 26 0x9b27799a68594668785624022301 :=
+  Frontier.carry false 0x5a9b24a6499a4668785624022301 0 0x6847 0x9b27799a68594668785624022301 (early validSix 0x5a9b24a6499a4668785624022301 0x9b24a6499a4668785624022301 0 (90,5,6,false,[5]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1358 : Excludes 12 6 26 0x99b799a68594668785624022301 :=
+  Frontier.carry false 0x4bab077968574668785624022301 0 0xab9a7a6b5a4a 0x99b799a68594668785624022301 (early validSix 0x4bab077968574668785624022301 0xab077968574668785624022301 0 (75,5,6,false,[4,5]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1359 : Excludes 12 6 26 0x79277aab68594668785624022301 :=
+  Frontier.carry false 0x5b4b24a6499a4668785624022301 0 0xab9b6847 0x79277aab68594668785624022301 (early validSix 0x5b4b24a6499a4668785624022301 0x4b24a6499a4668785624022301 0 (91,5,6,false,[5]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1360 : Excludes 12 6 26 0x6b9b7aab68594668785624022301 :=
+  Frontier.carry false 0x4a89696bab594668785624022301 0 0x89786846 0x6b9b7aab68594668785624022301 (early validSix 0x4a89696bab594668785624022301 0x89696bab594668785624022301 0 (74,5,6,false,[4,5]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1361 : Excludes 12 6 26 0x6b9b07799a594668785624022301 :=
+  Frontier.carry false 0x5a9b04a6499a4668785624022301 0 0x6b47 0x6b9b07799a594668785624022301 (early validSix 0x5a9b04a6499a4668785624022301 0x9b04a6499a4668785624022301 0 (90,5,6,false,[5]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1362 : Excludes 12 6 26 0x6b9b27799a594668785624022301 :=
+  Frontier.carry false 0x5a9b24a6499a4668785624022301 0 0x6b47 0x6b9b27799a594668785624022301 (early validSix 0x5a9b24a6499a4668785624022301 0x9b24a6499a4668785624022301 0 (90,5,6,false,[5]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1363 : Excludes 12 6 26 0x6b099b799a594668785624022301 :=
+  Frontier.carry false 0x5a099ba6499a4668785624022301 0 0x6b47 0x6b099b799a594668785624022301 (early validSix 0x5a099ba6499a4668785624022301 0x99ba6499a4668785624022301 0 (90,5,6,false,[4,5]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1364 : Excludes 12 6 26 0x2667696bab594668785624022301 :=
+  Frontier.carry false 0x91b9426a94a96486876542203210 0 0xab6a594737261508 0x2667696bab594668785624022301 (MirrorLayer.mirror 0x199b24a6499a4668785624022301 0x91b9426a94a96486876542203210 (early validSix 0x199b24a6499a4668785624022301 0x9b24a6499a4668785624022301 0 (25,9,11,false,[1]) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+
+theorem s1365 : Excludes 12 6 26 0x897a696bab594668785624022301 :=
+  Frontier.carry false 0x4a89696bab594668785624022301 0 0x6746 0x897a696bab594668785624022301 (early validSix 0x4a89696bab594668785624022301 0x89696bab594668785624022301 0 (74,5,6,false,[4,5]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1366 : Excludes 12 6 26 0x27796b9bab594668785624022301 :=
+  Frontier.carry false 0x91b9406a94a96486876542203210 0 0x9b897a6b594b37261508 0x27796b9bab594668785624022301 (MirrorLayer.mirror 0x199b04a6499a4668785624022301 0x91b9406a94a96486876542203210 (early validSix 0x199b04a6499a4668785624022301 0x9b04a6499a4668785624022301 0 (25,9,11,false,[1]) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+
+theorem s1367 : Excludes 12 6 26 0x6927799bab594668785624022301 :=
+  Frontier.carry false 0x91b9426a94a96486876542203210 0 0xab9a7a67594737261508 0x6927799bab594668785624022301 (MirrorLayer.mirror 0x199b24a6499a4668785624022301 0x91b9426a94a96486876542203210 (early validSix 0x199b24a6499a4668785624022301 0x9b24a6499a4668785624022301 0 (25,9,11,false,[1]) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+
+theorem s1368 : Excludes 12 6 26 0x8b27799bab594668785624022301 :=
+  Frontier.carry false 0x9190b96a94a96486876542203210 0 0x9b897a6b594b37261508 0x8b27799bab594668785624022301 (MirrorLayer.mirror 0x19099ba6499a4668785624022301 0x9190b96a94a96486876542203210 (early validSix 0x19099ba6499a4668785624022301 0x99ba6499a4668785624022301 0 (25,9,11,false,[4]) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+
+theorem s1369 : Excludes 12 6 26 0x795725599a684668785624022301 :=
+  ChargeStep.useChild 0x795725599a684668785624022301 0x5945a6599a25574668785624022301 0x685747 5 (by decide +kernel) (early validSix 0x5945a6599a25574668785624022301 0x45a6599a25574668785624022301 0 (89,5,6,false,[]) (by decide +kernel))
+
+theorem s1370 : Excludes 12 6 26 0xab5725599a684668785624022301 :=
+  Frontier.carry false 0x5b9a685925574668785624022301 0 0xab9b7b6a49 0xab5725599a684668785624022301 (early validSix 0x5b9a685925574668785624022301 0x9a685925574668785624022301 0 (91,4,5,false,[5]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1371 : Excludes 12 6 26 0x795b25599a684668785624022301 :=
+  Frontier.carry false 0x594b24a6499a4668785624022301 0 0x685747 0x795b25599a684668785624022301 (early validSix 0x594b24a6499a4668785624022301 0x4b24a6499a4668785624022301 0 (89,5,6,false,[5]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1372 : Excludes 12 6 26 0x79099b599a684668785624022301 :=
+  Frontier.carry false 0x59099ba6499a4668785624022301 0 0x685747 0x79099b599a684668785624022301 (early validSix 0x59099ba6499a4668785624022301 0x99ba6499a4668785624022301 0 (89,5,6,false,[4,5]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1373 : Excludes 12 6 26 0x9a4b24a6499a4668785624022301 :=
+  Frontier.carry false 0x17ab794557184668785641132301 0 0xab9a8968574539241701 0x9a4b24a6499a4668785624022301 (early validSix 0x17ab794557184668785641132301 0xab794557184668785641132301 0 (23,5,7,false,[1]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1374 : Excludes 12 6 26 0xab099ba6499a4668785624022301 :=
+  ChargeStep.useChild 0xab099ba6499a4668785624022301 0x54b8ba426a94a96486876542203210 0x7a68574b3a281706 4 (by decide +kernel) (MirrorLayer.mirror 0x458bab24a6499a4668785624022301 0x54b8ba426a94a96486876542203210 (early validSix 0x458bab24a6499a4668785624022301 0x8bab24a6499a4668785624022301 0 (69,5,6,false,[4]) (by decide +kernel)) (by decide +kernel))
+
+theorem s1375 : Excludes 12 6 26 0x56256979599a4668785624022301 :=
+  Frontier.carry false 0x7927799a68574668785624022301 0 0x896957 0x56256979599a4668785624022301 (early validSix 0x7927799a68574668785624022301 0x27799a68574668785624022301 0 (121,0,2,false,[0]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1376 : Excludes 12 6 26 0x5b256979599a4668785624022301 :=
+  Frontier.carry false 0x594b24a6499a4668785624022301 0 0x695747 0x5b256979599a4668785624022301 (early validSix 0x594b24a6499a4668785624022301 0x4b24a6499a4668785624022301 0 (89,5,6,false,[5]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1377 : Excludes 12 6 26 0x6b256979599a4668785624022301 :=
+  Frontier.carry false 0x9b27799a68574668785624022301 0 0x896957 0x6b256979599a4668785624022301 (early validSix 0x9b27799a68574668785624022301 0x27799a68574668785624022301 0 (155,21,22,true,[11]) (by decide +kernel)) (by decide +kernel)
+
+theorem s1378 : Excludes 12 6 26 0x57141a19184668785641132301 :=
+  LayerReplay.replay validSix complete 0x57141a19184668785641132301 0 [(69,0x0,0x4557141a19184668785641132301),(122,0x0,0x7a57141a19184668785641132301),(123,0x0,0x7b57141a19184668785641132301),(171,0x0,0xab57141a19184668785641132301)] [] [(2,0,1,false,[0]),(4,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(36,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(70,4,9,false,[4]),(71,4,9,false,[4]),(74,0,1,false,[0]),(75,4,9,false,[4]),(103,21,23,true,[7]),(105,20,21,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,16,18,true,[3]),(154,20,21,true,[10]),(155,20,21,true,[11])]
+    (by decide +kernel) ⟨s1075,s1076,s1077,s1078,trivial⟩
+
+theorem s1379 : Excludes 12 6 26 0x15571a19184668785641132301 :=
+  LayerReplay.replay validSix complete 0x15571a19184668785641132301 0 [(69,0x0,0x4557141a19184668785641132301),(122,0x0,0x7a15571a19184668785641132301),(123,0x0,0x7b15571a19184668785641132301),(171,0x0,0xab15571a19184668785641132301)] [] [(2,0,1,false,[0,4]),(5,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(9,0,1,false,[0,4]),(10,0,1,false,[0,4]),(11,0,1,false,[0,4]),(37,2,3,false,[2,4]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(41,2,3,false,[2,4]),(42,2,3,false,[2,4]),(43,2,3,false,[2,4]),(86,4,9,false,[4]),(87,4,9,false,[4]),(89,4,5,false,[4]),(90,4,5,false,[4]),(91,5,9,false,[5]),(103,21,23,true,[7]),(105,20,21,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,16,18,true,[3]),(154,20,21,true,[10]),(155,20,21,true,[11])]
+    (by decide +kernel) ⟨s1075,s1079,s1080,s1081,trivial⟩
+
+theorem s1380 : Excludes 12 6 26 0x45571a19184668785641132301 :=
+  LayerReplay.replay validSix complete 0x45571a19184668785641132301 0 [(21,0x0,0x4557141a19184668785641132301),(122,0x694515,0x7a57141a19184668785641132301),(123,0x0,0x7b45571a19184668785641132301),(171,0x0,0xab45571a19184668785641132301)] [] [(2,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(37,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(87,0,1,false,[0]),(89,4,5,false,[5]),(90,4,5,false,[5]),(91,4,5,false,[5]),(103,21,23,true,[7]),(105,20,21,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,16,18,true,[3]),(154,20,21,true,[10]),(155,20,21,true,[11])]
+    (by decide +kernel) ⟨s1075,s1076,s1082,s1083,trivial⟩
+
+theorem s1381 : Excludes 12 6 26 0x7b571a19184668785641132301 :=
+  LayerReplay.replay validSix complete 0x7b571a19184668785641132301 0 [(20,0x0,0x7b57141a19184668785641132301),(21,0x0,0x7b15571a19184668785641132301),(59,0x0,0x3b7b571a19184668785641132301),(69,0x0,0x7b45571a19184668785641132301),(71,0x0,0x477b571a19184668785641132301)] [] [(2,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(9,0,1,false,[0,4]),(10,0,1,false,[0,4]),(11,0,1,false,[0,4]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(41,2,3,false,[2,4]),(42,2,3,false,[2,4]),(43,2,3,false,[2,4]),(103,5,7,false,[5,6]),(105,20,21,true,[9]),(106,21,23,true,[10]),(107,21,22,true,[11]),(121,5,7,false,[5,7]),(122,5,7,false,[5,7]),(154,20,21,true,[10]),(155,16,21,true,[3,11]),(171,21,22,true,[11])]
+    (by decide +kernel) ⟨s1077,s1080,s1084,s1082,s1085,trivial⟩
+
+theorem s1382 : Excludes 12 6 26 0xab571a19184668785641132301 :=
+  LayerReplay.replay validSix complete 0xab571a19184668785641132301 0 [(20,0x0,0xab57141a19184668785641132301),(21,0x0,0xab15571a19184668785641132301),(59,0x0,0x3bab571a19184668785641132301),(69,0x0,0xab45571a19184668785641132301),(74,0x0,0x4aab571a19184668785641132301),(122,0xab9a8a7b58463a231a01,0xb7b9a99552756486876542203210)] [] [(2,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(9,0,1,false,[0,4]),(10,0,1,false,[0,4]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(41,2,3,false,[2,4]),(42,2,3,false,[2,4]),(103,21,23,true,[7]),(105,20,21,true,[9]),(106,21,23,true,[10]),(121,16,18,true,[3]),(154,20,21,true,[10])]
+    (by decide +kernel) ⟨s1078,s1081,s1086,s1083,s1087,MirrorLayer.mirror 0x7b9b9a5925574668785624022301 0xb7b9a99552756486876542203210 s1337 (by decide +kernel),trivial⟩
+
+theorem s1383 : Excludes 12 6 26 0x14175719184668785641132301 :=
+  LayerReplay.replay validSix complete 0x14175719184668785641132301 0 [(55,0x0,0x3714175719184668785641132301),(171,0x0,0xab14175719184668785641132301)] [] [(2,0,1,false,[0]),(4,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(36,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(70,4,9,false,[4]),(71,0,1,false,[0]),(74,4,9,false,[4]),(75,4,9,false,[4]),(103,21,22,true,[7]),(105,20,21,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,5,7,false,[5]),(122,21,22,true,[10]),(123,21,22,true,[11]),(154,20,21,true,[10]),(155,20,21,true,[11])]
+    (by decide +kernel) ⟨s1088,s1089,trivial⟩
+
+theorem s1384 : Excludes 12 6 26 0x37175719184668785641132301 :=
+  LayerReplay.replay validSix complete 0x37175719184668785641132301 0 [(20,0x0,0x3714175719184668785641132301),(58,0x0,0x3a37175719184668785641132301),(59,0xab,0x3a37175719184668785641132301),(69,0x0,0x4537175719184668785641132301),(171,0x0,0xab37175719184668785641132301)] [] [(2,0,1,false,[0,4]),(3,0,1,false,[0,4]),(6,0,1,false,[0,4]),(9,0,1,false,[0,4]),(10,0,1,false,[0,4]),(11,0,1,false,[0,4]),(35,2,3,false,[2,4]),(38,2,3,false,[2,4]),(41,16,21,false,[]),(42,2,3,false,[2,4]),(43,2,3,false,[2,4]),(54,21,23,true,[6]),(57,16,18,false,[]),(105,20,21,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(154,20,21,true,[10]),(155,20,21,true,[11])]
+    (by decide +kernel) ⟨s1088,s1090,s1090,s1091,s1092,trivial⟩
+
+theorem s1385 : Excludes 12 6 26 0x45175719184668785641132301 :=
+  LayerReplay.replay validSix complete 0x45175719184668785641132301 0 [(55,0x0,0x4537175719184668785641132301),(171,0x0,0xab45175719184668785641132301)] [] [(2,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(37,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(87,0,1,false,[0]),(89,4,5,false,[5]),(90,4,5,false,[5]),(91,4,5,false,[5]),(103,21,22,true,[7]),(105,20,21,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,5,7,false,[1]),(122,21,22,true,[10]),(123,21,22,true,[11]),(154,20,21,true,[10]),(155,20,21,true,[11])]
+    (by decide +kernel) ⟨s1091,s1093,trivial⟩
+
+theorem s1386 : Excludes 12 6 26 0xab175719184668785641132301 :=
+  LayerReplay.replay validSix complete 0xab175719184668785641132301 0 [(20,0x0,0xab14175719184668785641132301),(55,0x0,0xab37175719184668785641132301),(69,0x0,0xab45175719184668785641132301),(74,0x0,0x4aab175719184668785641132301)] [] [(2,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(9,0,1,false,[0,4]),(10,0,1,false,[0,4]),(11,0,1,false,[0,4]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(41,2,3,false,[2,4]),(42,2,3,false,[2,4]),(43,2,3,false,[2,4]),(103,21,22,true,[7]),(105,20,21,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,5,7,false,[1,5]),(122,21,22,true,[10]),(123,21,22,true,[11]),(154,20,21,true,[10]),(155,16,18,true,[3,11])]
+    (by decide +kernel) ⟨s1089,s1092,s1093,s1094,trivial⟩
+
+theorem s1387 : Excludes 12 6 26 0x7a455719184668785641132301 :=
+  LayerReplay.replay validSix complete 0x7a455719184668785641132301 0 [(27,0xab,0x7b45571a19184668785641132301),(58,0x0,0x3a7a455719184668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(21,4,4,false,[1]),(22,21,23,true,[6]),(23,5,7,false,[1]),(26,21,22,true,[10]),(37,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(87,4,5,false,[5]),(89,4,5,false,[5]),(90,0,1,false,[0]),(91,4,5,false,[5]),(103,5,7,false,[6]),(105,20,21,true,[9]),(106,21,22,true,[10]),(107,21,23,true,[11]),(121,5,7,false,[7]),(123,5,7,false,[7]),(154,16,4,true,[3,10]),(155,20,21,true,[11]),(171,21,22,true,[11])]
+    (by decide +kernel) ⟨s1082,s1095,trivial⟩
+
+theorem s1388 : Excludes 12 6 26 0xab455719184668785641132301 :=
+  LayerReplay.replay validSix complete 0xab455719184668785641132301 0 [(23,0x0,0xab45175719184668785641132301),(26,0x0,0x1aab455719184668785641132301),(27,0x0,0xab45571a19184668785641132301),(122,0x0,0x7aab455719184668785641132301),(123,0x0,0x7bab455719184668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(21,4,4,false,[1]),(22,21,23,true,[6]),(37,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(87,0,1,false,[0]),(89,4,5,false,[5]),(90,4,5,false,[5]),(91,4,5,false,[5]),(103,21,23,true,[7]),(105,20,21,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,16,18,true,[3]),(154,20,21,true,[10]),(155,16,18,true,[3,11])]
+    (by decide +kernel) ⟨s1093,s1096,s1083,s1097,s1098,trivial⟩
+
+theorem s1389 : Excludes 12 6 26 0x3a7a5719184668785641132301 :=
+  LayerReplay.replay validSix complete 0x3a7a5719184668785641132301 0 [(19,0x0,0x133a7a5719184668785641132301),(27,0xab,0x3b7b571a19184668785641132301),(59,0x0,0x3b3a7a5719184668785641132301),(69,0x0,0x3a7a455719184668785641132301),(71,0x0,0x473a7a5719184668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(3,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(9,0,1,false,[0,4]),(11,0,1,false,[0,4]),(18,2,3,false,[1,4]),(22,21,23,true,[6]),(23,5,7,false,[1,5]),(35,2,3,false,[2,4]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(41,16,21,false,[]),(43,2,3,false,[2,4]),(54,21,23,true,[6]),(55,16,16,false,[]),(57,16,21,true,[9]),(103,5,7,false,[5,6]),(105,20,21,true,[9]),(107,21,23,true,[11]),(121,16,18,false,[]),(123,5,7,false,[5,7]),(155,20,21,true,[11])]
+    (by decide +kernel) ⟨s1099,s1084,s1100,s1095,s1101,trivial⟩
+
+theorem s1390 : Excludes 12 6 26 0x477a5719184668785641132301 :=
+  LayerReplay.replay validSix complete 0x477a5719184668785641132301 0 [(23,0x0,0x17477a5719184668785641132301),(27,0xab,0x477b571a19184668785641132301),(58,0x0,0x473a7a5719184668785641132301),(123,0x0,0x7b477a5719184668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(22,21,23,true,[6]),(26,21,22,true,[10]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(103,5,7,false,[5]),(105,20,21,true,[9]),(106,21,22,true,[10]),(107,21,23,true,[11]),(121,5,7,false,[5]),(122,0,1,false,[0]),(154,16,4,true,[3,10]),(155,20,21,true,[11]),(171,21,22,true,[11])]
+    (by decide +kernel) ⟨s1102,s1085,s1101,s1103,trivial⟩
+
+theorem s1391 : Excludes 12 6 26 0x1aab5719184668785641132301 :=
+  LayerReplay.replay validSix complete 0x1aab5719184668785641132301 0 [(1,0x0,0x11aab5719184668785641132301),(18,0x1202,0x11aab5719184668785641132301),(20,0x0,0x141aab5719184668785641132301),(21,0x0,0x151aab5719184668785641132301),(69,0x0,0x1aab455719184668785641132301),(122,0x0,0x7a1aab5719184668785641132301),(123,0x0,0x7b1aab5719184668785641132301)] [] [(2,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(9,0,1,false,[0,4]),(10,0,1,false,[0,4]),(11,0,1,false,[0,4]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(41,2,3,false,[2,4]),(42,2,3,false,[2,4]),(43,2,3,false,[2,4]),(103,21,23,true,[7]),(105,20,21,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,16,18,true,[3]),(154,4,10,false,[1,4]),(155,16,18,true,[3,11]),(171,4,9,false,[1,4])]
+    (by decide +kernel) ⟨s1104,s1104,s1105,s1106,s1096,s1107,s1108,trivial⟩
+
+theorem s1392 : Excludes 12 6 26 0x4aab5719184668785641132301 :=
+  LayerReplay.replay validSix complete 0x4aab5719184668785641132301 0 [(23,0x0,0x4aab175719184668785641132301),(26,0x0,0x1a4aab5719184668785641132301),(27,0x0,0x4aab571a19184668785641132301),(122,0x0,0x7a4aab5719184668785641132301),(123,0x0,0x7b4aab5719184668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(22,21,23,true,[6]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(103,21,23,true,[7]),(105,20,21,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,16,18,true,[3]),(154,20,21,true,[10]),(155,16,18,true,[3,11]),(171,0,1,false,[0])]
+    (by decide +kernel) ⟨s1094,s1109,s1087,s1110,s1111,trivial⟩
+
+theorem s1393 : Excludes 12 6 26 0x7aab5719184668785641132301 :=
+  LayerReplay.replay validSix complete 0x7aab5719184668785641132301 0 [(27,0xab9a8a7b58463a231a01,0xb7b9a99552756486876542203210),(58,0x0,0x3a7aab5719184668785641132301),(69,0x0,0x7aab455719184668785641132301),(71,0x0,0x477aab5719184668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(6,0,1,false,[0,4]),(9,0,1,false,[0,4]),(10,0,1,false,[0,4]),(11,0,1,false,[0,4]),(18,2,3,false,[1,4]),(22,21,23,true,[6]),(26,21,22,true,[10]),(38,2,3,false,[2,4]),(41,2,3,false,[2,4]),(42,2,3,false,[2,4]),(43,2,3,false,[2,4]),(105,20,21,true,[9]),(106,21,22,true,[10]),(107,21,23,true,[11]),(154,16,21,true,[3,10]),(155,16,18,true,[3,11]),(171,5,7,false,[5,7])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x7b9b9a5925574668785624022301 0xb7b9a99552756486876542203210 s1337 (by decide +kernel),s1112,s1097,s1113,trivial⟩
+
+theorem s1394 : Excludes 12 6 26 0x7bab5719184668785641132301 :=
+  LayerReplay.replay validSix complete 0x7bab5719184668785641132301 0 [(26,0x0,0x7b1aab5719184668785641132301),(59,0x0,0x3b7bab5719184668785641132301),(69,0x0,0x7bab455719184668785641132301),(71,0x0,0x477bab5719184668785641132301),(74,0x0,0x7b4aab5719184668785641132301),(155,0x0,0x9b7bab5719184668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(9,0,1,false,[0,4]),(10,0,1,false,[0,4]),(18,2,3,false,[1,4]),(22,21,23,true,[6]),(23,5,7,false,[1,5]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(41,2,3,false,[2,4]),(42,2,3,false,[2,4]),(103,5,7,false,[5,6]),(105,20,21,true,[9]),(106,21,23,true,[10]),(121,5,7,false,[5,7]),(122,5,7,false,[5,7]),(154,20,21,true,[10])]
+    (by decide +kernel) ⟨s1108,s1114,s1098,s1115,s1111,s1116,trivial⟩
+
+theorem s1395 : Excludes 12 6 26 0x39794557184668785641132301 :=
+  LayerReplay.replay validSix complete 0x39794557184668785641132301 0 [(19,0x0,0x1339794557184668785641132301),(26,0x9a,0x3a7a455719184668785641132301),(27,0xab9a,0x3a7a455719184668785641132301),(58,0x0,0x3a39794557184668785641132301),(59,0xab,0x3a39794557184668785641132301),(171,0x0,0xab39794557184668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,21,false,[]),(21,16,18,false,[]),(22,21,23,true,[6]),(23,16,18,false,[]),(35,2,3,false,[2]),(37,16,4,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(53,16,4,false,[]),(54,21,23,true,[6]),(55,16,16,false,[]),(87,16,18,false,[5]),(90,4,5,false,[5]),(91,4,5,false,[5]),(103,5,7,false,[6]),(106,21,23,true,[10]),(107,21,23,true,[11]),(122,5,7,false,[7]),(123,5,7,false,[7])]
+    (by decide +kernel) ⟨s1117,s1095,s1095,s1118,s1118,s1119,trivial⟩
+
+theorem s1396 : Excludes 12 6 26 0xab794557184668785641132301 :=
+  LayerReplay.replay validSix complete 0xab794557184668785641132301 0 [(26,0xab9b,0x7b45571a19184668785641132301),(27,0xab8a796856483a231a01,0xa5ba978652756486876542203210),(57,0x0,0xab39794557184668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(21,4,5,false,[1]),(22,21,23,true,[6]),(23,5,7,false,[1]),(25,21,22,true,[9]),(37,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(87,4,5,false,[5]),(89,0,1,false,[0]),(90,4,5,false,[5]),(91,4,5,false,[5]),(103,5,7,false,[6]),(105,21,22,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(122,5,7,false,[7]),(123,5,7,false,[7]),(154,21,22,true,[10]),(155,21,22,true,[11])]
+    (by decide +kernel) ⟨s1082,MirrorLayer.mirror 0x5aab796825574668785624022301 0xa5ba978652756486876542203210 s1338 (by decide +kernel),s1119,trivial⟩
+
+theorem s1397 : Excludes 12 6 26 0x1a9a4557184668785641132301 :=
+  LayerReplay.replay validSix complete 0x1a9a4557184668785641132301 0 [(23,0x9a8968564839231901,0x9795a98652756486876542203210),(27,0x0,0x1b1a9a4557184668785641132301),(58,0x0,0x3a1a9a4557184668785641132301),(106,0x0,0x6a1a9a4557184668785641132301),(121,0x8a796856483a231a01,0xa597869552756486876542203210),(123,0x9b8a796856483a231a01,0xa5ba978652756486876542203210),(155,0xab9a8b6856483b231b01,0xb5a9869552756486876542203210)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(21,4,4,false,[1]),(22,21,23,true,[6]),(25,20,21,true,[10]),(37,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(43,2,3,false,[2]),(87,0,1,false,[0]),(89,4,5,false,[5]),(91,4,5,false,[5]),(103,21,23,true,[7]),(105,21,23,true,[9]),(107,21,23,true,[11])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x79599a6825574668785624022301 0x9795a98652756486876542203210 s1339 (by decide +kernel),s1120,s1121,s1122,MirrorLayer.mirror 0x5a79685925574668785624022301 0xa597869552756486876542203210 s1310 (by decide +kernel),MirrorLayer.mirror 0x5aab796825574668785624022301 0xa5ba978652756486876542203210 s1338 (by decide +kernel),MirrorLayer.mirror 0x5b9a685925574668785624022301 0xb5a9869552756486876542203210 s1311 (by decide +kernel),trivial⟩
+
+theorem s1398 : Excludes 12 6 26 0x799a4557184668785641132301 :=
+  LayerReplay.replay validSix complete 0x799a4557184668785641132301 0 [(26,0x8a796856483a231a01,0xa597869552756486876542203210),(27,0xab9a,0x7aab455719184668785641132301),(57,0x0,0x39799a4557184668785641132301),(171,0xab9a7a68564835231501,0xb9a7a98652756486876542203210)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(21,4,5,false,[1]),(22,21,23,true,[6]),(25,21,22,true,[9]),(37,2,3,false,[2]),(38,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(89,0,1,false,[0]),(90,4,5,false,[5]),(91,4,5,false,[5]),(105,21,22,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(154,5,7,false,[7]),(155,21,22,true,[11])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x5a79685925574668785624022301 0xa597869552756486876542203210 s1310 (by decide +kernel),s1097,s1123,MirrorLayer.mirror 0x9b7a9a6825574668785624022301 0xb9a7a98652756486876542203210 s1340 (by decide +kernel),trivial⟩
+
+theorem s1399 : Excludes 12 6 26 0x7a9a4557184668785641132301 :=
+  LayerReplay.replay validSix complete 0x7a9a4557184668785641132301 0 [(25,0x694515,0x7a57141a19184668785641132301),(27,0xab9a,0x7bab455719184668785641132301),(58,0x0,0x3a7a9a4557184668785641132301),(155,0x0,0x9b7a9a4557184668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(21,4,5,false,[1]),(22,21,23,true,[6]),(23,5,7,false,[1]),(37,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(43,2,3,false,[2]),(87,4,5,false,[5]),(89,4,5,false,[5]),(91,4,5,false,[5]),(103,5,7,false,[6]),(105,21,23,true,[9]),(107,21,23,true,[11]),(121,5,7,false,[7]),(123,5,7,false,[7])]
+    (by decide +kernel) ⟨s1076,s1098,s1124,s1125,trivial⟩
+
+theorem s1400 : Excludes 12 6 26 0x9b9a4557184668785641132301 :=
+  LayerReplay.replay validSix complete 0x9b9a4557184668785641132301 0 [(26,0xab9a8b6856483b231b01,0xb5a9869552756486876542203210),(27,0x9a8b6856483b231b01,0xb5a9869552756486876542203210),(89,0x0,0x599b9a4557184668785641132301),(122,0x0,0x9b7a9a4557184668785641132301),(123,0xab,0x9b7a9a4557184668785641132301),(171,0x0,0xab9b9a4557184668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(21,4,5,false,[1]),(22,21,23,true,[6]),(23,16,18,true,[3]),(37,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(87,0,1,false,[0]),(90,4,5,false,[5]),(91,4,5,false,[5]),(103,21,23,true,[7]),(106,21,23,true,[10]),(107,21,23,true,[11])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x5b9a685925574668785624022301 0xb5a9869552756486876542203210 s1311 (by decide +kernel),MirrorLayer.mirror 0x5b9a685925574668785624022301 0xb5a9869552756486876542203210 s1311 (by decide +kernel),s1126,s1125,s1125,s1127,trivial⟩
+
+theorem s1401 : Excludes 12 6 26 0xab9a4557184668785641132301 :=
+  LayerReplay.replay validSix complete 0xab9a4557184668785641132301 0 [(25,0x0,0xab45571a19184668785641132301),(26,0x9a,0xab45571a19184668785641132301),(59,0x0,0x3bab9a4557184668785641132301),(121,0xab9a7a68564835231501,0xb9a7a98652756486876542203210),(122,0x9b7a68564835231501,0xb9a7a98652756486876542203210),(154,0x0,0xab9b9a4557184668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(18,2,3,false,[1]),(21,4,5,false,[1]),(22,21,23,true,[6]),(23,16,18,true,[3]),(37,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(87,0,1,false,[0]),(89,4,5,false,[5]),(90,4,5,false,[5]),(103,21,23,true,[7]),(105,21,23,true,[9]),(106,21,23,true,[10])]
+    (by decide +kernel) ⟨s1083,s1083,s1128,MirrorLayer.mirror 0x9b7a9a6825574668785624022301 0xb9a7a98652756486876542203210 s1340 (by decide +kernel),MirrorLayer.mirror 0x9b7a9a6825574668785624022301 0xb9a7a98652756486876542203210 s1340 (by decide +kernel),s1127,trivial⟩
+
+theorem s1402 : Excludes 12 6 26 0x13397957184668785641132301 :=
+  ChargeStep.useChild 0x13397957184668785641132301 0x1339794557184668785641132301 0x0 4 (by decide +kernel) (s1117)
+
+theorem s1403 : Excludes 12 6 26 0x3a397957184668785641132301 :=
+  LayerReplay.replay validSix complete 0x3a397957184668785641132301 0 [(19,0x9a39,0x133a7a5719184668785641132301),(27,0xab9a,0x3b3a7a5719184668785641132301),(52,0x0,0x343a397957184668785641132301),(59,0x0,0x3b3a397957184668785641132301),(69,0x0,0x3a39794557184668785641132301),(71,0x0,0x473a397957184668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(3,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(10,0,1,false,[0,4]),(11,0,1,false,[0,4]),(18,16,21,false,[]),(22,21,23,true,[6]),(23,16,18,false,[]),(26,16,21,true,[10]),(35,2,3,false,[2,4]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(42,2,3,false,[2,4]),(43,2,3,false,[2,4]),(54,21,23,true,[6]),(55,5,7,false,[3,5]),(103,5,7,false,[5,6]),(106,16,25,true,[10]),(107,21,23,true,[11]),(122,16,16,false,[]),(123,5,7,false,[5,7]),(171,16,25,true,[11])]
+    (by decide +kernel) ⟨s1099,s1100,s1129,s1130,s1118,s1131,trivial⟩
+
+theorem s1404 : Excludes 12 6 26 0x47397957184668785641132301 :=
+  LayerReplay.replay validSix complete 0x47397957184668785641132301 0 [(19,0x0,0x1339794557184668785641132301),(26,0x9a,0x473a7a5719184668785641132301),(27,0xab9a,0x473a7a5719184668785641132301),(58,0x0,0x473a397957184668785641132301),(59,0xab,0x473a397957184668785641132301),(122,0x0,0x7a47397957184668785641132301),(123,0xab,0x7a47397957184668785641132301),(171,0x0,0xab47397957184668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,21,false,[]),(22,21,23,true,[6]),(23,16,18,false,[]),(35,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(54,21,23,true,[6]),(55,16,4,false,[]),(103,5,7,false,[5]),(106,21,23,true,[10]),(107,21,23,true,[11])]
+    (by decide +kernel) ⟨s1117,s1101,s1101,s1131,s1131,s1132,s1132,s1133,trivial⟩
+
+theorem s1405 : Excludes 12 6 26 0xab397957184668785641132301 :=
+  LayerReplay.replay validSix complete 0xab397957184668785641132301 0 [(19,0x0,0x13ab397957184668785641132301),(26,0xab9b,0x3b7b571a19184668785641132301),(27,0x0,0x1bab397957184668785641132301),(58,0x0,0x3b3a397957184668785641132301),(59,0xab9a7958463a231501,0xa7ba709752756486876542203210),(69,0x0,0xab39794557184668785641132301),(71,0x0,0xab47397957184668785641132301),(74,0x0,0x4aab397957184668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(3,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(10,0,1,false,[0,4]),(11,0,1,false,[0,4]),(18,16,21,false,[]),(22,21,23,true,[6]),(23,16,18,false,[]),(35,2,3,false,[2,4]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(42,2,3,false,[2,4]),(43,2,3,false,[2,4]),(54,21,23,true,[6]),(55,16,16,false,[]),(103,5,7,false,[5,6]),(106,21,23,true,[10]),(107,21,23,true,[11]),(122,16,18,false,[7]),(123,5,7,false,[5,7])]
+    (by decide +kernel) ⟨s1134,s1084,s1135,s1130,MirrorLayer.mirror 0x7aab077925574668785624022301 0xa7ba709752756486876542203210 s1341 (by decide +kernel),s1119,s1133,s1136,trivial⟩
+
+theorem s1406 : Excludes 12 6 26 0x7a477957184668785641132301 :=
+  LayerReplay.replay validSix complete 0x7a477957184668785641132301 0 [(26,0x9a897a69584936231601,0x65a6969752756486876542203210),(27,0xab9a,0x7b477a5719184668785641132301),(57,0x0,0x7a47397957184668785641132301),(171,0xab9a7a69584935231501,0xb6a6969752756486876542203210)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(22,21,23,true,[6]),(23,4,9,false,[1]),(25,21,22,true,[9]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(103,4,9,false,[6]),(105,21,22,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,0,1,false,[0]),(123,4,9,false,[7]),(154,21,22,true,[10]),(155,21,22,true,[11])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x566a697925574668785624022301 0x65a6969752756486876542203210 s1342 (by decide +kernel),s1103,s1132,MirrorLayer.mirror 0x6b6a697925574668785624022301 0xb6a6969752756486876542203210 s1343 (by decide +kernel),trivial⟩
+
+theorem s1407 : Excludes 12 6 26 0xab477957184668785641132301 :=
+  LayerReplay.replay validSix complete 0xab477957184668785641132301 0 [(26,0xab9b,0x477b571a19184668785641132301),(27,0x0,0x1bab477957184668785641132301),(57,0x0,0xab47397957184668785641132301),(123,0xab9a7a69584935231501,0xb6a6969752756486876542203210)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(22,21,23,true,[6]),(23,5,7,false,[5]),(25,21,22,true,[9]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(103,5,7,false,[5]),(105,21,22,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,0,1,false,[0]),(122,5,7,false,[5,7]),(154,21,22,true,[10]),(155,21,22,true,[11])]
+    (by decide +kernel) ⟨s1085,s1137,s1133,MirrorLayer.mirror 0x6b6a697925574668785624022301 0xb6a6969752756486876542203210 s1343 (by decide +kernel),trivial⟩
+
+theorem s1408 : Excludes 12 6 26 0x1bab7957184668785641132301 :=
+  ChargeStep.useChild 0x1bab7957184668785641132301 0x4a1bab7957184668785641132301 0x0 4 (by decide +kernel) (s1138)
+
+theorem s1409 : Excludes 12 6 26 0x4aab7957184668785641132301 :=
+  LayerReplay.replay validSix complete 0x4aab7957184668785641132301 0 [(26,0xab9b14,0x7b57141a19184668785641132301),(27,0x0,0x4a1bab7957184668785641132301),(57,0x0,0x4aab397957184668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(22,21,23,true,[6]),(23,5,7,false,[1,5]),(25,21,22,true,[9]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(103,5,7,false,[5,6]),(105,21,22,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(122,5,7,false,[5,7]),(123,5,7,false,[5,7]),(154,21,22,true,[10]),(155,21,22,true,[11]),(171,0,1,false,[0])]
+    (by decide +kernel) ⟨s1077,s1138,s1136,trivial⟩
+
+theorem s1410 : Excludes 12 6 26 0x491a9a57184668785641132301 :=
+  LayerReplay.replay validSix complete 0x491a9a57184668785641132301 0 [(23,0x0,0x17491a9a57184668785641132301),(25,0x0,0x19491a9a57184668785641132301),(27,0x0,0x1b491a9a57184668785641132301),(58,0x0,0x3a491a9a57184668785641132301),(106,0x0,0x6a491a9a57184668785641132301),(121,0x7919,0x17491a9a57184668785641132301),(123,0xab9a,0x4a1bab7957184668785641132301),(155,0x19,0x1b491a9a57184668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(22,21,23,true,[6]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(43,2,3,false,[2]),(103,21,23,true,[7]),(105,21,23,true,[9]),(107,21,23,true,[11])]
+    (by decide +kernel) ⟨s1139,s1140,s1141,s1142,s1143,s1139,s1138,s1141,trivial⟩
+
+theorem s1411 : Excludes 12 6 26 0x79499a57184668785641132301 :=
+  LayerReplay.replay validSix complete 0x79499a57184668785641132301 0 [(26,0x7919,0x17491a9a57184668785641132301),(27,0xab9a,0x7a4aab5719184668785641132301),(57,0x0,0x3979499a57184668785641132301),(171,0xab9a6a584a35231501,0xb976a6a952756486876542203210)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(22,21,23,true,[6]),(23,4,9,false,[1]),(25,21,22,true,[9]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(103,4,9,false,[6]),(105,21,22,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(122,0,1,false,[0]),(123,4,9,false,[7]),(154,21,22,true,[10]),(155,21,22,true,[11])]
+    (by decide +kernel) ⟨s1139,s1110,s1144,MirrorLayer.mirror 0x9b676a9a25574668785624022301 0xb976a6a952756486876542203210 s1344 (by decide +kernel),trivial⟩
+
+theorem s1412 : Excludes 12 6 26 0x7a499a57184668785641132301 :=
+  LayerReplay.replay validSix complete 0x7a499a57184668785641132301 0 [(25,0x14,0x7a57141a19184668785641132301),(27,0xab9a,0x7b4aab5719184668785641132301),(58,0x0,0x3a7a499a57184668785641132301),(155,0x0,0x9b7a499a57184668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(22,21,23,true,[6]),(23,5,7,false,[1,5]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(43,2,3,false,[2]),(103,5,7,false,[5,6]),(105,21,23,true,[9]),(107,21,23,true,[11]),(121,5,7,false,[5,7]),(123,5,7,false,[5,7])]
+    (by decide +kernel) ⟨s1076,s1111,s1145,s1146,trivial⟩
+
+theorem s1413 : Excludes 12 6 26 0x9b499a57184668785641132301 :=
+  LayerReplay.replay validSix complete 0x9b499a57184668785641132301 0 [(26,0x19,0x1b491a9a57184668785641132301),(27,0x0,0x1b9b499a57184668785641132301),(89,0x0,0x599b499a57184668785641132301),(122,0x0,0x9b7a499a57184668785641132301),(123,0x0,0x7b9b499a57184668785641132301),(171,0x0,0xab9b499a57184668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(22,21,23,true,[6]),(23,16,18,true,[3]),(25,4,9,false,[1]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(103,21,23,true,[7]),(105,4,9,false,[6]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,4,9,false,[7]),(154,0,1,false,[0])]
+    (by decide +kernel) ⟨s1141,s1147,s1148,s1146,s1149,s1150,trivial⟩
+
+theorem s1414 : Excludes 12 6 26 0xab499a57184668785641132301 :=
+  LayerReplay.replay validSix complete 0xab499a57184668785641132301 0 [(25,0x14,0xab57141a19184668785641132301),(26,0x9a,0x4aab571a19184668785641132301),(59,0x0,0x3bab499a57184668785641132301),(121,0xab9a6a584a35231501,0xb976a6a952756486876542203210),(122,0xab9a7b6a584a35231501,0xb7b9a6a952756486876542203210),(154,0x0,0x9aab499a57184668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(18,2,3,false,[1]),(22,21,23,true,[6]),(23,16,18,true,[3]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(103,21,23,true,[7]),(105,21,23,true,[9]),(106,21,23,true,[10])]
+    (by decide +kernel) ⟨s1078,s1087,s1151,MirrorLayer.mirror 0x9b676a9a25574668785624022301 0xb976a6a952756486876542203210 s1344 (by decide +kernel),MirrorLayer.mirror 0x7b9b6a9a25574668785624022301 0xb7b9a6a952756486876542203210 s1345 (by decide +kernel),s1152,trivial⟩
+
+theorem s1415 : Excludes 12 6 26 0x39799a57184668785641132301 :=
+  LayerReplay.replay validSix complete 0x39799a57184668785641132301 0 [(19,0x9a8a7a584635231701,0x7570a7a952756486876542203210),(26,0x8a79584637231a01,0xa570979552756486876542203210),(27,0xab9a,0x3a7aab5719184668785641132301),(59,0x0,0x3b39799a57184668785641132301),(69,0x0,0x39799a4557184668785641132301),(71,0x0,0x4739799a57184668785641132301),(171,0x0,0xab39799a57184668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(3,0,1,false,[0,4]),(6,0,1,false,[0,4]),(10,0,1,false,[0,4]),(11,0,1,false,[0,4]),(18,16,21,false,[]),(22,21,23,true,[6]),(35,2,3,false,[2,4]),(38,2,3,false,[2,4]),(42,2,3,false,[2,4]),(43,2,3,false,[2,4]),(54,21,23,true,[6]),(58,5,7,false,[5,7]),(106,21,23,true,[10]),(107,21,23,true,[11])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x57077a9a25574668785624022301 0x7570a7a952756486876542203210 s1347 (by decide +kernel),MirrorLayer.mirror 0x5a07795925574668785624022301 0xa570979552756486876542203210 s1312 (by decide +kernel),s1112,s1153,s1123,s1154,s1155,trivial⟩
+
+theorem s1416 : Excludes 12 6 26 0x47799a57184668785641132301 :=
+  LayerReplay.replay validSix complete 0x47799a57184668785641132301 0 [(26,0x8a796958493a231a01,0xa596979552756486876542203210),(27,0xab9a,0x477aab5719184668785641132301),(57,0x0,0x4739799a57184668785641132301),(171,0xab9a7a6a584a35231501,0xb9a6a7a952756486876542203210)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(22,21,23,true,[6]),(23,4,9,false,[1]),(25,21,22,true,[9]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(103,4,9,false,[6]),(105,21,22,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,0,1,false,[0]),(122,0,1,false,[0]),(123,4,9,false,[7]),(154,5,7,false,[5]),(155,21,22,true,[11])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x5a69795925574668785624022301 0xa596979552756486876542203210 s1313 (by decide +kernel),s1113,s1154,MirrorLayer.mirror 0x9b6a7a9a25574668785624022301 0xb9a6a7a952756486876542203210 s1348 (by decide +kernel),trivial⟩
+
+theorem s1417 : Excludes 12 6 26 0x9b7a9a57184668785641132301 :=
+  LayerReplay.replay validSix complete 0x9b7a9a57184668785641132301 0 [(27,0xab9b8b796a5a463b231b01,0xb497a99552756486876542203210),(58,0x0,0x9b3a7a9a57184668785641132301),(69,0x0,0x9b7a9a4557184668785641132301),(71,0x0,0x9b477a9a57184668785641132301),(73,0x0,0x499b7a9a57184668785641132301),(89,0x0,0x599b7a9a57184668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(11,0,1,false,[0,4]),(18,2,3,false,[1,4]),(22,21,23,true,[6]),(23,5,7,false,[1,5]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(43,2,3,false,[2,4]),(103,5,7,false,[5,6]),(107,21,23,true,[11]),(123,5,7,false,[5,7])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x4b799a5925574668785624022301 0xb497a99552756486876542203210 s1315 (by decide +kernel),s1156,s1125,s1157,s1158,s1159,trivial⟩
+
+theorem s1418 : Excludes 12 6 26 0x499b9a57184668785641132301 :=
+  LayerReplay.replay validSix complete 0x499b9a57184668785641132301 0 [(26,0xab9a8b6a584a3b231b01,0xb5a6a99552756486876542203210),(27,0x9a8b6a584a3b231b01,0xb5a6a99552756486876542203210),(89,0x0,0x599b9a4557184668785641132301),(122,0x0,0x499b7a9a57184668785641132301),(123,0xab,0x499b7a9a57184668785641132301),(171,0x0,0xab499b9a57184668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(22,21,23,true,[6]),(23,16,18,true,[3]),(25,4,9,false,[1]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(103,21,23,true,[7]),(105,4,9,false,[6]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,4,9,false,[7]),(154,0,1,false,[0]),(155,0,1,false,[0])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x5b6a9a5925574668785624022301 0xb5a6a99552756486876542203210 s1314 (by decide +kernel),MirrorLayer.mirror 0x5b6a9a5925574668785624022301 0xb5a6a99552756486876542203210 s1314 (by decide +kernel),s1126,s1158,s1158,s1160,trivial⟩
+
+theorem s1419 : Excludes 12 6 26 0x599b9a57184668785641132301 :=
+  LayerReplay.replay validSix complete 0x599b9a57184668785641132301 0 [(26,0x9b8b5a463b231b01,0xb5a8a99552756486876542203210),(27,0xab9b8b5a463b231b01,0xb5a8a99552756486876542203210),(73,0x0,0x599b9a4557184668785641132301),(122,0x0,0x599b7a9a57184668785641132301),(123,0xab,0x599b7a9a57184668785641132301),(171,0x0,0xab599b9a57184668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(9,0,1,false,[0,4]),(10,0,1,false,[0,4]),(11,0,1,false,[0,4]),(18,2,3,false,[1,4]),(22,21,23,true,[6]),(23,16,18,true,[3]),(25,5,9,false,[1]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(41,2,3,false,[2,4]),(42,2,3,false,[2,4]),(43,2,3,false,[2,4]),(103,21,23,true,[7]),(105,4,9,false,[4]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,4,9,false,[4]),(154,4,5,false,[4]),(155,4,5,false,[4])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x5b8a9a5925574668785624022301 0xb5a8a99552756486876542203210 s1316 (by decide +kernel),MirrorLayer.mirror 0x5b8a9a5925574668785624022301 0xb5a8a99552756486876542203210 s1316 (by decide +kernel),s1126,s1159,s1159,s1161,trivial⟩
+
+theorem s1420 : Excludes 12 6 26 0xab9b9a57184668785641132301 :=
+  LayerReplay.replay validSix complete 0xab9b9a57184668785641132301 0 [(26,0x9b8a58463a231a01,0xb5b9a99552756486876542203210),(59,0x0,0x3bab9b9a57184668785641132301),(69,0x0,0xab9b9a4557184668785641132301),(73,0x0,0xab499b9a57184668785641132301),(74,0x0,0x9aab499a57184668785641132301),(89,0x0,0xab599b9a57184668785641132301),(122,0x9b7a584635231501,0xa7bab9a952756486876542203210)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(10,0,1,false,[0,4]),(18,2,3,false,[1,4]),(22,21,23,true,[6]),(23,16,18,true,[3]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(42,2,3,false,[2,4]),(103,21,23,true,[7]),(106,21,23,true,[10])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x5b9b9a5925574668785624022301 0xb5b9a99552756486876542203210 s1317 (by decide +kernel),s1162,s1127,s1160,s1152,s1161,MirrorLayer.mirror 0x7aab9b9a25574668785624022301 0xa7bab9a952756486876542203210 s1350 (by decide +kernel),trivial⟩
+
+theorem s1421 : Excludes 12 6 26 0x3bab9a57184668785641132301 :=
+  LayerReplay.replay validSix complete 0x3bab9a57184668785641132301 0 [(25,0x0,0x3bab571a19184668785641132301),(26,0x9a,0x3bab571a19184668785641132301),(69,0x0,0x3bab9a4557184668785641132301),(73,0x0,0x3bab499a57184668785641132301),(74,0x9a,0x3bab499a57184668785641132301),(121,0xab9a7a584639231501,0x90b9a7a952756486876542203210),(122,0x9b7a584639231501,0x90b9a7a952756486876542203210),(154,0x0,0x3bab9b9a57184668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(3,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(9,0,1,false,[0,4]),(10,0,1,false,[0,4]),(18,16,21,false,[]),(19,4,25,false,[4]),(22,21,23,true,[6]),(23,16,18,false,[]),(35,2,3,false,[2,4]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(41,2,3,false,[2,4]),(42,2,3,false,[2,4]),(54,16,25,true,[6]),(55,16,25,true,[7]),(57,16,16,false,[]),(58,16,16,false,[]),(103,21,23,true,[7]),(105,21,23,true,[9]),(106,21,23,true,[10])]
+    (by decide +kernel) ⟨s1086,s1086,s1128,s1151,s1151,MirrorLayer.mirror 0x99b7a9a25574668785624022301 0x90b9a7a952756486876542203210 s1349 (by decide +kernel),MirrorLayer.mirror 0x99b7a9a25574668785624022301 0x90b9a7a952756486876542203210 s1349 (by decide +kernel),s1162,trivial⟩
+
+theorem s1422 : Excludes 12 6 26 0xab794557384668785641132301 :=
+  LayerReplay.replay validSix complete 0xab794557384668785641132301 0 [] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,4,21,false,[]),(21,16,5,false,[]),(22,5,6,false,[5]),(23,5,7,false,[1]),(25,16,18,true,[9]),(26,16,18,true,[10]),(27,16,18,true,[11]),(35,2,3,false,[2]),(37,16,4,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(53,16,16,false,[]),(54,16,4,false,[]),(55,16,16,false,[]),(57,16,21,true,[9]),(58,16,21,true,[10]),(59,16,4,true,[11]),(87,16,5,false,[5]),(89,0,1,false,[0]),(90,16,16,false,[5]),(91,4,5,false,[5]),(103,5,7,false,[6]),(105,21,22,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(122,5,7,false,[7]),(123,5,7,false,[7]),(154,21,22,true,[10]),(155,21,22,true,[11])]
+    (by decide +kernel) trivial
+
+theorem s1423 : Excludes 12 6 26 0x799a4557384668785641132301 :=
+  LayerReplay.replay validSix complete 0x799a4557384668785641132301 0 [(171,0x0,0xab799a4557384668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,4,21,false,[]),(21,16,5,false,[]),(22,5,6,false,[5]),(25,16,18,true,[9]),(26,16,18,true,[10]),(27,16,18,true,[11]),(35,2,3,false,[2]),(37,16,4,false,[2]),(38,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(53,16,16,false,[]),(54,16,4,false,[]),(57,16,9,false,[7]),(58,16,4,true,[10]),(59,16,21,true,[11]),(89,0,1,false,[0]),(90,4,5,false,[5]),(91,4,5,false,[5]),(105,21,22,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(154,5,7,false,[7]),(155,21,22,true,[11])]
+    (by decide +kernel) ⟨s1163,trivial⟩
+
+theorem s1424 : Excludes 12 6 26 0x7a9a4557384668785641132301 :=
+  LayerReplay.replay validSix complete 0x7a9a4557384668785641132301 0 [(26,0x0,0x1a7a9a4557384668785641132301),(155,0x0,0x9b7a9a4557384668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,4,21,false,[]),(21,16,5,false,[]),(22,5,6,false,[5]),(23,5,7,false,[1]),(25,16,18,true,[9]),(27,16,18,true,[11]),(35,2,3,false,[2]),(37,16,4,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(43,2,3,false,[2]),(53,16,16,false,[]),(54,16,4,false,[]),(55,16,16,false,[]),(57,16,21,true,[9]),(59,16,21,true,[11]),(87,16,5,false,[5]),(89,16,16,false,[5]),(91,4,5,false,[5]),(103,5,7,false,[6]),(105,21,23,true,[9]),(107,21,23,true,[11]),(121,5,7,false,[7]),(123,5,7,false,[7])]
+    (by decide +kernel) ⟨s1164,s1165,trivial⟩
+
+theorem s1425 : Excludes 12 6 26 0x9b9a4557384668785641132301 :=
+  LayerReplay.replay validSix complete 0x9b9a4557384668785641132301 0 [(89,0x0,0x599b9a4557384668785641132301),(122,0x0,0x9b7a9a4557384668785641132301),(123,0xab,0x9b7a9a4557384668785641132301),(171,0x0,0xab9b9a4557384668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,4,21,false,[]),(21,16,5,false,[]),(22,5,6,false,[5]),(23,16,18,true,[7]),(26,16,18,true,[10]),(27,16,18,true,[11]),(35,2,3,false,[2]),(37,16,4,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(53,16,16,false,[]),(54,16,4,false,[]),(55,16,16,false,[]),(58,16,4,true,[10]),(59,16,4,true,[11]),(87,0,1,false,[0]),(90,4,5,false,[5]),(91,4,5,false,[5]),(103,21,23,true,[7]),(106,21,23,true,[10]),(107,21,23,true,[11])]
+    (by decide +kernel) ⟨s1166,s1165,s1165,s1167,trivial⟩
+
+theorem s1426 : Excludes 12 6 26 0xab9a4557384668785641132301 :=
+  LayerReplay.replay validSix complete 0xab9a4557384668785641132301 0 [(59,0x0,0x3bab9a4557384668785641132301),(121,0x0,0xab799a4557384668785641132301),(122,0x9a,0xab799a4557384668785641132301),(154,0x0,0xab9b9a4557384668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(18,16,16,false,[]),(19,4,21,false,[]),(21,16,5,false,[]),(22,5,6,false,[5]),(23,16,18,true,[7]),(25,16,18,true,[9]),(26,16,18,true,[10]),(35,2,3,false,[2]),(37,16,4,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(53,16,16,false,[]),(54,16,4,false,[]),(55,16,16,false,[]),(57,16,21,true,[9]),(58,16,21,true,[10]),(87,0,1,false,[0]),(89,16,16,false,[5]),(90,16,16,false,[5]),(103,21,23,true,[7]),(105,21,23,true,[9]),(106,21,23,true,[10])]
+    (by decide +kernel) ⟨s1168,s1163,s1163,s1167,trivial⟩
+
+theorem s1427 : Excludes 12 6 26 0x7a477957384668785641132301 :=
+  LayerReplay.replay validSix complete 0x7a477957384668785641132301 0 [(171,0x0,0xab7a477957384668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,4,21,false,[]),(22,5,6,false,[5]),(23,4,9,false,[1]),(25,16,18,true,[9]),(26,16,18,true,[10]),(27,16,18,true,[11]),(35,2,3,false,[2]),(38,2,3,false,[2]),(39,16,16,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(54,16,4,false,[]),(55,16,16,false,[]),(57,16,21,true,[9]),(58,16,21,true,[10]),(59,16,21,true,[11]),(103,4,9,false,[6]),(105,21,22,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,0,1,false,[0]),(123,4,9,false,[7]),(154,21,22,true,[10]),(155,21,22,true,[11])]
+    (by decide +kernel) ⟨s1169,trivial⟩
+
+theorem s1428 : Excludes 12 6 26 0xab477957384668785641132301 :=
+  LayerReplay.replay validSix complete 0xab477957384668785641132301 0 [(123,0x0,0xab7a477957384668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,4,21,false,[]),(22,5,6,false,[5]),(23,5,7,false,[5]),(25,16,18,true,[9]),(26,16,18,true,[10]),(27,16,18,true,[11]),(35,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(54,16,4,false,[]),(55,16,16,false,[]),(57,16,21,true,[9]),(58,16,21,true,[10]),(59,16,4,true,[11]),(103,5,7,false,[5]),(105,21,22,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,0,1,false,[0]),(122,5,7,false,[5,7]),(154,21,22,true,[10]),(155,21,22,true,[11])]
+    (by decide +kernel) ⟨s1169,trivial⟩
+
+theorem s1429 : Excludes 12 6 26 0x4aab7957384668785641132301 :=
+  LayerReplay.replay validSix complete 0x4aab7957384668785641132301 0 [] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,4,21,false,[]),(22,5,6,false,[5]),(23,5,7,false,[1,5]),(25,16,18,true,[9]),(26,16,18,true,[10]),(27,16,18,true,[11]),(35,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(54,16,4,false,[]),(55,16,16,false,[]),(57,16,21,true,[9]),(58,16,21,true,[10]),(59,16,4,true,[11]),(103,5,7,false,[5,6]),(105,21,22,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(122,5,7,false,[5,7]),(123,5,7,false,[5,7]),(154,21,22,true,[10]),(155,21,22,true,[11]),(171,0,1,false,[0])]
+    (by decide +kernel) trivial
+
+theorem s1430 : Excludes 12 6 26 0x79499a57384668785641132301 :=
+  LayerReplay.replay validSix complete 0x79499a57384668785641132301 0 [(171,0x0,0xab79499a57384668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,4,21,false,[]),(22,5,6,false,[5]),(23,4,9,false,[1]),(25,16,18,true,[9]),(26,16,18,true,[10]),(27,16,18,true,[11]),(35,2,3,false,[2]),(38,2,3,false,[2]),(39,16,16,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(54,16,4,false,[]),(55,16,16,false,[]),(57,16,21,true,[9]),(58,16,4,true,[10]),(59,16,21,true,[11]),(103,4,9,false,[6]),(105,21,22,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(122,0,1,false,[0]),(123,4,9,false,[7]),(154,21,22,true,[10]),(155,21,22,true,[11])]
+    (by decide +kernel) ⟨s995,trivial⟩
+
+theorem s1431 : Excludes 12 6 26 0x7a499a57384668785641132301 :=
+  LayerReplay.replay validSix complete 0x7a499a57384668785641132301 0 [(26,0x0,0x1a7a9a4557384668785641132301),(155,0x0,0x9b7a499a57384668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,4,21,false,[]),(22,5,6,false,[5]),(23,5,7,false,[1,5]),(25,16,18,true,[9]),(27,16,18,true,[11]),(35,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(43,2,3,false,[2]),(54,16,4,false,[]),(55,16,16,false,[]),(57,16,21,true,[9]),(59,16,21,true,[11]),(103,5,7,false,[5,6]),(105,21,23,true,[9]),(107,21,23,true,[11]),(121,5,7,false,[5,7]),(123,5,7,false,[5,7])]
+    (by decide +kernel) ⟨s1164,s996,trivial⟩
+
+theorem s1432 : Excludes 12 6 26 0x9b499a57384668785641132301 :=
+  LayerReplay.replay validSix complete 0x9b499a57384668785641132301 0 [(89,0x0,0x599b499a57384668785641132301),(122,0x0,0x9b7a499a57384668785641132301),(123,0x0,0x7b9b499a57384668785641132301),(171,0x0,0xab9b499a57384668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,4,21,false,[]),(22,5,6,false,[5]),(23,16,18,true,[7]),(25,4,9,false,[1]),(26,16,18,true,[10]),(27,16,18,true,[11]),(35,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(54,16,4,false,[]),(55,16,16,false,[]),(57,4,9,false,[3]),(58,16,4,true,[10]),(59,16,4,true,[11]),(103,21,23,true,[7]),(105,4,9,false,[6]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,4,9,false,[7]),(154,0,1,false,[0])]
+    (by decide +kernel) ⟨s997,s996,s998,s999,trivial⟩
+
+theorem s1433 : Excludes 12 6 26 0xab499a57384668785641132301 :=
+  LayerReplay.replay validSix complete 0xab499a57384668785641132301 0 [(59,0x0,0x3bab499a57384668785641132301),(121,0x0,0xab79499a57384668785641132301),(122,0x0,0x7aab499a57384668785641132301),(154,0x0,0x9aab499a57384668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(18,16,16,false,[]),(19,4,21,false,[]),(22,5,6,false,[5]),(23,16,18,true,[7]),(25,16,18,true,[9]),(26,16,18,true,[10]),(35,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(54,16,4,false,[]),(55,16,16,false,[]),(57,16,21,true,[9]),(58,16,21,true,[10]),(103,21,23,true,[7]),(105,21,23,true,[9]),(106,21,23,true,[10])]
+    (by decide +kernel) ⟨s1000,s995,s1001,s1002,trivial⟩
+
+theorem s1434 : Excludes 12 6 26 0x47799a57384668785641132301 :=
+  LayerReplay.replay validSix complete 0x47799a57384668785641132301 0 [(171,0x0,0xab47799a57384668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,4,21,false,[]),(22,5,6,false,[5]),(23,16,9,false,[]),(25,16,18,true,[9]),(26,16,18,true,[10]),(27,16,18,true,[11]),(35,2,3,false,[2]),(38,2,3,false,[2]),(39,16,4,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(54,16,4,false,[]),(55,16,16,false,[]),(57,16,9,false,[]),(58,16,4,true,[10]),(59,16,21,true,[11]),(103,16,9,false,[]),(105,21,22,true,[9]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,0,1,false,[0]),(122,0,1,false,[0]),(123,4,9,false,[7]),(154,5,7,false,[5]),(155,21,22,true,[11])]
+    (by decide +kernel) ⟨s1003,trivial⟩
+
+theorem s1435 : Excludes 12 6 26 0xab799a57384668785641132301 :=
+  LayerReplay.replay validSix complete 0xab799a57384668785641132301 0 [(59,0x0,0x3bab799a57384668785641132301),(69,0x0,0xab799a4557384668785641132301),(71,0x0,0xab47799a57384668785641132301),(74,0x9a,0x7aab499a57384668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(3,0,1,false,[0,4]),(6,0,1,false,[0,4]),(9,0,1,false,[0,4]),(10,0,1,false,[0,4]),(18,16,16,false,[]),(19,4,21,false,[4]),(22,5,6,false,[4,5]),(25,16,18,true,[9]),(26,16,18,true,[10]),(35,2,3,false,[2,4]),(38,2,3,false,[2,4]),(41,2,3,false,[2,4]),(42,2,3,false,[2,4]),(54,16,4,false,[4]),(57,16,9,false,[7]),(58,16,21,true,[10]),(105,21,22,true,[9]),(106,21,23,true,[10]),(154,21,22,true,[10])]
+    (by decide +kernel) ⟨s1004,s1163,s1003,s1001,trivial⟩
+
+theorem s1436 : Excludes 12 6 26 0x1a7a9a57384668785641132301 :=
+  ChargeStep.useChild 0x1a7a9a57384668785641132301 0x1a7a9a4557384668785641132301 0x0 4 (by decide +kernel) (s1164)
+
+theorem s1437 : Excludes 12 6 26 0x477a9a57384668785641132301 :=
+  LayerReplay.replay validSix complete 0x477a9a57384668785641132301 0 [(26,0x0,0x1a7a9a4557384668785641132301),(123,0x0,0x7b477a9a57384668785641132301),(155,0x0,0x9b477a9a57384668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,4,21,false,[]),(22,5,6,false,[5]),(23,5,7,false,[5]),(25,16,18,true,[9]),(27,16,18,true,[11]),(35,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(43,2,3,false,[2]),(54,16,4,false,[]),(55,16,16,false,[]),(57,16,21,true,[9]),(59,16,21,true,[11]),(103,5,7,false,[5]),(105,21,23,true,[9]),(107,21,23,true,[11]),(121,5,7,false,[5,7])]
+    (by decide +kernel) ⟨s1164,s1005,s1006,trivial⟩
+
+theorem s1438 : Excludes 12 6 26 0x9b7a9a57384668785641132301 :=
+  LayerReplay.replay validSix complete 0x9b7a9a57384668785641132301 0 [(26,0x0,0x1a9b7a9a57384668785641132301),(69,0x0,0x9b7a9a4557384668785641132301),(71,0x0,0x9b477a9a57384668785641132301),(73,0x0,0x499b7a9a57384668785641132301),(89,0x0,0x599b7a9a57384668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(3,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(11,0,1,false,[0,4]),(18,16,16,false,[]),(19,4,21,false,[4]),(22,5,6,false,[4,5]),(23,5,7,false,[1,5]),(27,16,18,true,[11]),(35,2,3,false,[2,4]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(43,2,3,false,[2,4]),(54,16,4,false,[4]),(55,16,16,false,[]),(59,16,21,true,[11]),(103,5,7,false,[5,6]),(107,21,23,true,[11]),(123,5,7,false,[5,7])]
+    (by decide +kernel) ⟨s1007,s1165,s1006,s1008,s1009,trivial⟩
+
+theorem s1439 : Excludes 12 6 26 0x499b9a57384668785641132301 :=
+  LayerReplay.replay validSix complete 0x499b9a57384668785641132301 0 [(89,0x0,0x599b9a4557384668785641132301),(122,0x0,0x499b7a9a57384668785641132301),(123,0xab,0x499b7a9a57384668785641132301),(171,0x0,0xab499b9a57384668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,4,21,false,[]),(22,5,6,false,[5]),(23,16,18,true,[7]),(25,16,9,false,[]),(26,16,18,true,[10]),(27,16,18,true,[11]),(35,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(54,16,4,false,[]),(55,16,16,false,[]),(57,16,9,false,[]),(58,16,4,true,[10]),(59,16,4,true,[11]),(103,21,23,true,[7]),(105,16,9,false,[]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,4,9,false,[7]),(154,0,1,false,[0]),(155,0,1,false,[0])]
+    (by decide +kernel) ⟨s1166,s1008,s1008,s1010,trivial⟩
+
+theorem s1440 : Excludes 12 6 26 0x599b9a57384668785641132301 :=
+  LayerReplay.replay validSix complete 0x599b9a57384668785641132301 0 [(73,0x0,0x599b9a4557384668785641132301),(122,0x0,0x599b7a9a57384668785641132301),(123,0xab,0x599b7a9a57384668785641132301),(171,0x0,0xab599b9a57384668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(3,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(9,0,1,false,[0,4]),(10,0,1,false,[0,4]),(11,0,1,false,[0,4]),(18,16,16,false,[]),(19,4,21,false,[4]),(22,5,6,false,[4]),(23,16,18,true,[7]),(25,5,9,false,[1]),(26,16,18,true,[10]),(27,16,18,true,[11]),(35,2,3,false,[2,4]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(41,16,9,false,[2]),(42,2,3,false,[2,4]),(43,2,3,false,[2,4]),(54,16,4,false,[4]),(55,16,16,false,[]),(57,16,9,false,[]),(58,16,21,true,[10]),(59,16,21,true,[11]),(103,21,23,true,[7]),(105,16,9,false,[]),(106,21,23,true,[10]),(107,21,23,true,[11]),(121,16,9,false,[]),(154,16,5,false,[]),(155,16,5,false,[])]
+    (by decide +kernel) ⟨s1166,s1009,s1009,s1011,trivial⟩
+
+theorem s1441 : Excludes 12 6 26 0xab9b9a57384668785641132301 :=
+  LayerReplay.replay validSix complete 0xab9b9a57384668785641132301 0 [(59,0x0,0x3bab9b9a57384668785641132301),(69,0x0,0xab9b9a4557384668785641132301),(73,0x0,0xab499b9a57384668785641132301),(74,0x0,0x9aab499a57384668785641132301),(89,0x0,0xab599b9a57384668785641132301),(122,0x0,0x7aab9b9a57384668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(3,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(10,0,1,false,[0,4]),(18,16,16,false,[]),(19,4,21,false,[4]),(22,5,6,false,[4,5]),(23,16,18,true,[7]),(26,16,18,true,[10]),(35,2,3,false,[2,4]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(42,2,3,false,[2,4]),(54,16,4,false,[4]),(55,16,16,false,[]),(58,16,21,true,[10]),(103,21,23,true,[7]),(106,21,23,true,[10])]
+    (by decide +kernel) ⟨s1012,s1167,s1010,s1002,s1011,s1013,trivial⟩
+
+theorem s1442 : Excludes 12 6 26 0x3bab9a57384668785641132301 :=
+  ChargeStep.useChild 0x3bab9a57384668785641132301 0x3bab499a57384668785641132301 0x0 4 (by decide +kernel) (s1000)
+
+theorem s1443 : Excludes 12 6 26 0x3a397945574668785641132301 :=
+  LayerReplay.replay validSix complete 0x3a397945574668785641132301 0 [(24,0x0,0x3a39794557184668785641132301),(59,0x0,0x3b3a397945574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,16,18,true,[3]),(21,16,5,false,[]),(22,5,6,false,[5]),(23,5,7,false,[1]),(26,16,16,true,[10]),(27,16,18,true,[11]),(35,2,3,false,[2]),(37,16,4,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(53,16,5,false,[3]),(54,21,23,true,[6,8]),(55,5,7,false,[3]),(87,16,5,false,[5]),(90,16,4,false,[]),(91,4,5,false,[5]),(103,5,7,false,[6]),(106,16,25,true,[10]),(107,21,23,true,[8,11]),(122,16,16,false,[]),(123,5,7,false,[7]),(171,16,25,true,[11])]
+    (by decide +kernel) ⟨s1118,s1014,trivial⟩
+
+theorem s1444 : Excludes 12 6 26 0xab397945574668785641132301 :=
+  LayerReplay.replay validSix complete 0xab397945574668785641132301 0 [(24,0x0,0xab39794557184668785641132301),(58,0x0,0x3b3a397945574668785641132301),(59,0x0,0x3bab397945574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,16,18,true,[3]),(21,16,5,false,[]),(22,5,6,false,[5]),(23,5,7,false,[1]),(26,16,18,true,[10]),(27,16,18,true,[11]),(35,2,3,false,[2]),(37,16,4,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(53,16,4,false,[]),(54,21,23,true,[6,8]),(55,16,16,false,[]),(87,16,5,false,[5]),(90,16,16,false,[5]),(91,4,5,false,[5]),(103,5,7,false,[6]),(106,21,23,true,[8,10]),(107,21,23,true,[8,11]),(122,5,7,false,[7]),(123,5,7,false,[7])]
+    (by decide +kernel) ⟨s1119,s1014,s1015,trivial⟩
+
+theorem s1445 : Excludes 12 6 26 0x39799a45574668785641132301 :=
+  LayerReplay.replay validSix complete 0x39799a45574668785641132301 0 [(24,0x0,0x39799a4557184668785641132301),(59,0x0,0x3b39799a45574668785641132301),(171,0x0,0xab39799a45574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,16,18,true,[3]),(21,16,5,false,[]),(22,5,6,false,[5]),(26,16,18,true,[10]),(27,16,18,true,[11]),(35,2,3,false,[2]),(37,16,4,false,[2]),(38,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(53,16,4,false,[]),(54,21,23,true,[6,8]),(58,5,7,false,[7]),(90,4,5,false,[5]),(91,4,5,false,[5]),(106,21,23,true,[8,10]),(107,21,23,true,[8,11])]
+    (by decide +kernel) ⟨s1123,s1016,s1017,trivial⟩
+
+theorem s1446 : Excludes 12 6 26 0xab799a45574668785641132301 :=
+  LayerReplay.replay validSix complete 0xab799a45574668785641132301 0 [(24,0xab9a7a68564835231501,0xb9a7a98652756486876542203210),(56,0x0,0xab799a4557384668785641132301),(57,0x0,0xab39799a45574668785641132301),(59,0x0,0x3bab799a45574668785641132301),(139,0x0,0x8bab799a45574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(18,2,3,false,[1]),(21,4,5,false,[1]),(22,5,6,false,[5]),(25,16,18,true,[3,9]),(26,16,18,true,[3,10]),(37,2,3,false,[2]),(38,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(89,0,1,false,[0]),(90,4,5,false,[5]),(105,21,22,true,[8,9]),(106,21,23,true,[8,10]),(154,21,22,true,[8,10])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x9b7a9a6825574668785624022301 0xb9a7a98652756486876542203210 s1340 (by decide +kernel),s1163,s1017,s1018,s1019,trivial⟩
+
+theorem s1447 : Excludes 12 6 26 0x1a7a9a45574668785641132301 :=
+  LayerReplay.replay validSix complete 0x1a7a9a45574668785641132301 0 [(27,0xab9a796758463b231b01,0x95b4426a94a96486876542203210),(56,0x0,0x1a7a9a4557384668785641132301),(155,0x8a6b59,0x9b7a9a4557184668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(21,4,5,false,[1]),(22,21,23,true,[6,8]),(23,5,7,false,[1]),(25,16,18,true,[3]),(37,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(43,2,3,false,[2]),(87,4,5,false,[5]),(89,4,5,false,[5]),(91,4,5,false,[5]),(103,5,7,false,[6]),(105,21,23,true,[8,9]),(107,21,23,true,[8,11]),(121,5,7,false,[7]),(123,5,7,false,[7])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x594b24a6499a4668785624022301 0x95b4426a94a96486876542203210 s1322 (by decide +kernel),s1164,s1125,trivial⟩
+
+theorem s1448 : Excludes 12 6 26 0x3a7a9a45574668785641132301 :=
+  LayerReplay.replay validSix complete 0x3a7a9a45574668785641132301 0 [(24,0x0,0x3a7a9a4557184668785641132301),(155,0x8a6b59,0x9b7a9a4557384668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,4,25,false,[]),(21,16,5,false,[]),(22,5,6,false,[5]),(23,5,7,false,[1]),(25,16,18,true,[9]),(27,16,18,true,[11]),(35,2,3,false,[2]),(37,16,4,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(43,2,3,false,[2]),(53,16,4,false,[]),(54,16,25,true,[6]),(55,16,16,false,[]),(57,16,16,false,[]),(59,16,25,true,[11]),(87,16,5,false,[5]),(89,16,16,false,[5]),(91,4,5,false,[5]),(103,5,7,false,[6]),(105,21,23,true,[8,9]),(107,21,23,true,[8,11]),(121,5,7,false,[7]),(123,5,7,false,[7])]
+    (by decide +kernel) ⟨s1124,s1165,trivial⟩
+
+theorem s1449 : Excludes 12 6 26 0x9b7a9a45574668785641132301 :=
+  LayerReplay.replay validSix complete 0x9b7a9a45574668785641132301 0 [(24,0x0,0x9b7a9a4557184668785641132301),(26,0x8a6b59,0x9b7a9a4557184668785641132301),(56,0x0,0x9b7a9a4557384668785641132301),(58,0x8a6b59,0x9b7a9a4557384668785641132301),(89,0x0,0x599b7a9a45574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(21,4,5,false,[1]),(22,5,6,false,[5]),(23,5,7,false,[1]),(27,16,18,true,[3,11]),(37,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(43,2,3,false,[2]),(87,4,5,false,[5]),(91,4,5,false,[5]),(103,5,7,false,[6]),(107,21,23,true,[8,11]),(123,5,7,false,[7])]
+    (by decide +kernel) ⟨s1125,s1125,s1165,s1165,s1020,trivial⟩
+
+theorem s1450 : Excludes 12 6 26 0x599b9a45574668785641132301 :=
+  LayerReplay.replay validSix complete 0x599b9a45574668785641132301 0 [(24,0x0,0x599b9a4557184668785641132301),(56,0x0,0x599b9a4557384668785641132301),(122,0x0,0x599b7a9a45574668785641132301),(123,0xab,0x599b7a9a45574668785641132301),(171,0x0,0xab599b9a45574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(22,5,6,false,[]),(23,16,18,true,[3,7]),(25,5,9,false,[]),(26,16,18,true,[3,10]),(27,16,18,true,[3,11]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(103,21,23,true,[7,8]),(105,4,9,false,[]),(106,21,23,true,[8,10]),(107,21,23,true,[8,11]),(121,4,9,false,[]),(154,4,5,false,[]),(155,4,5,false,[])]
+    (by decide +kernel) ⟨s1126,s1166,s1020,s1020,s1021,trivial⟩
+
+theorem s1451 : Excludes 12 6 26 0xab9b9a45574668785641132301 :=
+  LayerReplay.replay validSix complete 0xab9b9a45574668785641132301 0 [(24,0x0,0xab9b9a4557184668785641132301),(56,0x0,0xab9b9a4557384668785641132301),(59,0x0,0x3bab9b9a45574668785641132301),(89,0x0,0xab599b9a45574668785641132301),(139,0x0,0x8bab9b9a45574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(10,0,1,false,[0]),(18,2,3,false,[1]),(21,4,5,false,[1]),(22,5,6,false,[5]),(23,16,18,true,[3,7]),(26,16,18,true,[3,10]),(37,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(42,2,3,false,[2]),(87,0,1,false,[0]),(90,4,5,false,[5]),(103,21,23,true,[7,8]),(106,21,23,true,[8,10]),(122,25,26,true,[10,11])]
+    (by decide +kernel) ⟨s1127,s1167,s1022,s1021,s1023,trivial⟩
+
+theorem s1452 : Excludes 12 6 26 0x3bab9a45574668785641132301 :=
+  LayerReplay.replay validSix complete 0x3bab9a45574668785641132301 0 [(24,0x0,0x3bab9a4557184668785641132301),(56,0x0,0x3bab9a4557384668785641132301),(121,0x0,0x3bab799a45574668785641132301),(122,0x9a,0x3bab799a45574668785641132301),(154,0x0,0x3bab9b9a45574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(18,16,16,false,[]),(19,4,25,false,[]),(21,16,5,false,[]),(22,5,6,false,[5]),(23,16,18,true,[7]),(25,16,18,true,[9]),(26,16,18,true,[10]),(35,2,3,false,[2]),(37,16,4,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(53,4,5,false,[3]),(54,16,25,true,[6]),(55,16,25,true,[7]),(57,16,16,false,[]),(58,16,16,false,[]),(87,0,1,false,[0]),(89,16,16,false,[5]),(90,16,16,false,[5]),(103,21,23,true,[7,8]),(105,21,23,true,[8,9]),(106,21,23,true,[8,10])]
+    (by decide +kernel) ⟨s1128,s1168,s1018,s1018,s1022,trivial⟩
+
+theorem s1453 : Excludes 12 6 26 0x8bab9a45574668785641132301 :=
+  LayerReplay.replay validSix complete 0x8bab9a45574668785641132301 0 [(56,0x0,0x3bab9a4557384668785641132301),(121,0x0,0x8bab799a45574668785641132301),(122,0x9a,0x8bab799a45574668785641132301),(154,0x0,0x8bab9b9a45574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(5,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(8,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(18,2,3,false,[1]),(21,4,5,false,[1]),(22,5,6,false,[5]),(23,16,18,true,[3,7]),(24,16,18,true,[3,8]),(25,16,18,true,[3,9]),(26,16,18,true,[3,10]),(37,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(40,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(87,0,1,false,[0]),(88,4,5,false,[5]),(89,4,5,false,[5]),(90,4,5,false,[5]),(103,21,23,true,[7]),(104,4,25,false,[]),(105,21,23,true,[9]),(106,21,23,true,[10]),(120,4,25,false,[]),(137,4,21,false,[]),(138,4,21,false,[])]
+    (by decide +kernel) ⟨s1168,s1019,s1019,s1023,trivial⟩
+
+theorem s1454 : Excludes 12 6 26 0x343a3979574668785641132301 :=
+  LayerReplay.replay validSix complete 0x343a3979574668785641132301 0 [(24,0x0,0x343a397957184668785641132301),(75,0x0,0x4b343a3979574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(4,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(20,16,18,true,[4]),(22,5,6,false,[5]),(23,5,7,false,[1,5]),(26,16,16,true,[10]),(27,16,18,true,[11]),(36,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(70,21,23,true,[6,8]),(71,5,7,false,[4,5]),(74,0,1,false,[0]),(103,5,7,false,[5,6]),(106,16,25,true,[10]),(107,21,23,true,[8,11]),(122,16,16,false,[]),(123,5,7,false,[5,7]),(171,16,25,true,[11])]
+    (by decide +kernel) ⟨s1129,s1024,trivial⟩
+
+theorem s1455 : Excludes 12 6 26 0x3b3a3979574668785641132301 :=
+  LayerReplay.replay validSix complete 0x3b3a3979574668785641132301 0 [(24,0x0,0x3b3a397957184668785641132301),(52,0x0,0x343b3a3979574668785641132301),(53,0x0,0x353b3a3979574668785641132301),(69,0x0,0x3b3a397945574668785641132301),(71,0x0,0x473b3a3979574668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(10,0,1,false,[0,4]),(11,0,1,false,[0,4]),(18,16,16,false,[]),(22,5,6,false,[4,5]),(23,5,7,false,[1,5]),(26,16,16,true,[10]),(27,16,18,true,[11]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(42,2,3,false,[2,4]),(43,2,3,false,[2,4]),(103,5,7,false,[5,6]),(106,16,25,true,[10]),(107,21,23,true,[8,11]),(122,16,16,false,[]),(123,5,7,false,[5,7]),(171,16,25,true,[11])]
+    (by decide +kernel) ⟨s1130,s1025,s1026,s1014,s1027,trivial⟩
+
+theorem s1456 : Excludes 12 6 26 0x473a3979574668785641132301 :=
+  LayerReplay.replay validSix complete 0x473a3979574668785641132301 0 [(24,0x0,0x473a397957184668785641132301),(59,0x0,0x473b3a3979574668785641132301),(123,0x0,0x7b473a3979574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,16,18,true,[3]),(22,5,6,false,[5]),(23,5,7,false,[5]),(26,16,16,true,[10]),(27,16,18,true,[11]),(35,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(54,21,23,true,[6,8]),(55,5,7,false,[3,5]),(103,5,7,false,[5]),(106,16,25,true,[10]),(107,21,23,true,[8,11]),(122,16,4,false,[]),(171,16,25,true,[11])]
+    (by decide +kernel) ⟨s1131,s1027,s1028,trivial⟩
+
+theorem s1457 : Excludes 12 6 26 0x7a473979574668785641132301 :=
+  LayerReplay.replay validSix complete 0x7a473979574668785641132301 0 [(24,0x0,0x7a47397957184668785641132301),(58,0x9a8a785a4937231201,0x74a6967097756486876542203210),(59,0xab,0x7b473a3979574668785641132301),(171,0xab9a8a785a4937231201,0xb4a6967097756486876542203210)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,16,18,true,[3]),(22,5,6,false,[5]),(23,4,9,false,[1]),(26,16,18,true,[10]),(27,16,18,true,[11]),(35,2,3,false,[2]),(38,2,3,false,[2]),(39,16,16,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(54,21,23,true,[6,8]),(55,16,4,false,[]),(103,4,9,false,[6]),(106,21,23,true,[8,10]),(107,21,23,true,[8,11]),(123,4,9,false,[7])]
+    (by decide +kernel) ⟨s1132,MirrorLayer.mirror 0x476a690779574668785624022301 0x74a6967097756486876542203210 s1321 (by decide +kernel),s1028,MirrorLayer.mirror 0x4b6a690779574668785624022301 0xb4a6967097756486876542203210 s1320 (by decide +kernel),trivial⟩
+
+theorem s1458 : Excludes 12 6 26 0xab473979574668785641132301 :=
+  LayerReplay.replay validSix complete 0xab473979574668785641132301 0 [(24,0x0,0xab47397957184668785641132301),(58,0x0,0x473b3a3979574668785641132301),(59,0x0,0x3bab473979574668785641132301),(123,0xab9a8a785a4937231201,0xb4a6967097756486876542203210)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,16,18,true,[3]),(22,5,6,false,[5]),(23,5,7,false,[5]),(26,16,18,true,[10]),(27,16,18,true,[11]),(35,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(54,21,23,true,[6,8]),(55,16,4,false,[]),(103,5,7,false,[5]),(106,21,23,true,[8,10]),(107,21,23,true,[8,11]),(122,5,7,false,[5,7])]
+    (by decide +kernel) ⟨s1133,s1027,s1029,MirrorLayer.mirror 0x4b6a690779574668785624022301 0xb4a6967097756486876542203210 s1320 (by decide +kernel),trivial⟩
+
+theorem s1459 : Excludes 12 6 26 0x3bab3979574668785641132301 :=
+  LayerReplay.replay validSix complete 0x3bab3979574668785641132301 0 [(24,0xab9a7958463a231501,0xa7ba709752756486876542203210),(27,0x0,0x1b3bab3979574668785641132301),(52,0x0,0x343bab3979574668785641132301),(69,0x0,0x3bab397945574668785641132301),(71,0x0,0x3bab473979574668785641132301),(74,0x0,0x4a3bab3979574668785641132301),(107,0x0,0x6b3bab3979574668785641132301),(139,0x0,0x8b3bab3979574668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(3,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(10,0,1,false,[0,4]),(18,16,16,false,[]),(19,16,18,true,[3]),(22,5,6,false,[4,5]),(23,5,7,false,[1,5]),(26,16,18,true,[10]),(35,2,3,false,[2,4]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(42,2,3,false,[2,4]),(54,21,23,true,[6,8]),(55,5,7,false,[3,5]),(58,16,25,true,[11]),(103,5,7,false,[5,6]),(106,21,23,true,[8,10]),(122,5,7,false,[5,7])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x7aab077925574668785624022301 0xa7ba709752756486876542203210 s1341 (by decide +kernel),s1030,s1031,s1015,s1029,s1032,s1033,s1034,trivial⟩
+
+theorem s1460 : Excludes 12 6 26 0x4aab3979574668785641132301 :=
+  LayerReplay.replay validSix complete 0x4aab3979574668785641132301 0 [(24,0x0,0x4aab397957184668785641132301),(58,0x0,0x3a4aab3979574668785641132301),(59,0x0,0x4a3bab3979574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,16,18,true,[3]),(22,5,6,false,[5]),(23,5,7,false,[1,5]),(26,16,18,true,[10]),(27,16,18,true,[11]),(35,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(54,21,23,true,[6,8]),(55,16,16,false,[]),(103,5,7,false,[5,6]),(106,21,23,true,[8,10]),(107,21,23,true,[8,11]),(122,5,7,false,[5,7]),(123,5,7,false,[5,7]),(171,0,1,false,[0])]
+    (by decide +kernel) ⟨s1136,s1035,s1032,trivial⟩
+
+theorem s1461 : Excludes 12 6 26 0xab7a4779574668785641132301 :=
+  LayerReplay.replay validSix complete 0xab7a4779574668785641132301 0 [(24,0xab9a7a69584935231501,0xb6a6969752756486876542203210),(56,0x0,0xab7a477957384668785641132301),(57,0xab9a8a785a4937231201,0xb4a6967097756486876542203210),(59,0x0,0x3bab7a4779574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(18,2,3,false,[1]),(22,5,6,false,[5]),(23,4,9,false,[1]),(25,16,18,true,[3,9]),(26,16,18,true,[3,10]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(103,4,9,false,[6]),(105,21,22,true,[8,9]),(106,21,23,true,[8,10]),(121,0,1,false,[0]),(122,4,9,false,[7]),(154,21,22,true,[8,10])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x6b6a697925574668785624022301 0xb6a6969752756486876542203210 s1343 (by decide +kernel),s1169,MirrorLayer.mirror 0x4b6a690779574668785624022301 0xb4a6967097756486876542203210 s1320 (by decide +kernel),s1036,trivial⟩
+
+theorem s1462 : Excludes 12 6 26 0x3979499a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x3979499a574668785641132301 0 [(24,0x0,0x3979499a57184668785641132301),(58,0x9a8a785a4937231201,0x74a6967097756486876542203210),(59,0x0,0x3b3979499a574668785641132301),(171,0x0,0xab3979499a574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,16,18,true,[3]),(22,5,6,false,[5]),(23,4,9,false,[1]),(26,16,18,true,[10]),(27,16,18,true,[11]),(35,2,3,false,[2]),(38,2,3,false,[2]),(39,16,16,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(54,21,23,true,[6,8]),(55,16,16,false,[]),(103,4,9,false,[6]),(106,21,23,true,[8,10]),(107,21,23,true,[8,11]),(122,0,1,false,[0]),(123,4,9,false,[7])]
+    (by decide +kernel) ⟨s1144,MirrorLayer.mirror 0x476a690779574668785624022301 0x74a6967097756486876542203210 s1321 (by decide +kernel),s1037,s1038,trivial⟩
+
+theorem s1463 : Excludes 12 6 26 0xab79499a574668785641132301 :=
+  LayerReplay.replay validSix complete 0xab79499a574668785641132301 0 [(24,0xab9a6a584a35231501,0xb976a6a952756486876542203210),(56,0x0,0xab79499a57384668785641132301),(57,0x0,0xab3979499a574668785641132301),(59,0x0,0x3bab79499a574668785641132301),(139,0x0,0x8bab79499a574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(18,2,3,false,[1]),(22,5,6,false,[5]),(23,4,9,false,[1]),(25,16,18,true,[3,9]),(26,16,18,true,[3,10]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(103,4,9,false,[6]),(105,21,22,true,[8,9]),(106,21,23,true,[8,10]),(122,4,9,false,[7]),(154,21,22,true,[8,10])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x9b676a9a25574668785624022301 0xb976a6a952756486876542203210 s1344 (by decide +kernel),s995,s1038,s1039,s1040,trivial⟩
+
+theorem s1464 : Excludes 12 6 26 0x3a7a499a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x3a7a499a574668785641132301 0 [(24,0x0,0x3a7a499a57184668785641132301),(155,0x0,0x9b3a7a499a574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,4,25,false,[]),(22,5,6,false,[5]),(23,5,7,false,[1,5]),(25,16,18,true,[9]),(27,16,18,true,[11]),(35,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(43,2,3,false,[2]),(54,16,25,true,[6]),(55,16,16,false,[]),(57,16,4,false,[]),(59,16,25,true,[11]),(103,5,7,false,[5,6]),(105,21,23,true,[8,9]),(107,21,23,true,[8,11]),(121,5,7,false,[5,7]),(123,5,7,false,[5,7])]
+    (by decide +kernel) ⟨s1145,s1041,trivial⟩
+
+theorem s1465 : Excludes 12 6 26 0x9b7a499a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x9b7a499a574668785641132301 0 [(24,0x0,0x9b7a499a57184668785641132301),(26,0x8a6b59,0x9b7a9a4557184668785641132301),(56,0x0,0x9b7a499a57384668785641132301),(58,0x0,0x9b3a7a499a574668785641132301),(89,0x0,0x599b7a499a574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(22,5,6,false,[5]),(23,5,7,false,[1,5]),(25,4,9,false,[1]),(27,16,18,true,[3,11]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(43,2,3,false,[2]),(103,5,7,false,[5,6]),(105,4,9,false,[6]),(107,21,23,true,[8,11]),(121,4,9,false,[7]),(123,5,7,false,[5,7])]
+    (by decide +kernel) ⟨s1146,s1125,s996,s1041,s1042,trivial⟩
+
+theorem s1466 : Excludes 12 6 26 0x599b499a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x599b499a574668785641132301 0 [(24,0x0,0x599b499a57184668785641132301),(56,0x0,0x599b499a57384668785641132301),(122,0x0,0x599b7a499a574668785641132301),(123,0x0,0x7b599b499a574668785641132301),(171,0x0,0xab599b499a574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(22,5,6,false,[]),(23,16,18,true,[3,7]),(25,16,18,true,[3,9]),(26,16,18,true,[3,10]),(27,16,18,true,[3,11]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(103,21,23,true,[7,8]),(105,4,9,false,[]),(106,21,23,true,[8,10]),(107,21,23,true,[8,11]),(121,4,9,false,[]),(154,4,5,false,[]),(155,4,5,false,[])]
+    (by decide +kernel) ⟨s1148,s997,s1042,s1043,s1044,trivial⟩
+
+theorem s1467 : Excludes 12 6 26 0x7b9b499a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x7b9b499a574668785641132301 0 [(24,0x0,0x7b9b499a57184668785641132301),(27,0x0,0x1b7b9b499a574668785641132301),(56,0x0,0x7b9b499a57384668785641132301),(59,0x0,0x3b7b9b499a574668785641132301),(89,0x0,0x7b599b499a574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(18,2,3,false,[1]),(22,5,6,false,[5]),(23,5,7,false,[1,5]),(25,4,9,false,[1]),(26,16,18,true,[3,10]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(103,5,7,false,[5,6]),(105,4,9,false,[6]),(106,21,23,true,[8,10]),(121,4,9,false,[7]),(122,5,7,false,[5,7]),(154,0,1,false,[0])]
+    (by decide +kernel) ⟨s1149,s1045,s998,s1046,s1043,trivial⟩
+
+theorem s1468 : Excludes 12 6 26 0xab9b499a574668785641132301 :=
+  LayerReplay.replay validSix complete 0xab9b499a574668785641132301 0 [(24,0x0,0xab9b499a57184668785641132301),(56,0x0,0xab9b499a57384668785641132301),(59,0x0,0x3bab9b499a574668785641132301),(89,0x0,0xab599b499a574668785641132301),(139,0x0,0x8bab9b499a574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(18,2,3,false,[1]),(22,5,6,false,[5]),(23,16,18,true,[3,7]),(25,4,9,false,[1]),(26,16,18,true,[3,10]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(103,21,23,true,[7,8]),(105,4,9,false,[6]),(106,21,23,true,[8,10]),(121,4,9,false,[7]),(122,25,26,true,[10,11]),(154,0,1,false,[0])]
+    (by decide +kernel) ⟨s1150,s999,s1047,s1044,s1048,trivial⟩
+
+theorem s1469 : Excludes 12 6 26 0x3bab499a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x3bab499a574668785641132301 0 [(24,0x0,0x3bab499a57184668785641132301),(56,0x0,0x3bab499a57384668785641132301),(121,0x0,0x3bab79499a574668785641132301),(122,0x0,0x7a3bab499a574668785641132301),(154,0x0,0x9a3bab499a574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(18,16,16,false,[]),(19,4,25,false,[]),(22,5,6,false,[5]),(23,16,18,true,[7]),(25,16,18,true,[9]),(26,16,18,true,[10]),(35,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(54,16,25,true,[6]),(55,16,25,true,[7]),(57,16,4,false,[]),(58,16,16,false,[]),(103,21,23,true,[7,8]),(105,21,23,true,[8,9]),(106,21,23,true,[8,10])]
+    (by decide +kernel) ⟨s1151,s1000,s1039,s1049,s1050,trivial⟩
+
+theorem s1470 : Excludes 12 6 26 0x7aab499a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x7aab499a574668785641132301 0 [(24,0xab9a7b6a584a35231501,0xb7b9a6a952756486876542203210),(56,0x0,0x7aab499a57384668785641132301),(58,0x0,0x3a7aab499a574668785641132301),(59,0x0,0x7a3bab499a574668785641132301),(139,0x0,0x8b7aab499a574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(18,2,3,false,[1]),(22,5,6,false,[5]),(25,16,18,true,[3,9]),(26,16,18,true,[3,10]),(38,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(105,21,23,true,[8,9]),(106,21,22,true,[8,10]),(154,21,22,true,[8,10])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x7b9b6a9a25574668785624022301 0xb7b9a6a952756486876542203210 s1345 (by decide +kernel),s1001,s1051,s1049,s1052,trivial⟩
+
+theorem s1471 : Excludes 12 6 26 0x8bab499a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x8bab499a574668785641132301 0 [(56,0x0,0x3bab499a57384668785641132301),(121,0x0,0x8bab79499a574668785641132301),(122,0x0,0x8b7aab499a574668785641132301),(154,0x0,0x9a8bab499a574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(8,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(18,2,3,false,[1]),(22,5,6,false,[5]),(23,16,18,true,[3,7]),(24,16,18,true,[3,8]),(25,16,18,true,[3,9]),(26,16,18,true,[3,10]),(38,2,3,false,[2]),(39,2,3,false,[2]),(40,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(103,21,23,true,[7]),(104,4,25,false,[]),(105,21,23,true,[9]),(106,21,23,true,[10]),(120,4,25,false,[]),(137,4,21,false,[]),(138,4,21,false,[])]
+    (by decide +kernel) ⟨s1000,s1040,s1052,s1053,trivial⟩
+
+theorem s1472 : Excludes 12 6 26 0x9aab499a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x9aab499a574668785641132301 0 [(24,0x0,0x9aab499a57184668785641132301),(56,0x0,0x9aab499a57384668785641132301),(59,0x0,0x9a3bab499a574668785641132301),(89,0x0,0x599aab499a574668785641132301),(139,0x0,0x9a8bab499a574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(10,0,1,false,[0]),(18,2,3,false,[1]),(22,5,6,false,[5]),(23,16,18,true,[3,7]),(26,16,18,true,[3,10]),(38,2,3,false,[2]),(39,2,3,false,[2]),(42,2,3,false,[2]),(103,21,23,true,[7,8]),(106,21,23,true,[8,10]),(122,25,26,true,[10,11])]
+    (by decide +kernel) ⟨s1152,s1002,s1050,s1054,s1053,trivial⟩
+
+theorem s1473 : Excludes 12 6 26 0x3b39799a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x3b39799a574668785641132301 0 [(24,0x0,0x3b39799a57184668785641132301),(52,0x0,0x343b39799a574668785641132301),(69,0x0,0x3b39799a45574668785641132301),(71,0x0,0x473b39799a574668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(3,0,1,false,[0,4]),(6,0,1,false,[0,4]),(10,0,1,false,[0,4]),(11,0,1,false,[0,4]),(18,16,16,false,[]),(19,16,18,true,[3]),(22,5,6,false,[4,5]),(26,16,18,true,[10]),(27,16,16,true,[11]),(35,2,3,false,[2,4]),(38,2,3,false,[2,4]),(42,2,3,false,[2,4]),(43,2,3,false,[2,4]),(54,21,23,true,[6,8]),(58,5,7,false,[5,7]),(106,21,23,true,[8,10]),(107,21,22,true,[8,11]),(171,21,22,true,[8,11])]
+    (by decide +kernel) ⟨s1153,s1055,s1016,s1056,trivial⟩
+
+theorem s1474 : Excludes 12 6 26 0x4739799a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x4739799a574668785641132301 0 [(24,0x0,0x4739799a57184668785641132301),(59,0x0,0x473b39799a574668785641132301),(171,0x0,0xab4739799a574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(10,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,16,18,true,[3]),(22,5,6,false,[5]),(23,16,9,false,[]),(26,16,18,true,[10]),(27,16,18,true,[11]),(35,2,3,false,[2]),(38,2,3,false,[2]),(39,16,4,false,[2]),(42,2,3,false,[2]),(43,2,3,false,[2]),(54,21,23,true,[6,8]),(55,16,4,false,[]),(58,5,7,false,[5]),(103,16,9,false,[]),(106,21,23,true,[8,10]),(107,21,23,true,[8,11]),(122,0,1,false,[0]),(123,4,9,false,[7])]
+    (by decide +kernel) ⟨s1154,s1056,s1057,trivial⟩
+
+theorem s1475 : Excludes 12 6 26 0xab39799a574668785641132301 :=
+  LayerReplay.replay validSix complete 0xab39799a574668785641132301 0 [(24,0x0,0xab39799a57184668785641132301),(58,0x0,0x3aab39799a574668785641132301),(69,0x0,0xab39799a45574668785641132301),(71,0x0,0xab4739799a574668785641132301),(74,0x9a,0x3a7aab499a574668785641132301),(139,0x0,0x8bab39799a574668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(3,0,1,false,[0,4]),(6,0,1,false,[0,4]),(10,0,1,false,[0,4]),(18,16,16,false,[]),(19,16,18,true,[3]),(22,5,6,false,[4,5]),(26,16,18,true,[10]),(35,2,3,false,[2,4]),(38,2,3,false,[2,4]),(42,2,3,false,[2,4]),(54,21,23,true,[6,8]),(106,21,23,true,[8,10])]
+    (by decide +kernel) ⟨s1155,s1058,s1017,s1057,s1051,s1059,trivial⟩
+
+theorem s1476 : Excludes 12 6 26 0xab47799a574668785641132301 :=
+  LayerReplay.replay validSix complete 0xab47799a574668785641132301 0 [(24,0xab9a7a6a584a35231501,0xb9a6a7a952756486876542203210),(56,0x0,0xab47799a57384668785641132301),(57,0x0,0xab4739799a574668785641132301),(59,0x0,0x3bab47799a574668785641132301),(139,0x0,0x8bab47799a574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(18,2,3,false,[1]),(22,5,6,false,[5]),(23,4,9,false,[1]),(25,16,18,true,[3,9]),(26,16,18,true,[3,10]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(103,4,9,false,[6]),(105,21,22,true,[8,9]),(106,21,23,true,[8,10]),(121,0,1,false,[0]),(122,4,9,false,[7]),(154,21,22,true,[8,10])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x9b6a7a9a25574668785624022301 0xb9a6a7a952756486876542203210 s1348 (by decide +kernel),s1003,s1057,s1060,s1061,trivial⟩
+
+theorem s1477 : Excludes 12 6 26 0x3bab799a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x3bab799a574668785641132301 0 [(24,0xab9a7a584639231501,0x90b9a7a952756486876542203210),(56,0x0,0x3bab799a57384668785641132301),(69,0x0,0x3bab799a45574668785641132301),(71,0x0,0x3bab47799a574668785641132301),(74,0x9a,0x7a3bab499a574668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(3,0,1,false,[0,4]),(6,0,1,false,[0,4]),(9,0,1,false,[0,4]),(10,0,1,false,[0,4]),(18,16,16,false,[]),(19,4,25,false,[4]),(22,5,6,false,[4,5]),(25,16,18,true,[9]),(26,16,18,true,[10]),(35,2,3,false,[2,4]),(38,2,3,false,[2,4]),(41,2,3,false,[2,4]),(42,2,3,false,[2,4]),(54,16,25,true,[6]),(57,16,25,true,[9]),(58,16,16,false,[]),(105,21,22,true,[8,9]),(106,21,23,true,[8,10]),(154,21,22,true,[8,10])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x99b7a9a25574668785624022301 0x90b9a7a952756486876542203210 s1349 (by decide +kernel),s1004,s1018,s1060,s1049,trivial⟩
+
+theorem s1478 : Excludes 12 6 26 0x8bab799a574668785641132301 :=
+  ChargeStep.useChild 0x8bab799a574668785641132301 0x8b7aab499a574668785641132301 0x9a 4 (by decide +kernel) (s1052)
+
+theorem s1479 : Excludes 12 6 26 0x473a7a9a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x473a7a9a574668785641132301 0 [(24,0x9a7969584937231501,0x967097a952756486876542203210),(123,0x0,0x7b473a7a9a574668785641132301),(155,0x0,0x9b473a7a9a574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(3,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(11,0,1,false,[0]),(18,16,16,false,[]),(19,4,25,false,[]),(22,5,6,false,[5]),(23,5,7,false,[5]),(25,16,18,true,[9]),(27,16,18,true,[11]),(35,2,3,false,[2]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(43,2,3,false,[2]),(54,16,25,true,[6]),(55,16,4,false,[]),(57,16,16,false,[]),(59,16,25,true,[11]),(103,5,7,false,[5]),(105,21,23,true,[8,9]),(107,21,23,true,[8,11]),(121,5,7,false,[5,7])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x6907799a25574668785624022301 0x967097a952756486876542203210 s1205 (by decide +kernel),s1062,s1063,trivial⟩
+
+theorem s1480 : Excludes 12 6 26 0x9b3a7a9a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x9b3a7a9a574668785641132301 0 [(24,0x0,0x9b3a7a9a57184668785641132301),(69,0x8a6b59,0x9b7a9a4557384668785641132301),(71,0x0,0x9b473a7a9a574668785641132301),(73,0x0,0x499b3a7a9a574668785641132301),(89,0x0,0x599b3a7a9a574668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(3,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(11,0,1,false,[0,4]),(18,16,16,false,[]),(19,4,25,false,[4]),(22,5,6,false,[4,5]),(23,5,7,false,[1,5]),(27,16,18,true,[11]),(35,2,3,false,[2,4]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(43,2,3,false,[2,4]),(54,16,25,true,[6]),(55,16,16,false,[]),(59,16,25,true,[11]),(103,5,7,false,[5,6]),(107,21,23,true,[8,11]),(123,5,7,false,[5,7])]
+    (by decide +kernel) ⟨s1156,s1165,s1063,s1064,s1065,trivial⟩
+
+theorem s1481 : Excludes 12 6 26 0x7b477a9a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x7b477a9a574668785641132301 0 [(24,0xab9a7b69584935231501,0xb69697a952756486876542203210),(26,0xab9a7b68564837231701,0xb97297a986756486876542203210),(56,0x0,0x7b477a9a57384668785641132301),(58,0x0,0x7b473a7a9a574668785641132301),(59,0x0,0x3b7b477a9a574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(22,5,6,false,[5]),(23,5,7,false,[5]),(25,16,18,true,[3,9]),(27,16,18,true,[3,11]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(43,2,3,false,[2]),(103,5,6,false,[5,6]),(105,21,23,true,[8,9]),(107,21,23,true,[8,11]),(121,5,7,false,[5,7]),(155,21,22,true,[8,10])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x6b69799a25574668785624022301 0xb69697a952756486876542203210 s1346 (by decide +kernel),MirrorLayer.mirror 0x9b27799a68574668785624022301 0xb97297a986756486876542203210 s1319 (by decide +kernel),s1005,s1062,s1066,trivial⟩
+
+theorem s1482 : Excludes 12 6 26 0x9b477a9a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x9b477a9a574668785641132301 0 [(24,0x0,0x9b477a9a57184668785641132301),(26,0x8a6b59,0x9b7a9a4557184668785641132301),(56,0x0,0x9b477a9a57384668785641132301),(58,0x0,0x9b473a7a9a574668785641132301),(89,0x0,0x599b477a9a574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(22,5,6,false,[5]),(23,5,7,false,[5]),(27,16,18,true,[3,11]),(38,2,3,false,[2]),(39,2,3,false,[2]),(43,2,3,false,[2]),(103,5,7,false,[5]),(107,21,23,true,[8,11]),(123,25,26,true,[10,11])]
+    (by decide +kernel) ⟨s1157,s1125,s1006,s1063,s1067,trivial⟩
+
+theorem s1483 : Excludes 12 6 26 0x1a9b7a9a574668785641132301 :=
+  ChargeStep.useChild 0x1a9b7a9a574668785641132301 0x9b7a9a4557184668785641132301 0x8a6b59 4 (by decide +kernel) (s1125)
+
+theorem s1484 : Excludes 12 6 26 0x499b7a9a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x499b7a9a574668785641132301 0 [(24,0x0,0x499b7a9a57184668785641132301),(26,0x0,0x1a499b7a9a574668785641132301),(56,0x0,0x499b7a9a57384668785641132301),(58,0x0,0x499b3a7a9a574668785641132301),(89,0x0,0x599b7a9a45574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(11,0,1,false,[0]),(18,2,3,false,[1]),(22,5,6,false,[5]),(23,5,7,false,[1,5]),(25,4,9,false,[1]),(27,16,18,true,[3,11]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(43,2,3,false,[2]),(103,5,7,false,[5,6]),(105,4,9,false,[6]),(107,21,23,true,[8,11]),(121,4,9,false,[7]),(123,5,7,false,[5,7]),(155,0,1,false,[0])]
+    (by decide +kernel) ⟨s1158,s1068,s1008,s1064,s1020,trivial⟩
+
+theorem s1485 : Excludes 12 6 26 0x599b7a9a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x599b7a9a574668785641132301 0 [(24,0x0,0x599b7a9a57184668785641132301),(26,0x0,0x1a599b7a9a574668785641132301),(56,0x0,0x599b7a9a57384668785641132301),(58,0x0,0x599b3a7a9a574668785641132301),(71,0x0,0x599b477a9a574668785641132301),(73,0x0,0x599b7a9a45574668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(9,0,1,false,[0,4]),(11,0,1,false,[0,4]),(18,2,3,false,[1,4]),(22,5,6,false,[4]),(23,5,7,false,[1]),(25,5,9,false,[1]),(27,16,18,true,[3,11]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(41,2,3,false,[2,4]),(43,2,3,false,[2,4]),(103,5,7,false,[6]),(105,4,9,false,[4]),(107,21,23,true,[8,11]),(121,5,7,false,[7]),(123,5,7,false,[7]),(155,4,5,false,[4])]
+    (by decide +kernel) ⟨s1159,s1069,s1009,s1065,s1067,s1020,trivial⟩
+
+theorem s1486 : Excludes 12 6 26 0xab499b9a574668785641132301 :=
+  LayerReplay.replay validSix complete 0xab499b9a574668785641132301 0 [(24,0x0,0xab499b9a57184668785641132301),(56,0x0,0xab499b9a57384668785641132301),(59,0x0,0x3bab499b9a574668785641132301),(89,0x0,0xab599b9a45574668785641132301),(139,0x0,0x8bab499b9a574668785641132301)] [] [(1,0,1,false,[0]),(2,0,1,false,[0]),(6,0,1,false,[0]),(7,0,1,false,[0]),(9,0,1,false,[0]),(10,0,1,false,[0]),(18,2,3,false,[1]),(22,5,6,false,[5]),(23,16,18,true,[3,7]),(25,4,9,false,[1]),(26,16,18,true,[3,10]),(38,2,3,false,[2]),(39,2,3,false,[2]),(41,2,3,false,[2]),(42,2,3,false,[2]),(103,21,23,true,[7,8]),(105,4,9,false,[6]),(106,21,23,true,[8,10]),(121,4,9,false,[7]),(122,25,26,true,[10,11]),(154,0,1,false,[0])]
+    (by decide +kernel) ⟨s1160,s1010,s1070,s1021,s1071,trivial⟩
+
+theorem s1487 : Excludes 12 6 26 0xab599b9a574668785641132301 :=
+  LayerReplay.replay validSix complete 0xab599b9a574668785641132301 0 [(24,0x0,0xab599b9a57184668785641132301),(56,0x0,0xab599b9a57384668785641132301),(59,0x0,0x3bab599b9a574668785641132301),(73,0x0,0xab599b9a45574668785641132301),(74,0x0,0x599aab499a574668785641132301),(122,0x0,0x7aab599b9a574668785641132301),(139,0x0,0x8bab599b9a574668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(9,0,1,false,[0,4]),(10,0,1,false,[0,4]),(18,2,3,false,[1,4]),(22,5,6,false,[4]),(23,16,18,true,[3,7]),(25,5,9,false,[1]),(26,16,18,true,[3,10]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(41,2,3,false,[2,4]),(42,2,3,false,[2,4]),(103,21,23,true,[7,8]),(105,4,9,false,[4]),(106,21,23,true,[8,10]),(121,4,9,false,[4]),(154,4,5,false,[4])]
+    (by decide +kernel) ⟨s1161,s1011,s1072,s1021,s1054,s1073,s1074,trivial⟩
+
+theorem s1488 : Excludes 12 6 26 0x3bab9b9a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x3bab9b9a574668785641132301 0 [(122,0,0x7a3bab9b9a574668785641132301),(24,0x0,0x3bab9b9a57184668785641132301),(56,0x0,0x3bab9b9a57384668785641132301),(69,0x0,0x3bab9b9a45574668785641132301),(73,0x0,0x3bab499b9a574668785641132301),(74,0x0,0x9a3bab499a574668785641132301),(89,0x0,0x3bab599b9a574668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(3,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(10,0,1,false,[0,4]),(18,16,16,false,[]),(19,4,25,false,[4]),(22,5,6,false,[4,5]),(23,16,18,true,[7]),(26,16,18,true,[10]),(35,2,3,false,[2,4]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(42,2,3,false,[2,4]),(54,16,25,true,[6]),(55,16,25,true,[7]),(58,16,16,false,[]),(103,21,23,true,[7,8]),(106,21,23,true,[8,10])]
+    (by decide +kernel) ⟨charge validSix 0x7a3bab9b9a574668785641132301 25 26 false 4 10 (by decide +kernel),s1162,s1012,s1022,s1070,s1050,s1072,trivial⟩
+
+theorem s1489 : Excludes 12 6 26 0x7aab9b9a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x7aab9b9a574668785641132301 0 [(26,0,0x1a7aab9b9a574668785641132301),(58,0,0x3a7aab9b9a574668785641132301),(59,0,0x3b7aab9b9a574668785641132301),(139,0,0x8b7aab9b9a574668785641132301),(24,0x9b7a584635231501,0xa7bab9a952756486876542203210),(56,0x0,0x7aab9b9a57384668785641132301),(89,0x0,0x7aab599b9a574668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(10,0,1,false,[0,4]),(18,2,3,false,[1,4]),(22,5,6,false,[4,5]),(23,5,7,false,[1,5]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(42,2,3,false,[2,4]),(69,25,26,true,[10,11]),(71,25,26,true,[10,11]),(73,25,26,true,[10,11]),(103,5,6,false,[4,5,6]),(106,21,22,true,[8,10])]
+    (by decide +kernel) ⟨charge validSix 0x1a7aab9b9a574668785641132301 25 26 false 4 11 (by decide +kernel),charge validSix 0x3a7aab9b9a574668785641132301 25 26 false 4 11 (by decide +kernel),charge validSix 0x3b7aab9b9a574668785641132301 25 26 false 4 10 (by decide +kernel),charge validSix 0x8b7aab9b9a574668785641132301 25 26 false 4 10 (by decide +kernel),MirrorLayer.mirror 0x7aab9b9a25574668785624022301 0xa7bab9a952756486876542203210 s1350 (by decide +kernel),s1013,s1073,trivial⟩
+
+theorem s1490 : Excludes 12 6 26 0x8bab9b9a574668785641132301 :=
+  LayerReplay.replay validSix complete 0x8bab9b9a574668785641132301 0 [(122,0,0x7a8bab9b9a574668785641132301),(56,0x0,0x3bab9b9a57384668785641132301),(69,0x0,0x8bab9b9a45574668785641132301),(73,0x0,0x8bab499b9a574668785641132301),(74,0x0,0x9a8bab499a574668785641132301),(89,0x0,0x8bab599b9a574668785641132301)] [] [(1,0,1,false,[0,4]),(2,0,1,false,[0,4]),(6,0,1,false,[0,4]),(7,0,1,false,[0,4]),(8,0,1,false,[0,4]),(10,0,1,false,[0,4]),(18,2,3,false,[1,4]),(22,5,6,false,[4,5]),(23,16,18,true,[3,7]),(24,16,18,true,[3,8]),(26,16,18,true,[3,10]),(38,2,3,false,[2,4]),(39,2,3,false,[2,4]),(40,2,3,false,[2,4]),(42,2,3,false,[2,4]),(103,21,23,true,[7]),(104,4,25,false,[4]),(106,21,23,true,[10]),(120,4,25,false,[4]),(138,4,21,false,[4])]
+    (by decide +kernel) ⟨charge validSix 0x7a8bab9b9a574668785641132301 25 26 false 4 10 (by decide +kernel),s1012,s1023,s1071,s1053,s1074,trivial⟩
+
+theorem s1491 : Excludes 12 6 26 0x9a684a04494668785624022301 :=
+  LayerReplay.replay validSix complete 0x9a684a04494668785624022301 1 [(106,0x0,0x6a9a684a04494668785624022301),(155,0x0,0x9b9a684a04494668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,0,9,false,[1]),(21,5,6,false,[1]),(22,16,17,true,[6]),(23,7,8,false,[1]),(25,16,17,true,[9]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,0,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(43,0,2,false,[2]),(52,0,9,false,[3]),(53,5,6,false,[3]),(54,0,20,true,[6]),(55,7,8,false,[3]),(57,18,19,true,[9]),(59,18,19,true,[11]),(69,0,9,false,[4]),(70,0,0,false,[]),(71,0,9,false,[4]),(73,0,0,false,[]),(75,0,9,false,[4]),(86,0,20,false,[]),(87,5,6,false,[5]),(89,5,6,false,[5]),(91,5,6,false,[5]),(103,0,20,false,[]),(105,0,9,false,[4]),(107,20,21,true,[11]),(121,7,8,false,[7]),(123,7,8,false,[7])]
+    (by decide +kernel) ⟨s1179,s1180,trivial⟩
+
+theorem s1492 : Excludes 12 6 26 0x9b684a04494668785624022301 :=
+  LayerReplay.replay validSix complete 0x9b684a04494668785624022301 1 [(154,0x0,0x9b9a684a04494668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,0,9,false,[1]),(21,5,6,false,[1]),(22,16,17,true,[6]),(23,7,8,false,[1]),(25,16,17,true,[9]),(26,16,17,true,[10]),(35,0,0,false,[]),(36,0,0,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,0,9,false,[3]),(53,5,6,false,[3]),(54,0,20,true,[6]),(55,7,8,false,[3]),(57,18,19,true,[9]),(58,18,19,true,[10]),(69,0,9,false,[4]),(70,0,0,false,[]),(71,0,9,false,[4]),(73,0,9,false,[4]),(86,0,20,false,[]),(87,5,6,false,[5]),(89,5,6,false,[5]),(90,5,6,false,[5]),(103,0,20,false,[]),(105,0,9,false,[4]),(106,20,21,true,[10]),(121,7,8,false,[7]),(122,7,8,false,[7])]
+    (by decide +kernel) ⟨s1180,trivial⟩
+
+theorem s1493 : Excludes 12 6 26 0xab684a04494668785624022301 :=
+  LayerReplay.replay validSix complete 0xab684a04494668785624022301 1 [(107,0x0,0x6bab684a04494668785624022301),(154,0xab,0x9b9a684a04494668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,0,9,false,[1]),(21,5,6,false,[1]),(22,16,17,true,[6]),(23,7,8,false,[1]),(25,16,17,true,[9]),(26,16,17,true,[10]),(35,0,0,false,[]),(36,0,0,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,0,9,false,[3]),(53,5,6,false,[3]),(54,0,20,true,[6]),(55,7,8,false,[3]),(57,18,19,true,[9]),(58,18,19,true,[10]),(69,0,9,false,[4]),(70,0,0,false,[]),(71,0,9,false,[4]),(73,0,0,false,[]),(74,0,9,false,[4]),(86,0,20,false,[]),(87,5,6,false,[5]),(89,5,6,false,[5]),(90,5,6,false,[5]),(103,0,20,false,[]),(105,0,9,false,[4]),(106,20,21,true,[10]),(121,7,8,false,[7]),(122,7,8,false,[7])]
+    (by decide +kernel) ⟨s1181,s1180,trivial⟩
+
+theorem s1494 : Excludes 12 6 26 0x6a9a4a04494668785624022301 :=
+  LayerReplay.replay validSix complete 0x6a9a4a04494668785624022301 1 [(104,0x0,0x6a9a684a04494668785624022301),(155,0x0,0x9b6a9a4a04494668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,0,9,false,[1]),(21,5,6,false,[1]),(22,16,17,true,[6]),(23,7,8,false,[1]),(25,16,17,true,[9]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,0,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(43,0,2,false,[2]),(52,0,9,false,[3]),(53,5,6,false,[3]),(54,0,20,true,[6]),(55,7,8,false,[3]),(57,18,19,true,[9]),(59,18,19,true,[11]),(69,0,9,false,[4]),(71,0,9,false,[4]),(73,0,0,false,[]),(75,0,9,false,[4]),(86,5,6,false,[5]),(87,5,6,false,[5]),(89,5,6,false,[5]),(91,5,6,false,[5]),(103,7,8,false,[6]),(105,0,20,false,[]),(107,20,25,true,[11]),(121,7,8,false,[7]),(123,7,8,false,[7])]
+    (by decide +kernel) ⟨s1179,s1182,trivial⟩
+
+theorem s1495 : Excludes 12 6 26 0x8a9a4a04494668785624022301 :=
+  LayerReplay.replay validSix complete 0x8a9a4a04494668785624022301 1 [(104,0x0,0x6a9a684a04494668785624022301),(155,0x0,0x9b8a9a4a04494668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3,6]),(20,0,9,false,[1]),(21,5,6,false,[1]),(23,7,8,false,[1]),(24,16,17,true,[6,8]),(25,16,17,true,[6,9]),(27,16,17,true,[6,11]),(35,0,0,false,[]),(36,0,0,false,[2]),(37,0,2,false,[2]),(39,0,2,false,[2]),(40,0,2,false,[2]),(41,0,2,false,[2]),(43,0,2,false,[2]),(52,0,9,false,[3]),(53,5,6,false,[3]),(55,7,8,false,[3]),(56,0,20,true,[6,8]),(57,18,19,true,[6,9]),(59,18,19,true,[6,11]),(69,0,9,false,[4]),(71,0,9,false,[4]),(72,0,0,false,[]),(73,0,0,false,[]),(75,0,9,false,[4]),(87,5,6,false,[5]),(88,0,25,false,[]),(89,5,6,false,[5]),(91,5,6,false,[5]),(120,0,25,false,[]),(121,7,8,false,[7]),(123,7,8,false,[7]),(137,0,21,false,[]),(139,21,25,true,[11])]
+    (by decide +kernel) ⟨s1179,s1183,trivial⟩
+
+theorem s1496 : Excludes 12 6 26 0x9b9a4a04494668785624022301 :=
+  LayerReplay.replay validSix complete 0x9b9a4a04494668785624022301 1 [(104,0x0,0x9b9a684a04494668785624022301),(106,0x0,0x9b6a9a4a04494668785624022301),(107,0x0,0x6b9b9a4a04494668785624022301),(138,0x0,0x9b8a9a4a04494668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3,6]),(20,0,9,false,[1]),(21,5,6,false,[1]),(23,7,8,false,[1]),(25,16,17,true,[6,9]),(27,16,17,true,[6,11]),(35,0,0,false,[]),(36,0,0,false,[2]),(37,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(43,0,2,false,[2]),(52,0,9,false,[3]),(53,5,6,false,[3]),(55,7,8,false,[3]),(57,18,19,true,[6,9]),(59,18,19,true,[6,11]),(69,0,9,false,[4]),(71,0,9,false,[4]),(73,0,9,false,[4]),(75,0,0,false,[]),(87,5,6,false,[5]),(89,5,6,false,[5]),(91,5,6,false,[5]),(121,7,8,false,[7]),(123,7,8,false,[7])]
+    (by decide +kernel) ⟨s1180,s1182,s1184,s1183,trivial⟩
+
+theorem s1497 : Excludes 12 6 26 0x6b9b4a04494668785624022301 :=
+  LayerReplay.replay validSix complete 0x6b9b4a04494668785624022301 1 [(154,0x0,0x6b9b9a4a04494668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,0,9,false,[1]),(21,5,6,false,[1]),(22,16,17,true,[6]),(23,7,8,false,[1]),(25,16,17,true,[9]),(26,16,17,true,[10]),(35,0,0,false,[]),(36,0,0,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,0,9,false,[3]),(53,5,6,false,[3]),(54,0,20,true,[6]),(55,7,8,false,[3]),(57,18,19,true,[9]),(58,18,19,true,[10]),(69,0,9,false,[4]),(70,0,0,false,[]),(71,0,9,false,[4]),(73,0,9,false,[4]),(86,5,6,false,[5]),(87,5,6,false,[5]),(89,5,6,false,[5]),(90,5,6,false,[5]),(103,7,8,false,[6]),(105,0,20,false,[]),(106,20,25,true,[10]),(121,7,8,false,[7]),(122,7,8,false,[7])]
+    (by decide +kernel) ⟨s1184,trivial⟩
+
+theorem s1498 : Excludes 12 6 26 0x6bab4a04494668785624022301 :=
+  LayerReplay.replay validSix complete 0x6bab4a04494668785624022301 1 [(104,0x0,0x6bab684a04494668785624022301),(154,0xab,0x9b6a9a4a04494668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,0,9,false,[1]),(21,5,6,false,[1]),(22,16,17,true,[6]),(23,7,8,false,[1]),(25,16,17,true,[9]),(26,16,17,true,[10]),(35,0,0,false,[]),(36,0,0,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,0,9,false,[3]),(53,5,6,false,[3]),(54,18,19,true,[6]),(55,7,8,false,[3]),(57,18,19,true,[9]),(58,18,19,true,[10]),(69,0,9,false,[4]),(71,0,9,false,[4]),(73,0,0,false,[]),(74,0,9,false,[4]),(86,5,6,false,[5]),(87,5,6,false,[5]),(89,5,6,false,[5]),(90,5,6,false,[5]),(103,7,8,false,[6]),(105,20,26,true,[9]),(106,0,20,false,[]),(121,7,8,false,[7]),(122,7,8,false,[7])]
+    (by decide +kernel) ⟨s1181,s1182,trivial⟩
+
+theorem s1499 : Excludes 12 6 26 0x8bab4a04494668785624022301 :=
+  LayerReplay.replay validSix complete 0x8bab4a04494668785624022301 1 [(104,0x0,0x6bab684a04494668785624022301),(154,0xab,0x9b8a9a4a04494668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3,6]),(20,0,9,false,[1]),(21,5,6,false,[1]),(23,7,8,false,[1]),(24,16,17,true,[6,8]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(35,0,0,false,[]),(36,0,0,false,[2]),(37,0,2,false,[2]),(39,0,2,false,[2]),(40,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,0,9,false,[3]),(53,5,6,false,[3]),(55,7,8,false,[3]),(56,0,26,true,[8]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(69,0,9,false,[4]),(71,0,9,false,[4]),(72,0,0,false,[]),(73,0,0,false,[]),(74,0,9,false,[4]),(87,5,6,false,[5]),(88,0,26,false,[]),(89,5,6,false,[5]),(90,5,6,false,[5]),(120,0,26,false,[]),(121,7,8,false,[7]),(122,7,8,false,[7]),(137,21,26,true,[9]),(138,0,21,false,[])]
+    (by decide +kernel) ⟨s1181,s1183,trivial⟩
+
+theorem s1500 : Excludes 12 6 26 0x499a6804494668785624022301 :=
+  LayerReplay.replay validSix complete 0x499a6804494668785624022301 1 [(36,0x0,0x24499a6804494668785624022301),(155,0x0,0x9b499a6804494668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(21,5,6,false,[1]),(22,16,17,true,[6]),(23,7,8,false,[1]),(25,9,10,false,[4]),(27,16,17,true,[11]),(35,0,0,false,[]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(43,0,2,false,[2]),(53,5,6,false,[3]),(54,0,20,true,[6]),(55,7,8,false,[3]),(57,9,10,false,[4]),(59,18,19,true,[11]),(86,0,20,false,[]),(87,5,6,false,[5]),(89,5,6,false,[5]),(91,5,6,false,[5]),(103,0,20,false,[]),(105,0,9,false,[4]),(107,20,21,true,[11]),(121,7,8,false,[7]),(123,7,8,false,[7])]
+    (by decide +kernel) ⟨s1185,s1186,trivial⟩
+
+theorem s1501 : Excludes 12 6 26 0x9b9a6804494668785624022301 :=
+  LayerReplay.replay validSix complete 0x9b9a6804494668785624022301 1 [(75,0xab,0x9b9a684a04494668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[5]),(21,5,6,false,[1]),(22,16,17,true,[6]),(23,7,8,false,[1]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[5]),(53,5,6,false,[3]),(54,0,20,true,[6]),(55,7,8,false,[3]),(59,18,19,true,[11]),(69,5,6,false,[4]),(70,0,0,false,[]),(71,7,8,false,[4]),(86,0,20,false,[]),(87,5,6,false,[5]),(91,5,6,false,[5]),(103,0,20,false,[]),(107,0,0,true,[11]),(123,7,8,false,[7])]
+    (by decide +kernel) ⟨s1180,trivial⟩
+
+theorem s1502 : Excludes 12 6 26 0x4aab6804494668785624022301 :=
+  ChargeStep.useChild 0x4aab6804494668785624022301 0x454aab6804494668785624022301 0x0 4 (by decide +kernel) (s1187)
+
+theorem s1503 : Excludes 12 6 26 0x9bab6804494668785624022301 :=
+  ChargeStep.useChild 0x9bab6804494668785624022301 0x1b9bab6804494668785624022301 0x0 27 (by decide +kernel) (s1188)
+
+theorem s1504 : Excludes 12 6 26 0x24499a04494668785624022301 :=
+  LayerReplay.replay validSix complete 0x24499a04494668785624022301 1 [(75,0x0,0x4b24499a04494668785624022301),(104,0x0,0x24499a6804494668785624022301),(106,0x0,0x6a24499a04494668785624022301),(155,0x0,0x9b24499a04494668785624022301)] [] [(19,16,17,true,[3,6]),(20,2,9,false,[]),(21,5,6,false,[1]),(23,7,8,false,[1]),(25,16,17,true,[6,9]),(27,16,17,true,[6,11]),(52,0,9,false,[]),(53,5,6,false,[3]),(55,7,8,false,[3]),(57,18,19,true,[6,9]),(59,18,19,true,[6,11]),(69,5,6,false,[4]),(71,7,8,false,[4]),(73,0,2,false,[]),(87,5,6,false,[5]),(89,5,6,false,[5]),(91,5,6,false,[5]),(121,7,8,false,[7]),(123,7,8,false,[7])]
+    (by decide +kernel) ⟨s1189,s1185,s1190,s1191,trivial⟩
+
+theorem s1505 : Excludes 12 6 26 0x6a499a04494668785624022301 :=
+  LayerReplay.replay validSix complete 0x6a499a04494668785624022301 1 [(36,0x0,0x6a24499a04494668785624022301),(155,0x0,0x9b6a499a04494668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(21,5,6,false,[1]),(22,16,17,true,[6]),(23,7,8,false,[1]),(25,9,10,false,[4]),(27,16,17,true,[11]),(35,0,0,false,[]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(43,0,2,false,[2]),(53,5,6,false,[3]),(54,0,20,true,[6]),(55,7,8,false,[3]),(57,9,10,false,[4]),(59,18,19,true,[11]),(86,5,6,false,[5]),(87,5,6,false,[5]),(89,5,6,false,[5]),(91,5,6,false,[5]),(103,7,8,false,[6]),(105,0,20,false,[]),(107,20,25,true,[11]),(121,7,8,false,[7]),(123,7,8,false,[7])]
+    (by decide +kernel) ⟨s1190,s1192,trivial⟩
+
+theorem s1506 : Excludes 12 6 26 0x9b499a04494668785624022301 :=
+  LayerReplay.replay validSix complete 0x9b499a04494668785624022301 1 [(36,0x0,0x9b24499a04494668785624022301),(104,0x0,0x9b499a6804494668785624022301),(106,0x0,0x9b6a499a04494668785624022301),(107,0x0,0x6b9b499a04494668785624022301),(139,0x0,0x8b9b499a04494668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3,6]),(21,5,6,false,[1]),(23,7,8,false,[1]),(25,16,17,true,[6,9]),(27,16,17,true,[6,11]),(35,0,0,false,[]),(37,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(43,0,2,false,[2]),(53,5,6,false,[3]),(55,7,8,false,[3]),(57,18,19,true,[6,9]),(59,18,19,true,[6,11]),(87,5,6,false,[5]),(89,5,6,false,[5]),(91,5,6,false,[5]),(121,7,8,false,[7]),(123,7,8,false,[7])]
+    (by decide +kernel) ⟨s1191,s1186,s1192,s1193,s1194,trivial⟩
+
+theorem s1507 : Excludes 12 6 26 0x9b6a9a04494668785624022301 :=
+  LayerReplay.replay validSix complete 0x9b6a9a04494668785624022301 1 [(75,0xab,0x6b9b9a4a04494668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[5]),(21,5,6,false,[1]),(22,16,17,true,[6]),(23,7,8,false,[1]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[5]),(53,5,6,false,[3]),(54,0,20,true,[6]),(55,7,8,false,[3]),(59,18,19,true,[11]),(69,5,6,false,[4]),(70,0,0,false,[]),(71,7,8,false,[4]),(86,5,6,false,[5]),(87,5,6,false,[5]),(91,5,6,false,[5]),(103,7,8,false,[6]),(107,0,25,true,[11]),(123,7,8,false,[7])]
+    (by decide +kernel) ⟨s1184,trivial⟩
+
+theorem s1508 : Excludes 12 6 26 0x6b9b9a04494668785624022301 :=
+  LayerReplay.replay validSix complete 0x6b9b9a04494668785624022301 1 [(70,0xab,0x9b6a9a4a04494668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[5]),(21,5,6,false,[1]),(22,16,17,true,[6]),(23,7,8,false,[1]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(52,5,6,false,[5]),(53,5,6,false,[3]),(54,18,19,true,[6]),(55,7,8,false,[3]),(69,5,6,false,[4]),(71,7,8,false,[4]),(86,5,6,false,[5]),(87,5,6,false,[5]),(103,7,8,false,[6])]
+    (by decide +kernel) ⟨s1182,trivial⟩
+
+theorem s1509 : Excludes 12 6 26 0xb64aab04494668785624022301 :=
+  LayerReplay.replay validSix complete 0xb64aab04494668785624022301 1 [(36,0x0,0x24b64aab04494668785624022301),(69,0x0,0x45b64aab04494668785624022301),(71,0x57,0x45b64aab04494668785624022301),(155,0x0,0x9bb64aab04494668785624022301),(171,0x0,0xabb64aab04494668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(21,5,6,false,[1]),(23,7,8,false,[1]),(25,16,17,true,[9]),(26,9,10,false,[4]),(27,16,17,true,[11]),(35,0,0,false,[]),(37,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(43,0,2,false,[2]),(53,5,6,false,[3]),(55,7,8,false,[3]),(57,18,19,true,[9]),(58,9,10,false,[4]),(59,18,19,true,[11]),(87,5,6,false,[5]),(89,5,6,false,[5]),(90,5,6,false,[5]),(91,5,6,false,[5]),(121,7,8,false,[7]),(122,7,8,false,[7]),(123,7,8,false,[7]),(154,0,10,false,[4])]
+    (by decide +kernel) ⟨s1195,s1196,s1196,s1335,s1336,trivial⟩
+
+theorem s1510 : Excludes 12 6 26 0x696bab04494668785624022301 :=
+  ChargeStep.useChild 0x696bab04494668785624022301 0x19696bab04494668785624022301 0x0 25 (by decide +kernel) (s1197)
+
+theorem s1511 : Excludes 12 6 26 0x1b9bab04494668785624022301 :=
+  LayerReplay.replay validSix complete 0x1b9bab04494668785624022301 1 [(20,0x13,0x341b9bab04494668785624022301),(74,0x0,0x4a1b9bab04494668785624022301),(104,0x0,0x1b9bab6804494668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3,6]),(21,5,6,false,[1]),(23,7,8,false,[1]),(25,16,17,true,[6]),(26,16,17,true,[6]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[5]),(53,5,6,false,[3]),(55,7,8,false,[3]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(69,5,6,false,[4]),(71,7,8,false,[4]),(73,0,26,false,[]),(87,5,6,false,[5]),(89,5,6,false,[5]),(90,5,6,false,[5]),(121,7,8,false,[7]),(122,7,8,false,[7]),(154,0,25,false,[])]
+    (by decide +kernel) ⟨s1309,s1198,s1188,trivial⟩
+
+theorem s1512 : Excludes 12 6 26 0x99b9a68494668785624022301 :=
+  LayerReplay.replay validSix complete 0x99b9a68494668785624022301 1 [] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(21,5,6,false,[1,4]),(22,16,17,true,[6]),(23,7,8,false,[1,4]),(25,0,10,false,[1]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3,5]),(53,5,6,false,[3,4]),(54,0,20,true,[6]),(55,7,8,false,[3,4]),(57,0,10,false,[3]),(59,18,19,true,[11]),(69,5,6,false,[4,5]),(71,5,6,false,[4,5]),(73,0,10,false,[4]),(75,5,6,false,[4,5]),(86,0,20,false,[]),(87,5,6,false,[4,5]),(89,0,10,false,[5]),(91,5,6,false,[4,5]),(103,0,20,false,[]),(105,0,10,false,[6]),(107,0,0,true,[11]),(121,0,10,false,[7]),(123,7,8,false,[4,7]),(155,0,0,false,[])]
+    (by decide +kernel) trivial
+
+theorem s1513 : Excludes 12 6 26 0x1b9bab68494668785624022301 :=
+  LayerReplay.replay validSix complete 0x1b9bab68494668785624022301 0 [(4,0x0,0x1b9bab6804494668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,16,17,false,[]),(21,5,6,false,[1,4]),(22,16,17,true,[6]),(23,7,8,false,[1,4]),(25,16,17,false,[]),(26,16,17,false,[]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(37,0,2,false,[0,2]),(38,0,2,false,[0,2]),(39,0,2,false,[0,2]),(41,0,2,false,[0,2]),(42,0,2,false,[0,2]),(52,5,6,false,[3,5]),(53,5,6,false,[3,4]),(54,18,19,true,[6]),(55,7,8,false,[3,4]),(57,18,19,true,[9]),(58,18,19,true,[10]),(69,5,6,false,[4,5]),(71,5,6,false,[4,5]),(73,0,26,false,[0]),(74,16,17,false,[4]),(86,16,17,false,[]),(87,5,6,false,[4,5]),(89,5,6,false,[4,5]),(90,5,6,false,[4,5]),(103,16,17,false,[]),(105,20,21,true,[9]),(106,20,21,true,[10]),(121,7,8,false,[4,7]),(122,7,8,false,[4,7]),(154,0,25,false,[0])]
+    (by decide +kernel) ⟨s1188,trivial⟩
+
+theorem s1514 : Excludes 12 6 26 0x6b9bab68494668785624022301 :=
+  LayerReplay.replay validSix complete 0x6b9bab68494668785624022301 0 [(4,0x0,0x46b9bab68494668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(21,5,6,false,[1,4]),(22,16,17,true,[6]),(23,7,8,false,[1,4]),(25,16,17,true,[9]),(26,16,17,true,[10]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(37,0,2,false,[0,2]),(38,0,2,false,[0,2]),(39,0,2,false,[0,2]),(41,0,2,false,[0,2]),(42,0,2,false,[0,2]),(52,5,6,false,[3,5]),(53,5,6,false,[3,4]),(54,18,19,true,[6]),(55,7,8,false,[3,4]),(57,18,19,true,[9]),(58,18,19,true,[10]),(69,5,6,false,[4,5]),(71,5,6,false,[4,5]),(73,0,26,false,[0]),(74,5,6,false,[4,5]),(86,20,23,false,[]),(87,5,6,false,[4,5]),(89,5,6,false,[4,5]),(90,5,6,false,[4,5]),(103,20,21,false,[]),(105,20,21,false,[]),(106,20,21,false,[]),(121,7,8,false,[4,7]),(122,7,8,false,[4,7]),(154,0,25,false,[0])]
+    (by decide +kernel) ⟨s1199,trivial⟩
+
+theorem s1515 : Excludes 12 6 26 0x99b6a9a494668785624022301 :=
+  LayerReplay.replay validSix complete 0x99b6a9a494668785624022301 1 [] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(21,5,6,false,[1,4]),(22,16,17,true,[6]),(23,7,8,false,[1,4]),(25,0,10,false,[1]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3,5]),(53,5,6,false,[3,4]),(54,0,20,true,[6]),(55,7,8,false,[3,4]),(57,0,10,false,[3]),(59,18,19,true,[11]),(69,5,6,false,[4,5]),(71,5,6,false,[4,5]),(73,0,10,false,[4]),(75,5,6,false,[4,5]),(86,5,6,false,[4,5]),(87,5,6,false,[4,5]),(89,0,10,false,[5]),(91,5,6,false,[4,5]),(103,7,8,false,[4,6]),(105,0,20,false,[]),(107,0,25,true,[11]),(121,0,10,false,[7]),(123,7,8,false,[4,7]),(155,0,0,false,[])]
+    (by decide +kernel) trivial
+
+theorem s1516 : Excludes 12 6 26 0x6b099b9a494668785624022301 :=
+  LayerReplay.replay validSix complete 0x6b099b9a494668785624022301 1 [] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(21,5,6,false,[1,4]),(22,16,17,true,[6]),(23,7,8,false,[1,4]),(25,0,10,false,[1]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(52,5,6,false,[3,5]),(53,5,6,false,[3,4]),(54,18,19,true,[6]),(55,7,8,false,[3,4]),(57,0,10,false,[3]),(69,5,6,false,[4,5]),(70,5,6,false,[4,5]),(71,5,6,false,[4,5]),(73,0,10,false,[4]),(86,5,6,false,[4,5]),(87,5,6,false,[4,5]),(89,0,10,false,[5]),(103,7,8,false,[4,6]),(105,0,20,false,[]),(121,0,10,false,[7])]
+    (by decide +kernel) trivial
+
+theorem s1517 : Excludes 12 6 26 0x19696bab494668785624022301 :=
+  LayerReplay.replay validSix complete 0x19696bab494668785624022301 0 [(4,0x0,0x19696bab04494668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,16,17,false,[]),(21,5,6,false,[1,4]),(22,16,17,false,[]),(23,7,8,false,[1,4]),(26,16,17,false,[]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(37,0,2,false,[0,2]),(38,0,2,false,[0,2]),(39,0,2,false,[0,2]),(42,0,2,false,[0,2]),(52,5,6,false,[3,5]),(53,5,6,false,[3,4]),(54,18,19,true,[6]),(55,7,8,false,[3,4]),(58,18,19,true,[10]),(69,5,6,false,[4,5]),(70,20,26,false,[]),(71,5,6,false,[4,5]),(74,16,17,false,[4]),(86,5,6,false,[4,5]),(87,5,6,false,[4,5]),(90,5,6,false,[4,5]),(103,7,8,false,[4,6]),(106,20,25,false,[]),(122,7,8,false,[4,7])]
+    (by decide +kernel) ⟨s1197,trivial⟩
+
+theorem s1518 : Excludes 12 6 26 0x89696bab494668785624022301 :=
+  LayerReplay.replay validSix complete 0x89696bab494668785624022301 0 [(4,0x0,0x489696bab494668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(21,5,6,false,[1,4]),(22,16,17,true,[6]),(23,7,8,false,[1,4]),(24,16,17,true,[8]),(26,16,17,true,[10]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(37,0,2,false,[0,2]),(38,0,2,false,[0,2]),(39,0,2,false,[0,2]),(40,0,2,false,[0,2]),(42,0,2,false,[0,2]),(52,5,6,false,[3,5]),(53,5,6,false,[3,4]),(54,18,19,true,[6]),(55,7,8,false,[3,4]),(56,18,19,true,[8]),(58,18,19,true,[10]),(69,5,6,false,[4,5]),(70,20,26,false,[]),(71,5,6,false,[4,5]),(74,5,6,false,[4,5]),(86,5,6,false,[4,5]),(87,5,6,false,[4,5]),(88,0,25,false,[0]),(90,5,6,false,[4,5]),(103,7,8,false,[4,6]),(104,0,21,false,[0]),(106,20,25,false,[]),(120,0,25,false,[0]),(122,7,8,false,[4,7]),(138,20,21,false,[])]
+    (by decide +kernel) ⟨s1200,trivial⟩
+
+theorem s1519 : Excludes 12 6 26 0x46b9bab494668785624022301 :=
+  LayerReplay.replay validSix complete 0x46b9bab494668785624022301 1 [(74,0x0,0x4a046b9bab494668785624022301),(104,0x0,0x46b9bab68494668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[5]),(21,5,6,false,[1]),(22,16,17,true,[6]),(23,7,8,false,[1]),(25,16,17,true,[9]),(26,16,17,true,[10]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[5]),(53,5,6,false,[3]),(54,16,17,true,[1,6]),(55,7,8,false,[3]),(57,18,19,true,[9]),(58,18,19,true,[10]),(69,5,6,false,[4]),(70,0,0,false,[]),(71,7,8,false,[4]),(73,0,26,false,[]),(86,5,6,false,[5]),(87,5,6,false,[5]),(89,5,6,false,[5]),(90,5,6,false,[5]),(103,7,8,false,[6]),(105,0,20,false,[]),(106,0,20,false,[]),(121,7,8,false,[7]),(122,7,8,false,[7]),(154,0,25,false,[])]
+    (by decide +kernel) ⟨s1201,s1199,trivial⟩
+
+theorem s1520 : Excludes 12 6 26 0x48b9bab494668785624022301 :=
+  LayerReplay.replay validSix complete 0x48b9bab494668785624022301 1 [(74,0x0,0x4a048b9bab494668785624022301),(104,0x0,0x46b9bab68494668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3,6]),(20,5,6,false,[5]),(21,5,6,false,[1]),(23,7,8,false,[1]),(24,16,17,true,[6,8]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(39,0,2,false,[2]),(40,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[5]),(53,5,6,false,[3]),(55,7,8,false,[3]),(56,0,0,true,[8]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(69,5,6,false,[4]),(71,7,8,false,[4]),(72,0,0,false,[]),(73,0,26,false,[]),(87,5,6,false,[5]),(88,0,25,false,[]),(89,5,6,false,[5]),(90,5,6,false,[5]),(120,0,25,false,[]),(121,7,8,false,[7]),(122,7,8,false,[7]),(137,0,21,false,[]),(138,0,21,false,[]),(154,0,25,false,[])]
+    (by decide +kernel) ⟨s1202,s1199,trivial⟩
+
+theorem s1521 : Excludes 12 6 26 0x799a5925574668785624022301 :=
+  LayerReplay.replay validSix complete 0x799a5925574668785624022301 0 [(7,0x0,0x7799a5925574668785624022301),(104,0x9a7a69564938281303,0xa77541a191816486876514313210),(105,0x0,0x69799a5925574668785624022301),(106,0x9a897a594638281303,0xa77541a191816486876514313210),(138,0x9a897a594638281303,0xa75175a191816486876514313210)] [] [(19,16,17,true,[3,6]),(20,5,6,false,[1]),(21,2,5,false,[0]),(25,16,17,true,[6,9]),(27,16,17,true,[6,11]),(52,5,6,false,[3]),(53,0,5,false,[0]),(57,18,19,true,[6,9]),(59,18,19,true,[6,11]),(69,4,5,false,[4]),(73,5,6,false,[4]),(75,5,6,false,[4]),(89,0,2,false,[0]),(91,4,5,false,[5]),(155,21,22,true,[8,11])]
+    (by decide +kernel) ⟨s1203,MirrorLayer.mirror 0x7a57141a19184668785641132301 0xa77541a191816486876514313210 s1076 (by decide +kernel),s1204,MirrorLayer.mirror 0x7a57141a19184668785641132301 0xa77541a191816486876514313210 s1076 (by decide +kernel),MirrorLayer.mirror 0x7a15571a19184668785641132301 0xa75175a191816486876514313210 s1079 (by decide +kernel),trivial⟩
+
+theorem s1522 : Excludes 12 6 26 0x7799a25574668785624022301 :=
+  LayerReplay.replay validSix complete 0x7799a25574668785624022301 1 [(90,0x0,0x7799a5925574668785624022301),(91,0x9b897b59463b2b1808,0xb3b7ba7591816486876514313210),(104,0x9a7a6858463a2a1808,0xa3a7a95475816486876514313210),(105,0x0,0x6907799a25574668785624022301),(106,0x9a7a6958463a2a1808,0xa3a794a975816486876514313210),(171,0xab9a7a58463a2a1808,0xb9a3a7a975816486876514313210)] [] [(19,16,17,true,[3,6]),(20,5,6,false,[1]),(21,2,5,false,[]),(23,0,9,false,[1]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(27,16,17,true,[6,11]),(52,5,6,false,[3]),(53,0,5,false,[]),(55,0,9,false,[3]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(59,18,19,true,[6,11]),(69,5,6,false,[4]),(71,0,9,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(75,5,6,false,[4]),(87,0,5,false,[5]),(89,0,2,false,[]),(121,0,0,false,[]),(122,0,0,false,[]),(123,0,9,false,[7]),(154,5,7,false,[]),(155,21,22,true,[8,11])]
+    (by decide +kernel) ⟨s1203,MirrorLayer.mirror 0x3b7bab5719184668785641132301 0xb3b7ba7591816486876514313210 s1114 (by decide +kernel),MirrorLayer.mirror 0x3a7a9a4557184668785641132301 0xa3a7a95475816486876514313210 s1124 (by decide +kernel),s1205,MirrorLayer.mirror 0x3a7a499a57184668785641132301 0xa3a794a975816486876514313210 s1145 (by decide +kernel),MirrorLayer.mirror 0x9b3a7a9a57184668785641132301 0xb9a3a7a975816486876514313210 s1156 (by decide +kernel),trivial⟩
+
+theorem s1523 : Excludes 12 6 26 0x69799a25574668785624022301 :=
+  LayerReplay.replay validSix complete 0x69799a25574668785624022301 0 [(7,0x0,0x6907799a25574668785624022301),(90,0x0,0x69799a5925574668785624022301),(91,0x9b897b67594638281303,0x74b7ba7591816486876514313210),(107,0x0,0x6b69799a25574668785624022301),(171,0xab9a7a67584638281303,0xb974a7a975816486876514313210)] [] [(19,16,17,true,[3]),(20,5,6,false,[1]),(21,2,5,false,[0]),(22,16,17,true,[6]),(26,16,17,true,[10]),(27,16,17,true,[11]),(52,5,6,false,[3]),(53,0,5,false,[0]),(54,18,19,true,[6]),(58,18,19,true,[10]),(59,18,19,true,[11]),(69,5,6,false,[4]),(70,5,6,false,[4]),(74,5,6,false,[4]),(75,5,6,false,[4]),(86,0,2,false,[0]),(106,5,7,false,[7])]
+    (by decide +kernel) ⟨s1205,s1204,MirrorLayer.mirror 0x477bab5719184668785641132301 0x74b7ba7591816486876514313210 s1115 (by decide +kernel),s1346,MirrorLayer.mirror 0x9b477a9a57184668785641132301 0xb974a7a975816486876514313210 s1157 (by decide +kernel),trivial⟩
+
+theorem s1524 : Excludes 12 6 26 0xab796805594668785624022301 :=
+  LayerReplay.replay validSix complete 0xab796805594668785624022301 1 [] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(26,16,17,true,[10]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(42,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,0,20,true,[6]),(58,18,19,true,[10]),(59,18,19,true,[11]),(69,0,5,false,[4]),(74,5,6,false,[4]),(75,5,6,false,[4]),(86,0,20,false,[]),(90,0,5,false,[5]),(91,0,5,false,[5]),(106,20,21,true,[10]),(107,0,0,true,[11])]
+    (by decide +kernel) trivial
+
+theorem s1525 : Excludes 12 6 26 0x9a7a6805594668785624022301 :=
+  LayerReplay.replay validSix complete 0x9a7a6805594668785624022301 1 [(155,0x0,0x9b9a7a6805594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(25,16,17,true,[9]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(41,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,0,20,true,[6]),(57,18,19,true,[9]),(59,18,19,true,[11]),(69,0,5,false,[4]),(73,5,6,false,[4]),(75,5,6,false,[4]),(86,0,20,false,[]),(89,0,5,false,[5]),(91,0,5,false,[5]),(105,20,21,true,[9]),(107,20,21,true,[11])]
+    (by decide +kernel) ⟨s1206,trivial⟩
+
+theorem s1526 : Excludes 12 6 26 0x9b7a6805594668785624022301 :=
+  LayerReplay.replay validSix complete 0x9b7a6805594668785624022301 1 [(154,0x0,0x9a9b7a6805594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(25,16,17,true,[9]),(26,16,17,true,[10]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,0,20,true,[6]),(57,18,19,true,[9]),(58,18,19,true,[10]),(69,0,5,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(86,0,20,false,[]),(89,0,5,false,[5]),(90,0,5,false,[5]),(105,20,21,true,[9]),(106,0,23,true,[10])]
+    (by decide +kernel) ⟨s1207,trivial⟩
+
+theorem s1527 : Excludes 12 6 26 0xab7a6805594668785624022301 :=
+  LayerReplay.replay validSix complete 0xab7a6805594668785624022301 1 [(154,0xab,0x9a9b7a6805594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(25,16,17,true,[9]),(26,16,17,true,[10]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,0,20,true,[6]),(57,18,19,true,[9]),(58,18,19,true,[10]),(69,0,5,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(86,0,20,false,[]),(89,0,0,false,[]),(90,0,5,false,[5]),(105,0,21,true,[9]),(106,20,21,true,[10])]
+    (by decide +kernel) ⟨s1207,trivial⟩
+
+theorem s1528 : Excludes 12 6 26 0x9b9a6805594668785624022301 :=
+  LayerReplay.replay validSix complete 0x9b9a6805594668785624022301 1 [(123,0xab,0x9a9b7a6805594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(23,16,17,true,[7]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,0,20,true,[6]),(55,18,19,true,[7]),(59,18,19,true,[11]),(69,0,5,false,[4]),(71,5,6,false,[4]),(75,5,6,false,[4]),(86,0,20,false,[]),(87,0,5,false,[5]),(91,0,5,false,[5]),(103,0,20,false,[]),(107,0,0,true,[11])]
+    (by decide +kernel) ⟨s1207,trivial⟩
+
+theorem s1529 : Excludes 12 6 26 0x9bab6805594668785624022301 :=
+  LayerReplay.replay validSix complete 0x9bab6805594668785624022301 1 [(107,0x0,0x6b9bab6805594668785624022301),(121,0x0,0x799bab6805594668785624022301),(122,0x0,0x9b7aab6805594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,16,17,true,[9]),(26,16,17,true,[10]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,0,20,true,[6]),(55,18,19,true,[7]),(57,18,19,true,[9]),(58,18,19,true,[10]),(69,0,5,false,[4]),(71,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(86,0,20,false,[]),(87,0,5,false,[5]),(89,0,5,false,[5]),(90,0,5,false,[5]),(103,0,20,false,[]),(105,0,21,true,[9]),(106,20,21,true,[10]),(154,0,25,true,[11])]
+    (by decide +kernel) ⟨s1209,s1210,s1351,trivial⟩
+
+theorem s1530 : Excludes 12 6 26 0xab697905594668785624022301 :=
+  LayerReplay.replay validSix complete 0xab697905594668785624022301 1 [] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(26,16,17,true,[10]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(42,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,18,19,true,[6]),(58,18,19,true,[10]),(59,18,19,true,[11]),(69,0,5,false,[4]),(70,0,25,false,[]),(74,5,6,false,[4]),(75,5,6,false,[4]),(86,0,20,false,[]),(90,0,5,false,[5]),(91,0,5,false,[5]),(106,20,25,true,[10]),(107,0,25,true,[11])]
+    (by decide +kernel) trivial
+
+theorem s1531 : Excludes 12 6 26 0x6bab7905594668785624022301 :=
+  LayerReplay.replay validSix complete 0x6bab7905594668785624022301 1 [] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(26,16,17,true,[10]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,18,19,true,[6]),(58,18,19,true,[10]),(69,0,5,false,[4]),(70,5,6,false,[4]),(74,5,6,false,[4]),(86,0,5,false,[5]),(90,0,5,false,[5]),(106,0,20,false,[])]
+    (by decide +kernel) trivial
+
+theorem s1532 : Excludes 12 6 26 0x6a9a7a05594668785624022301 :=
+  LayerReplay.replay validSix complete 0x6a9a7a05594668785624022301 1 [(155,0x0,0x9b6a9a7a05594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(25,16,17,true,[9]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(41,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,0,20,true,[6]),(57,18,19,true,[9]),(59,18,19,true,[11]),(69,0,5,false,[4]),(70,0,25,false,[]),(73,5,6,false,[4]),(75,5,6,false,[4]),(86,0,20,false,[]),(89,0,5,false,[5]),(91,0,5,false,[5]),(105,0,20,false,[]),(107,20,25,true,[11])]
+    (by decide +kernel) ⟨s1211,trivial⟩
+
+theorem s1533 : Excludes 12 6 26 0x9b9a7a05594668785624022301 :=
+  LayerReplay.replay validSix complete 0x9b9a7a05594668785624022301 1 [(104,0x0,0x9b9a7a6805594668785624022301),(106,0x0,0x9b6a9a7a05594668785624022301),(107,0x0,0x6b9b9a7a05594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3,6]),(20,5,6,false,[1]),(21,0,5,false,[1]),(25,5,9,false,[1]),(27,16,17,true,[6,11]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(41,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(57,5,9,false,[3]),(59,18,19,true,[6,11]),(69,0,5,false,[4]),(73,5,6,false,[4]),(75,5,6,false,[4]),(89,0,5,false,[5]),(91,0,5,false,[5])]
+    (by decide +kernel) ⟨s1206,s1211,s1212,trivial⟩
+
+theorem s1534 : Excludes 12 6 26 0x6b9b7a05594668785624022301 :=
+  LayerReplay.replay validSix complete 0x6b9b7a05594668785624022301 1 [(154,0x0,0x9a6b9b7a05594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(25,16,17,true,[9]),(26,16,17,true,[10]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,18,19,true,[6]),(57,18,19,true,[9]),(58,18,19,true,[10]),(69,0,5,false,[4]),(70,0,25,false,[]),(73,5,6,false,[4]),(74,5,6,false,[4]),(86,0,20,false,[]),(89,0,5,false,[5]),(90,0,5,false,[5]),(105,0,20,false,[]),(106,20,25,true,[10])]
+    (by decide +kernel) ⟨s1213,trivial⟩
+
+theorem s1535 : Excludes 12 6 26 0x9a9b7a05594668785624022301 :=
+  LayerReplay.replay validSix complete 0x9a9b7a05594668785624022301 1 [(104,0x0,0x9a9b7a6805594668785624022301),(106,0x0,0x6a9a9b7a05594668785624022301),(107,0x0,0x9a6b9b7a05594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3,6]),(20,5,6,false,[1]),(21,0,5,false,[1]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(69,0,5,false,[4])]
+    (by decide +kernel) ⟨s1207,s1214,s1213,trivial⟩
+
+theorem s1536 : Excludes 12 6 26 0x6bab7a05594668785624022301 :=
+  LayerReplay.replay validSix complete 0x6bab7a05594668785624022301 1 [(154,0xab,0x6a9a9b7a05594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(25,16,17,true,[9]),(26,16,17,true,[10]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,18,19,true,[6]),(57,18,19,true,[9]),(58,18,19,true,[10]),(69,0,5,false,[4]),(70,0,26,false,[]),(73,5,6,false,[4]),(74,5,6,false,[4]),(86,0,5,false,[5]),(89,0,0,false,[]),(90,0,5,false,[5]),(105,20,26,true,[9]),(106,0,20,false,[])]
+    (by decide +kernel) ⟨s1214,trivial⟩
+
+theorem s1537 : Excludes 12 6 26 0x9b6a9a05594668785624022301 :=
+  LayerReplay.replay validSix complete 0x9b6a9a05594668785624022301 1 [(123,0xab,0x9a6b9b7a05594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(23,16,17,true,[7]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,18,19,true,[6]),(55,18,19,true,[7]),(59,18,19,true,[11]),(69,0,5,false,[4]),(70,0,25,false,[]),(71,5,6,false,[4]),(75,5,6,false,[4]),(86,0,20,false,[]),(87,0,5,false,[5]),(91,0,5,false,[5]),(103,20,25,true,[7]),(107,0,25,true,[11])]
+    (by decide +kernel) ⟨s1213,trivial⟩
+
+theorem s1538 : Excludes 12 6 26 0x6b9b9a05594668785624022301 :=
+  LayerReplay.replay validSix complete 0x6b9b9a05594668785624022301 1 [(103,0x0,0x676b9b9a05594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(23,16,17,true,[7]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,18,19,true,[6]),(55,18,19,true,[7]),(69,0,5,false,[4]),(70,5,6,false,[4]),(71,5,6,false,[4]),(86,0,5,false,[5]),(87,0,5,false,[5])]
+    (by decide +kernel) ⟨s1215,trivial⟩
+
+theorem s1539 : Excludes 12 6 26 0x676bab05594668785624022301 :=
+  LayerReplay.replay validSix complete 0x676bab05594668785624022301 1 [(154,0x0,0x676b9b9a05594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(23,16,17,true,[7]),(25,16,17,true,[9]),(26,16,17,true,[10]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(55,18,19,true,[7]),(57,18,19,true,[9]),(58,18,19,true,[10]),(69,0,5,false,[4]),(71,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(87,0,5,false,[5]),(89,0,0,false,[]),(90,0,5,false,[5]),(121,20,26,true,[9]),(122,0,20,false,[])]
+    (by decide +kernel) ⟨s1215,trivial⟩
+
+theorem s1540 : Excludes 12 6 26 0x696bab05594668785624022301 :=
+  LayerReplay.replay validSix complete 0x696bab05594668785624022301 1 [(103,0x0,0x67696bab05594668785624022301),(122,0x0,0x7a696bab05594668785624022301),(137,0x0,0x89696bab05594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(23,16,17,true,[7]),(26,16,17,true,[10]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,18,19,true,[6]),(55,18,19,true,[7]),(58,18,19,true,[10]),(69,0,5,false,[4]),(70,5,6,false,[4]),(71,5,6,false,[4]),(74,5,6,false,[4]),(86,0,5,false,[5]),(87,0,5,false,[5]),(90,0,5,false,[5]),(106,20,25,true,[9])]
+    (by decide +kernel) ⟨s1216,s1352,s1217,trivial⟩
+
+theorem s1541 : Excludes 12 6 26 0x577aab05594668785624022301 :=
+  ChargeStep.useChild 0x577aab05594668785624022301 0x577a6bab05594668785624022301 0x6b 22 (by decide +kernel) (s1218)
+
+theorem s1542 : Excludes 12 6 26 0x6b9bab05594668785624022301 :=
+  LayerReplay.replay validSix complete 0x6b9bab05594668785624022301 1 [(104,0x0,0x6b9bab6805594668785624022301),(121,0x0,0x796b9bab05594668785624022301),(122,0x0,0x6b9b7aab05594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,16,17,true,[9]),(26,16,17,true,[10]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,0,20,true,[6]),(55,18,19,true,[7]),(57,18,19,true,[9]),(58,18,19,true,[10]),(69,0,5,false,[4]),(70,0,25,false,[]),(71,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(86,0,20,false,[]),(87,0,5,false,[5]),(89,0,5,false,[5]),(90,0,5,false,[5]),(103,20,25,true,[7]),(105,0,20,false,[]),(106,0,20,false,[]),(154,0,25,false,[])]
+    (by decide +kernel) ⟨s1209,s1220,s1353,trivial⟩
+
+theorem s1543 : Excludes 12 6 26 0x799bab05594668785624022301 :=
+  LayerReplay.replay validSix complete 0x799bab05594668785624022301 1 [(39,0x0,0x27799bab05594668785624022301),(104,0x0,0x799bab6805594668785624022301),(105,0x0,0x69799bab05594668785624022301),(107,0x0,0x796b9bab05594668785624022301),(139,0x0,0x8b799bab05594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3,6]),(20,5,6,false,[1]),(21,0,5,false,[1]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(69,0,5,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(89,0,5,false,[5]),(90,0,5,false,[5]),(154,0,25,true,[11])]
+    (by decide +kernel) ⟨s1221,s1210,s1222,s1220,s1223,trivial⟩
+
+theorem s1544 : Excludes 12 6 26 0x8b9bab05594668785624022301 :=
+  LayerReplay.replay validSix complete 0x8b9bab05594668785624022301 1 [(104,0x0,0x6b9bab6805594668785624022301),(121,0x0,0x8b799bab05594668785624022301),(122,0x0,0x8b9b7aab05594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3,6]),(20,5,6,false,[1]),(21,0,5,false,[1]),(23,16,17,true,[6,7]),(24,16,17,true,[6,8]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(39,0,2,false,[2]),(40,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(55,18,19,true,[6,7]),(56,0,0,true,[8]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(69,0,5,false,[4]),(71,5,6,false,[4]),(72,0,25,false,[]),(73,5,6,false,[4]),(74,5,6,false,[4]),(87,0,5,false,[5]),(88,0,0,false,[]),(89,0,5,false,[5]),(90,0,5,false,[5]),(120,0,25,false,[]),(137,0,21,false,[]),(138,0,21,false,[]),(154,0,25,false,[])]
+    (by decide +kernel) ⟨s1209,s1223,s1354,trivial⟩
+
+theorem s1545 : Excludes 12 6 26 0x9b9a7a68594668785624022301 :=
+  LayerReplay.replay validSix complete 0x9b9a7a68594668785624022301 0 [(5,0x0,0x9b9a7a6805594668785624022301),(7,0x57,0x9b9a7a6805594668785624022301),(9,0x0,0x99b9a7a68594668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(25,5,9,false,[1,5]),(27,16,17,true,[11]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(41,0,2,false,[0,2]),(43,0,2,false,[0,2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(57,5,9,false,[3,5]),(59,18,19,true,[11]),(73,5,6,false,[4,5]),(75,5,6,false,[4,5]),(105,5,9,false,[5,6]),(107,20,21,true,[11])]
+    (by decide +kernel) ⟨s1206,s1206,s1224,trivial⟩
+
+theorem s1546 : Excludes 12 6 26 0x9a9b7a68594668785624022301 :=
+  LayerReplay.replay validSix complete 0x9a9b7a68594668785624022301 0 [(5,0x0,0x9a9b7a6805594668785624022301),(7,0xab57,0x9a9b7a6805594668785624022301),(9,0x0,0x99a9b7a68594668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(52,5,6,false,[3,5]),(54,18,19,true,[6])]
+    (by decide +kernel) ⟨s1207,s1207,s1225,trivial⟩
+
+theorem s1547 : Excludes 12 6 26 0x99b9a68594668785624022301 :=
+  LayerReplay.replay validSix complete 0x99b9a68594668785624022301 1 [(123,0x0,0x7b099b9a68594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,0,10,false,[1]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3,5]),(54,0,20,true,[6]),(55,18,19,true,[7]),(57,0,10,false,[3]),(59,18,19,true,[11]),(71,5,6,false,[4,5]),(73,0,10,false,[4]),(75,5,6,false,[4,5]),(103,0,20,false,[]),(105,0,10,false,[6]),(107,0,0,true,[11]),(121,0,10,false,[7]),(155,0,0,false,[])]
+    (by decide +kernel) ⟨s1226,trivial⟩
+
+theorem s1548 : Excludes 12 6 26 0x7b9b9a68594668785624022301 :=
+  LayerReplay.replay validSix complete 0x7b9b9a68594668785624022301 0 [(5,0xab,0x9a9b7a6805594668785624022301),(7,0x57,0x9a9b7a6805594668785624022301),(9,0x0,0x7b099b9a68594668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(52,5,6,false,[3,5]),(54,18,19,true,[6])]
+    (by decide +kernel) ⟨s1207,s1207,s1226,trivial⟩
+
+theorem s1549 : Excludes 12 6 26 0x577aab68594668785624022301 :=
+  LayerReplay.replay validSix complete 0x577aab68594668785624022301 0 [(7,0x0,0x577aab6805594668785624022301),(154,0x0,0x9a577aab68594668785624022301),(155,0x0,0x9b577aab68594668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(22,16,17,true,[6]),(23,5,7,false,[1]),(25,16,17,true,[9]),(26,16,17,true,[10]),(27,16,17,true,[11]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(39,0,2,false,[0,2]),(41,0,2,false,[0,2]),(42,0,2,false,[0,2]),(43,0,2,false,[0,2]),(52,5,6,false,[3]),(54,18,19,true,[6]),(55,5,7,false,[3]),(57,18,19,true,[9]),(58,18,19,true,[10]),(59,18,19,true,[11]),(71,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(75,5,6,false,[4]),(103,0,20,false,[0]),(105,9,10,false,[7]),(106,20,10,false,[]),(107,20,21,true,[11]),(121,0,7,false,[0]),(122,0,5,false,[0]),(123,0,5,false,[0]),(171,0,7,false,[0])]
+    (by decide +kernel) ⟨s1208,s1227,s1228,trivial⟩
+
+theorem s1550 : Excludes 12 6 26 0x9a7aab68594668785624022301 :=
+  ChargeStep.useChild 0x9a7aab68594668785624022301 0x9a577aab68594668785624022301 0x57 7 (by decide +kernel) (s1227)
+
+theorem s1551 : Excludes 12 6 26 0x6b9bab68594668785624022301 :=
+  LayerReplay.replay validSix complete 0x6b9bab68594668785624022301 0 [(5,0x0,0x6b9bab6805594668785624022301),(121,0x0,0x796b9bab68594668785624022301),(122,0x0,0x6b9b7aab68594668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,16,17,true,[9]),(26,16,17,true,[10]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(39,0,2,false,[0,2]),(41,0,2,false,[0,2]),(42,0,2,false,[0,2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(55,18,19,true,[7]),(57,18,19,true,[9]),(58,18,19,true,[10]),(70,0,25,false,[0]),(71,20,21,false,[]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(103,20,25,false,[]),(105,20,21,false,[]),(106,20,21,false,[]),(154,0,25,false,[0])]
+    (by decide +kernel) ⟨s1209,s1229,s1360,trivial⟩
+
+theorem s1552 : Excludes 12 6 26 0x799bab68594668785624022301 :=
+  LayerReplay.replay validSix complete 0x799bab68594668785624022301 0 [(5,0x0,0x799bab6805594668785624022301),(7,0x0,0x7799bab68594668785624022301),(39,0x0,0x27799bab68594668785624022301),(107,0x0,0x796b9bab68594668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(25,16,17,true,[9]),(26,10,11,false,[1,7]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(41,0,2,false,[0,2]),(42,0,2,false,[0,2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(57,18,19,true,[9]),(58,10,11,false,[3,7]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(105,10,11,false,[7,10]),(106,10,11,false,[6,7]),(154,10,11,false,[7,9])]
+    (by decide +kernel) ⟨s1210,s1230,s1231,s1229,trivial⟩
+
+theorem s1553 : Excludes 12 6 26 0x9b6a9a7a594668785624022301 :=
+  LayerReplay.replay validSix complete 0x9b6a9a7a594668785624022301 0 [(5,0x0,0x9b6a9a7a05594668785624022301),(7,0x57,0x9b6a9a7a05594668785624022301),(9,0x0,0x99b6a9a7a594668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(25,5,9,false,[1,5]),(27,16,17,true,[11]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(41,0,2,false,[0,2]),(43,0,2,false,[0,2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(57,5,9,false,[3,5]),(59,18,19,true,[11]),(70,0,25,false,[0]),(73,5,6,false,[4,5]),(75,5,6,false,[4,5]),(105,0,20,false,[0]),(107,20,25,true,[11])]
+    (by decide +kernel) ⟨s1211,s1211,s1232,trivial⟩
+
+theorem s1554 : Excludes 12 6 26 0x99b9a7a594668785624022301 :=
+  LayerReplay.replay validSix complete 0x99b9a7a594668785624022301 1 [(104,0x0,0x99b9a7a68594668785624022301),(106,0x0,0x99b6a9a7a594668785624022301),(107,0x0,0x6b099b9a7a594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3,6]),(20,5,6,false,[1,5]),(25,5,9,false,[5]),(27,16,17,true,[6,11]),(35,0,0,false,[]),(36,0,2,false,[2]),(41,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3,5]),(57,5,9,false,[5]),(59,18,19,true,[6,11]),(73,5,6,false,[4,5]),(75,5,6,false,[4,5]),(155,0,0,false,[])]
+    (by decide +kernel) ⟨s1224,s1232,s1233,trivial⟩
+
+theorem s1555 : Excludes 12 6 26 0x6b9b9a7a594668785624022301 :=
+  LayerReplay.replay validSix complete 0x6b9b9a7a594668785624022301 0 [(5,0x0,0x6b9b9a7a05594668785624022301),(7,0x57,0x6b9b9a7a05594668785624022301),(9,0x0,0x6b099b9a7a594668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(25,5,9,false,[1,5]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(41,0,2,false,[0,2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(57,5,9,false,[3,5]),(70,5,6,false,[4,5]),(73,5,6,false,[4,5]),(105,0,20,false,[0])]
+    (by decide +kernel) ⟨s1212,s1212,s1233,trivial⟩
+
+theorem s1556 : Excludes 12 6 26 0x9a6b9b7a594668785624022301 :=
+  LayerReplay.replay validSix complete 0x9a6b9b7a594668785624022301 0 [(5,0x0,0x9a6b9b7a05594668785624022301),(7,0xab57,0x6a9a9b7a05594668785624022301),(9,0x0,0x99a6b9b7a594668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(70,0,25,false,[0])]
+    (by decide +kernel) ⟨s1213,s1214,s1234,trivial⟩
+
+theorem s1557 : Excludes 12 6 26 0x99a9b7a594668785624022301 :=
+  LayerReplay.replay validSix complete 0x99a9b7a594668785624022301 1 [(104,0x0,0x99a9b7a68594668785624022301),(106,0xab57,0x99a6b9b7a594668785624022301),(107,0x0,0x99a6b9b7a594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3,6]),(20,5,6,false,[1,5]),(25,0,11,false,[1]),(35,0,0,false,[]),(36,0,2,false,[2]),(41,0,2,false,[2]),(52,5,6,false,[3,5]),(57,0,11,false,[3]),(73,0,11,false,[4])]
+    (by decide +kernel) ⟨s1225,s1234,s1234,trivial⟩
+
+theorem s1558 : Excludes 12 6 26 0x99b6a9a594668785624022301 :=
+  LayerReplay.replay validSix complete 0x99b6a9a594668785624022301 1 [(123,0xab,0x99a6b9b7a594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,0,10,false,[1]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(55,18,19,true,[7]),(57,0,10,false,[3]),(59,18,19,true,[11]),(70,0,25,false,[]),(71,5,6,false,[4,5]),(73,0,10,false,[4]),(75,5,6,false,[4,5]),(103,20,25,true,[7]),(105,0,20,false,[]),(107,0,25,true,[11]),(121,0,10,false,[7]),(155,0,0,false,[])]
+    (by decide +kernel) ⟨s1234,trivial⟩
+
+theorem s1559 : Excludes 12 6 26 0x6b099b9a594668785624022301 :=
+  LayerReplay.replay validSix complete 0x6b099b9a594668785624022301 1 [(103,0x0,0x676b099b9a594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,0,10,false,[1]),(35,0,0,false,[]),(36,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(55,18,19,true,[7]),(57,0,10,false,[3]),(70,5,6,false,[4,5]),(71,5,6,false,[4,5]),(73,0,10,false,[4]),(105,0,20,false,[]),(121,0,10,false,[7])]
+    (by decide +kernel) ⟨s1235,trivial⟩
+
+theorem s1560 : Excludes 12 6 26 0x7b099b9a594668785624022301 :=
+  LayerReplay.replay validSix complete 0x7b099b9a594668785624022301 1 [(104,0x0,0x7b099b9a68594668785624022301),(106,0xab,0x99a6b9b7a594668785624022301),(107,0x57,0x99a6b9b7a594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3,6]),(20,5,6,false,[1,5]),(25,0,10,false,[1]),(35,0,0,false,[]),(36,0,2,false,[2]),(41,0,2,false,[2]),(52,5,6,false,[3,5]),(57,0,10,false,[3]),(73,0,10,false,[4])]
+    (by decide +kernel) ⟨s1226,s1234,s1234,trivial⟩
+
+theorem s1561 : Excludes 12 6 26 0x676b9b9a594668785624022301 :=
+  LayerReplay.replay validSix complete 0x676b9b9a594668785624022301 0 [(5,0x0,0x676b9b9a05594668785624022301),(6,0x0,0x6676b9b9a594668785624022301),(9,0x0,0x676b099b9a594668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(23,16,17,true,[7]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(39,0,2,false,[0,2]),(52,5,6,false,[3,5]),(55,18,19,true,[7]),(71,5,6,false,[4,5])]
+    (by decide +kernel) ⟨s1215,s1236,s1235,trivial⟩
+
+theorem s1562 : Excludes 12 6 26 0x6676bab594668785624022301 :=
+  LayerReplay.replay validSix complete 0x6676bab594668785624022301 1 [(154,0x0,0x6676b9b9a594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,0,7,false,[1]),(23,16,17,true,[7]),(25,16,17,true,[9]),(26,16,17,true,[10]),(35,0,0,false,[]),(36,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3,5]),(54,0,7,false,[3]),(55,18,19,true,[7]),(57,18,19,true,[9]),(58,18,19,true,[10]),(70,0,7,false,[4]),(71,5,6,false,[4,5]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(103,0,0,false,[]),(105,0,7,false,[6]),(106,0,7,false,[6]),(121,20,26,true,[9]),(122,0,20,false,[])]
+    (by decide +kernel) ⟨s1236,trivial⟩
+
+theorem s1563 : Excludes 12 6 26 0x67696bab594668785624022301 :=
+  LayerReplay.replay validSix complete 0x67696bab594668785624022301 0 [(5,0x0,0x67696bab05594668785624022301),(6,0x0,0x667696bab594668785624022301),(38,0x0,0x2667696bab594668785624022301),(137,0x0,0x8967696bab594668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(23,16,17,true,[7]),(26,10,11,false,[1,6]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(39,0,2,false,[0,2]),(42,0,2,false,[0,2]),(52,5,6,false,[3,5]),(55,18,19,true,[7]),(58,10,11,false,[3,6]),(71,5,6,false,[4,5]),(74,5,6,false,[4,5]),(122,10,11,false,[6,7])]
+    (by decide +kernel) ⟨s1216,s1237,s1364,s1238,trivial⟩
+
+theorem s1564 : Excludes 12 6 26 0x89696bab594668785624022301 :=
+  LayerReplay.replay validSix complete 0x89696bab594668785624022301 0 [(5,0x0,0x89696bab05594668785624022301),(103,0x0,0x8967696bab594668785624022301),(122,0x0,0x897a696bab594668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(23,16,17,true,[7]),(24,16,17,true,[8]),(26,16,17,true,[10]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(39,0,2,false,[0,2]),(40,0,2,false,[0,2]),(42,0,2,false,[0,2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(55,18,19,true,[7]),(56,18,19,true,[8]),(58,18,19,true,[10]),(70,5,6,false,[4,5]),(71,20,21,false,[]),(72,0,25,false,[0]),(74,5,6,false,[4,5]),(104,0,21,false,[0]),(106,20,25,false,[]),(120,0,25,false,[0]),(138,0,21,false,[0])]
+    (by decide +kernel) ⟨s1217,s1238,s1365,trivial⟩
+
+theorem s1565 : Excludes 12 6 26 0x577a6bab594668785624022301 :=
+  LayerReplay.replay validSix complete 0x577a6bab594668785624022301 0 [(7,0x0,0x577a6bab05594668785624022301),(105,0x0,0x577a696bab594668785624022301),(154,0x0,0x9a577a6bab594668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(22,16,17,true,[6]),(23,5,7,false,[1]),(25,16,17,true,[9]),(26,16,17,true,[10]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(39,0,2,false,[0,2]),(41,0,2,false,[0,2]),(42,0,2,false,[0,2]),(52,5,6,false,[3]),(54,18,19,true,[6]),(55,5,7,false,[3]),(57,18,19,true,[9]),(58,18,19,true,[10]),(70,5,6,false,[4]),(71,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(103,20,5,false,[]),(106,20,7,false,[]),(121,0,7,false,[0]),(122,0,5,false,[0])]
+    (by decide +kernel) ⟨s1218,s1239,s1240,trivial⟩
+
+theorem s1566 : Excludes 12 6 26 0x9a7a6bab594668785624022301 :=
+  ChargeStep.useChild 0x9a7a6bab594668785624022301 0x9a577a6bab594668785624022301 0x57 7 (by decide +kernel) (s1240)
+
+theorem s1567 : Excludes 12 6 26 0x9a577aab594668785624022301 :=
+  ChargeStep.useChild 0x9a577aab594668785624022301 0x9a577a6bab594668785624022301 0x6b 22 (by decide +kernel) (s1240)
+
+theorem s1568 : Excludes 12 6 26 0x9b577aab594668785624022301 :=
+  LayerReplay.replay validSix complete 0x9b577aab594668785624022301 0 [(7,0x0,0x579b7aab05594668785624022301),(104,0x0,0x9b577aab68594668785624022301),(107,0x0,0x6b9b577aab594668785624022301),(139,0x0,0x8b9b577aab594668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3,6]),(20,5,6,false,[1]),(23,5,7,false,[1]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(39,0,2,false,[0,2]),(41,0,2,false,[0,2]),(42,0,2,false,[0,2]),(52,5,6,false,[3]),(55,5,7,false,[3]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(71,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(121,5,7,false,[7]),(122,0,5,false,[0]),(154,7,25,true,[11])]
+    (by decide +kernel) ⟨s1219,s1228,s1241,s1242,trivial⟩
+
+theorem s1569 : Excludes 12 6 26 0x796b9bab594668785624022301 :=
+  LayerReplay.replay validSix complete 0x796b9bab594668785624022301 0 [(5,0x0,0x796b9bab05594668785624022301),(7,0x0,0x7796b9bab594668785624022301),(39,0x0,0x27796b9bab594668785624022301),(104,0x0,0x796b9bab68594668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(25,16,17,true,[9]),(26,10,11,false,[1,7]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(41,0,2,false,[0,2]),(42,0,2,false,[0,2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(57,18,19,true,[9]),(58,10,11,false,[3,7]),(70,0,25,false,[0]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(105,20,7,false,[7]),(106,0,20,false,[0]),(154,0,25,false,[0])]
+    (by decide +kernel) ⟨s1220,s1243,s1366,s1229,trivial⟩
+
+theorem s1570 : Excludes 12 6 26 0x7799bab594668785624022301 :=
+  LayerReplay.replay validSix complete 0x7799bab594668785624022301 1 [(104,0x0,0x7799bab68594668785624022301),(105,0x0,0x6907799bab594668785624022301),(107,0x0,0x7796b9bab594668785624022301),(139,0x0,0x8b07799bab594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3,6]),(20,5,6,false,[1,5]),(23,0,7,false,[1]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(35,0,0,false,[]),(36,0,2,false,[2]),(39,0,0,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3,5]),(55,0,7,false,[3]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(71,0,7,false,[4]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(121,0,0,false,[]),(122,0,7,false,[7]),(154,0,25,true,[11])]
+    (by decide +kernel) ⟨s1230,s1244,s1243,s1245,trivial⟩
+
+theorem s1571 : Excludes 12 6 26 0x69799bab594668785624022301 :=
+  LayerReplay.replay validSix complete 0x69799bab594668785624022301 0 [(5,0x0,0x69799bab05594668785624022301),(7,0x0,0x6907799bab594668785624022301),(39,0x0,0x6927799bab594668785624022301),(139,0x0,0x8b69799bab594668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(26,10,11,false,[1,7]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(42,0,2,false,[0,2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(58,10,11,false,[3,7]),(70,5,6,false,[4,5]),(74,5,6,false,[4,5]),(106,10,11,false,[6,7])]
+    (by decide +kernel) ⟨s1222,s1244,s1367,s1246,trivial⟩
+
+theorem s1572 : Excludes 12 6 26 0x8b799bab594668785624022301 :=
+  LayerReplay.replay validSix complete 0x8b799bab594668785624022301 0 [(5,0x0,0x8b799bab05594668785624022301),(7,0x0,0x8b07799bab594668785624022301),(39,0x0,0x8b27799bab594668785624022301),(104,0x0,0x796b9bab68594668785624022301),(105,0x0,0x8b69799bab594668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3,6]),(20,5,6,false,[1,5]),(24,16,17,true,[6,8]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(40,0,2,false,[0,2]),(41,0,2,false,[0,2]),(42,0,2,false,[0,2]),(52,5,6,false,[3,5]),(56,18,19,true,[6,8]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(72,0,25,false,[0]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(137,21,7,false,[7]),(138,0,21,false,[0]),(154,0,25,false,[0])]
+    (by decide +kernel) ⟨s1223,s1245,s1368,s1229,s1246,trivial⟩
+
+theorem s1573 : Excludes 12 6 26 0x9b04499a684668785624022301 :=
+  LayerReplay.replay validSix complete 0x9b04499a684668785624022301 1 [(171,0x0,0xab9b04499a684668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,0,9,false,[1]),(21,5,6,false,[1]),(22,16,17,true,[6]),(23,7,8,false,[1]),(25,9,11,false,[1]),(26,16,17,true,[10]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,0,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(43,0,2,false,[2]),(52,0,9,false,[3]),(53,5,6,false,[3]),(54,0,20,true,[6]),(55,7,8,false,[3]),(57,9,11,false,[3]),(58,18,19,true,[10]),(59,0,20,true,[11]),(69,0,9,false,[4]),(70,0,0,false,[]),(71,0,9,false,[4]),(73,0,9,false,[4]),(74,0,0,false,[]),(75,0,0,false,[]),(86,0,20,false,[]),(87,5,6,false,[5]),(89,5,6,false,[5]),(90,5,6,false,[5]),(91,5,6,false,[5]),(103,0,20,false,[]),(105,0,9,false,[4]),(106,0,0,true,[10]),(107,9,11,false,[9]),(121,7,8,false,[7]),(122,7,8,false,[7]),(123,7,8,false,[7]),(154,5,6,false,[5])]
+    (by decide +kernel) ⟨s1247,trivial⟩
+
+theorem s1574 : Excludes 12 6 26 0xab04499a684668785624022301 :=
+  LayerReplay.replay validSix complete 0xab04499a684668785624022301 1 [(107,0x0,0x6bab04499a684668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,0,9,false,[1]),(21,5,6,false,[1]),(22,16,17,true,[6]),(23,7,8,false,[1]),(25,16,17,true,[9]),(26,9,10,false,[1]),(35,0,0,false,[]),(36,0,0,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,0,9,false,[3]),(53,5,6,false,[3]),(54,0,20,true,[6]),(55,7,8,false,[3]),(57,18,19,true,[9]),(58,9,10,false,[3]),(69,0,9,false,[4]),(70,0,0,false,[]),(71,0,9,false,[4]),(73,0,0,false,[]),(74,0,9,false,[4]),(86,0,20,false,[]),(87,5,6,false,[5]),(89,5,6,false,[5]),(90,5,6,false,[5]),(103,0,20,false,[]),(105,0,9,false,[4]),(106,9,10,false,[6]),(121,7,8,false,[7]),(122,7,8,false,[7]),(154,9,10,false,[9])]
+    (by decide +kernel) ⟨s1248,trivial⟩
+
+theorem s1575 : Excludes 12 6 26 0x4b24499a684668785624022301 :=
+  LayerReplay.replay validSix complete 0x4b24499a684668785624022301 0 [(155,0x0,0x9b4b24499a684668785624022301),(171,0x0,0xab4b24499a684668785624022301)] [] [(19,16,17,true,[3]),(20,0,2,false,[0,1]),(21,5,6,false,[1]),(22,16,17,true,[6]),(23,7,8,false,[1]),(25,16,17,true,[9]),(26,16,17,true,[10]),(27,16,17,true,[11]),(52,0,2,false,[0,3]),(53,5,6,false,[3]),(54,18,19,true,[6]),(55,7,8,false,[3]),(57,18,19,true,[9]),(58,18,19,true,[10]),(59,18,19,true,[11]),(69,0,2,false,[0,4]),(70,0,2,false,[0]),(71,0,2,false,[0,4]),(73,0,2,false,[0]),(74,0,2,false,[0]),(86,0,20,false,[0]),(87,5,6,false,[5]),(89,5,6,false,[5]),(90,5,6,false,[5]),(91,5,6,false,[5]),(103,0,20,false,[0]),(105,0,9,false,[0]),(106,20,21,true,[10]),(107,20,20,true,[11]),(121,7,8,false,[7]),(122,7,8,false,[7]),(123,7,8,false,[7]),(154,5,6,false,[5])]
+    (by decide +kernel) ⟨s1249,s1250,trivial⟩
+
+theorem s1576 : Excludes 12 6 26 0x9b24499a684668785624022301 :=
+  LayerReplay.replay validSix complete 0x9b24499a684668785624022301 0 [(9,0x0,0x99b24499a684668785624022301),(171,0x0,0xab9b24499a684668785624022301)] [] [(19,16,17,true,[3]),(20,2,9,false,[0]),(21,5,6,false,[1]),(22,16,17,true,[6]),(23,7,8,false,[1]),(25,9,11,false,[1]),(26,16,17,true,[10]),(27,16,17,true,[11]),(52,0,9,false,[0]),(53,5,6,false,[3]),(54,18,19,true,[6]),(55,7,8,false,[3]),(57,9,11,false,[3]),(58,18,19,true,[10]),(59,18,19,true,[11]),(69,5,6,false,[4]),(70,0,2,false,[0]),(71,7,8,false,[4]),(73,9,11,false,[4]),(74,0,2,false,[0]),(75,0,2,false,[0]),(86,0,20,false,[0]),(87,5,6,false,[5]),(89,5,6,false,[5]),(90,5,6,false,[5]),(91,5,6,false,[5]),(103,0,20,false,[0]),(105,0,9,false,[0]),(106,20,21,true,[10]),(107,9,11,false,[9]),(121,7,8,false,[7]),(122,7,8,false,[7]),(123,7,8,false,[7]),(154,5,6,false,[5])]
+    (by decide +kernel) ⟨s1251,s1252,trivial⟩
+
+theorem s1577 : Excludes 12 6 26 0xab24499a684668785624022301 :=
+  LayerReplay.replay validSix complete 0xab24499a684668785624022301 0 [(107,0x0,0x6bab24499a684668785624022301)] [] [(19,16,17,true,[3]),(20,2,9,false,[0]),(21,5,6,false,[1]),(22,16,17,true,[6]),(23,7,8,false,[1]),(25,16,17,true,[9]),(26,9,10,false,[1]),(52,0,9,false,[0]),(53,5,6,false,[3]),(54,18,19,true,[6]),(55,7,8,false,[3]),(57,18,19,true,[9]),(58,9,10,false,[3]),(69,5,6,false,[4]),(70,0,2,false,[0]),(71,7,8,false,[4]),(73,0,2,false,[0]),(74,9,10,false,[4]),(86,0,20,false,[0]),(87,5,6,false,[5]),(89,5,6,false,[5]),(90,5,6,false,[5]),(103,0,20,false,[0]),(105,0,9,false,[0]),(106,9,10,false,[6]),(121,7,8,false,[7]),(122,7,8,false,[7]),(154,9,10,false,[9])]
+    (by decide +kernel) ⟨s1253,trivial⟩
+
+theorem s1578 : Excludes 12 6 26 0x99b499a684668785624022301 :=
+  LayerReplay.replay validSix complete 0x99b499a684668785624022301 1 [(36,0x0,0x99b24499a684668785624022301),(154,0x0,0x9a099b499a684668785624022301),(171,0x0,0xab099b499a684668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(21,5,6,false,[1,4]),(22,16,17,true,[6]),(23,7,8,false,[1,4]),(25,9,11,false,[4]),(26,16,17,true,[10]),(27,16,17,true,[11]),(35,0,0,false,[]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(43,0,2,false,[2]),(53,5,6,false,[3,4]),(54,0,20,true,[6]),(55,7,8,false,[3,4]),(57,9,11,false,[4]),(58,18,19,true,[10]),(59,0,20,true,[11]),(86,0,20,false,[]),(87,5,6,false,[4,5]),(89,5,6,false,[4,5]),(90,5,6,false,[4,5]),(91,5,6,false,[4,5]),(103,0,20,false,[]),(105,0,9,false,[4]),(106,0,0,true,[10]),(107,9,11,false,[4]),(121,7,8,false,[4,7]),(122,7,8,false,[4,7]),(123,7,8,false,[4,7]),(155,0,0,false,[])]
+    (by decide +kernel) ⟨s1251,s1254,s1255,trivial⟩
+
+theorem s1579 : Excludes 12 6 26 0xab9b499a684668785624022301 :=
+  LayerReplay.replay validSix complete 0xab9b499a684668785624022301 0 [(4,0x0,0xab9b04499a684668785624022301),(9,0x0,0xab099b499a684668785624022301),(27,0x0,0x1bab9b499a684668785624022301),(36,0x0,0xab9b24499a684668785624022301),(59,0x13,0x1bab9b499a684668785624022301),(107,0x0,0x6bab9b499a684668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(21,5,6,false,[1,4]),(22,16,17,true,[6]),(23,7,8,false,[1,4]),(25,9,11,false,[1,4]),(26,9,10,false,[1,4]),(35,0,0,false,[0]),(37,0,2,false,[0,2]),(38,0,2,false,[0,2]),(39,0,2,false,[0,2]),(41,0,2,false,[0,2]),(42,0,2,false,[0,2]),(53,5,6,false,[3,4]),(54,18,19,true,[6]),(55,7,8,false,[3,4]),(57,9,11,false,[3,4]),(58,9,10,false,[3,4]),(86,0,20,false,[0]),(87,5,6,false,[4,5]),(89,5,6,false,[4,5]),(90,5,6,false,[4,5]),(103,0,20,false,[0]),(105,0,9,false,[0,4]),(106,9,10,false,[4,6]),(121,7,8,false,[4,7]),(122,7,8,false,[4,7]),(154,5,6,false,[4,5])]
+    (by decide +kernel) ⟨s1247,s1255,s1256,s1252,s1256,s1257,trivial⟩
+
+theorem s1580 : Excludes 12 6 26 0x6bab499a684668785624022301 :=
+  LayerReplay.replay validSix complete 0x6bab499a684668785624022301 0 [(4,0x0,0x6bab04499a684668785624022301),(36,0x0,0x6bab24499a684668785624022301),(105,0x0,0x696bab499a684668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(21,5,6,false,[1,4]),(22,16,17,true,[6]),(23,7,8,false,[1,4]),(25,16,17,true,[9]),(26,9,10,false,[1,4]),(35,0,0,false,[0]),(37,0,2,false,[0,2]),(38,0,2,false,[0,2]),(39,0,2,false,[0,2]),(41,0,2,false,[0,2]),(42,0,2,false,[0,2]),(53,5,6,false,[3,4]),(54,18,19,true,[6]),(55,7,8,false,[3,4]),(57,18,19,true,[9]),(58,9,10,false,[3,4]),(86,20,25,false,[]),(87,5,6,false,[4,5]),(89,20,23,false,[]),(90,5,6,false,[4,5]),(103,20,25,false,[]),(106,20,21,false,[]),(121,20,21,false,[]),(122,7,8,false,[4,7]),(154,9,10,false,[4,9])]
+    (by decide +kernel) ⟨s1248,s1253,s1258,trivial⟩
+
+theorem s1581 : Excludes 12 6 26 0x7905599a684668785624022301 :=
+  LayerReplay.replay validSix complete 0x7905599a684668785624022301 1 [(39,0x9a8a786a5a463a2a1808,0xa3a7a95475816486876514313210),(171,0x0,0xab7905599a684668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(25,16,17,true,[9]),(26,16,17,true,[10]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,0,false,[2]),(38,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,0,20,true,[6]),(57,18,19,true,[9]),(58,18,19,true,[10]),(59,18,19,true,[11]),(69,0,5,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(75,5,6,false,[4]),(86,0,20,false,[]),(89,0,0,false,[]),(90,0,0,false,[]),(91,0,5,false,[5]),(105,20,9,false,[]),(106,0,0,true,[10]),(107,20,21,true,[11]),(154,5,7,false,[7]),(155,21,22,true,[11])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x3a7a9a4557184668785641132301 0xa3a7a95475816486876514313210 s1124 (by decide +kernel),s1259,trivial⟩
+
+theorem s1582 : Excludes 12 6 26 0x9b05599a684668785624022301 :=
+  LayerReplay.replay validSix complete 0x9b05599a684668785624022301 1 [(122,0x57,0x9b07799a68594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,5,9,false,[1]),(26,16,17,true,[10]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,0,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,0,20,true,[6]),(55,18,19,true,[7]),(57,5,9,false,[3]),(58,18,19,true,[10]),(59,18,19,true,[11]),(69,0,5,false,[4]),(71,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(75,5,6,false,[4]),(86,0,20,false,[]),(87,0,20,false,[5]),(89,0,5,false,[5]),(90,0,0,false,[]),(91,0,0,false,[]),(103,0,20,false,[]),(105,20,9,false,[]),(106,0,0,true,[10]),(107,9,11,false,[9]),(121,5,9,false,[7]),(123,21,22,true,[11]),(154,0,5,false,[5]),(171,21,22,true,[11])]
+    (by decide +kernel) ⟨s1355,trivial⟩
+
+theorem s1583 : Excludes 12 6 26 0xab05599a684668785624022301 :=
+  LayerReplay.replay validSix complete 0xab05599a684668785624022301 1 [(107,0x0,0x6bab05599a684668785624022301),(121,0x0,0xab7905599a684668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,16,17,true,[9]),(26,9,10,false,[1]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,0,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,0,20,true,[6]),(55,18,19,true,[7]),(57,18,19,true,[9]),(58,9,10,false,[3]),(69,0,5,false,[4]),(71,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(86,0,20,false,[]),(87,0,20,false,[5]),(89,0,0,false,[]),(90,0,5,false,[5]),(103,0,20,false,[]),(105,20,9,false,[]),(106,9,10,false,[6]),(122,9,10,false,[7]),(154,9,10,false,[9])]
+    (by decide +kernel) ⟨s1260,s1259,trivial⟩
+
+theorem s1584 : Excludes 12 6 26 0x5725599a684668785624022301 :=
+  LayerReplay.replay validSix complete 0x5725599a684668785624022301 0 [(5,0x0,0x55725599a684668785624022301),(121,0x0,0x795725599a684668785624022301),(122,0x0,0x7a5725599a684668785624022301),(123,0x0,0x7b5725599a684668785624022301),(155,0x685747,0x459ba625599a4668785624022301),(171,0x0,0xab5725599a684668785624022301)] [] [(19,16,17,true,[3]),(20,5,6,false,[1]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,16,17,true,[9]),(26,16,17,true,[10]),(27,16,17,true,[11]),(52,5,6,false,[3]),(54,18,19,true,[6]),(55,18,19,true,[7]),(57,18,19,true,[9]),(58,18,19,true,[10]),(59,18,19,true,[11]),(71,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(75,5,6,false,[4]),(103,21,9,false,[]),(105,20,9,false,[]),(106,20,21,true,[10]),(107,20,21,true,[11]),(154,0,5,false,[0])]
+    (by decide +kernel) ⟨s1261,s1369,s1262,s1263,s1325,s1370,trivial⟩
+
+theorem s1585 : Excludes 12 6 26 0x5b25599a684668785624022301 :=
+  LayerReplay.replay validSix complete 0x5b25599a684668785624022301 0 [(121,0x0,0x795b25599a684668785624022301),(122,0x57,0x7b27799a68594668785624022301),(123,0xab9a57,0x79277aab68594668785624022301),(155,0x0,0x9b5b25599a684668785624022301),(171,0x0,0xab5b25599a684668785624022301)] [] [(19,16,17,true,[3]),(20,5,6,false,[1]),(21,2,5,false,[0]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,16,17,true,[9]),(26,16,17,true,[10]),(27,16,17,true,[11]),(52,5,6,false,[3]),(53,0,5,false,[0]),(54,18,19,true,[6]),(55,18,19,true,[7]),(57,18,19,true,[9]),(58,18,19,true,[10]),(59,18,19,true,[11]),(69,0,2,false,[0,4]),(71,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(75,5,6,false,[4]),(86,0,23,false,[0]),(87,0,2,false,[0,5]),(89,0,2,false,[0]),(90,0,2,false,[0]),(103,0,20,false,[0]),(105,20,9,false,[]),(106,20,21,true,[10]),(107,20,20,true,[11]),(154,0,5,false,[0])]
+    (by decide +kernel) ⟨s1371,s1356,s1359,s1264,s1265,trivial⟩
+
+theorem s1586 : Excludes 12 6 26 0x7925599a684668785624022301 :=
+  LayerReplay.replay validSix complete 0x7925599a684668785624022301 0 [(7,0x0,0x77925599a684668785624022301),(91,0x0,0x795b25599a684668785624022301),(171,0x0,0xab7925599a684668785624022301)] [] [(19,16,17,true,[3]),(20,5,6,false,[1]),(21,2,5,false,[0]),(22,16,17,true,[6]),(25,16,17,true,[9]),(26,16,17,true,[10]),(27,16,17,true,[11]),(52,5,6,false,[3]),(53,0,5,false,[0]),(54,18,19,true,[6]),(57,18,19,true,[9]),(58,18,19,true,[10]),(59,18,19,true,[11]),(69,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(75,5,6,false,[4]),(86,0,23,false,[0]),(89,0,2,false,[0]),(90,0,2,false,[0]),(105,20,9,false,[]),(106,20,21,true,[10]),(107,20,21,true,[11]),(154,5,7,false,[7]),(155,21,22,true,[11])]
+    (by decide +kernel) ⟨s1266,s1371,s1267,trivial⟩
+
+theorem s1587 : Excludes 12 6 26 0x9b25599a684668785624022301 :=
+  LayerReplay.replay validSix complete 0x9b25599a684668785624022301 0 [(9,0x0,0x99b25599a684668785624022301),(87,0x685747,0x459ba625599a4668785624022301),(122,0x57,0x9b27799a68594668785624022301)] [] [(19,16,17,true,[3]),(20,5,6,false,[1]),(21,2,5,false,[0]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,5,9,false,[1]),(26,16,17,true,[10]),(27,16,17,true,[11]),(52,5,6,false,[3]),(53,0,5,false,[0]),(54,18,19,true,[6]),(55,18,19,true,[7]),(57,5,9,false,[3]),(58,18,19,true,[10]),(59,18,19,true,[11]),(69,5,6,false,[4]),(71,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(75,5,6,false,[4]),(86,0,23,false,[0]),(89,5,23,false,[5]),(90,0,2,false,[0]),(91,0,2,false,[0]),(103,0,20,false,[0]),(105,20,9,false,[]),(106,20,21,true,[10]),(107,9,11,false,[9]),(121,5,9,false,[7]),(123,21,22,true,[11]),(154,0,5,false,[0]),(171,21,22,true,[11])]
+    (by decide +kernel) ⟨s1268,s1325,s1357,trivial⟩
+
+theorem s1588 : Excludes 12 6 26 0xab25599a684668785624022301 :=
+  LayerReplay.replay validSix complete 0xab25599a684668785624022301 0 [(87,0x0,0xab5725599a684668785624022301),(107,0x0,0x6bab25599a684668785624022301),(121,0x0,0xab7925599a684668785624022301)] [] [(19,16,17,true,[3]),(20,5,6,false,[1]),(21,2,5,false,[0]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,16,17,true,[9]),(26,9,10,false,[1]),(52,5,6,false,[3]),(53,0,5,false,[0]),(54,18,19,true,[6]),(55,18,19,true,[7]),(57,18,19,true,[9]),(58,9,10,false,[3]),(69,5,6,false,[4]),(71,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(86,0,23,false,[0]),(89,0,2,false,[0]),(90,9,10,false,[5]),(103,0,20,false,[0]),(105,20,9,false,[]),(106,9,10,false,[6]),(122,9,10,false,[7]),(154,9,10,false,[9])]
+    (by decide +kernel) ⟨s1370,s1269,s1267,trivial⟩
+
+theorem s1589 : Excludes 12 6 26 0x779599a684668785624022301 :=
+  LayerReplay.replay validSix complete 0x779599a684668785624022301 1 [(37,0x0,0x77925599a684668785624022301),(171,0x0,0xab0779599a684668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(23,0,7,false,[1]),(25,16,17,true,[9]),(26,16,17,true,[10]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(38,0,2,false,[2]),(39,0,0,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3,5]),(54,0,20,true,[6]),(55,0,7,false,[3]),(57,18,19,true,[9]),(58,18,19,true,[10]),(59,18,19,true,[11]),(71,0,7,false,[4]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(75,5,6,false,[4,5]),(103,0,20,false,[]),(105,20,9,false,[5]),(106,0,0,true,[10]),(107,20,21,true,[11]),(121,0,0,false,[]),(122,0,5,false,[5]),(123,0,7,false,[7]),(154,5,7,false,[5]),(155,21,22,true,[11])]
+    (by decide +kernel) ⟨s1266,s1270,trivial⟩
+
+theorem s1590 : Excludes 12 6 26 0xab79599a684668785624022301 :=
+  LayerReplay.replay validSix complete 0xab79599a684668785624022301 0 [(5,0x0,0xab7905599a684668785624022301),(7,0x0,0xab0779599a684668785624022301),(37,0x0,0xab7925599a684668785624022301),(39,0xab9a8a786a5a4638281303,0xb9a7a95475816486876514313210),(107,0x0,0x6bab79599a684668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(25,16,17,true,[9]),(26,9,10,false,[1,5]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(41,0,2,false,[0,2]),(42,0,2,false,[0,2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(57,18,19,true,[9]),(58,9,10,false,[3,5]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(105,20,9,false,[5]),(106,9,10,false,[5,6]),(154,9,10,false,[5,9])]
+    (by decide +kernel) ⟨s1259,s1270,s1267,MirrorLayer.mirror 0x9b7a9a4557184668785641132301 0xb9a7a95475816486876514313210 s1125 (by decide +kernel),s1271,trivial⟩
+
+theorem s1591 : Excludes 12 6 26 0x99b599a684668785624022301 :=
+  LayerReplay.replay validSix complete 0x99b599a684668785624022301 1 [(37,0x0,0x99b25599a684668785624022301),(121,0x0,0x79099b599a684668785624022301),(122,0x57,0x99b799a68594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,5,9,false,[5]),(26,16,17,true,[10]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3,5]),(54,0,20,true,[6]),(55,18,19,true,[7]),(57,5,9,false,[5]),(58,18,19,true,[10]),(59,18,19,true,[11]),(71,5,6,false,[4,5]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(75,5,6,false,[4,5]),(103,0,20,false,[]),(105,23,9,false,[5]),(106,0,0,true,[10]),(107,9,11,false,[5]),(123,21,22,true,[11]),(154,0,5,false,[5]),(155,0,0,false,[]),(171,21,22,true,[11])]
+    (by decide +kernel) ⟨s1268,s1372,s1358,trivial⟩
+
+theorem s1592 : Excludes 12 6 26 0x6bab599a684668785624022301 :=
+  LayerReplay.replay validSix complete 0x6bab599a684668785624022301 0 [(5,0x0,0x6bab05599a684668785624022301),(37,0x0,0x6bab25599a684668785624022301),(121,0x0,0x6bab79599a684668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,16,17,true,[9]),(26,9,10,false,[1,5]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(39,0,2,false,[0,2]),(41,0,2,false,[0,2]),(42,0,2,false,[0,2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(55,18,19,true,[7]),(57,18,19,true,[9]),(58,9,10,false,[3,5]),(70,0,25,false,[0]),(71,20,21,false,[]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(103,20,25,false,[]),(105,21,25,true,[9]),(106,20,21,false,[]),(122,9,10,false,[5,7]),(154,9,10,false,[5,9])]
+    (by decide +kernel) ⟨s1260,s1269,s1271,trivial⟩
+
+theorem s1593 : Excludes 12 6 26 0xab099b9a684668785624022301 :=
+  LayerReplay.replay validSix complete 0xab099b9a684668785624022301 1 [(87,0x9b6858463b2b1b0b,0xb3bab9a954756486876514313210),(107,0x0,0x6bab099b9a684668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,16,17,true,[4]),(21,16,17,true,[5]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,0,9,false,[1]),(26,9,10,false,[1]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,18,19,true,[4]),(53,18,19,true,[5]),(54,0,20,true,[6]),(55,18,19,true,[7]),(57,0,9,false,[3]),(58,9,10,false,[3]),(69,20,23,true,[6]),(71,20,21,true,[6]),(73,0,9,false,[4]),(74,9,10,false,[4]),(86,0,20,false,[]),(89,0,9,false,[5]),(90,9,10,false,[5]),(103,0,20,false,[]),(105,0,9,false,[6]),(106,9,10,false,[6]),(121,0,9,false,[7]),(122,9,10,false,[7]),(154,0,0,false,[])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x3bab9b9a45574668785641132301 0xb3bab9a954756486876514313210 s1022 (by decide +kernel),s1272,trivial⟩
+
+theorem s1594 : Excludes 12 6 26 0x6bab9b9a684668785624022301 :=
+  LayerReplay.replay validSix complete 0x6bab9b9a684668785624022301 0 [(9,0x0,0x6bab099b9a684668785624022301),(87,0x9b89695846231303,0xba95b9a954756486876514313210)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,16,17,true,[4]),(21,16,17,true,[5]),(22,16,17,true,[6]),(23,16,17,true,[7]),(26,9,10,false,[1,9]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(37,0,2,false,[0,2]),(38,0,2,false,[0,2]),(39,0,2,false,[0,2]),(42,0,2,false,[0,2]),(52,18,19,true,[4]),(53,18,19,true,[5]),(54,18,19,true,[6]),(55,18,19,true,[7]),(58,9,10,false,[3,9]),(69,20,23,false,[]),(70,0,25,false,[0]),(71,20,21,false,[]),(74,9,10,false,[4,9]),(86,20,25,false,[]),(90,9,10,false,[5,9]),(103,20,25,false,[]),(106,20,21,false,[]),(122,9,10,false,[7,9])]
+    (by decide +kernel) ⟨s1272,MirrorLayer.mirror 0xab599b9a45574668785641132301 0xba95b9a954756486876514313210 s1021 (by decide +kernel),trivial⟩
+
+theorem s1595 : Excludes 12 6 26 0x9a04a6499a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x9a04a6499a4668785624022301 1 [] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,0,9,false,[1]),(21,5,6,false,[1]),(23,7,8,false,[1]),(25,9,10,false,[1]),(26,16,17,true,[10]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,0,false,[2]),(37,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(43,0,2,false,[2]),(52,0,9,false,[3]),(53,5,6,false,[3]),(55,7,8,false,[3]),(57,9,10,false,[3]),(58,0,20,true,[10]),(59,18,19,true,[11]),(69,0,9,false,[4]),(71,0,9,false,[4]),(73,0,0,false,[]),(74,0,0,false,[]),(75,0,9,false,[4]),(87,5,6,false,[5]),(89,5,6,false,[5]),(90,5,6,false,[5]),(91,5,6,false,[5]),(121,7,8,false,[7]),(122,7,8,false,[7]),(123,7,8,false,[7]),(155,9,10,false,[9]),(171,20,25,true,[11])]
+    (by decide +kernel) trivial
+
+theorem s1596 : Excludes 12 6 26 0x9b04a6499a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x9b04a6499a4668785624022301 1 [(171,0x0,0xab9b04a6499a4668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,0,9,false,[1]),(21,5,6,false,[1]),(23,7,8,false,[1]),(25,9,11,false,[1]),(26,16,17,true,[10]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,0,false,[2]),(37,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(43,0,2,false,[2]),(52,0,9,false,[3]),(53,5,6,false,[3]),(55,7,8,false,[3]),(57,9,11,false,[3]),(58,18,19,true,[10]),(59,0,20,true,[11]),(69,0,9,false,[4]),(71,0,9,false,[4]),(73,0,9,false,[4]),(74,0,0,false,[]),(75,0,0,false,[]),(87,5,6,false,[5]),(89,5,6,false,[5]),(90,5,6,false,[5]),(91,5,6,false,[5]),(121,7,8,false,[7]),(122,7,8,false,[7]),(123,7,8,false,[7]),(154,9,11,false,[9])]
+    (by decide +kernel) ⟨s1273,trivial⟩
+
+theorem s1597 : Excludes 12 6 26 0xab04a6499a4668785624022301 :=
+  LayerReplay.replay validSix complete 0xab04a6499a4668785624022301 1 [(139,0x0,0x8bab04a6499a4668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,0,9,false,[1]),(21,5,6,false,[1]),(23,7,8,false,[1]),(25,16,17,true,[9]),(26,9,10,false,[1]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,0,false,[2]),(37,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(43,0,2,false,[2]),(52,0,9,false,[3]),(53,5,6,false,[3]),(55,7,8,false,[3]),(57,18,19,true,[9]),(58,9,10,false,[3]),(59,18,19,true,[11]),(69,0,9,false,[4]),(71,0,9,false,[4]),(73,0,0,false,[]),(74,0,9,false,[4]),(75,0,0,false,[]),(87,5,6,false,[5]),(89,5,6,false,[5]),(90,5,6,false,[5]),(91,5,6,false,[5]),(121,7,8,false,[7]),(122,7,8,false,[7]),(123,7,8,false,[7]),(154,9,10,false,[9]),(155,20,25,true,[11])]
+    (by decide +kernel) ⟨s1274,trivial⟩
+
+theorem s1598 : Excludes 12 6 26 0x4b24a6499a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x4b24a6499a4668785624022301 0 [(154,0x0,0x9a4b24a6499a4668785624022301),(155,0x0,0x9b4b24a6499a4668785624022301),(171,0x0,0xab4b24a6499a4668785624022301)] [] [(19,16,17,true,[3]),(20,0,2,false,[0,1]),(21,5,6,false,[1]),(23,7,8,false,[1]),(25,16,17,true,[9]),(26,16,17,true,[10]),(27,16,17,true,[11]),(52,0,2,false,[0,3]),(53,5,6,false,[3]),(55,7,8,false,[3]),(57,18,19,true,[9]),(58,18,19,true,[10]),(59,18,19,true,[11]),(69,0,2,false,[0,4]),(71,0,2,false,[0,4]),(73,0,2,false,[0]),(74,0,2,false,[0]),(87,5,6,false,[5]),(89,5,6,false,[5]),(90,5,6,false,[5]),(91,5,6,false,[5]),(121,7,8,false,[7]),(122,7,8,false,[7]),(123,7,8,false,[7])]
+    (by decide +kernel) ⟨s1373,s1275,s1276,trivial⟩
+
+theorem s1599 : Excludes 12 6 26 0x9a24a6499a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x9a24a6499a4668785624022301 0 [(75,0x0,0x9a4b24a6499a4668785624022301)] [] [(19,16,17,true,[3]),(20,2,9,false,[0]),(21,5,6,false,[1]),(23,7,8,false,[1]),(25,9,10,false,[1]),(26,16,17,true,[10]),(27,16,17,true,[11]),(52,0,9,false,[0]),(53,5,6,false,[3]),(55,7,8,false,[3]),(57,9,10,false,[3]),(58,18,19,true,[10]),(59,18,19,true,[11]),(69,5,6,false,[4]),(71,7,8,false,[4]),(73,0,2,false,[0]),(74,0,2,false,[0]),(87,5,6,false,[5]),(89,5,6,false,[5]),(90,5,6,false,[5]),(91,5,6,false,[5]),(121,7,8,false,[7]),(122,7,8,false,[7]),(123,7,8,false,[7]),(155,9,10,false,[9]),(171,20,25,true,[11])]
+    (by decide +kernel) ⟨s1373,trivial⟩
+
+theorem s1600 : Excludes 12 6 26 0x9b24a6499a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x9b24a6499a4668785624022301 0 [(9,0x0,0x99b24a6499a4668785624022301),(171,0x0,0xab9b24a6499a4668785624022301)] [] [(19,16,17,true,[3]),(20,2,9,false,[0]),(21,5,6,false,[1]),(23,7,8,false,[1]),(25,9,11,false,[1]),(26,16,17,true,[10]),(27,16,17,true,[11]),(52,0,9,false,[0]),(53,5,6,false,[3]),(55,7,8,false,[3]),(57,9,11,false,[3]),(58,18,19,true,[10]),(59,18,19,true,[11]),(69,5,6,false,[4]),(71,7,8,false,[4]),(73,9,11,false,[4]),(74,0,2,false,[0]),(75,0,2,false,[0]),(87,5,6,false,[5]),(89,5,6,false,[5]),(90,5,6,false,[5]),(91,5,6,false,[5]),(121,7,8,false,[7]),(122,7,8,false,[7]),(123,7,8,false,[7]),(154,9,11,false,[9])]
+    (by decide +kernel) ⟨s1277,s1278,trivial⟩
+
+theorem s1601 : Excludes 12 6 26 0xab24a6499a4668785624022301 :=
+  LayerReplay.replay validSix complete 0xab24a6499a4668785624022301 0 [(139,0x0,0x8bab24a6499a4668785624022301)] [] [(19,16,17,true,[3]),(20,2,9,false,[0]),(21,5,6,false,[1]),(23,7,8,false,[1]),(25,16,17,true,[9]),(26,9,10,false,[1]),(27,16,17,true,[11]),(52,0,9,false,[0]),(53,5,6,false,[3]),(55,7,8,false,[3]),(57,18,19,true,[9]),(58,9,10,false,[3]),(59,18,19,true,[11]),(69,5,6,false,[4]),(71,7,8,false,[4]),(73,0,2,false,[0]),(74,9,10,false,[4]),(75,0,2,false,[0]),(87,5,6,false,[5]),(89,5,6,false,[5]),(90,5,6,false,[5]),(91,5,6,false,[5]),(121,7,8,false,[7]),(122,7,8,false,[7]),(123,7,8,false,[7]),(154,9,10,false,[9]),(155,20,25,true,[11])]
+    (by decide +kernel) ⟨s1279,trivial⟩
+
+theorem s1602 : Excludes 12 6 26 0x99ba6499a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x99ba6499a4668785624022301 1 [(36,0x0,0x99b24a6499a4668785624022301),(154,0x0,0x9a099ba6499a4668785624022301),(171,0x0,0xab099ba6499a4668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(21,5,6,false,[1,4]),(23,7,8,false,[1,4]),(25,9,11,false,[4]),(26,16,17,true,[10]),(27,16,17,true,[11]),(35,0,0,false,[]),(37,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(43,0,2,false,[2]),(53,5,6,false,[3,4]),(55,7,8,false,[3,4]),(57,9,11,false,[4]),(58,18,19,true,[10]),(59,0,20,true,[11]),(87,5,6,false,[4,5]),(89,5,6,false,[4,5]),(90,5,6,false,[4,5]),(91,5,6,false,[4,5]),(121,7,8,false,[4,7]),(122,7,8,false,[4,7]),(123,7,8,false,[4,7]),(155,0,0,false,[])]
+    (by decide +kernel) ⟨s1277,s1280,s1374,trivial⟩
+
+theorem s1603 : Excludes 12 6 26 0xab9ba6499a4668785624022301 :=
+  LayerReplay.replay validSix complete 0xab9ba6499a4668785624022301 0 [(4,0x0,0xab9b04a6499a4668785624022301),(9,0x0,0xab099ba6499a4668785624022301),(27,0x0,0x1bab9ba6499a4668785624022301),(36,0x0,0xab9b24a6499a4668785624022301),(59,0x13,0x1bab9ba6499a4668785624022301),(139,0x0,0x8bab9ba6499a4668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(21,5,6,false,[1,4]),(23,7,8,false,[1,4]),(25,9,11,false,[1,4]),(26,9,10,false,[1,4]),(35,0,0,false,[0]),(37,0,2,false,[0,2]),(39,0,2,false,[0,2]),(41,0,2,false,[0,2]),(42,0,2,false,[0,2]),(53,5,6,false,[3,4]),(55,7,8,false,[3,4]),(57,9,11,false,[3,4]),(58,9,10,false,[3,4]),(87,5,6,false,[4,5]),(89,5,6,false,[4,5]),(90,5,6,false,[4,5]),(121,7,8,false,[4,7]),(122,7,8,false,[4,7]),(154,9,10,false,[4,9])]
+    (by decide +kernel) ⟨s1273,s1374,s1281,s1278,s1281,s1282,trivial⟩
+
+theorem s1604 : Excludes 12 6 26 0x8baba6499a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x8baba6499a4668785624022301 0 [(4,0x0,0x8bab04a6499a4668785624022301),(36,0x0,0x8bab24a6499a4668785624022301),(137,0x0,0x898baba6499a4668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(21,5,6,false,[1,4]),(23,7,8,false,[1,4]),(24,16,17,true,[8]),(25,16,17,true,[9]),(26,9,10,false,[1,4]),(35,0,0,false,[0]),(37,0,2,false,[0,2]),(39,0,2,false,[0,2]),(40,0,2,false,[0,2]),(41,0,2,false,[0,2]),(42,0,2,false,[0,2]),(53,5,6,false,[3,4]),(55,7,8,false,[3,4]),(56,18,19,true,[8]),(57,18,19,true,[9]),(58,9,10,false,[3,4]),(87,5,6,false,[4,5]),(88,20,25,false,[]),(89,20,23,false,[]),(90,5,6,false,[4,5]),(120,20,25,false,[]),(121,20,21,false,[]),(122,7,8,false,[4,7]),(138,0,21,false,[0]),(154,9,10,false,[4,9])]
+    (by decide +kernel) ⟨s1274,s1279,s1283,trivial⟩
+
+theorem s1605 : Excludes 12 6 26 0x6b6a05599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x6b6a05599a4668785624022301 1 [(121,0xab9a8a786b5a463a2a1a0a,0xb9a3a794a9756486876514313210),(139,0x0,0x8b6b6a05599a4668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,9,10,false,[1]),(23,16,17,true,[7]),(25,16,17,true,[9]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,0,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,9,10,false,[3]),(55,18,19,true,[7]),(57,18,19,true,[9]),(59,18,19,true,[11]),(69,0,5,false,[4]),(70,5,6,false,[4]),(71,5,6,false,[4]),(73,5,6,false,[4]),(75,5,6,false,[4]),(86,0,5,false,[5]),(87,0,20,false,[5]),(89,0,0,false,[]),(91,0,20,false,[]),(103,9,10,false,[6]),(105,9,10,false,[6]),(123,20,25,true,[11]),(155,20,5,false,[])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x9b3a7a499a574668785641132301 0xb9a3a794a9756486876514313210 s1041 (by decide +kernel),s1284,trivial⟩
+
+theorem s1606 : Excludes 12 6 26 0x9b6a05599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x9b6a05599a4668785624022301 1 [(103,0x6747,0x469b6a05599a4668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,5,9,false,[1]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,0,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,18,19,true,[6]),(55,18,19,true,[7]),(57,5,9,false,[3]),(59,18,19,true,[11]),(69,0,5,false,[4]),(70,5,6,false,[4]),(71,5,6,false,[4]),(73,5,6,false,[4]),(75,5,6,false,[4]),(86,0,20,false,[]),(87,0,20,false,[5]),(89,0,5,false,[5]),(91,0,0,false,[]),(105,20,5,false,[]),(107,21,22,true,[8,11]),(121,5,9,false,[7]),(123,21,22,true,[8,11])]
+    (by decide +kernel) ⟨s1324,trivial⟩
+
+theorem s1607 : Excludes 12 6 26 0x277905599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x277905599a4668785624022301 1 [(104,0x9a8a786a5a463a2a1808,0xa3a7a95475816486876514313210),(105,0x57,0x6907799a25574668785624022301),(106,0x9a8a78695a463a2a1808,0xa3a794a975816486876514313210),(122,0x0,0x7a277905599a4668785624022301),(123,0x0,0x7b277905599a4668785624022301),(171,0x0,0xab277905599a4668785624022301)] [] [(19,16,17,true,[3,6]),(20,5,6,false,[1]),(21,0,5,false,[1]),(23,2,7,false,[]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(27,16,17,true,[6,11]),(52,5,6,false,[3]),(53,0,5,false,[3]),(55,0,7,false,[]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(59,18,19,true,[6,11]),(69,0,5,false,[4]),(71,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(75,5,6,false,[4]),(87,0,5,false,[5]),(89,0,0,false,[]),(90,0,0,false,[]),(91,0,5,false,[5]),(121,0,2,false,[]),(154,5,7,false,[]),(155,21,22,true,[8,11])]
+    (by decide +kernel) ⟨MirrorLayer.mirror 0x3a7a9a4557184668785641132301 0xa3a7a95475816486876514313210 s1124 (by decide +kernel),s1205,MirrorLayer.mirror 0x3a7a499a57184668785641132301 0xa3a794a975816486876514313210 s1145 (by decide +kernel),s1285,s1286,s1287,trivial⟩
+
+theorem s1608 : Excludes 12 6 26 0x697905599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x697905599a4668785624022301 1 [(39,0x57,0x6907799a25574668785624022301),(107,0x0,0x6b697905599a4668785624022301),(171,0x0,0xab697905599a4668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(26,16,17,true,[10]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,0,false,[2]),(38,0,2,false,[2]),(42,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,18,19,true,[6]),(58,18,19,true,[10]),(59,18,19,true,[11]),(69,0,5,false,[4]),(70,5,6,false,[4]),(74,5,6,false,[4]),(75,5,6,false,[4]),(86,0,20,false,[]),(90,0,0,false,[]),(91,0,5,false,[5]),(106,5,7,false,[7])]
+    (by decide +kernel) ⟨s1205,s1288,s1289,trivial⟩
+
+theorem s1609 : Excludes 12 6 26 0xab7905599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0xab7905599a4668785624022301 1 [(39,0x0,0xab277905599a4668785624022301),(104,0x0,0xab7905599a684668785624022301),(105,0x0,0xab697905599a4668785624022301),(107,0x0,0x6bab7905599a4668785624022301),(139,0x0,0x8bab7905599a4668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3,6]),(20,5,6,false,[1]),(21,0,5,false,[1]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,0,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(69,0,5,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(89,0,0,false,[]),(90,0,5,false,[5]),(154,21,22,true,[8,10])]
+    (by decide +kernel) ⟨s1287,s1259,s1289,s1290,s1291,trivial⟩
+
+theorem s1610 : Excludes 12 6 26 0x6b9b05599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x6b9b05599a4668785624022301 1 [(122,0x57,0x6b9b07799a594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,5,9,false,[1]),(26,16,17,true,[10]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,0,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,18,19,true,[6]),(55,18,19,true,[7]),(57,5,9,false,[3]),(58,18,19,true,[10]),(69,0,5,false,[4]),(70,5,6,false,[4]),(71,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(86,0,20,false,[]),(87,0,20,false,[5]),(89,0,5,false,[5]),(90,0,0,false,[]),(103,21,22,true,[8]),(105,0,20,false,[]),(106,21,22,true,[8,10]),(121,5,9,false,[7]),(154,0,5,false,[5])]
+    (by decide +kernel) ⟨s1361,trivial⟩
+
+theorem s1611 : Excludes 12 6 26 0x6bab05599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x6bab05599a4668785624022301 1 [(104,0x0,0x6bab05599a684668785624022301),(121,0x0,0x6bab7905599a4668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1]),(21,0,5,false,[1]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,16,17,true,[9]),(26,9,10,false,[1]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,0,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(54,18,19,true,[6]),(55,18,19,true,[7]),(57,18,19,true,[9]),(58,9,10,false,[3]),(69,0,5,false,[4]),(70,0,25,false,[]),(71,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(86,0,20,false,[]),(87,0,20,false,[5]),(89,0,0,false,[]),(90,0,5,false,[5]),(103,20,25,true,[7]),(105,20,5,false,[]),(106,0,20,false,[]),(122,9,10,false,[7]),(154,9,10,false,[9])]
+    (by decide +kernel) ⟨s1260,s1290,trivial⟩
+
+theorem s1612 : Excludes 12 6 26 0x8bab05599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x8bab05599a4668785624022301 1 [(122,0,0x7a8bab05599a4668785624022301),(154,0,0x9a8bab05599a4668785624022301),(104,0x0,0x6bab05599a684668785624022301),(121,0x0,0x8bab7905599a4668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3,6]),(20,5,6,false,[1]),(21,0,5,false,[1]),(23,16,17,true,[6,7]),(24,16,17,true,[6,8]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(35,0,0,false,[]),(36,0,2,false,[2]),(37,0,0,false,[2]),(39,0,2,false,[2]),(40,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3]),(53,0,5,false,[3]),(55,18,19,true,[6,7]),(56,0,25,true,[8]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(69,0,5,false,[4]),(71,5,6,false,[4]),(72,0,25,false,[]),(73,5,6,false,[4]),(74,5,6,false,[4]),(87,0,5,false,[5]),(88,0,0,false,[]),(89,0,0,false,[]),(90,0,5,false,[5]),(120,0,25,false,[]),(137,5,23,false,[]),(138,0,21,false,[])]
+    (by decide +kernel) ⟨charge validSix 0x7a8bab05599a4668785624022301 9 10 false 7 6 (by decide +kernel),charge validSix 0x9a8bab05599a4668785624022301 9 10 false 9 6 (by decide +kernel),s1260,s1291,trivial⟩
+
+theorem s1613 : Excludes 12 6 26 0x9ba625599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x9ba625599a4668785624022301 0 [(9,0x0,0x99ba625599a4668785624022301),(87,0x5747,0x459ba625599a4668785624022301),(90,0xab9a7a685a,0x56ab796825574668785624022301),(122,0x5747,0x5a9b24a6499a4668785624022301)] [] [(19,16,17,true,[3]),(20,5,6,false,[1]),(21,2,5,false,[0]),(23,16,17,true,[7]),(25,5,9,false,[1]),(26,16,17,true,[10]),(27,16,17,true,[11]),(52,5,6,false,[3]),(53,0,5,false,[0]),(55,18,19,true,[7]),(57,5,9,false,[3]),(58,18,19,true,[10]),(59,18,19,true,[11]),(69,5,6,false,[4]),(71,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(75,5,6,false,[4]),(89,5,9,false,[5]),(91,0,2,false,[0]),(121,5,9,false,[7]),(123,21,22,true,[8,11]),(154,20,5,false,[]),(171,21,22,true,[8,11])]
+    (by decide +kernel) ⟨s1292,s1325,s1318,s1323,trivial⟩
+
+theorem s1614 : Excludes 12 6 26 0xaba625599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0xaba625599a4668785624022301 0 [(87,0x68,0xab5725599a684668785624022301),(121,0xab9a897a6b584b38281303,0xb9a7a95475816486876514313210),(139,0x0,0x8baba625599a4668785624022301)] [] [(19,16,17,true,[3]),(20,5,6,false,[1]),(21,2,5,false,[0]),(23,16,17,true,[7]),(25,16,17,true,[9]),(26,9,10,false,[1]),(27,16,17,true,[11]),(52,5,6,false,[3]),(53,0,5,false,[0]),(55,18,19,true,[7]),(57,18,19,true,[9]),(58,9,10,false,[3]),(59,18,19,true,[11]),(69,5,6,false,[4]),(71,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(75,5,6,false,[4]),(89,0,2,false,[0]),(90,9,10,false,[5]),(91,20,25,true,[11]),(122,9,10,false,[7]),(123,20,25,true,[11]),(154,9,10,false,[9]),(155,20,5,false,[])]
+    (by decide +kernel) ⟨s1370,MirrorLayer.mirror 0x9b7a9a4557184668785641132301 0xb9a7a95475816486876514313210 s1125 (by decide +kernel),s1293,trivial⟩
+
+theorem s1615 : Excludes 12 6 26 0x8b6b6a599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x8b6b6a599a4668785624022301 0 [(5,0x0,0x8b6b6a05599a4668785624022301),(37,0x6a,0x8baba625599a4668785624022301),(121,0xab89786b5a46231303,0x95b9a794a9756486876514313210),(137,0x0,0x898b6b6a599a4668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,9,10,false,[1,5]),(23,16,17,true,[7]),(24,16,17,true,[8]),(25,16,17,true,[9]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(39,0,2,false,[0,2]),(40,0,2,false,[0,2]),(41,0,2,false,[0,2]),(52,5,6,false,[3,5]),(54,9,10,false,[3,5]),(55,18,19,true,[7]),(56,18,19,true,[8]),(57,18,19,true,[9]),(70,5,6,false,[4,5]),(71,20,21,false,[]),(72,20,25,false,[]),(73,5,6,false,[4,5]),(103,9,10,false,[5,6]),(104,0,21,false,[0]),(105,9,10,false,[5,6]),(120,20,25,false,[])]
+    (by decide +kernel) ⟨s1284,s1293,MirrorLayer.mirror 0x599b7a499a574668785641132301 0x95b9a794a9756486876514313210 s1042 (by decide +kernel),s1294,trivial⟩
+
+theorem s1616 : Excludes 12 6 26 0x99b6a599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x99b6a599a4668785624022301 1 [(37,0x6a,0x99ba625599a4668785624022301),(103,0x6747,0x46099b6a599a4668785624022301),(105,0x0,0x69099b6a599a4668785624022301),(121,0x47,0x49099b6a599a4668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,5,9,false,[5]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(55,18,19,true,[7]),(57,5,9,false,[5]),(59,18,19,true,[11]),(70,5,6,false,[4,5]),(71,5,6,false,[4,5]),(73,5,6,false,[4,5]),(75,5,6,false,[4,5]),(107,21,22,true,[8,11]),(123,21,22,true,[8,11]),(155,0,0,false,[])]
+    (by decide +kernel) ⟨s1292,s1327,s1295,s1326,trivial⟩
+
+theorem s1617 : Excludes 12 6 26 0x250779599a4668785624022301 :=
+  ChargeStep.useChild 0x250779599a4668785624022301 0xa1a7a95475836486876514313210 0x9a7a58463a2a1808 22 (by decide +kernel) (MirrorLayer.mirror 0x1a7a9a4557384668785641132301 0xa1a7a95475836486876514313210 s1164 (by decide +kernel))
+
+theorem s1618 : Excludes 12 6 26 0x690779599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x690779599a4668785624022301 1 [(37,0x0,0x25690779599a4668785624022301),(107,0xab9b8a786b5a4638281808,0xb774a7a975836486876514313210),(171,0x0,0xab690779599a4668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(23,0,7,false,[1]),(26,16,17,true,[10]),(27,16,17,true,[11]),(35,0,0,false,[]),(36,0,2,false,[2]),(38,0,2,false,[2]),(39,0,0,false,[2]),(42,0,2,false,[2]),(43,0,2,false,[2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(55,0,7,false,[3]),(58,18,19,true,[10]),(59,18,19,true,[11]),(70,5,6,false,[4,5]),(71,0,7,false,[4]),(74,5,6,false,[4,5]),(75,5,6,false,[4,5]),(103,0,20,false,[]),(106,5,7,false,[5]),(122,0,5,false,[5]),(123,0,7,false,[7])]
+    (by decide +kernel) ⟨s1296,MirrorLayer.mirror 0x7b477a9a57384668785641132301 0xb774a7a975836486876514313210 s1005 (by decide +kernel),s1297,trivial⟩
+
+theorem s1619 : Excludes 12 6 26 0xab0779599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0xab0779599a4668785624022301 1 [(37,0x0,0x25ab0779599a4668785624022301),(104,0x0,0xab0779599a684668785624022301),(105,0x0,0xab690779599a4668785624022301),(107,0x0,0x6bab0779599a4668785624022301),(139,0x0,0x8bab0779599a4668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3,6]),(20,5,6,false,[1,5]),(23,0,7,false,[1]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(35,0,0,false,[]),(36,0,2,false,[2]),(39,0,0,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3,5]),(55,0,7,false,[3]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(71,0,7,false,[4]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(121,0,0,false,[]),(122,0,7,false,[7]),(154,21,22,true,[8,10])]
+    (by decide +kernel) ⟨s1298,s1270,s1297,s1299,s1300,trivial⟩
+
+theorem s1620 : Excludes 12 6 26 0x7a2779599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x7a2779599a4668785624022301 0 [(5,0x0,0x7a277905599a4668785624022301),(104,0x79695a4938281303,0xa77541a191816486876514313210),(105,0x57,0x69799a5925574668785624022301),(106,0x0,0x6a7a2779599a4668785624022301),(138,0x0,0x8a7a2779599a4668785624022301)] [] [(19,16,17,true,[3,6]),(20,5,6,false,[1,5]),(23,2,7,false,[0]),(25,16,17,true,[6,9]),(27,16,17,true,[6,11]),(52,5,6,false,[3,5]),(55,0,7,false,[0]),(57,18,19,true,[6,9]),(59,18,19,true,[6,11]),(71,4,5,false,[4,5]),(73,5,6,false,[4,5]),(75,5,6,false,[4,5]),(121,0,2,false,[0]),(123,4,7,false,[7]),(155,21,22,true,[8,11])]
+    (by decide +kernel) ⟨s1285,MirrorLayer.mirror 0x7a57141a19184668785641132301 0xa77541a191816486876514313210 s1076 (by decide +kernel),s1204,s1301,s1302,trivial⟩
+
+theorem s1621 : Excludes 12 6 26 0x7b2779599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x7b2779599a4668785624022301 0 [(5,0x0,0x7b277905599a4668785624022301),(87,0x8b795b4638281303,0xb9b7ba7591816486876514313210),(104,0x8b796b5b4638281303,0xb7ba547591816486876514313210),(105,0x8b79675b4638281303,0x74b7ba7591816486876514313210),(106,0x8b796a5b4638281303,0xb7a4ba7591816486876514313210),(171,0x0,0xab7b2779599a4668785624022301)] [] [(19,16,17,true,[3,6]),(20,5,6,false,[1,5]),(23,2,7,false,[0]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(27,16,17,true,[6,11]),(52,5,6,false,[3,5]),(55,0,7,false,[0]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(59,18,19,true,[6,11]),(71,4,7,false,[4]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(75,5,6,false,[4,5]),(121,0,2,false,[0]),(122,4,7,false,[7]),(154,5,7,false,[5]),(155,21,22,true,[8,11])]
+    (by decide +kernel) ⟨s1286,MirrorLayer.mirror 0x9b7bab5719184668785641132301 0xb9b7ba7591816486876514313210 s1116 (by decide +kernel),MirrorLayer.mirror 0x7bab455719184668785641132301 0xb7ba547591816486876514313210 s1098 (by decide +kernel),MirrorLayer.mirror 0x477bab5719184668785641132301 0x74b7ba7591816486876514313210 s1115 (by decide +kernel),MirrorLayer.mirror 0x7b4aab5719184668785641132301 0xb7a4ba7591816486876514313210 s1111 (by decide +kernel),s1303,trivial⟩
+
+theorem s1622 : Excludes 12 6 26 0xab2779599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0xab2779599a4668785624022301 0 [(5,0x0,0xab277905599a4668785624022301),(104,0xab9a8a786a5a4638281303,0xb9a7a95475816486876514313210),(105,0xab9a8a78675a4638281303,0xb974a7a975816486876514313210),(107,0x0,0x6bab2779599a4668785624022301),(122,0xab,0x7b7a2779599a4668785624022301),(139,0x0,0x8bab2779599a4668785624022301)] [] [(19,16,17,true,[3,6]),(20,5,6,false,[1,5]),(23,2,7,false,[0]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(52,5,6,false,[3,5]),(55,0,7,false,[0]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(71,5,6,false,[4,5]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(121,0,2,false,[0]),(154,21,22,true,[8,10])]
+    (by decide +kernel) ⟨s1287,MirrorLayer.mirror 0x9b7a9a4557184668785641132301 0xb9a7a95475816486876514313210 s1125 (by decide +kernel),MirrorLayer.mirror 0x9b477a9a57184668785641132301 0xb974a7a975816486876514313210 s1157 (by decide +kernel),s1304,s1328,s1305,trivial⟩
+
+theorem s1623 : Excludes 12 6 26 0x256979599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x256979599a4668785624022301 0 [(7,0x0,0x25690779599a4668785624022301),(86,0x0,0x56256979599a4668785624022301),(91,0x0,0x5b256979599a4668785624022301),(107,0x0,0x6b256979599a4668785624022301),(171,0x0,0xab256979599a4668785624022301)] [] [(19,16,17,true,[3]),(20,5,6,false,[1]),(21,2,5,false,[0]),(22,16,17,true,[6]),(26,16,17,true,[10]),(27,16,17,true,[11]),(52,5,6,false,[3]),(53,0,5,false,[0]),(54,18,19,true,[6]),(58,18,19,true,[10]),(59,18,19,true,[11]),(69,5,6,false,[4]),(70,5,6,false,[4]),(74,5,6,false,[4]),(75,5,6,false,[4]),(90,0,2,false,[0]),(106,5,7,false,[7])]
+    (by decide +kernel) ⟨s1296,s1375,s1376,s1377,s1306,trivial⟩
+
+theorem s1624 : Excludes 12 6 26 0x6b6979599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x6b6979599a4668785624022301 0 [(5,0x0,0x6b697905599a4668785624022301),(6,0x0,0x66b6979599a4668785624022301),(7,0xab9b8a786b5a4638281808,0xb774a7a975836486876514313210),(37,0x0,0x6b256979599a4668785624022301),(39,0x57,0x6b69799a25574668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,9,11,false,[1,5]),(26,16,17,true,[10]),(27,16,17,true,[11]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(42,0,2,false,[0,2]),(43,0,2,false,[0,2]),(52,5,6,false,[3,5]),(54,9,11,false,[3,5]),(58,18,19,true,[10]),(59,18,19,true,[11]),(70,5,6,false,[4,5]),(74,5,6,false,[4,5]),(75,5,6,false,[4,5]),(106,5,7,false,[5,7]),(171,21,22,true,[8,11])]
+    (by decide +kernel) ⟨s1288,s1307,MirrorLayer.mirror 0x7b477a9a57384668785641132301 0xb774a7a975836486876514313210 s1005 (by decide +kernel),s1377,s1346,trivial⟩
+
+theorem s1625 : Excludes 12 6 26 0xab6979599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0xab6979599a4668785624022301 0 [(5,0x0,0xab697905599a4668785624022301),(7,0x0,0xab690779599a4668785624022301),(37,0x0,0xab256979599a4668785624022301),(39,0xab9a8a78675a4638281303,0xb974a7a975816486876514313210),(139,0x0,0x8bab6979599a4668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(26,9,10,false,[1,5]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(42,0,2,false,[0,2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(58,9,10,false,[3,5]),(70,5,6,false,[4,5]),(74,5,6,false,[4,5]),(106,9,10,false,[5,6])]
+    (by decide +kernel) ⟨s1289,s1297,s1306,MirrorLayer.mirror 0x9b477a9a57184668785641132301 0xb974a7a975816486876514313210 s1157 (by decide +kernel),s1308,trivial⟩
+
+theorem s1626 : Excludes 12 6 26 0x25ab79599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x25ab79599a4668785624022301 0 [(90,0,0x5a25ab79599a4668785624022301),(7,0x0,0x25ab0779599a4668785624022301),(104,0x0,0xab7925599a684668785624022301),(105,0x0,0xab256979599a4668785624022301),(107,0x0,0x6b25ab79599a4668785624022301),(139,0x0,0x8b25ab79599a4668785624022301)] [] [(19,16,17,true,[3,6]),(20,5,6,false,[1]),(21,2,5,false,[0]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(52,5,6,false,[3]),(53,0,5,false,[0]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(69,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(89,0,2,false,[0]),(154,21,22,true,[8,10])]
+    (by decide +kernel) ⟨charge validSix 0x5a25ab79599a4668785624022301 9 10 false 5 6 (by decide +kernel),s1298,s1267,s1306,s1170,s1171,trivial⟩
+
+theorem s1627 : Excludes 12 6 26 0x6bab79599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x6bab79599a4668785624022301 0 [(5,0x0,0x6bab7905599a4668785624022301),(7,0x0,0x6bab0779599a4668785624022301),(37,0x0,0x6b25ab79599a4668785624022301),(39,0x0,0x6bab2779599a4668785624022301),(104,0x0,0x6bab79599a684668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(25,16,17,true,[9]),(26,9,10,false,[1,5]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(38,0,2,false,[0,2]),(41,0,2,false,[0,2]),(42,0,2,false,[0,2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(57,18,19,true,[9]),(58,9,10,false,[3,5]),(70,0,25,false,[0]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(105,20,25,true,[9]),(106,0,20,false,[0]),(154,9,10,false,[5,9])]
+    (by decide +kernel) ⟨s1290,s1299,s1170,s1304,s1271,trivial⟩
+
+theorem s1628 : Excludes 12 6 26 0x8bab79599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x8bab79599a4668785624022301 0 [(5,0x0,0x8bab7905599a4668785624022301),(7,0x0,0x8bab0779599a4668785624022301),(37,0x0,0x8b25ab79599a4668785624022301),(39,0x0,0x8bab2779599a4668785624022301),(104,0x0,0x6bab79599a684668785624022301),(105,0x0,0x8bab6979599a4668785624022301)] [] [(18,0,2,false,[0,1]),(19,16,17,true,[3,6]),(20,5,6,false,[1,5]),(24,16,17,true,[6,8]),(25,16,17,true,[6,9]),(26,16,17,true,[6,10]),(35,0,0,false,[0]),(36,0,2,false,[0,2]),(40,0,2,false,[0,2]),(41,0,2,false,[0,2]),(42,0,2,false,[0,2]),(52,5,6,false,[3,5]),(56,18,19,true,[6,8]),(57,18,19,true,[6,9]),(58,18,19,true,[6,10]),(72,0,25,false,[0]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(137,21,22,true,[9]),(138,0,21,false,[0]),(154,21,22,true,[10])]
+    (by decide +kernel) ⟨s1291,s1300,s1171,s1305,s1271,s1308,trivial⟩
+
+theorem s1629 : Excludes 12 6 26 0x25099b599a4668785624022301 :=
+  ChargeStep.useChild 0x25099b599a4668785624022301 0x99ba625599a4668785624022301 0x0 22 (by decide +kernel) (s1292)
+
+theorem s1630 : Excludes 12 6 26 0x6b099b599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x6b099b599a4668785624022301 1 [(37,0x0,0x256b099b599a4668785624022301),(121,0x0,0x796b099b599a4668785624022301),(122,0x57,0x6b099b799a594668785624022301)] [] [(18,0,2,false,[1]),(19,16,17,true,[3]),(20,5,6,false,[1,5]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,5,9,false,[5]),(26,16,17,true,[10]),(35,0,0,false,[]),(36,0,2,false,[2]),(38,0,2,false,[2]),(39,0,2,false,[2]),(41,0,2,false,[2]),(42,0,2,false,[2]),(52,5,6,false,[3,5]),(54,18,19,true,[6]),(55,18,19,true,[7]),(57,5,9,false,[5]),(58,18,19,true,[10]),(70,5,6,false,[4,5]),(71,5,6,false,[4,5]),(73,5,6,false,[4,5]),(74,5,6,false,[4,5]),(103,21,22,true,[8]),(105,0,20,false,[]),(106,21,22,true,[8,10]),(154,0,5,false,[5])]
+    (by decide +kernel) ⟨s1172,s1329,s1363,trivial⟩
+
+theorem s1631 : Excludes 12 6 26 0x256b9b599a4668785624022301 :=
+  LayerReplay.replay validSix complete 0x256b9b599a4668785624022301 0 [(9,0x0,0x256b099b599a4668785624022301),(86,0x0,0x56256b9b599a4668785624022301),(87,0x0,0x57256b9b599a4668785624022301),(122,0x57,0x6b9b27799a594668785624022301)] [] [(19,16,17,true,[3]),(20,5,6,false,[1]),(21,2,5,false,[0]),(22,16,17,true,[6]),(23,16,17,true,[7]),(25,5,9,false,[1]),(26,16,17,true,[10]),(52,5,6,false,[3]),(53,0,5,false,[0]),(54,18,19,true,[6]),(55,18,19,true,[7]),(57,5,9,false,[3]),(58,18,19,true,[10]),(69,5,6,false,[4]),(70,5,6,false,[4]),(71,5,6,false,[4]),(73,5,6,false,[4]),(74,5,6,false,[4]),(89,5,9,false,[5]),(90,0,2,false,[0]),(103,21,22,true,[8]),(105,0,20,false,[0]),(106,21,22,true,[8,10]),(121,5,9,false,[7]),(154,0,5,false,[0])]
+    (by decide +kernel) ⟨s1172,s1330,s1331,s1362,trivial⟩
+
+#print axioms s1631
+end JointLayer
