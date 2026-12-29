@@ -1,10 +1,25 @@
 # Selecting the six largest of thirteen takes 30 comparators
 
-[中文说明与证明](README.zh-CN.md) · [Offline replay package](14-U6-13-replay.zip) · [File hashes](SHA256SUMS.txt)
+[中文说明与证明](README.zh-CN.md) · [C++ replay package](14-U6-13-replay.zip) · [File hashes](SHA256SUMS.txt)
 
 **U<sub>6</sub>(13) = 30.** Thirteen values enter a fixed network of two-wire compare-exchanges. Six designated output wires must hold the six largest values in any order, including multiplicities. Each comparator costs one and can send the smaller value to either endpoint. There are no extra wires or input-dependent choices.
 
 [Oliveira, Definition 6 and Section 8](https://arxiv.org/pdf/2612.27521#page=12) gives the model and leaves two possibilities, 29 and 30. The upper bound here uses Oliveira's published networks. The lower bound is a finite certificate ruling out **every network of size at most 29**. The ten trees are checked together. The last tree alone cannot establish the bound.
+
+## Formal proof in Lean 4.24.0
+
+[Download the complete Lean sources](ExactThirteen-Lean-4.24.0.zip) · [Verify the download](SHA256SUMS.txt)
+
+The archive proves both bounds in the same model. In `ExactThirteen.lean`, `exactSize` proves the binary case and `exactOrdered` covers decidable total preorders with at least two strictly distinguishable values. The proof of `lower30` rules out every network with at most 29 comparisons, including every permitted choice of six output wires. It does not depend on the C++ readers.
+
+Extract the ZIP into an empty directory. With Python 3.10 or newer, run the first command there to check the manifest and imports. To replay the proof, install Lean 4.24.0 and run the second command. A full replay takes hours.
+
+```sh
+python -B replay.py check
+python -B replay.py build
+```
+
+The build includes all 353 Lean modules required by the final result. Use `python -B replay.py all` instead to include five historical modules as well. See `EXACTTHIRTEEN.md` inside the ZIP for the argument and expected axiom reports. Earlier Lean files in the repository root record intermediate stages.
 
 ## Run the checks
 

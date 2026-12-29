@@ -1,8 +1,23 @@
 # 13 条线选出最大的 6 个，最少需要 30 个比较器
 
-[English proof](README.md) · [完整复验包](14-U6-13-replay.zip) · [仓库文件校验值](SHA256SUMS.txt)
+[English proof](README.md) · [C++ 复验包](14-U6-13-replay.zip) · [仓库文件校验值](SHA256SUMS.txt)
 
 **结论为 $U_6(13)=30$。** 固定比较交换网络可用 30 个比较器完成无序六选，所有至多 29 个比较器的方案都被排除。上界来自 Oliveira 已公开的线路。下界由十份有限证书及两套可分开运行的检查器支持。
+
+## Lean 4.24.0 形式化证明
+
+[下载完整 Lean 源码包](ExactThirteen-Lean-4.24.0.zip) · [文件校验值](SHA256SUMS.txt)
+
+压缩包在同一模型下证明上下界。`ExactThirteen.lean` 中的 `exactSize` 证明二值情形，`exactOrdered` 将结论推广到至少存在一对严格可区分取值的可判定全预序。`lower30` 排除了所有至多 29 门的网络，允许任意预先指定的六条互异输出线。Lean 证明不依赖 C++ 证书读取程序。
+
+解压到空目录，用 Python 3.10 或更新版本在其中执行第一条命令，检查文件摘要和导入关系。要从头编译证明，请安装 Lean 4.24.0 后执行第二条命令，完整复验可能需要数小时。
+
+```sh
+python -B replay.py check
+python -B replay.py build
+```
+
+`build` 编译支撑最终定理的全部 353 份 Lean 源码。如需同时复编另 5 个历史模块，可改用 `python -B replay.py all`。证明结构及预期公理报告见包内的 `EXACTTHIRTEEN.md`。仓库根目录原有的 Lean 文件保留了前期的阶段性结果。
 
 ## 直接复核
 
