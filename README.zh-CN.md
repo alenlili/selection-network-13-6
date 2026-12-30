@@ -4,6 +4,14 @@
 
 **结论为 $U_6(13)=30$。** 固定比较交换网络可用 30 个比较器完成无序六选，所有至多 29 个比较器的方案都被排除。上界来自 Oliveira 已公开的线路。下界由十份有限证书及两套可分开运行的检查器支持。
 
+## 论文与复验材料
+
+[英文论文（PDF）](paper/selection.pdf) · [LaTeX 源稿](paper/selection.tex) · [论文与配套文件（ZIP）](paper/selection-network-L1.zip) · [中文导读与复验命令](paper/README.zh-CN.md)
+
+十二线平分若指定前两门为 (0,1)、(0,2)，两次小值都送到线 0，最少门数就从 26 增至 27。论文由此排除十三选六的 29 门方案，并据 [Oliveira 第 8 节指出的推论](https://arxiv.org/pdf/2612.27521v1#page=12) 得到 **$U_7(14)=33$**。[十四线 Lean 证明](paper/ExactFourteen.lean) 直接导入 `ExactThirteen`。
+
+在仓库根目录运行 `python -B paper/check_examples.py` 即可核对文中线路。附录 B 说明[形式化重放脚本](paper/verify_lean.py)的用法和[复验记录](paper/verification.txt)的范围。
+
 ## Lean 4.24.0 形式化证明
 
 [下载完整 Lean 源码包](ExactThirteen-Lean-4.24.0.zip) · [文件校验值](SHA256SUMS.txt)

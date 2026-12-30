@@ -6,6 +6,14 @@
 
 [Oliveira, Definition 6 and Section 8](https://arxiv.org/pdf/2612.27521#page=12) gives the model and leaves two possibilities, 29 and 30. The upper bound here uses Oliveira's published networks. The lower bound is a finite certificate ruling out **every network of size at most 29**. The ten trees are checked together. The last tree alone cannot establish the bound.
 
+## Paper and supplement
+
+[Paper (PDF)](paper/selection.pdf) · [LaTeX source](paper/selection.tex) · [Paper and supplement (ZIP)](paper/selection-network-L1.zip) · [中文导读](paper/README.zh-CN.md)
+
+Requiring a twelve-wire halver to begin with (0,1) and (0,2), both sending the minimum to wire 0, raises its optimum from 26 to 27. The paper uses this restriction to rule out 29 comparators on thirteen wires. As [Oliveira noted in Section 8](https://arxiv.org/pdf/2612.27521v1#page=12), the thirteen-wire result implies **U<sub>7</sub>(14) = 33**. The [fourteen-wire Lean proof](paper/ExactFourteen.lean) imports `ExactThirteen`.
+
+Run `python -B paper/check_examples.py` from the repository root to check the printed networks. Appendix B explains how to run the [Lean replay script](paper/verify_lean.py) and what the [verification record](paper/verification.txt) covers.
+
 ## Formal proof in Lean 4.24.0
 
 [Download the complete Lean sources](ExactThirteen-Lean-4.24.0.zip) · [Verify the download](SHA256SUMS.txt)
