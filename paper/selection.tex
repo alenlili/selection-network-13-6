@@ -1,0 +1,679 @@
+% Build with a current LaTeX distribution (e.g. tectonic selection.tex).
+% Numerical data in the % BEGIN / % END blocks are also read by check_examples.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm,headheight=14pt,headsep=13pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{26,68,94}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Selecting six of thirteen requires thirty comparators},
+  pdfsubject={Optimal unordered selection, prefix restrictions and finite proofs},
+  pdfauthor={}]{hyperref}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt plus .4pt}
+\setlength{\emergencystretch}{1.4em}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\jot}{3pt}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\makeatletter
+\def\ps@paper{\let\@mkboth\@gobbletwo
+  \def\@oddhead{\vbox to 13pt{\hbox to\textwidth{\small\color{ink}\itshape
+     Selecting six of thirteen\hfil\upshape\thepage}\vss\color{ink!48}\hrule height .36pt}}
+  \let\@evenhead\@oddhead\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.8ex plus -.6ex minus -.2ex}
+ {1.15ex plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.35ex plus -.6ex minus -.2ex}
+ {0.85ex plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\pagestyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{fact}[theorem]{Computational lemma}
+\newcommand{\layer}[2]{V_{#1,#2}}
+\newcommand{\cost}{\lambda}
+\newcommand{\size}[1]{\lvert #1\rvert}
+\newcommand{\ordinary}{\mathcal{O}}
+\newcommand{\extra}{\mathcal{E}}
+\newcommand{\Hh}{H}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\selectrepo}{https://github.com/alenlili/selection-network-13-6}
+\newcommand{\versionid}{00b8be100b60f0d35d2c31776ca252d35697aed7}
+\newcommand{\olive}{https://github.com/mvsoliveira/SNpy}
+\newcommand{\snversion}{275c4b33d90dfdc3b91741664859dffbc4e4d253}
+\newcommand{\snpath}{selection-paper/networks/one-sided}
+\newcommand{\snfile}[2]{\href{\olive/blob/\snversion/\snpath/#1}{#2}}
+\newcommand{\artifact}[2]{\href{\selectrepo/blob/\versionid/#1}{#2}}
+\linespread{1.025}
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+{\LARGE\bfseries Selecting six of thirteen requires\\[3pt] thirty comparators\par}
+\end{center}
+\vspace{.5em}
+\begin{quotation}\small
+\noindent\textbf{Abstract.}
+A fixed comparator network must place the six largest inputs on six designated wires in any order. We prove that on thirteen wires its minimum size is 30. The lower bound turns on a restriction of the twelve-wire halving problem. The prescribed first comparisons $(0,1),(0,2)$, both sending their minima to wire zero, raise its optimum from 26 to 27. At budget 26 this restriction is equivalent to a 23-gate eleven-wire selector with a marked position and 84 extra tests. For each extra test there is a candidate failing only that test. We give an explicit witness and distinguish two uses of prefix information, transferring an exclusion by inclusion of images and rejecting a projection by a missing column profile. The finite exclusions have Lean proofs. Separate tree certificates prove the numerical lower bound by tracking optimal prefixes. With Oliveira's constructions and three-comparator step the result also gives the exact halver size 33 on fourteen wires.
+\end{quotation}
+
+\section{The gap between 29 and 30}\label{sec:intro}
+A comparison $(i,j)$ with $i\ne j$ places the smaller value on wire $i$ and the larger on $j$. Both orientations are allowed. The sequence is fixed, there are $n$ wires and no auxiliary storage, and the cost is its length. In a selector, a set $T$ of $k$ distinct wires is chosen along with the network. For every input each output in $T$ must dominate each output outside $T$. We write $U_k(n)$ for the minimum cost. The order within either group is immaterial.
+
+\begin{theorem}\label{th:main}
+For every decidable total preorder having a strict pair of values,
+\[
+                    U_6(13)=30,\qquad U_7(14)=33.
+\]
+\end{theorem}
+
+Oliveira's three-comparator step and $U_5(12)=U_6(12)=26$ give $U_6(13)\ge29$. His constructions give 30 and 33 as upper bounds, and he observed that the second equality follows from the first \cite[Cor.~2, Table~1 and \S8]{Oliveira}. Thus the question is whether the lower bound 29 can be attained. If it can, deleting any extreme path of length three must leave an \emph{optimal} twelve-wire network. Even a partial path can force this conclusion.
+
+We develop this observation in two directions. A finite reduction singles out a two-gate prefix of a twelve-wire halver. Its residual problem admits a small exact description in terms of a missing one. In a separate calculation, all smaller optimal prefixes are represented by necessary data at each length. This yields a second proof of the bound 30.
+
+The thirteen-wire result, its reductions and finite proofs are recorded in the public artifact \cite{Artifact}. Here we give a mathematical account of their dependence, including a proof of the reduction for arbitrary subfamilies of the extra tests and a direct connectivity argument for a limitation of profile tests. The theorem concerns size with no depth restriction. In particular, solving the two-sided median problem, which requires two simultaneous selection conditions \cite[Prop.~8]{Oliveira}, would not by itself establish this lower bound for a single layer.
+
+More precisely, let $U_H$ denote the minimum cost with the stated twelve-wire prefix and $M$ the marked cost defined in Section~\ref{sec:H}. The logical connections are
+\[
+ U_6(13)\le29\quad\Longrightarrow\quad U_H\le26
+ \quad\Longleftrightarrow\quad M\le23 .
+\]
+We exclude the middle condition by a finite proof and show that its relaxation by one gate is attainable.
+
+\clearpage
+\section{One layer and two extreme paths}\label{sec:basic}
+Throughout we assume the strict pair in Theorem~\ref{th:main} and $0\le k\le n$. All input restrictions are feasible. Fixing $m$ bits including $b$ ones requires $0\le k-b\le n-m$, in particular $0\le k-e\le n-1$ for a single fixed bit $e$.
+
+Write $\layer nk=\{x\in\{0,1\}^n:\sum_i x_i=k\}$. Wire indices start at zero. A network $P$ acts on a set $X$ by taking its image $P(X)$, keeping distinct rows only. In a concatenation $PQ$, $P$ acts first. A network \emph{collapses} $X$ if its image has just one row. For a nonempty family of constant weight let $\cost(X)$ be the minimum length of a collapsing network. A sorting network shows finiteness.
+
+\begin{lemma}[One layer]\label{lem:layer}
+A network selects onto $T$ if and only if it sends every member of $\layer nk$ to the indicator of $T$. In particular $U_k(n)=\cost(\layer nk)=U_{n-k}(n)$.
+\end{lemma}
+\begin{proof}
+On bits a gate computes AND and OR, preserves weight, and is coordinatewise monotone. Necessity follows from weight. A lighter row lies below a weight-$k$ row, so no bit outside $T$ can finish high. A heavier row lies above such a row, so every wire in $T$ finishes with a one.
+
+Every gate permutes its two values, including ties. If a rejected value $b$ strictly exceeds a selected one, the map $x\mapsto [b\le x]$ commutes with all gates and exhibits a binary failure. Conversely, two strictly ordered values realize every binary input. Finally, complementing bits and reversing every gate exchanges the two groups without changing length.
+\end{proof}
+
+The one-layer formulation is standard \cite[Lemmas 2.1--2.2]{Tomar}. Here the support of the singleton may be chosen after finding the network. If the group has already been prescribed, its indicator must be checked.
+
+\begin{lemma}[Deletion and the three-comparator step {\cite[Lemma 9, Thm.~1]{Oliveira}}]\label{lem:three}
+Fix input $a$ to $e\in\{0,1\}$ and follow the minimum output at each encounter if $e=0$, the maximum if $e=1$. If a selector of length $s$ has $h$ encounters on this route, then $s-h\ge U_{k-e}(n-1)$. For $4\le k\le n-4$,
+\begin{equation}\label{eq:three}
+ U_k(n)\ \ge\ 3+\min\{U_k(n-1),U_{k-1}(n-1)\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The routed bit stays $e$. At a contact the other bit exits unchanged on the other output, even on a tie. Splice that connection and delete the routed wire segments. The same rewiring works for every assignment of the other inputs. Those inputs range over the full smaller layer and their outputs collapse.
+
+For \eqref{eq:three} consider the first gate using a previously touched wire. Such a gate must occur, since disjoint comparisons leave every column varying. On that wire a previous gate delivered either its minimum or its maximum. Follow the corresponding extreme through the new gate. It has met two gates. Its present value depends on at most four original inputs, which on $\layer nk$ can be set collectively to zero or collectively to one. The column therefore varies and must be touched again. Delete this route.
+\end{proof}
+
+In particular the two smaller terms for halving fourteen inputs are both $U_6(13)$ by duality. This is the only lower-bound step needed at width fourteen.
+
+\section{What a prefix can force}\label{sec:force}
+A column is \emph{mixed} on $X$ if both bits occur. A pair is \emph{useful} on $X$ if both $01$ and $10$ occur on its two columns. Otherwise a gate on that pair acts on all of $X$ as one fixed permutation, possibly the identity. Erase it and rename the suffix accordingly. Thus only useful pairs occur in a shortest solution, and any column constant on $X$ is untouched throughout a shortest collapse of $X$. Reversing a gate just interchanges its two outputs, a change absorbed by the suffix and final output set. These arguments apply to collapse with free target.
+
+If only $r$ gates remain, two further necessary conditions are
+\begin{equation}\label{eq:capacity}
+        \size{X}\le 2^r,\qquad
+        \#\{\text{mixed columns of }X\}\le 2r .
+\end{equation}
+Each gate has at most two preimages per row and every mixed column needs a contact. A constant coordinate can be inserted or removed without changing $\cost$, by the preceding shortest-solution argument.
+
+\subsection{A projection at equality}
+Let $P$ be a prefix of length $d$ and $X=P(\layer nk)$. Follow input $a$ as extreme $e$ through $P$, ending at wire $u$ after $h$ encounters. Set $\delta=[u\text{ is mixed on } X]$. Let $\pi_u$ delete coordinate $u$ and define
+\begin{equation}\label{eq:proj}
+ X_{a,e}=\{\pi_u P(x): x\in\layer nk,\ x_a=e\}.
+\end{equation}
+Here and below sets on different wire names are identified under a single bijection.
+
+\begin{proposition}[Tight projection]\label{prop:tight}
+Suppose $P$ extends to a selector of size $s\le B$ and $L\le U_{k-e}(n-1)$. Then $h+\delta\le B-L$. At equality $s=B$, $U_{k-e}(n-1)=L$, and $X_{a,e}$ occurs at depth $d-h$ of an optimal smaller network.
+\end{proposition}
+\begin{proof}
+If the whole route has $H$ encounters, mixing forces $H\ge h+\delta$. Hence
+\[
+ L\le U_{k-e}(n-1)\le s-H\le B-h-\delta .
+\]
+Equality at the ends forces equality throughout. The splice of Lemma~\ref{lem:three} erases exactly $h$ prefix gates, giving \eqref{eq:proj} up to the fixed renaming.
+\end{proof}
+
+For $(n,k,B)=(13,6,29)$ both choices of $e$ give $L=26$. Two encounters with a mixed exit already force optimality. After three encounters, no other mixed column can become constant under the restriction. Indeed the route is finished, so the next contact on such a column would survive in a shortest smaller network while acting there as a fixed permutation.
+
+\lead{Why the input bit matters.}
+Take $\Hh=(0,1)(0,2)$ and fix $x_2=0$. The route ends at $0$, and the remaining outputs on wires $1,2$ are the maximum and minimum of $x_0,x_1$ in that order. Filtering just for output zero on wire $0$ also accepts the triple $(0,0,1)$, which is fixed by $\Hh$ but violates that order. For example, take five additional ones on the nine unused wires. This gives a spurious row even on the required weight-six layer.
+
+\subsection{Inclusion with a saving in the suffix}\label{sec:saving}
+If a permutation sends $Y$ into $X$, then $\cost(Y)\le\cost(X)$ by renaming a suffix for $X$. Strict inclusion can sometimes save gates as well. The following form will account for both input restrictions and embeddings of smaller excluded prefixes.
+
+\begin{lemma}[Columns fixed to the same bit]\label{lem:saving}
+Let $\varnothing\ne Y\subseteq X$ and choose $t$ distinct columns mixed on $X$ and constant on $Y$ with a common value $e$. Then
+\begin{equation}\label{eq:saving}
+                  \cost(X)\ge t+\cost(Y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Track those columns through a suffix collapsing $X$, running the same gates on $Y$. A gate missing all tracked columns leaves them as they were. A gate touching one or more acts as a fixed permutation on the current $Y$ and so can be erased there, with later wires renamed. Discard one tracked column at this step. If the gate touched two, keep the maximum output when $e=0$ and the minimum when $e=1$. Indeed both outputs are $e$ on the smaller image. On the larger image a row with one of the inputs different from $e$ makes the kept output different from $e$, so it remains mixed. Thus one erased gate pays for exactly one discarded column. None can remain tracked at collapse. Erasing the indicated gates on $Y$ proves the inequality.
+\end{proof}
+
+Adding counts of opposite bits in one step is unsound. With $X=\{01,10\}$ and $Y=\{01\}$, both columns qualify individually but one gate suffices. For $\varnothing\ne Z\subseteq Y\subseteq X$ one can instead apply the lemma twice. The second group must still be mixed on $Y$, and may now have the opposite polarity.
+
+\lead{Restricted inputs.}
+Pin $m$ inputs, $b$ of them to one, obtaining $S\subseteq\layer nk$. Then $\cost(S)=U_{k-b}(n-m)$ by removing constant coordinates. Let $a$ count gates of $P$ that are non-useful on the corresponding restricted image just before that gate. Erasing those permutations costs no information. If $t$ columns as in Lemma~\ref{lem:saving} exist for $Y=P(S)\subseteq X$, a completion within $B$ forces
+\begin{equation}\label{eq:pin}
+               a+t\le B-U_{k-b}(n-m).
+\end{equation}
+The two charges concern disjoint portions of the network.
+
+\lead{Embedding an exclusion.}
+Suppose a prefix $D$ of length $\ell$ on a smaller layer has no completion of total length at most $A$. Pad its image with a fixed coordinate, optionally complementing the smaller rows before padding, then apply $u$ further gates and one permutation. If the resulting $Y$ lies in $X$ and admits the $t$ columns above, then
+\[
+    \cost(X)\ \ge\ t+\cost(Y)\ >\ t+A-\ell-u .
+\]
+Thus $d+t\ge B-A+\ell+u$ excludes $P$ at budget $B$. This follows since padding, complement and permutation preserve cost, and $u$ gates can decrease it by at most $u$. It requires inclusion of the \emph{whole} image, with no assumption that a successful suffix starts with those $u$ gates.
+
+\section{The obstruction on twelve wires}\label{sec:H}
+Two finite statements separate the reduction from the exclusion. Section~\ref{sec:finite} gives the rules, the evidence and the verification of each. Recall that $\Hh=(0,1)(0,2)$, with both minima going to wire $0$.
+
+\begin{fact}[Reduction]\label{fact:reduction}
+If $U_6(13)\le29$, then some network $\Hh Q$ with $\size Q=24$ collapses $\layer{12}6$.
+\end{fact}
+\begin{fact}[Overlap exclusion]\label{fact:overlap}
+No network $\Hh Q$ with $\size Q\le24$ collapses $\layer{12}6$.
+\end{fact}
+
+\begin{proof}[Proof of Theorem~\ref{th:main} from Lemmas~\ref{fact:reduction} and~\ref{fact:overlap}]
+The two lemmas give $U_6(13)\ge30$. Equation~\eqref{eq:three} and duality give $U_7(14)\ge33$. Appendix~\ref{sec:witness} verifies Oliveira's matching networks on their respective layers. Lemma~\ref{lem:layer} lifts both conclusions to the stated domains.
+\end{proof}
+
+The reduction is a necessary condition. It need not produce $\Hh$ by deleting a particular named input of the original network. To see the content of the exclusion we now solve the associated restriction problem, including the effect of omitting individual tests.
+
+\subsection{Two families of rows}
+Separate wire $0$ and renumber wires $1,\ldots,11$ as $0,\ldots,10$. Put
+\[
+  \ordinary=\layer{11}6,\qquad
+  \extra=\{y\in\layer{11}5:y_0=y_1=1\}.
+\]
+There are $\binom{11}{6}=462$ ordinary and $\binom93=84$ extra rows. On the first three wires $\Hh$ puts the minimum on wire $0$ and leaves any triple with that property fixed. Consequently
+\begin{equation}\label{eq:rows}
+      \Hh(\layer{12}6)=
+       (\{0\}\times\ordinary)\ \dot\cup\ (\{1\}\times\extra).
+\end{equation}
+In the second part the initial three bits were necessarily all one, so each such image row has a unique preimage. For $F\subseteq\extra$ let $X_F$ denote the right side with $\extra$ replaced by $F$.
+
+An eleven-wire \emph{marked network} is a triple $(P,i,R)$ of a prefix, a fixed wire and a suffix. Its cost is $\size P+\size R$. It passes $F$ if there is a single row $t$ such that
+\begin{align}
+     R(P(x)) &=t &&(x\in\ordinary),\label{eq:ordinary}\\
+     P(y)_i &=0,\qquad R(P(y)+\epsilon_i)=t &&(y\in F),\label{eq:marked}
+\end{align}
+where $\epsilon_i$ is the unit vector. Only the extra rows receive the additional one, always at the same position. This definition describes a restriction of an ordinary network. Let $M$ be the minimum cost for $F=\extra$. The selector itself uses only compare-exchanges.
+
+\subsection{The last contact}
+We use the previously established $U_6(11)=U_5(11)=23$ \cite[Thm.~4]{Oliveira}, also obtained in the finite proofs below.
+
+\begin{proposition}[Equivalence at the budget]\label{prop:mark}
+For every nonempty $F\subseteq\extra$, $\cost(X_F)\ge24$. Equality holds if and only if there is a marked network of cost 23 passing $F$. Conversely, at any cost $c$ a marked network passing $F$ gives a collapse of $X_F$ in $c+1$ gates.
+\end{proposition}
+\begin{proof}
+The first coordinate varies on $X_F$. Restrict to the ordinary rows and follow their leading zero. Its route meets at least one gate. Erasing that route leaves a collapse of $\ordinary$, which costs at least 23. This gives the bound, and at equality there is exactly one contact.
+
+Before that contact the leading wire is untouched. Reverse the contact if necessary, renaming the remaining wires, so that the minimum stays on wire $0$. The suffix can never touch wire $0$ again, since that would be a second contact. Thus the network has the form
+\begin{equation}\label{eq:lift}
+               \widetilde P\ (0,i+1)\ \widetilde R ,
+\end{equation}
+where a tilde increments every wire number by one. The ordinary rows leave the contact unchanged, with final first bit zero. An extra row reaches it with first bit one. To finish with zero the partner must carry zero, and it then receives one. These are precisely \eqref{eq:ordinary}--\eqref{eq:marked}. The same calculation for \eqref{eq:lift} proves the converse without any optimality assumption.
+\end{proof}
+
+For $F=\varnothing$ the leading zero is constant and $\cost(X_F)=23$. For $F=\extra$, the first two comparisons in $\Hh$ and the one in \eqref{eq:lift} together account for the three gates lost in a tight deletion. For example, among inputs with first bit one the inserted wire gives up its one at the first partner holding zero. Only when both initial partners hold one must the last contact do the work. This explains the two prescribed ones in $\extra$.
+
+\lead{Relation to insertion criteria.}
+Tomar's slot criterion \cite[Prop.~8.2]{Tomar} inserts a minimum path with two contacts into an optimal three-selector. It tests pairs of ones by where the inserted one can enter the base network successfully. Oliveira's \code{selins.cpp} also tries multiple insertion positions in a given gate order \cite{SNpy}. Here two contacts are prescribed at the outset. The remaining contact must serve \emph{all} 84 weight-five rows in the residual family, and the ordinary rows force the eleven-wire base network to be optimal at the threshold. The equivalence is between the two restricted problems at that threshold. It does not turn an arbitrary marked solution into a thirteen-wire network.
+
+\lead{A consequence of the quantifiers.}
+In particular, excluding the overlap directly proves that no choice of eleven-wire gates, mark, or target can meet all the tests at cost 23. This avoids enumerating marked versions of optimal eleven-wire networks. The exact failure exhibited next shows why testing a proper subset cannot give that exclusion.
+
+\section{Where a mark can occur}\label{sec:position}
+The following conditions describe a putative solution at cost 23. To give the conditions nonvacuous scope we allow some extra rows to miss the final target, retaining the zero condition on all of them.
+
+\begin{proposition}\label{prop:window}
+Suppose a cost-23 network satisfies \eqref{eq:ordinary}, has $P(y)_i=0$ on all $\extra$, and reaches $t$ after raising the bit for at least one extra row. One can place the mark immediately after a minimum output, preserving success or failure on every row. In this form the mark is after gate $d$, with $3\le d\le22$. The marked column is mixed on ordinary rows and every minimum route ending there has met at most two gates. At $d=3$ the first two gates compare disjoint pairs outside $\{0,1\}$ and the third compares their minima.
+\end{proposition}
+\begin{proof}
+Move the mark back across gates missing $i$. If the preceding gate sends its maximum to $i$, that maximum was zero on every extra row, so both inputs were zero. Raising the bit on $i$ immediately before this gate produces the same pair as raising it afterwards. Continue until a minimum output is reached. No input coordinate is identically zero on $\extra$, so this process must stop.
+
+To force a particular wire high after $d$ gates, trace the demand for a one backwards. At a minimum demand both inputs, at a maximum one input suffices, and if both outputs are demanded take both inputs. Each step adds at most one demanded wire. Thus a set of at most $d+1$ initial ones suffices. Any three positions together with $0,1$ fit in an extra row, proving $d\ge3$.
+
+By $U_6(11)=23$ the ordinary network is shortest. The gate delivering the marked minimum is useful on ordinary rows, so some such row gives zero there. A successful raised row gives one there. To agree at the end the suffix must touch $i$, hence $d\le22$. A constant column on ordinary rows would never again be touched by a shortest network. The column is therefore mixed. Since $U_6(10)=U_4(10)=20$ \cite[Thm.~1.3]{Tomar}, Proposition~\ref{prop:tight} gives the route bound $23-20-1=2$.
+
+At $d=3$ the backwards demand must grow at each gate to four distinct positions, none in $\{0,1\}$. Otherwise these demands and the two prescribed ones would fit in an extra row. Each of the first two gates must therefore supply a demanded minimum. If their contributions were nested, a minimum path would have met three gates up to the mark. They must feed different inputs of the last gate. Growth at each step then forces the two pairs to be disjoint.
+\end{proof}
+
+The interval concerns a normalized mark. Moving the mark changes its time but leaves the sequence seen by ordinary rows intact. The example below realizes an interior position even with only one failure.
+
+\clearpage
+\section{Sharpness and indispensable tests}\label{sec:tests}
+We use the following witness from the proof artifact \cite{Artifact}. Read each line left to right, continuing on the next line. Mark wire $9$ after the last gate of $P$.
+\begin{center}
+\begin{tabular}{@{}rl@{}}
+$P$ &
+% BEGIN P
+\code{(3,2) (0,2) (4,3) (1,3) (5,0) (6,0) (8,7)}\\
+&\code{(8,1) (6,1) (1,2) (9,1) (8,5) (9,5)}\\
+% END P
+$R$ &
+% BEGIN R
+\code{(9,4) (7,4) (10,5) (7,6) (10,6)}\\
+&\code{(0,3) (4,0) (1,4) (5,1) (6,5)}
+% END R
+\end{tabular}
+\end{center}
+Code a word by $\sum_i 2^i x_i$. The following calculation uses only the two displayed lists. On every extra row wire 9 is zero just before the mark. A gate $(i,j)$ adds $2^j-2^i$ to the code if bit $i$ is one and bit $j$ is zero, leaving it unchanged otherwise. Applying this recurrence gives
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Family & Number & Final code & With $(9,5)$ appended\\
+\midrule
+Ordinary, unmarked &462&63&63\\
+Extra except 31, marked &83&63&63\\
+Extra 31, marked &1&543&63\\
+\bottomrule
+\end{tabular}
+\end{center}
+A shorter check for the middle row is to compute the distinct codes after $P$. They are $47,79,143,173,174,1039,1069,1070,1165,1166$. Add 512 to each and apply $R$. Appendix~\ref{sec:witness} specifies a reproducible check.
+
+\begin{theorem}[Exact costs and single failures]\label{th:test}
+The marked minimum is $M=24$. With the prescribed prefix $\Hh$ the minimum is $U_H=27$. For each $y\in\extra$, a cost-23 marked network passes all tests except $y$, meeting the zero condition even there. For each such $y$ there is a size-26 network beginning with $\Hh$ and a designated six-set for which $(1,y)$ is the unique failure among all $2^{12}$ binary inputs.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:mark} and Computational Lemma~\ref{fact:overlap} rule out cost 23, and the ordinary bound rules out less. The appended gate gives 24 and, by \eqref{eq:lift} after $\Hh$, gives 27 on twelve wires. In the latter circuit the repair is $(10,6)$.
+
+Omit the repair. The table gives the sole marked failure 31. On twelve wires the outputs are $1,\ldots,6$ and the sole weight-six failure has code $1+2\cdot31=63$ by \eqref{eq:rows}. Every lighter row has at least two weight-six supersets and every heavier row at least two weight-six subsets. Use a good one in Lemma~\ref{lem:layer}. Finally permute the nine unconstrained inputs of $\extra$ and rename gates, mark and target consistently. This moves the failing triple of ones to any other triple. The induced permutation fixes all three wires of $\Hh$.
+\end{proof}
+
+\subsection{Which test sets are necessary?}
+A uniform binary test set for a class of candidates is a set of input words such that any candidate passing those tests is correct everywhere. The set must work for all choices of network and declared outputs in the class.
+
+\begin{corollary}\label{cor:tests}
+With all ordinary rows imposed, the 84 extra tests are an inclusion-minimal infeasible family at marked cost 23. For candidates of size 26 beginning with $\Hh$, every uniform test set contains the 84 weight-six words starting with three ones. Without the prefix restriction, the unique least uniform test set for size-26 candidates on twelve wires selecting six consists of all 924 weight-six words.
+\end{corollary}
+\begin{proof}
+Choose any omitted extra row and apply Theorem~\ref{th:test}. It gives a network passing even the full complement of the omitted test. Without the prefix requirement, arbitrary permutations of the twelve inputs, gates and declared outputs move the sole failure to any member of $\layer{12}6$. Sufficiency of that layer is Lemma~\ref{lem:layer}.
+\end{proof}
+
+For the prescribed prefix, taking one representative of each image row in \eqref{eq:rows} gives 546 sufficient binary tests. The argument for necessity concerns 84 of these. It does not assert minimality of all 546. The witnesses may use different output sets, each fixed across every input to its own network. The result concerns tests by direct evaluation on common binary inputs.
+
+\subsection{A constraint on optimal halvers}
+The unconditional optimum on twelve wires is 26 \cite[Thm.~4]{Oliveira}. The price of an initial overlap thus has a simple interpretation.
+
+\begin{corollary}\label{cor:disjoint}
+In any optimal twelve-wire halver the first two gates are disjoint. If the first two gates compare two disjoint pairs, a third gate joining the minimum of one to the maximum of the other is also impossible.
+\end{corollary}
+\begin{proof}
+Repeating the same pair is non-useful. For a one-wire overlap, reverse the second gate if necessary and rename the suffix. If it reads the first minimum, the prefix is $\Hh$ up to renaming. If it reads the first maximum, complement all bits and reverse all comparisons, which preserves the halving problem. Both cases contradict Computational Lemma~\ref{fact:overlap}.
+
+For the second assertion take the prefix $(0,1)(2,3)(0,3)$ by renaming. Its image on the first four wires is exactly the set of quadruples $z$ satisfying
+\[
+                 z_0\le z_1,\qquad z_2\le z_3,\qquad z_0\le z_3 .
+\]
+The last comparison preserves the first two inequalities, and every row satisfying all three is fixed. Now apply $\Hh(1,3)$ and swap wires $1,2$ in its image. All three inequalities hold. In fact every admissible quadruple arises this way, by starting with $(z_0,z_3,z_1,z_2)$. Hence any suffix completing the displayed three-gate prefix would complete $\Hh(1,3)$ after renaming, at the same cost.
+\end{proof}
+
+This image equality explains why the three-gate condition in the finite reduction needs no separate assumption. Disjoint gates commute, so both conclusions apply also after any sequence of such commutations.
+
+\section{Verification of the finite exclusions}\label{sec:finite}
+We specify the propositions checked by the Lean kernel and how to verify the finite parts. Section~\ref{sec:trees} gives a separate numerical proof. In this section a node means
+\begin{equation}\label{eq:exc}
+ E(n,k,B,P):\quad \forall Q,\quad
+    \size P+\size Q\le B\ \Longrightarrow\ \size{Q(P(\layer nk))}>1 .
+\end{equation}
+In the Lean source \code{Packed.Excludes} negates collapse, equivalent here since the input family is nonempty. Gate lists allow repeated endpoints in the lower-bound model. These gates are identities and cannot lower a minimum. All witnesses use distinct endpoints.
+
+\subsection{Local rules and their interpretation}
+For the exact-budget arguments the initial inequality $U_k(n)\ge B$ has already been proved. Thus a putative completion is globally shortest, even when $P$ is prescribed. This hypothesis licenses the useful-pair test for the \emph{prefix} and comparison with a shorter representative. A lower bound on the constrained problem alone would not suffice.
+
+\lead{Branch.}
+Evaluate $X=P(\layer nk)$ and exhibit a mixed column to refute the empty suffix. At $\size P=B$ this finishes the node. Otherwise cover every unordered pair, one orientation per pair. A non-useful pair cannot begin the suffix. For a useful pair $g$, a child can be discharged by a violated route bound, \eqref{eq:pin}, or a proved exclusion. For the last option, a complete-image match under one permutation with a prefix of length $\size P+1$ transfers the suffix. A strictly shorter match would beat $B$. A pair with no justification prevents verification. Gate reversal handles the other orientation.
+
+\lead{Transfer.}
+An exclusion for $D$ also excludes its extensions within budget. More generally, use the embedding inequality in Section~\ref{sec:saving}, including the same-width variant with no padding. For instance, a prefix one gate longer than $P$ may supply a smaller image if one mixed column becomes fixed there. The saving pays for the extra gate. The conclusion concerns suffix cost and does not force a particular next gate.
+
+\lead{Finite arithmetic.}
+A set of rows is represented by a natural number with bit $z$ indicating membership of row code $z$. For $(i,j)$ extract the bits with $z_i=1,z_j=0$, remove them, translate those indices by $2^j-2^i$ and take the union. To rename wires, interchange both differing patterns. The identities relating these operations to actual images are proved in \code{PathCharges.lean}, in particular \code{Packed.evalView}. Each displayed list of references, cuts and wire permutations is checked against those operations. The optimized branch tests in \code{IndexedCharges} and \code{LayerCache} have proved equivalences to the underlying tests.
+
+These checks establish \eqref{eq:exc} for arbitrary suffixes. The witnesses to the checks are concrete arguments to theorems, so the algorithm that found them is not a premise. We give the two root calculations next.
+
+\subsection{The conditional thirteen-wire calculation}
+\begin{proof}[Verification of Computational Lemma~\ref{fact:reduction}]
+The starting lower bounds can be checked numerically in Section~\ref{sec:trees}. Alternatively, $U_4(n)=3n-10$ for $9\le n\le12$ is due to Tomar \cite[Thm.~1.3]{Tomar}. Applying \eqref{eq:three} and duality gives lower bounds 20 for $(10,5)$, 23 for $(11,5)$, 26 for $(12,5)$ and $(12,6)$, then 29 for $(13,6)$. The matching upper bounds through twelve wires are in \cite[Thm.~4]{Oliveira}. The Lean development proves the bounds it uses internally. In particular \code{ElevenFour.thirteenCosts} permits at most three saved gates on either single-bit restriction and six on each two-bit restriction.
+
+Assume $E(12,6,26,\Hh)$. The first gate on thirteen wires may be taken as $(0,1)$. Up to renaming and orientation the second is $(0,2)$, $(1,2)$ or $(2,3)$, since repeating the pair is useless. Both ways of reusing a first output must be considered here, as the problem is unbalanced.
+
+For a concrete example take the node \code{r208} in \code{OneCases27.lean}. Its prefix and a shorter list are
+\[
+% BEGIN R208
+ P=(0,1)(0,2)(3,4)(5,6)(4,6)(4,7)(4,12),
+% END R208
+ \quad
+ D'=\Hh(3,4)(5,6)(4,6).
+\]
+Pin input $7$ to zero. It travels to $4$ and stays there. After removing it, the last two gates pass the former value of $4$ to $7$ and leave $12$ unchanged. Thus the smaller image after $D'$, padded by zero, lies in $P(\layer{13}6)$ up to a fixed renaming. Wire $4$ varies on the larger image. Its value depends on just the six original inputs $3,4,5,6,7,12$, which can all be set alike at weight six. Apply the embedding inequality to $D=\Hh$ with $d=7$, $t=1$, $\ell=2$, $u=3$ and $B-A=3$. Equivalently, the two encounters and mixed exit give a tight projection to a twelve-wire optimum beginning with $\Hh$.
+
+For the full calculation, \code{OneRequest.lean} has a single hypothesis, the exclusion with prefix code \code{0x201}. The byte $16i+j$ encodes $(i,j)$, earliest byte least significant. The three-gate identity of Corollary~\ref{cor:disjoint} discharges \code{0x32301} from that same hypothesis. The proof of \code{BalancedOne.rootExclusion} in \code{OneConclusion.lean} assembles the empty-prefix proof using previously checked prefix declarations. The reachable declarations in the four families, counted after replacement by the later proof of the same prefix, are
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\code{BalancedProof} & \code{FiveCases} & \code{ThreeCases} & \code{OneCases} & Total\\
+\midrule
+7,045 & 2,211 & 4,508 & 17,717 & 31,481\\
+\bottomrule
+\end{tabular}
+\end{center}
+The resulting theorem has type $E(12,6,26,\Hh)\Rightarrow E(13,6,29,\varnothing)$, with $\varnothing$ here denoting the empty list. The kernel checks the assembled term. The exclusion of $\Hh$ is its sole local hypothesis, discharged separately below. The contrapositive gives a completion of $\Hh$ in at most 24 further gates. The lower bound 26 forces equality. The selector formulation follows in \code{BalancedOne.overlap}.
+\end{proof}
+
+\subsection{Excluding the overlap}
+\begin{proof}[Verification of Computational Lemma~\ref{fact:overlap}]
+In $X=\Hh(\layer{12}6)$, two of the 66 unordered pairs are non-useful, $(0,1)$ and $(0,2)$. Each of the nine choices $(0,j)$ with $j\ge3$ puts a minimum path at three encounters with a mixed exit. For instance, set the four involved inputs to one or to zero and fill the others to weight six. A fourth encounter would leave at most 22 gates for $(11,6)$, contradicting its bound 23. By \eqref{eq:rows} the other 55 pairs fall into three classes, with representatives and multiplicities
+\[
+       (1,2)\quad[1],\qquad (1,3)\quad[18],\qquad (3,4)\quad[36].
+\]
+These are the three children \code{p126\_1}, \code{p126\_2}, \code{p126\_3} of \code{p126\_0}. These classes use only the symmetry between wires 1 and 2 and the freedom to permute the nine fresh wires.
+
+The table counts the exclusion declarations by outer rule in the \code{Fold} modules. In the last column $c_0,c_1,c_{00},c_{01},c_{11}$ are the permitted savings under the indicated restrictions. In \eqref{eq:pin} they are $B$ minus available lower bounds on the remaining wires.
+\begin{center}\small
+\begin{tabular}{@{}rrr rrr r l@{}}
+\toprule
+$n$ & $k$ & $B$ & Branch & Embed & Same width & Total & Savings\\
+\midrule
+ 9 &4&17& 1,144& 0&1,375&2,519& $3,4,6,6,7$\\
+10 &4&20& 2,452&10,022&1,173&13,647& $3,5,6,7,8$\\
+10 &5&20& 5,175&28,453&964&34,592& $3,3,7,6,7$\\
+11 &5&23&17,971&104,939&1,550&124,460& $3,3,6,6,8$\\
+12 &6&26&3,355&20,885&9&24,249& $3,3,6,6,6$\\
+\midrule
+\multicolumn{3}{@{}l}{Total}&30,097&164,299&5,071&199,467&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example the last row uses the two complementary bounds 23 at width eleven and 20 for weights $6,5,4$ at width ten. The earlier schedules are proved in \code{LayerPrices.lean}. Besides the bounds above, the estimates for weight three start at 11 on seven wires and rise by two per wire. For weight two the analogous step gives $2n-4$, starting with the two gates needed to find a minimum of three. In either step a first minimum output still varies and must meet another gate. The smaller base bound for $(8,4)$ is 14 by \eqref{eq:three} and duality.
+
+For each declaration the branch proof covers the pairs, or an embedding uses the earlier excluded smaller image, or a same-width saving uses a proved child or beats the starting lower bound. Both same-width rules share a column. In dependency order these proofs end in \code{LayerDescent.p126\_0} in \code{Fold126B028.lean}, of type \code{Packed.Excludes 12 6 26 0x201}. Full Lean replay as specified in Appendix~\ref{sec:replay} checks these declarations from their sources. Counting declarations alone checks no proof. No conditional thirteen-wire conclusion is needed to close this root.
+\end{proof}
+
+\clearpage
+\section{A second proof by optimal prefix profiles}\label{sec:trees}
+The ten-tree calculation \cite{Early,Artifact} proves the numerical result directly. It also explains why a small table can suffice even though equal entries do not justify identifying two states. Write
+\[
+  \rho(X)=\bigl(\size X,\operatorname{sort}(c_0,\ldots,c_{n-1})\bigr),
+       \qquad c_i=\sum_{x\in X} x_i .
+\]
+Complementation replaces each $c_i$ by $\size X-c_i$ before sorting. For a smaller task of optimum $L$, the table at length $j$ must contain $\rho(D(\layer nk))$ for \emph{every} length-$j$ prefix $D$ of every optimum of that task. A superset suffices.
+
+\subsection{Checking a stage}
+Start at the full layer, with budget $B$. Expand a prefix by trying all pairs of mixed columns, one orientation per unordered pair. Ignore non-useful pairs. Form the child image, test \eqref{eq:capacity} and test $h+\delta\le B-L$ for each available smaller bound $L$ on the corresponding extreme path. A singleton before depth $B$ refutes the proposed lower bound. A singleton at $B$ is live and contributes its profile. A nonsingleton can be dealt with in three ways.
+
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item Read and verify its explicit subtree. Store the completed result, including depth, under a relabeling of its full row set.
+\item Reuse a previously verified prefix of the same task with permuted-equal image and no greater depth. A shorter prefix rules out this occurrence in a shortest solution. At the same depth copy its live or dead result.
+\item Reject the child by a necessary projection test. Where $B-L=3$ and a smaller table is available, use Proposition~\ref{prop:tight} at equality. At depth $d$ test $\rho(X_{a,e})$ at depth $d-h$, taking the dual if appropriate. Absence refutes extension. At $h=3$ one can also reject a newly constant mixed column as in Section~\ref{sec:force}.
+\end{enumerate}
+
+A node is live if any child is live. Record each live node's profile at its depth. An unjustified omission, an incorrect label or unread data invalidates the certificate. The files specify explicit children and closing labels. The readers recompute the remaining decisions.
+
+\begin{proposition}[Profile coverage]\label{prop:profiles}
+Assume earlier bounds and tables meet their specifications. Successful checking rules out a solution shorter than $B$. A dead root rules out size $B$ as well. A live root proves optimum $B$ and the recorded tables cover all optimal prefix profiles.
+\end{proposition}
+\begin{proof}
+A live result has a completing suffix by induction in the order of closed nodes. At equal-depth references rename the suffix back. Thus a live root gives a solution. Conversely take a shortest solution of size at most $B$ and follow it through the check. Reversing a gate can be absorbed into a common renaming of the remaining wires. No numerical or projection cut applies to this solution, and a shorter replacement would contradict minimality.
+
+At an equal-depth reference, substitute the verified representative and consistently rename the remaining suffix of the solution. This again gives a shortest solution from the full layer. Its route data may differ, but every necessary test applies afresh. The substituted image and \emph{every subsequent image} are permuted copies of the originals. Inducting on the remaining suffix length at verified nodes therefore reaches a singleton with the same profile sequence from the point of substitution. An early one is forbidden. At depth $B$ the singleton and all the original or substituted ancestors are live. Hence the required profile at every length has been recorded.
+\end{proof}
+
+The distinction from retaining some optimum is essential. Prefix filtering up to containment is used in sorting \cite{Codish,Harder} and in selection \cite[\S6, Prop.~13]{Oliveira}. Replacing a state by a strict subset can preserve existence while changing its row count. Here all-profile coverage is needed for a different network's projected prefix. Full-image equality at equal depth supplies that stronger invariant. At a change of representative it is essential that the route bounds follow from the budget. An additional restriction imposed only on the original paths need not survive.
+
+\subsection{Numerical certificate}
+The entries below give the budgets, root labels, expanded nodes, examined pairs of mixed columns, and numbers of stored profiles summed over depths, in checking order. Counts use the primary reader. Profiles for the last task are unnecessary.
+\begin{center}\small
+\begin{tabular}{@{}rrrc rrr@{}}
+\toprule
+$n$ & $k$ & $B$ & Root & Nodes & Pairs & Profiles\\
+\midrule
+7 &3&10&dead&256&4,110&0\\
+8 &4&14&live&3,851&81,219&617\\
+9 &4&17&live&8,799&218,154&4,899\\
+10&4&20&live&122,295&3,673,266&54,968\\
+10&5&20&live&46,910&1,379,073&28,151\\
+11&5&23&live&148,426&5,115,657&66,145\\
+12&6&26&live&10,280&507,810&2,121\\
+11&4&23&live&2,560,066&90,250,331&808,237\\
+12&5&26&live&286,748&11,426,519&135,904\\
+13&6&29&dead&343&25,175&0\\
+\midrule
+\multicolumn{4}{@{}l}{Total}&3,187,974&112,681,314&1,101,042\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first stage uses no smaller tables. It gives $U_3(7)\ge11$. The two-gate increment used above gives $U_3(8)\ge13$, $U_3(9)\ge15$ and $U_3(10)\ge17$. Duality supplies the complementary bounds. Thus the table and Proposition~\ref{prop:profiles} close the induction. The final 343 nodes depend on the earlier stages. In particular the final tree by itself is insufficient.
+
+\lead{What an omitted child means.}
+For the final tree, the 25,175 examined pairs include 342 explicit descents, one for each nonroot node. Of the remaining pairs, the primary reader discharges 2,967 by a stored image and 13,886 by projection. The other 7,980 fail local tests. There are no singleton leaves at this stage. More than half the pairs at width thirteen are therefore discharged by projection.
+
+For \eqref{eq:proj} the primary reader tracks for each row and bit the input coordinates admitting that bit in some preimage. The second reader retains the original input order and filters a trace directly. The first searches for a common relabeling by ordering columns and comparing entire image bit sets. The second can also try explicit bijections of tied columns. Both must justify every omitted pair.
+
+\clearpage
+\subsection{Two equal profiles with different costs}\label{sec:counter}
+The following two ten-gate prefixes on $\layer84$ occur in the regression test of \cite{Early}. We give a short proof of both exact residual costs.
+\begin{center}
+\begin{tabular}{@{}rl@{}}
+$A$ &
+% BEGIN A
+\code{(0,1) (0,2) (1,2) (1,3) (1,4) (3,4) (3,5) (0,3) (2,5) (6,7)}\\
+% END A
+$B'$ &
+% BEGIN B
+\code{(0,1) (0,2) (1,2) (3,4) (0,3) (1,4) (3,5) (2,5) (2,6) (2,7)}
+% END B
+\end{tabular}
+\end{center}
+Applying the recurrence of Section~\ref{sec:tests} to the 70 starting rows gives images
+\[
+   X_A=\{54,60,180,184,228,240\},\quad
+   X_{B'}=\{114,120,178,184,228,240\}.
+\]
+Both have six rows and sorted column sums $(0,1,2,2,4,4,5,6)$.
+
+\begin{lemma}[Conservation in components]\label{lem:connect}
+In the undirected graph whose edges are the pairs of any collapsing suffix, the weight in each connected component must be constant across the starting rows. In particular, if two rows differ only on wires $i,j$, those wires must lie in the same component.
+\end{lemma}
+\begin{proof}
+Each comparison preserves the sum within its component. At collapse those sums are the same for every row. A component containing just one of two differing positions would have different sums.
+\end{proof}
+
+\begin{proposition}
+$\cost(X_A)=5$ and $\cost(X_{B'})=4$.
+\end{proposition}
+\begin{proof}
+In $X_A$ take the row pairs
+\[
+ (54,60),\ (60,180),\ (180,184),\ (180,228),\ (228,240).
+\]
+The respective differing positions are
+$(1,3),(3,7),(2,3),(4,6),(2,4)$.
+They connect six wires, requiring at least five gates. For $X_{B'}$, pairs $(114,120),(114,178),(228,240)$ force connections between $1,3$ and $6,7$ and $2,4$. Three gates would have to form exactly those three separate edges. The weight on $\{1,3\}$ differs between rows 114 and 228, excluding that possibility. The following suffixes attain the bounds, both giving code 240.
+\begin{center}
+\begin{tabular}{@{}rl@{}}
+$X_A$ &
+% BEGIN SA
+\code{(1,3) (3,7) (3,2) (6,4) (2,6)}\\
+% END SA
+$X_{B'}$ &
+% BEGIN SB
+\code{(1,3) (2,4) (3,6) (3,7)}
+% END SB
+\end{tabular}
+\end{center}
+\end{proof}
+
+Thus at depth ten of an optimal fourteen-gate selection problem the profile is present, yet prefix $A$ is impossible. A table hit alone cannot transfer a live label, and storing a dead label for $A$ under that profile could eliminate $B'$.
+
+\lead{Conclusion.}
+The missing comparison on thirteen wires is forced by an obstruction at equality in a smaller problem. On twelve wires it costs one gate to start with an overlap. On eleven wires the same obstruction survives the addition of a single marked position, with every one of the 84 residual tests essential. These two descriptions and the profile calculation make different information about a prefix available for verification.
+
+\clearpage
+\appendix
+\section{Upper bounds and short checks}\label{sec:witness}
+These lists are sequential. They use the smaller-to-first convention throughout. All pairs have distinct endpoints. The last two lists come from Oliveira's SNpy collection \cite{SNpy}, with its license included in the supplement. The order in each source file is preserved.
+
+\lead{Twelve wires, six selected, no prefix constraint.}
+Use outputs $6,\ldots,11$. The list is from \code{TightExamples.lean} in \cite{Artifact}.
+\begin{center}
+% BEGIN N12
+\code{(0,1) (2,3) (0,2) (1,3) (1,2) (4,5) (6,7) (4,6) (1,4)}\\
+\code{(4,8) (5,7) (2,7) (2,9) (5,6) (0,5) (3,6) (3,10) (3,4)}\\
+\code{(4,5) (2,4) (4,11) (5,9) (4,5) (5,8) (5,10) (5,11)}
+% END N12
+\end{center}
+
+\lead{Thirteen wires, six selected.}
+Use outputs $7,\ldots,12$. Take the dual of the
+\snfile{top7_of_13_L30D9.txt}{size-30 seven-selector} and reflect the wires, sending each pair $(i,j)$ to $(12-j,12-i)$. The same transformation of the
+\snfile{top7_of_13_L30D10.txt}{other size-30 witness} is verified in \code{SelectThirteen.lean}.
+\begin{center}
+% BEGIN N13
+\code{(0,4) (3,6) (11,12) (7,9) (1,10) (3,5) (6,10) (2,8) (0,7) (5,7)}\\
+\code{(4,9) (8,12) (2,11) (4,8) (3,4) (1,11) (4,11) (1,4) (9,12) (6,9)}\\
+\code{(0,6) (2,6) (9,10) (7,11) (8,9) (4,5) (6,7) (5,6) (7,8) (6,7)}
+% END N13
+\end{center}
+
+\lead{Fourteen wires, seven selected.}
+Use outputs $7,\ldots,13$. The
+\snfile{top7_of_14_L33D9.txt}{size-33 halver} is used directly.
+\begin{center}
+% BEGIN N14
+\code{(7,11) (2,6) (3,13) (0,10) (4,8) (5,9) (2,4) (9,11) (0,3)}\\
+\code{(10,13) (0,2) (11,13) (1,12) (5,7) (6,8) (6,7) (3,6) (7,10)}\\
+\code{(2,5) (8,11) (1,3) (10,12) (4,7) (6,9) (5,8) (3,5) (8,10)}\\
+\code{(4,6) (7,9) (6,7) (5,6) (7,8) (6,7)}
+% END N14
+\end{center}
+
+For each list start with all codes of the specified weight. Replace each code by its gate image as in Section~\ref{sec:tests} and discard duplicates. The counts at multiples of five and the unique final code are as follows.
+\begin{center}\small
+\begin{tabular}{@{}rr rrrrrrr r@{}}
+\toprule
+$n$ & Gates & 0 & 5 & 10 & 15 & 20 & 25 & 30 & Final code\\
+\midrule
+12&26&924&238&91&39&13&2&--&4,032\\
+13&30&1,716&363&137&54&24&9&1&8,064\\
+14&33&3,432&726&270&102&52&19&4&16,256\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each final code is the indicator of the stated group, proving the upper bounds by Lemma~\ref{lem:layer}. Equivalently, when the input convention requires distinct keys, assign the lowest ranks to the zero positions and the highest ranks to the ones. Thresholding recovers the required binary word. The formal ordered statements also allow ties.
+
+The accompanying \code{check\_examples.py} reads the printed gate lists from the source, checks these counts and evaluates the full binary cubes. It also checks the marked witness, the derived twelve-wire circuit, both repairs, the three-gate identity, the projection at \code{r208} and the eight-wire examples. This small computation is independent of all lower-bound certificates.
+
+\clearpage
+\section{Proof artifacts and replay}\label{sec:replay}
+The pinned \href{\selectrepo/tree/\versionid}{public source tree} is
+\code{\versionid} \cite{Artifact}. The earlier ten-tree proof already gave the numerical equality \cite{Early}. The pinned version includes the complete Lean development for thirteen wires. The fourteen-wire module accompanying this paper is a separate extension. Its mathematical implication and the upper witness are Oliveira's.
+
+\lead{Short checks.}
+Run \code{python -B check\_examples.py} in the supplement with Python 3.10 or newer. No third-party Python packages are needed. The short checks require only the supplied files.
+
+\lead{Lean.}
+Obtain \artifact{ExactThirteen-Lean-4.24.0.zip}{\code{ExactThirteen-Lean-4.24.0.zip}} from the pinned tree. Its SHA-256 is
+\begin{center}
+\code{ef35271cc0208888132e0afaa8c8194175214de979719df0e1615546713c9e52}.
+\end{center}
+With Lean 4.24.0 on the path, run the following in the supplement. The final argument is a fresh directory.
+\begin{center}
+\code{python -B verify\_lean.py ExactThirteen-Lean-4.24.0.zip --build work}
+\end{center}
+This checks the archive, runs its \code{replay.py all} in isolation and checks the extension against that build. The upstream \code{check} mode verifies bytes and imports only. Its \code{build} mode checks the 353 modules in the final theorem's import closure. The \code{all} mode checks all 358, including \code{BoundMark.lean} and \code{EveryTest.lean}. A clean build takes hours. The following declarations locate the main results.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration or module & Scope\\
+\midrule
+\code{BalancedOne.overlap} & Thirteen-wire reduction\\
+\code{LayerDescent.p126\_0} & No 24-gate suffix after $\Hh$\\
+\code{MarkedEleven.equivalent} & Full-family equivalence at 23\\
+\code{OneBadRow.lean}, \code{EveryTest.lean} & Specific and transported failures\\
+\code{ExactThirteen.exactMarked}, \code{exactOverlap} & Exact restricted costs 24 and 27\\
+\code{ExactThirteen.exactSize}, \code{exactOrdered} & Binary and ordered minimum 30\\
+\code{ExactFourteen.exactSize}, \code{exactOrdered} & Binary and ordered minimum 33\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\code{ExactThirteen.lower30} passes through the full marked equivalence and normalization. The shorter paper proof can directly combine the reduction with the overlap exclusion. The extension uses \code{EarlyContact.ofCollapse}, \code{Packed.lift} in both polarities and \code{PathBounds.three}. Its upper bound checks all cross-group truth-table columns. The expected final axiom reports use only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The Lean proof does not call the C++ readers. Profiles aided the search for smaller exclusions but are absent from the theorem hypotheses.
+
+\lead{Replay scope.}
+For this account both C++ readers were rebuilt and run on all ten trees. The published Lean sources were matched against earlier per-module records. Fifteen modules were recompiled with Lean 4.24.0, including 13 in the final closure plus \code{BoundMark} and \code{EveryTest}. The other 340 modules in that closure came from a previous build. The extension was checked against the compiled base. This incremental run is distinct from the clean full replay specified above.
+
+The subfamily version of Proposition~\ref{prop:mark}, the relaxed success hypothesis of Proposition~\ref{prop:window}, Corollaries~\ref{cor:tests}--\ref{cor:disjoint} and the component argument in Section~\ref{sec:counter} are proved here on paper. The archive proves the full-family statements and supplies the underlying individual witnesses.
+
+\clearpage
+\lead{Tree readers.}
+Take the ten \code{.tree} files, both C++ readers, both JSON witnesses and \code{verify.py} from the same pinned tree. Use its \artifact{SHA256SUMS.txt}{file manifest} to check their identities. From that repository root, with Python 3.10 or newer and a C++14 compiler, run
+\begin{quote}\small
+\begin{verbatim}
+python -B verify.py
+g++ -O3 -std=c++14 check.cpp -o check
+./check .
+g++ -O3 -std=c++14 audit.cpp -o audit
+./audit .
+\end{verbatim}
+\end{quote}
+Require zero exit status throughout. The first command checks 8,192 binary inputs per network. The readers must finish with \code{VERIFIED: U\_6(13) >= 30} and \code{INDEPENDENT LOWER BOUND U\_6(13) >= 30}, respectively. The optional \artifact{14-U6-13-replay.zip}{archived replay package} has its own layout. The commands above use the repository root.
+
+The tree header is the ASCII string \code{T14} and four bytes $(1,n,k,B)$. An explicit child has tag $16i+j$ for $i<j$. Children occur in lexicographic order, with their subtrees immediately following. Closing bytes 0 and 255 denote dead and live. A verifier traverses the candidate pairs in that order. It must justify omitted children, recompute each closing byte and exhaust the file. Both readers require correct execution. In a replay both recovered the counts in Section~\ref{sec:trees}, although the second classified an additional 174,989 cases as reuses in place of projection cuts. This changes neither the expanded nodes nor the profiles.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+\bibitem{Codish}
+M. Codish, L. Cruz-Filipe, M. Frank and P. Schneider-Kamp.
+\href{https://doi.org/10.1016/j.jcss.2015.11.014}{Sorting nine inputs requires twenty-five comparisons}.
+\emph{Journal of Computer and System Sciences} 82(3), 551--563, 2016.
+
+\bibitem{Harder}
+J. Harder.
+\href{https://arxiv.org/abs/2012.04400v3}{An answer to the Bose--Nelson sorting problem for 11 and 12 channels}.
+arXiv:2012.04400v3, 2022.
+
+\bibitem{Tomar}
+T. S. Tomar.
+\href{https://doi.org/10.5281/zenodo.23801189}{Exact sizes of networks that select the three or four largest of $n$ elements}.
+Zenodo, version 2, 2026. \href{https://www.mefyi.com/papers/selection-networks-three-four-largest/selection-networks-three-four-largest.pdf}{Author's text}, especially \S\S2, 7--8.
+
+\bibitem{Oliveira}
+M. V. S. Oliveira.
+\href{https://arxiv.org/abs/2612.27521v1}{A three-comparator step for selection networks and the optimality of the median networks on 10, 11 and 12 inputs}.
+arXiv:2612.27521v1, 2026.
+
+\bibitem{SNpy}
+M. V. S. Oliveira.
+\href{\olive/tree/\snversion/selection-paper}{SNpy, selection-paper programs and networks}.
+Software and data, 2026. Revision \code{\snversion}.
+
+\bibitem{Early}
+\href{\selectrepo/tree/37eae2cbe7912d122746f21552462bb6fa003a7c}{\code{alenlili/selection-network-13-6}}.
+Ten-tree certificates, readers and regression tests. Repository revision \code{37eae2cbe7912d122746f21552462bb6fa003a7c}, 2026.
+
+\bibitem{Artifact}
+\href{\selectrepo/tree/\versionid}{\code{alenlili/selection-network-13-6}}.
+\emph{Selecting the six largest of thirteen takes 30 comparators}.
+Complete Lean source archive and executable proof artifacts. Repository revision \code{\versionid}, 2026.
+\end{thebibliography}
+\end{document}

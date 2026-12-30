@@ -1,0 +1,125 @@
+Verification extracts | 2026-12-30 | Windows
+--------------------------------------------
+Selected output lines. Section headings identify the checks.
+The full clean Lean command in Appendix B was not run for this edition.
+
+Pinned release, byte checks and earlier per-module records
+----------------------------------------------------------
+00b8be100b60f0d35d2c31776ca252d35697aed7 c219a826baae0c5df9bb7066be0c38afafd212f9 76 Git blobs, 75 SHA-256 checks OK
+14-U6-13-replay.zip e33e15df5547b0e4ad1a7044b54ce850a31ac4ff3cb4d45eabfce520bf3ada3b
+ExactThirteen-Lean-4.24.0.zip ef35271cc0208888132e0afaa8c8194175214de979719df0e1615546713c9e52
+14-U6-13-replay.zip 52 entries 51 digests OK
+C++ ZIP and root agree on check.cpp, verify.py, 10 trees and 2 JSON witnesses
+ExactThirteen-Lean-4.24.0.zip 382 entries 381 digests OK
+Checksums OK. 358 Lean sources, 353 in the closure of ExactThirteen and 5 historical modules.
+D 10 SNpy blob c59f1a0361dd2558514cfa1cea351f3cbee356b2 30 dual gates agree with JSON and Lean
+D 9 SNpy blob ee3adf697a6b9bb40625cbb42c78a83c0dc4f357 30 dual gates agree with JSON and Lean
+closure 353 external ['Lean.Elab.Tactic', 'Std'] historical ['BoundMark', 'EveryTest', 'JointSieve58', 'JointSieve59', 'PinThirteen']
+source-log matches {'staged': 128, 'receipt': 223, 'publication': 7} closure {'staged': 124, 'receipt': 223, 'publication': 6}
+reports (all modules) 540 {'[propext, Classical.choice, Quot.sound]': 496, 'none': 11, '[propext, Quot.sound]': 19, '[propext]': 14}
+Main closure reports 526
+
+Current run of verify.py, check.cpp and audit.cpp on the pinned files
+---------------------------------------------------------------------
+Python 3.12.5
+top6_of_13_L30D9.json {'size': 30, 'depth': 9, 'outputs': [7, 8, 9, 10, 11, 12], 'passed': 8192, 'weight6': 1716}
+top6_of_13_L30D10.json {'size': 30, 'depth': 10, 'outputs': [7, 8, 9, 10, 11, 12], 'passed': 8192, 'weight6': 1716}
+g++ (MinGW.org GCC-6.3.0-1) 6.3.0
+mingw32
+U_3(7) >= 11  nodes=256 pairs=4110 reuse=2267 projected=0 profiles=0 singleton=0 bytes=518
+U_4(8) >= 14  nodes=3851 pairs=81219 reuse=46539 projected=0 profiles=617 singleton=1 bytes=7708
+U_4(9) >= 17  nodes=8799 pairs=218154 reuse=95661 projected=66306 profiles=4899 singleton=1 bytes=17604
+U_4(10) >= 20  nodes=122295 pairs=3673266 reuse=1609554 projected=1241402 profiles=54968 singleton=1 bytes=244596
+U_5(10) >= 20  nodes=46910 pairs=1379073 reuse=367781 projected=432363 profiles=28151 singleton=1 bytes=93826
+U_5(11) >= 23  nodes=148426 pairs=5115657 reuse=831676 projected=2006804 profiles=66145 singleton=1 bytes=296858
+U_6(12) >= 26  nodes=10280 pairs=507810 reuse=47524 projected=235637 profiles=2121 singleton=1 bytes=20566
+U_4(11) >= 23  nodes=2560066 pairs=90250331 reuse=41580106 projected=30077977 profiles=808237 singleton=1 bytes=5120138
+U_5(12) >= 26  nodes=286748 pairs=11426519 reuse=1604375 projected=5012726 profiles=135904 singleton=1 bytes=573502
+U_6(13) >= 30  nodes=343 pairs=25175 reuse=2967 projected=13886 profiles=0 singleton=0 bytes=692
+VERIFIED: U_6(13) >= 30
+PASS u7_3 lb=11 nodes=256 all=5376 pairs=4110 reuse=2267 projected=0 profiles=0 singleton=0 root=0
+PASS u8_4 lb=14 nodes=3851 all=107828 pairs=81219 reuse=46539 projected=0 profiles=617 singleton=1 root=1
+PASS u9_4 lb=17 nodes=8799 all=316764 pairs=218154 reuse=96348 projected=65619 profiles=4899 singleton=1 root=1
+PASS u10_4 lb=20 nodes=122295 all=5503275 pairs=3673266 reuse=1617938 projected=1233018 profiles=54968 singleton=1 root=1
+PASS u10_5 lb=20 nodes=46910 all=2110950 pairs=1379073 reuse=369650 projected=430494 profiles=28151 singleton=1 root=1
+PASS u11_4 lb=23 nodes=2560066 all=140803630 pairs=90250331 reuse=41733573 projected=29924510 profiles=808237 singleton=1 root=1
+PASS u11_5 lb=23 nodes=148426 all=8163430 pairs=5115657 reuse=835619 projected=2002861 profiles=66145 singleton=1 root=1
+PASS u12_5 lb=26 nodes=286748 all=18925368 pairs=11426519 reuse=1610879 projected=5006222 profiles=135904 singleton=1 root=1
+PASS u12_6 lb=26 nodes=10280 all=678480 pairs=507810 reuse=47659 projected=235502 profiles=2121 singleton=1 root=1
+PASS u13_6 lb=30 nodes=343 all=26754 pairs=25175 reuse=2967 projected=13886 profiles=0 singleton=0 root=0
+INDEPENDENT LOWER BOUND U_6(13) >= 30
+
+Current Lean 4.24.0 incremental build of 15 archived sources
+------------------------------------------------------------
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+SelectThirteen source 7e89a0b243a871d8bd782eaa970f355e6daa6d88642440953bbfc22de92b41b0 olean 97b9da8f57a6c23876509d7e0b99a4d8e1169774fab5f27f1d6fc7f569d0901e matches_cache True
+EarlyContact source 967348ba9881ce4c863b622b7bc01d855fa2e385039e30b6c46b2ef7c0a790b6 olean 48e7d40c552ebe8889b3b9dafa235281a1a3f65ce441ea9c82cd02a099979317 matches_cache True
+MarkedEleven source 68aba1871d6c5097c51d7d50a7816a8e847ffd58b4b40723f58bc0ed270c70fe olean 496a79ceb7307c25122c1a2f0f0de4c9e90d7fc559b002be382c3258e84a0c10 matches_cache True
+MarkAtMinimum source 894a28191750913bff620f60d8cb1c4f732468c4cd7d10b7d359b1476b84177c olean d75717d352cf569c1b7297acfa9fa360887007047a69d74c9352b7efa0becbf7 matches_cache True
+OneBadRow source 001e90eb7fbb0045335b0c982e1c3acfd55f7b44913c4e6e596488c6d1f13703 olean 30ba31b59db7039f8ef6831ea23cc4918f391fadc833bb21d97e3567ecd898f7 matches_cache True
+EveryTest source d30b0e143462863a9a7f358d4b58162ab8ee7d280c9263016c6382db5f346d9a olean 488f8afe92b4002da2d8204724432779b1c79448cd73d8612c6f7c75231f4d81 matches_cache True
+BoundMark source 80dd3cec7ee11cc3ee652a73f3199dd517d123f6a3873756a4b4348cc8aa92b5 olean b24d6c2e6726df09ae49189a0ecf18997ab5dd53e30122574737344d858ef9aa matches_cache True
+OneMark source 3bc4d70cbae345ca0a4376d81d0dbe3fcaca42785dd01593100796a95ac92641 olean 727e146ed2a9b89ed5a2c092298c5d7c30470dc62a0e93aee777d63c6268cdf2 matches_cache True
+LayerDescent source 8356a413283e5a11188d6b209579d8ddd5f62d8a734447eed71b8e9386f99454 olean 17a22baffccb71f74c3a95d46391e93da33f3549e0e77df26dc36b85c7f89aa3 matches_cache True
+LayerPrices source 3175e781dd0fdebcd839b9f02176206dc2adc39fa09923babcedf7284ce0dca6 olean dd09f619c9a191e955f5fba2dbea0ddb585d14be520129e3292779c9bbd4b99d matches_cache True
+LayerCutsAux source c3aefb467c49be2b528be59742401786b9bed5efa6163e9a4fdf5f6e68fd2c2a olean b0be7d173f288032642cebea6e7f834b669cfeffc8cb57b541dfc59432c6b0ea matches_cache True
+LayerCache source c15433bed5b458582464ca4a1d4a33216f206f18e1e9b121500792be999d1daf olean 33e51ed39266133f2b49a148e7cc5a3443012ae439929cfa4fd78b94282d097b matches_cache True
+LayerOrders source 4b6e34747f9e0aca91697f04fa7d93523a1d7b8c8ac8c85b115c5868e5d8a11f olean a331be75b6f1a23b855b978fd1c1561c67742f8dd4dcd31ff9fe11c854bd51ed matches_cache True
+Fold126B028 source 28a1ea18640b15eea9e3e5936c108f8e1e5ec472337a1b92cbfedf0fb831d3a3 olean c29d306290c6abfb247136658c6b5e6787566be55d3bd937cecd229b5a6b9b25 matches_cache True
+'ExactThirteen.excludeOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactThirteen.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactThirteen.noMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactThirteen.exactMarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactThirteen.lower30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactThirteen.exactOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactThirteen.exactOrdered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactThirteen.exactSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExactThirteen source 759193207676ca88d74eaa67a2a882fa8cb4586092710d17b6128c4371f0574e olean 532f30f8093a82574c305a437dae32a7f4d371458437d570869f42d2d504b9ef matches_cache True
+compiled 15 modules, including 2 outside the final closure
+
+Reconciliation of the two C++ runs and the incremental Lean check
+-----------------------------------------------------------------
+Each of 10 stages agrees on lb, nodes, pairs, profiles, singleton. Both sets of counters match earlier logs.
+check {'nodes': 3187974, 'pairs': 112681314, 'profiles': 1101042, 'reuse': 46188450, 'projected': 39087101}
+audit {'nodes': 3187974, 'pairs': 112681314, 'profiles': 1101042, 'reuse': 46363439, 'projected': 38912112}
+Final stage {'lb': '30', 'nodes': '343', 'all': '26754', 'pairs': '25175', 'reuse': '2967', 'projected': '13886', 'profiles': '0', 'singleton': '0', 'root': '0'}
+Current serial replay: 15 source and olean matches, 49 axiom reports.
+In final closure: 13 outside: ['EveryTest', 'BoundMark']
+8 final reports on standard axioms: 8
+
+Checks of the relabelled witnesses and the Fold dependency graph
+----------------------------------------------------------------
+11 wires, 23 gates, 84 relabelings x (462 ordinary + 84 extra). Each sole miss = designated extra y. Base y=31 gives 543 vs 63. Repair (9,5) OK.
+12 wires, prefix (0,1),(0,2), 26 gates, 84 relabelings x 4096 inputs. Each sole miss = 2y+1. Base repair (10,6) OK.
+Fold declaration references, distinct (source,target) edges: 436355 reachable from p126_0: 199467 of 199467
+
+check_examples.py on the included manuscript
+--------------------------------------------
+12 wires, 4096 binary inputs, layer counts [924, 238, 91, 39, 13, 2] final 4032
+13 wires, 8192 binary inputs, layer counts [1716, 363, 137, 54, 24, 9, 1] final 8064
+14 wires, 16384 binary inputs, layer counts [3432, 726, 270, 102, 52, 19, 4] final 16256
+Marked tests 462 + 84. Sole failures 31 and 63, both repairs OK.
+Equal three-gate images. Pair classes after H: 2 + 9 + 1 + 18 + 36.
+r208 projection on 924 restricted inputs. Image size 261
+A profile [0, 1, 2, 2, 4, 4, 5, 6] suffix optimum 5
+B profile [0, 1, 2, 2, 4, 4, 5, 6] suffix optimum 4
+All printed examples passed.
+
+verify_lean.py with --compiled on the included extension
+--------------------------------------------------------
+Manifest OK. 353 final imports including ExactThirteen, 5 more in all mode.
+Fold 94 1144 0 1375 total 2519
+Fold 104 2452 10022 1173 total 13647
+Fold 105 5175 28453 964 total 34592
+Fold 115 17971 104939 1550 total 124460
+Fold 126 3355 20885 9 total 24249
+Reduction {'BalancedProof': 7045, 'FiveCases': 2211, 'ThreeCases': 4508, 'OneCases': 17717} total 31481
+These are source counts only.
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Reusing compiled dependencies. Their provenance is not checked.
+Local fingerprint of 353 compiled modules 1ddb2b669f92e2e01c11fbb22dfb640d9e39d86e481c45c9acd941f71f63757a
+'ExactFourteen.preserves' depends on axioms: [propext, Quot.sound]
+'ExactFourteen.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactFourteen.exactSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactFourteen.exactOrdered' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExactFourteen checked.
