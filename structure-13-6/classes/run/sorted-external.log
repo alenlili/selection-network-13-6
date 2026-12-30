@@ -1,0 +1,8 @@
+high ((4, 5), (4, 6), (5, 6)) stops at gate 3
+high ((4, 5), (5, 6), (4, 5)) stops at gate 2
+star ((4, 5), (4, 6), (5, 6)) stops at gate 2
+star ((4, 5), (5, 6), (4, 5)) stops at gate 2
+from5 ((0, 1), (0, 2), (1, 2)) reaches node 1368
+from5 ((0, 1), (1, 2), (0, 1)) reaches node 1368
+from6 ((0, 1), (0, 2), (1, 2)) stops at gate 2
+from6 ((0, 1), (1, 2), (0, 1)) stops at gate 2

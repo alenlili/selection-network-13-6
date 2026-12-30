@@ -1,0 +1,131 @@
+L1 12/6 exact profiles 2121
+L1 12/5 exact profiles 135904
+11/5 profiles 66145 dual or opposite pins 126
+begin 4 0357
+EMPTY 4 0357 expanded 101119 total 101119 time 25.432
+begin 4 2847
+progress 250000 time 59.226
+EMPTY 4 2847 expanded 196654 total 297773 time 68.019
+begin 4 4768
+EMPTY 4 4768 expanded 149646 total 447419 time 101.929
+begin 4 023547
+progress 500000 time 115.067
+EMPTY 4 023547 expanded 77335 total 524754 time 121.26
+begin 4 031846
+EMPTY 4 031846 expanded 92379 total 617133 time 141.742
+begin 4 031857
+EMPTY 4 031857 expanded 108686 total 725819 time 164.54
+begin 4 032457
+progress 750000 time 169.832
+EMPTY 4 032457 expanded 51865 total 777684 time 178.078
+begin 4 032857
+EMPTY 4 032857 expanded 104466 total 882150 time 199.132
+begin 4 035768
+progress 1000000 time 223.271
+EMPTY 4 035768 expanded 124708 total 1006858 time 224.617
+begin 4 082546
+EMPTY 4 082546 expanded 86975 total 1093833 time 246.103
+begin 4 083547
+EMPTY 4 083547 expanded 113133 total 1206966 time 275.111
+begin 4 182546
+progress 1250000 time 285.033
+EMPTY 4 182546 expanded 82095 total 1289061 time 294.139
+begin 4 182947
+EMPTY 4 182947 expanded 138408 total 1427469 time 320.247
+begin 4 183547
+progress 1500000 time 339.082
+EMPTY 4 183547 expanded 156697 total 1584166 time 358.186
+begin 4 183947
+EMPTY 4 183947 expanded 78787 total 1662953 time 372.923
+begin 4 253746
+EMPTY 4 253746 expanded 48561 total 1711514 time 385.482
+begin 4 254678
+progress 1750000 time 392.884
+EMPTY 4 254678 expanded 103510 total 1815024 time 405.171
+begin 4 284769
+progress 2000000 time 441.215
+EMPTY 4 284769 expanded 199799 total 2014823 time 443.99
+begin 4 02183457
+EMPTY 4 02183457 expanded 37009 total 2051832 time 453.096
+begin 4 02183547
+EMPTY 4 02183547 expanded 16499 total 2068331 time 457.237
+begin 4 02345768
+EMPTY 4 02345768 expanded 42542 total 2110873 time 467.107
+begin 4 02354768
+EMPTY 4 02354768 expanded 48794 total 2159667 time 478.477
+begin 4 03182457
+EMPTY 4 03182457 expanded 29600 total 2189267 time 485.744
+begin 4 03184657
+progress 2250000 time 498.491
+EMPTY 4 03184657 expanded 76199 total 2265466 time 501.33
+begin 4 03184679
+EMPTY 4 03184679 expanded 112521 total 2377987 time 526.591
+begin 4 03185769
+EMPTY 4 03185769 expanded 57241 total 2435228 time 538.584
+begin 4 03245768
+EMPTY 4 03245768 expanded 14072 total 2449300 time 541.764
+begin 4 03285769
+EMPTY 4 03285769 expanded 42103 total 2491403 time 549.466
+begin 4 03465879
+progress 2500000 time 551.567
+EMPTY 4 03465879 expanded 27059 total 2518462 time 555.013
+begin 4 03485769
+EMPTY 4 03485769 expanded 37409 total 2555871 time 560.856
+begin 4 08254679
+EMPTY 4 08254679 expanded 25992 total 2581863 time 565.295
+begin 4 08293547
+EMPTY 4 08293547 expanded 47790 total 2629653 time 573.777
+begin 4 08354769
+EMPTY 4 08354769 expanded 45226 total 2674879 time 582.427
+begin 4 18254679
+EMPTY 4 18254679 expanded 17464 total 2692343 time 585.654
+begin 4 18293547
+EMPTY 4 18293547 expanded 37549 total 2729892 time 593.17
+begin 4 1829475a
+progress 2750000 time 596.76
+EMPTY 4 1829475a expanded 61472 total 2791364 time 603.758
+begin 4 18354769
+EMPTY 4 18354769 expanded 65450 total 2856814 time 616.588
+begin 4 1839475a
+EMPTY 4 1839475a expanded 50517 total 2907331 time 627.11
+begin 4 25384679
+EMPTY 4 25384679 expanded 71876 total 2979207 time 642.468
+begin 4 0218354769
+EMPTY 4 0218354769 expanded 4864 total 2984071 time 643.411
+begin 4 031846597a
+EMPTY 4 031846597a expanded 6932 total 2991003 time 645.089
+begin 4 032846597a
+progress 3000000 time 646.961
+EMPTY 4 032846597a expanded 19418 total 3010421 time 649.138
+begin 4 47
+EMPTY 4 47 expanded 2297 total 3012718 time 649.85
+begin 4 082947
+EMPTY 4 082947 expanded 23242 total 3035960 time 653.918
+begin 4 03182946
+EMPTY 4 03182946 expanded 27375 total 3063335 time 660.047
+begin 4 03182957
+EMPTY 4 03182957 expanded 21092 total 3084427 time 665.354
+begin 4 08192546
+EMPTY 4 08192546 expanded 21217 total 3105644 time 670.601
+begin 4 08193547
+EMPTY 4 08193547 expanded 21711 total 3127355 time 675.646
+begin 4 08253746
+EMPTY 4 08253746 expanded 15869 total 3143224 time 679.48
+begin 4 08293a47
+EMPTY 4 08293a47 expanded 10900 total 3154124 time 681.435
+begin 4 0829475a
+EMPTY 4 0829475a expanded 14179 total 3168303 time 683.916
+begin 4 0829476a
+EMPTY 4 0829476a expanded 35279 total 3203582 time 690.213
+begin 4 18253746
+EMPTY 4 18253746 expanded 14237 total 3217819 time 693.96
+begin 4 18293a47
+EMPTY 4 18293a47 expanded 9612 total 3227431 time 696.025
+begin 4 1829476a
+progress 3250000 time 699.893
+EMPTY 4 1829476a expanded 26474 total 3253905 time 700.664
+begin 4 1839476a
+EMPTY 4 1839476a expanded 9053 total 3262958 time 702.535
+begin 4 0218345769
+EMPTY 4 0218345769 expanded 5684 total 3268642 time 703.737
+begin 4 0318245769

@@ -4,6 +4,16 @@
 
 **结论为 $U_6(13)=30$。** 固定比较交换网络可用 30 个比较器完成无序六选，所有至多 29 个比较器的方案都被排除。上界来自 Oliveira 已公开的线路。下界由十份有限证书及两套可分开运行的检查器支持。
 
+## 十三选六最优网络的结构分类
+
+[说明与数据](structure-13-6/) · [十型分类](structure-13-6/CLASSIFICATION.md) · [首两层](structure-13-6/STRUCTURE.md) · [类数界](structure-13-6/COUNTING.md) · [十四线应用](structure-13-6/APPLICATIONS.md) · [L3 压缩包](structure-13-6/selection-network-L3.zip)
+
+按保留小大端和输出分组的有向端口图同构，每个 30 门最优网络都有唯一合法码。十种非空类型给出无重复的生成方法。全体精确类数仍未知，已核下界为 **799,766,359**，不依赖尚未独立核完覆盖性的三线排序器图。
+
+最早分层的前两层共有 2,199 个候选形状，恰有 **875** 个能延至最优。出现三个交叉时，只有三种强制的 23 门前缀，各能接上同一组 195 种七门尾部。各项独立复核范围见说明。
+
+使用 Python 3.10 或更高版本，在仓库根运行 `python -B structure-13-6/replay.py local`。从 L3 压缩包解出后，在内层目录运行 `python -B replay.py local`。完整性检查、按号生成与较长的复跑命令见说明。
+
 ## 十四线无序选六恰需 33 个比较器
 
 [证明与复验说明](selection-14-6/README.md) · [下界证书](selection-14-6/closed32.txt) · [完整复验包（ZIP）](selection-14-6/selection-network-L2.zip)

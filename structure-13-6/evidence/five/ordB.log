@@ -1,0 +1,226 @@
+using live_12_6.txt (2121)
+using live_12_5.txt (135904)
+run 4 4 2 40000 540.00 37
+task 5 02354768 1
+LIMIT cap=4,4 depth=18 states=40001 tests=690323 cached=2484 dominated=0 orbits=880 wall=11.105
+path 0:1 2:3 4:5 6:7 8:9 0:2 3:5 4:7 6:8 8:10 1:3 10:11 0:4 3:11 1:6 6:12 9:12 9:10
+task 5 023a4768 2
+LIMIT cap=4,4 depth=15 states=40001 tests=651254 cached=2345 dominated=0 orbits=6038 wall=15.353
+path 0:1 2:3 4:5 6:7 8:9 0:2 3:10 4:7 6:8 2:11 1:11 1:5 1:3 1:8 2:6
+task 5 023a5769 3
+LIMIT cap=4,4 depth=16 states=40001 tests=670197 cached=5780 dominated=0 orbits=3174 wall=19.267
+path 0:1 2:3 4:5 6:7 8:9 0:2 3:10 5:7 6:9 2:11 8:11 3:4 0:3 7:11 7:12 4:7
+task 5 02475968 4
+LIMIT cap=4,4 depth=15 states=40001 tests=636148 cached=3228 dominated=0 orbits=19604 wall=23.671
+path 0:1 2:3 4:5 6:7 8:9 0:2 4:7 5:9 6:8 2:10 8:10 2:6 5:6 9:10 0:5
+task 5 02475a68 5
+LIMIT cap=4,4 depth=14 states=40001 tests=622584 cached=5897 dominated=0 orbits=16869 wall=29.479
+path 0:1 2:3 4:5 6:7 8:9 0:2 4:7 5:10 6:8 2:11 5:12 7:12 11:12 8:11
+task 5 0247689a 6
+LIMIT cap=4,4 depth=16 states=40001 tests=641797 cached=4163 dominated=0 orbits=16916 wall=33.289
+path 0:1 2:3 4:5 6:7 8:9 0:2 4:7 6:8 9:10 2:11 5:11 5:12 1:12 8:9 9:12 5:6
+task 5 024a5769 7
+LIMIT cap=4,4 depth=18 states=40001 tests=687704 cached=3932 dominated=0 orbits=11285 wall=37.454
+path 0:1 2:3 4:5 6:7 8:9 0:2 4:10 5:7 6:9 2:11 11:12 5:8 1:8 2:5 5:11 8:12 0:6 4:5
+task 5 0257698a 8
+FOUND cap=4,4 depth=30 states=14757 tests=252917 cached=1568 dominated=0 orbits=3885 wall=38.979
+path 0:1 2:3 4:5 6:7 8:9 0:2 5:7 6:9 8:10 5:11 11:12 1:10 1:3 2:4 3:12 0:5 2:8 5:11 1:5 4:5 4:6 3:6 3:8 5:9 5:8 5:11 6:7 6:8 6:10 6:11
+task 5 031a4679 9
+LIMIT cap=4,4 depth=15 states=40001 tests=676919 cached=5094 dominated=0 orbits=24399 wall=42.436
+path 0:1 2:3 4:5 6:7 8:9 0:3 1:10 4:6 7:9 6:8 0:4 4:11 5:11 2:5 2:6
+task 5 032a4679 10
+FOUND cap=4,4 depth=30 states=31674 tests=521599 cached=3368 dominated=0 orbits=14028 wall=45.326
+path 0:1 2:3 4:5 6:7 8:9 0:3 2:10 4:6 7:9 6:8 1:3 5:10 7:8 1:5 2:4 3:8 0:6 1:7 3:6 3:4 4:7 5:9 5:11 4:5 5:12 6:10 5:6 6:7 6:11 6:12
+task 5 03465a79 11
+FOUND cap=4,4 depth=30 states=37836 tests=649727 cached=5282 dominated=0 orbits=524 wall=48.847
+path 0:1 2:3 4:5 6:7 8:9 0:3 4:6 5:10 7:9 6:8 5:11 2:7 1:7 1:12 11:12 1:5 0:6 2:4 7:10 5:7 4:5 7:9 7:11 3:11 3:5 3:6 5:8 5:6 5:12 6:7
+task 5 0346798a 12
+LIMIT cap=4,4 depth=13 states=40001 tests=715780 cached=3128 dominated=0 orbits=2967 wall=53.028
+path 0:1 2:3 4:5 6:7 8:9 0:3 4:6 7:9 8:10 7:11 2:6 1:10 1:6
+task 5 0a245769 13
+LIMIT cap=4,4 depth=14 states=40001 tests=709862 cached=4750 dominated=0 orbits=5878 wall=56.774
+path 0:1 2:3 4:5 6:7 8:9 0:10 2:4 5:7 6:9 10:11 5:8 1:8 4:10 10:12
+task 5 0a253b68 14
+FOUND cap=4,4 depth=30 states=15466 tests=240073 cached=2019 dominated=0 orbits=14515 wall=58.096
+path 0:1 2:3 4:5 6:7 8:9 0:10 2:5 3:11 6:8 10:12 3:7 8:10 1:10 1:4 4:9 1:2 2:8 5:10 4:5 3:4 5:7 9:11 5:9 0:5 4:5 4:8 5:12 5:6 6:8 6:9
+task 5 0a253b79 15
+LIMIT cap=4,4 depth=17 states=40001 tests=694847 cached=4770 dominated=0 orbits=27635 wall=61.325
+path 0:1 2:3 4:5 6:7 8:9 0:10 2:5 3:11 7:9 4:7 1:7 3:6 6:10 0:4 7:11 7:12 1:7
+task 5 0a254679 16
+FOUND cap=4,4 depth=30 states=35583 tests=612172 cached=3554 dominated=0 orbits=3162 wall=64.992
+path 0:1 2:3 4:5 6:7 8:9 0:10 2:5 4:6 7:9 6:8 10:11 7:10 1:10 1:12 3:12 1:2 0:6 4:7 5:10 2:5 2:7 5:9 3:5 3:6 5:11 5:6 5:7 6:7 6:8 6:12
+task 5 0a254b68 17
+FOUND cap=4,4 depth=30 states=27090 tests=448123 cached=3047 dominated=0 orbits=15061 wall=67.790
+path 0:1 2:3 4:5 6:7 8:9 0:10 2:5 4:11 6:8 10:12 7:11 8:10 1:10 1:3 1:4 3:11 0:6 2:8 5:10 5:9 3:9 5:7 4:7 4:6 3:6 3:5 5:8 6:7 6:8 6:12
+task 5 0a25798b 18
+LIMIT cap=4,4 depth=17 states=40001 tests=749818 cached=2554 dominated=0 orbits=4093 wall=71.904
+path 0:1 2:3 4:5 6:7 8:9 0:10 2:5 7:9 8:11 7:12 1:12 1:3 5:12 5:10 5:6 6:11 1:5
+task 5 0a2b4768 19
+FOUND cap=4,4 depth=30 states=21501 tests=379971 cached=1963 dominated=0 orbits=1835 wall=73.793
+path 0:1 2:3 4:5 6:7 8:9 0:10 2:11 4:7 6:8 10:12 5:11 5:8 3:8 3:10 9:10 2:6 0:3 3:5 8:12 8:9 4:8 1:8 1:6 5:6 6:7 6:9 5:6 6:8 6:10 6:11
+task 5 0a2b5769 20
+LIMIT cap=4,4 depth=17 states=40001 tests=718733 cached=4650 dominated=0 orbits=10528 wall=77.576
+path 0:1 2:3 4:5 6:7 8:9 0:10 2:11 5:7 6:9 1:11 5:8 3:8 1:3 3:10 3:12 8:10 0:5
+task 5 13254679 21
+FOUND cap=4,4 depth=30 states=17575 tests=308867 cached=1572 dominated=0 orbits=120 wall=79.894
+path 0:1 2:3 4:5 6:7 8:9 1:3 2:5 4:6 7:9 6:10 10:11 0:7 1:8 8:12 3:9 1:6 4:8 8:10 2:8 11:12 10:11 0:10 3:11 3:7 3:8 5:7 5:6 5:8 6:8 6:10
+task 5 132a4768 22
+LIMIT cap=4,4 depth=17 states=40001 tests=712092 cached=2857 dominated=0 orbits=2229 wall=84.437
+path 0:1 2:3 4:5 6:7 8:9 1:3 2:10 4:7 6:8 1:11 0:8 8:12 5:10 5:11 0:2 10:12 9:10
+task 5 13475968 23
+LIMIT cap=4,4 depth=16 states=40001 tests=658417 cached=3643 dominated=0 orbits=19253 wall=88.876
+path 0:1 2:3 4:5 6:7 8:9 1:3 4:7 5:9 6:8 5:10 1:8 8:11 0:8 2:8 0:5 3:9
+task 5 13475a68 24
+LIMIT cap=4,4 depth=16 states=40001 tests=713822 cached=5257 dominated=0 orbits=11542 wall=92.861
+path 0:1 2:3 4:5 6:7 8:9 1:3 4:7 5:10 6:8 1:11 11:12 0:11 2:11 9:11 7:11 0:4
+task 5 1347689a 25
+LIMIT cap=4,4 depth=18 states=40001 tests=690732 cached=4544 dominated=0 orbits=10033 wall=96.872
+path 0:1 2:3 4:5 6:7 8:9 1:3 4:7 6:8 9:10 1:11 5:11 0:5 8:9 1:6 6:12 9:12 0:9 4:6
+task 5 134a5769 26
+FOUND cap=4,4 depth=30 states=11966 tests=218646 cached=2126 dominated=0 orbits=3165 wall=98.057
+path 0:1 2:3 4:5 6:7 8:9 1:3 4:10 5:7 6:9 10:11 1:8 5:10 10:12 1:10 0:10 2:10 0:6 2:4 3:12 3:4 3:6 4:9 4:6 4:5 5:8 6:8 6:11 5:6 6:7 6:10
+task 5 1a245679 27
+FOUND cap=4,4 depth=30 states=14686 tests=252552 cached=1553 dominated=0 orbits=282 wall=99.472
+path 0:1 2:3 4:5 6:7 8:9 1:10 2:4 5:6 7:9 4:11 3:11 0:7 0:4 9:11 9:12 4:9 1:4 3:4 3:5 10:12 9:10 2:9 6:10 6:8 4:8 4:7 4:5 5:6 6:7 6:9
+task 5 1a245769 28
+LIMIT cap=4,4 depth=15 states=40001 tests=695818 cached=7371 dominated=0 orbits=3712 wall=102.668
+path 0:1 2:3 4:5 6:7 8:9 1:10 2:4 5:7 6:9 1:11 3:11 0:4 3:5 7:11 4:7
+task 5 1a253b79 29
+LIMIT cap=4,4 depth=16 states=40001 tests=697690 cached=7387 dominated=0 orbits=21456 wall=105.662
+path 0:1 2:3 4:5 6:7 8:9 1:10 2:5 3:11 7:9 1:6 3:4 0:4 4:12 4:6 3:4 1:2
+task 5 1a254679 30
+FOUND cap=4,4 depth=30 states=20520 tests=354769 cached=3528 dominated=0 orbits=204 wall=107.430
+path 0:1 2:3 4:5 6:7 8:9 1:10 2:5 4:6 7:9 6:8 1:11 0:7 7:11 7:12 3:12 2:7 0:4 1:6 5:11 3:5 3:4 5:9 5:7 5:6 4:6 6:7 6:10 4:6 6:8 6:12
+task 5 1a254b68 31
+FOUND cap=4,4 depth=30 states=11344 tests=180012 cached=2758 dominated=0 orbits=7026 wall=108.641
+path 0:1 2:3 4:5 6:7 8:9 1:10 2:5 4:11 6:8 1:12 0:8 7:11 8:12 3:8 3:4 5:12 0:2 1:6 5:9 5:7 2:5 4:7 4:6 5:6 6:7 6:10 5:6 6:8 6:9 6:11
+task 5 1a254b79 32
+FOUND cap=4,4 depth=30 states=8051 tests=143414 cached=1684 dominated=0 orbits=3194 wall=109.393
+path 0:1 2:3 4:5 6:7 8:9 1:10 2:5 4:11 7:9 7:12 3:11 0:3 3:12 3:6 9:12 0:7 2:3 7:8 3:7 6:8 4:6 5:8 5:6 1:5 5:7 6:7 6:10 5:6 6:9 6:11
+task 5 1a25798b 33
+LIMIT cap=4,4 depth=16 states=40001 tests=752987 cached=5789 dominated=0 orbits=2347 wall=112.622
+path 0:1 2:3 4:5 6:7 8:9 1:10 2:5 7:9 8:11 6:11 4:7 3:7 0:3 3:12 7:10 0:4
+task 5 1a2b4768 34
+FOUND cap=4,4 depth=30 states=18030 tests=309938 cached=2375 dominated=0 orbits=378 wall=114.400
+path 0:1 2:3 4:5 6:7 8:9 1:10 2:11 4:7 6:8 11:12 1:5 8:11 3:11 0:3 3:9 0:1 1:8 5:9 10:11 3:10 3:4 7:10 5:7 2:5 4:5 4:8 5:12 5:6 6:7 6:8
+task 5 1a2b5769 35
+LIMIT cap=4,4 depth=17 states=40001 tests=707481 cached=7962 dominated=0 orbits=1054 wall=117.668
+path 0:1 2:3 4:5 6:7 8:9 1:10 2:11 5:7 6:9 5:8 3:8 0:3 8:10 8:12 4:8 7:12 0:5
+task 5 1a3b4768 36
+FOUND cap=4,4 depth=30 states=6674 tests=107553 cached=1727 dominated=0 orbits=1192 wall=118.051
+path 0:1 2:3 4:5 6:7 8:9 1:10 3:11 4:7 6:8 1:12 3:5 0:8 8:12 2:8 8:9 0:2 2:3 5:9 11:12 8:11 4:8 7:11 5:7 1:5 5:8 3:5 5:7 5:6 6:8 6:10
+task 5 1a3b5769 37
+EMPTY cap=4,4 depth=9 states=37866 tests=649324 cached=9001 dominated=0 orbits=10451 wall=120.315
+path 0:1 2:3 4:5 6:7 8:9 1:10 3:11 5:7 6:9
+task 5 243a5679 38
+FOUND cap=4,4 depth=30 states=29557 tests=501839 cached=3928 dominated=0 orbits=356 wall=122.930
+path 0:1 2:3 4:5 6:7 8:9 2:4 3:10 5:6 7:9 4:11 0:7 7:11 7:12 1:12 0:4 3:4 2:7 3:5 4:7 4:8 7:9 1:7 1:5 5:8 6:7 5:6 6:8 6:10 6:11 6:12
+task 5 243a5769 39
+LIMIT cap=4,4 depth=16 states=40001 tests=663884 cached=6066 dominated=0 orbits=356 wall=126.534
+path 0:1 2:3 4:5 6:7 8:9 2:4 3:10 5:7 6:9 5:11 3:12 1:12 1:11 7:12 4:7 7:11
+task 5 2456798a 40
+LIMIT cap=4,4 depth=17 states=40001 tests=696253 cached=3267 dominated=0 orbits=464 wall=131.267
+path 0:1 2:3 4:5 6:7 8:9 2:4 5:6 7:9 8:10 7:11 3:10 3:12 11:12 6:12 1:6 2:7 6:9
+task 5 253a4679 41
+LIMIT cap=4,4 depth=15 states=40001 tests=711944 cached=5212 dominated=0 orbits=726 wall=135.959
+path 0:1 2:3 4:5 6:7 8:9 2:5 3:10 4:6 7:9 6:8 3:11 0:7 8:11 1:8 0:3
+task 5 253a689b 42
+LIMIT cap=4,4 depth=17 states=40001 tests=636106 cached=6536 dominated=0 orbits=17005 wall=139.643
+path 0:1 2:3 4:5 6:7 8:9 2:5 3:10 6:8 9:11 3:12 0:8 1:12 1:7 0:3 2:6 6:9 1:6
+task 5 253a798b 43
+LIMIT cap=4,4 depth=18 states=40001 tests=738281 cached=4031 dominated=0 orbits=20738 wall=144.733
+path 0:1 2:3 4:5 6:7 8:9 2:5 3:10 7:9 8:11 4:11 0:3 3:7 1:7 3:4 4:12 5:7 5:6 0:5
+task 5 2546798a 44
+FOUND cap=4,4 depth=30 states=19790 tests=349460 cached=2122 dominated=0 orbits=141 wall=147.609
+path 0:1 2:3 4:5 6:7 8:9 2:5 4:6 7:9 8:10 7:11 3:10 0:3 4:8 0:7 7:12 11:12 2:7 5:12 5:7 5:8 1:8 6:11 1:6 3:6 6:7 6:9 3:6 6:8 6:10 6:11
+task 5 254a689b 45
+LIMIT cap=4,4 depth=17 states=40001 tests=639788 cached=6403 dominated=0 orbits=8655 wall=152.869
+path 0:1 2:3 4:5 6:7 8:9 2:5 4:10 6:8 9:11 9:12 7:10 1:12 0:7 7:8 0:6 2:6 10:12
+task 5 25687a9b 46
+LIMIT cap=4,4 depth=17 states=40001 tests=642820 cached=7156 dominated=0 orbits=15642 wall=156.288
+path 0:1 2:3 4:5 6:7 8:9 2:5 6:8 7:10 9:11 4:8 0:7 7:9 8:9 8:12 3:9 2:8 0:4
+task 5 256a798b 47
+FOUND cap=4,4 depth=30 states=14533 tests=274960 cached=1584 dominated=0 orbits=4342 wall=157.746
+path 0:1 2:3 4:5 6:7 8:9 2:5 6:10 7:9 8:11 10:12 0:10 7:10 10:11 4:10 1:10 0:8 2:4 4:7 5:11 1:5 1:6 3:6 3:8 5:12 5:7 5:8 6:7 6:8 6:9 6:10
+task 5 2a475968 48
+LIMIT cap=4,4 depth=14 states=40001 tests=694873 cached=5012 dominated=0 orbits=2957 wall=161.439
+path 0:1 2:3 4:5 6:7 8:9 2:10 4:7 5:9 6:8 3:8 7:10 1:7 2:6 7:9
+task 5 2a47689b 49
+FOUND cap=4,4 depth=30 states=27803 tests=458599 cached=3918 dominated=0 orbits=745 wall=164.802
+path 0:1 2:3 4:5 6:7 8:9 2:10 4:7 6:8 9:11 10:12 5:8 0:10 3:10 0:5 5:9 3:5 2:6 8:10 1:8 1:9 1:6 5:6 4:5 6:7 5:6 6:8 6:11 5:6 6:9 6:12
+task 5 2a4b5769 50
+LIMIT cap=4,4 depth=16 states=40001 tests=763207 cached=5374 dominated=0 orbits=698 wall=168.916
+path 0:1 2:3 4:5 6:7 8:9 2:10 4:11 5:7 6:9 3:11 3:5 5:10 5:8 1:8 3:5 8:11
+task 5 2a4b697c 51
+EMPTY cap=4,4 depth=9 states=14170 tests=259968 cached=2478 dominated=0 orbits=10163 wall=170.049
+path 0:1 2:3 4:5 6:7 8:9 2:10 4:11 6:9 7:12
+task 5 2a4b698c 52
+EMPTY cap=4,4 depth=9 states=27886 tests=526375 cached=3791 dominated=0 orbits=18225 wall=172.503
+path 0:1 2:3 4:5 6:7 8:9 2:10 4:11 6:9 8:12
+task 5 3a475968 53
+EMPTY cap=4,4 depth=9 states=35478 tests=611717 cached=5485 dominated=0 orbits=2843 wall=176.720
+path 0:1 2:3 4:5 6:7 8:9 3:10 4:7 5:9 6:8
+task 5 3a47689b 54
+LIMIT cap=4,4 depth=14 states=40001 tests=659534 cached=7474 dominated=0 orbits=567 wall=181.282
+path 0:1 2:3 4:5 6:7 8:9 3:10 4:7 6:8 9:11 2:9 8:9 9:12 5:9 2:4
+task 5 3a4b5769 55
+FOUND cap=4,4 depth=30 states=15854 tests=291383 cached=3547 dominated=0 orbits=409 wall=182.723
+path 0:1 2:3 4:5 6:7 8:9 3:10 4:11 5:7 6:9 2:11 0:3 3:8 8:12 5:8 7:12 1:7 1:8 1:2 3:4 4:5 7:11 8:10 7:8 6:7 2:7 2:5 5:8 0:5 5:7 5:9
+task 5 3a4b697c 56
+FOUND cap=4,4 depth=30 states=34988 tests=620525 cached=7180 dominated=0 orbits=18659 wall=185.947
+path 0:1 2:3 4:5 6:7 8:9 3:10 4:11 6:9 7:12 0:7 7:8 5:8 2:5 4:7 2:7 3:7 5:7 0:5 5:11 5:6 1:6 1:3 6:8 6:10 3:6 6:7 6:12 3:6 6:9 6:11
+task 5 3a4b698c 57
+EMPTY cap=4,4 depth=9 states=20160 tests=368403 cached=2780 dominated=0 orbits=8611 wall=188.233
+path 0:1 2:3 4:5 6:7 8:9 3:10 4:11 6:9 8:12
+task 5 3a5b697c 58
+EMPTY cap=4,4 depth=9 states=13268 tests=213404 cached=3505 dominated=0 orbits=9377 wall=189.154
+path 0:1 2:3 4:5 6:7 8:9 3:10 5:11 6:9 7:12
+task 5 475a689b 59
+FOUND cap=4,4 depth=30 states=19642 tests=327749 cached=3384 dominated=0 orbits=336 wall=190.753
+path 0:1 2:3 4:5 6:7 8:9 4:7 5:10 6:8 9:11 9:12 0:5 8:12 0:8 2:8 1:8 8:10 3:8 3:6 8:11 1:8 1:4 4:6 4:9 7:8 7:9 5:7 6:9 2:6 6:7 6:12
+task 5 4a57698b 60
+LIMIT cap=4,4 depth=17 states=40001 tests=761803 cached=3256 dominated=0 orbits=1339 wall=195.053
+path 0:1 2:3 4:5 6:7 8:9 4:10 5:7 6:9 8:11 1:11 3:10 1:3 1:6 6:12 3:12 2:3 7:12
+task 5 034679 61
+LIMIT cap=4,4 depth=14 states=40001 tests=659103 cached=4871 dominated=0 orbits=12460 wall=199.434
+path 0:1 2:3 4:5 6:7 8:9 0:3 4:6 7:9 6:8 8:10 8:11 2:7 1:7 1:5
+task 5 134768 62
+FOUND cap=4,4 depth=30 states=33229 tests=557910 cached=2639 dominated=0 orbits=13216 wall=203.665
+path 0:1 2:3 4:5 6:7 8:9 1:3 4:7 6:8 8:10 1:11 9:11 7:11 7:12 0:7 7:9 3:12 0:8 1:6 2:6 2:8 5:8 5:7 3:7 3:4 4:6 6:7 6:10 4:6 6:8 6:9
+task 5 245679 63
+FOUND cap=4,4 depth=30 states=27082 tests=449542 cached=2240 dominated=0 orbits=238 wall=207.347
+path 0:1 2:3 4:5 6:7 8:9 2:4 5:6 7:9 4:10 7:11 7:12 1:11 1:12 4:7 0:7 0:8 1:2 2:7 2:5 7:9 10:11 3:10 3:7 3:5 5:8 6:7 5:6 6:8 6:10 6:12
+task 5 253a68 64
+LIMIT cap=4,4 depth=16 states=40001 tests=616572 cached=6078 dominated=0 orbits=43902 wall=212.012
+path 0:1 2:3 4:5 6:7 8:9 2:5 3:10 6:8 8:11 3:4 0:11 0:3 3:12 2:6 4:6 1:6
+task 5 253a79 65
+LIMIT cap=4,4 depth=16 states=40001 tests=639383 cached=5042 dominated=0 orbits=53671 wall=215.179
+path 0:1 2:3 4:5 6:7 8:9 2:5 3:10 7:9 7:11 1:11 1:6 6:8 3:5 1:2 3:6 5:11
+task 5 254679 66
+FOUND cap=4,4 depth=30 states=12859 tests=220401 cached=1032 dominated=0 orbits=86 wall=216.439
+path 0:1 2:3 4:5 6:7 8:9 2:5 4:6 7:9 6:10 7:11 1:11 5:11 5:12 0:5 5:8 3:8 0:7 2:5 3:4 1:4 1:6 8:10 7:8 4:8 4:6 4:5 5:7 6:7 6:9 6:12
+task 5 25689a 67
+LIMIT cap=4,4 depth=15 states=40001 tests=637879 cached=6222 dominated=0 orbits=4630 wall=219.970
+path 0:1 2:3 4:5 6:7 8:9 2:5 6:8 9:10 8:11 4:11 0:8 8:9 7:9 5:9 5:12
+task 5 25798a 68
+LIMIT cap=4,4 depth=15 states=40001 tests=728961 cached=3696 dominated=0 orbits=3123 wall=225.004
+path 0:1 2:3 4:5 6:7 8:9 2:5 7:9 8:10 7:11 3:11 1:10 1:12 3:4 0:4 3:8
+task 5 2a4b69 69
+FOUND cap=4,4 depth=30 states=13998 tests=252167 cached=3206 dominated=0 orbits=367 wall=226.643
+path 0:1 2:3 4:5 6:7 8:9 2:10 4:11 6:9 10:12 3:11 0:10 3:10 5:10 5:8 1:8 0:4 3:5 5:6 8:11 9:10 1:9 1:2 2:7 2:4 4:6 6:7 6:8 4:6 6:9 6:12
+task 5 475968 70
+LIMIT cap=4,4 depth=16 states=40001 tests=673899 cached=5664 dominated=0 orbits=6759 wall=230.970
+path 0:1 2:3 4:5 6:7 8:9 4:7 5:9 6:8 0:8 8:10 2:8 5:8 1:8 1:11 11:12 8:9
+task 5 47689a 71
+FOUND cap=4,4 depth=30 states=35272 tests=563069 cached=5317 dominated=0 orbits=881 wall=234.715
+path 0:1 2:3 4:5 6:7 8:9 4:7 6:8 9:10 5:8 9:11 11:12 0:11 0:5 2:5 1:5 5:12 3:5 3:6 5:7 1:5 1:9 5:10 5:6 4:5 5:9 5:11 6:9 2:6 6:8 6:11
+task 5 4a5769 72
+FOUND cap=4,4 depth=30 states=16407 tests=290738 cached=2730 dominated=0 orbits=634 wall=236.498
+path 0:1 2:3 4:5 6:7 8:9 4:10 5:7 6:9 5:11 1:10 3:11 1:3 3:12 9:12 1:6 2:6 2:5 6:9 4:6 6:8 0:6 3:6 6:11 6:8 5:6 6:10 3:6 6:7 6:8 6:9
+task 5 4a69 73
+LIMIT cap=4,4 depth=16 states=40001 tests=695074 cached=5550 dominated=0 orbits=6159 wall=241.517
+path 0:1 2:3 4:5 6:7 8:9 4:10 6:9 10:11 0:10 2:10 5:10 5:12 1:12 1:8 9:12 2:6
+task 5 5a69 74
+FOUND cap=4,4 depth=30 states=4124 tests=68706 cached=690 dominated=0 orbits=5555 wall=241.921
+path 0:1 2:3 4:5 6:7 8:9 5:10 6:9 5:11 11:12 0:11 4:11 3:11 3:8 7:8 3:6 9:11 4:6 2:6 6:9 0:6 8:10 9:12 1:9 1:2 2:8 2:7 6:8 5:6 6:7 6:9
+COMPLETE

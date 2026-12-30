@@ -1,0 +1,8 @@
+A +++II+II++III+++II+II++III
+B1 +++II+II++II+II+++II+II++I*I
+B2 +++II+II++II+II+++I*+II++III
+B3 +++II+II++III+++II+II++I*+II
+C1 +++II+II++II+II+++II+II++I*+I*
+C2 +++II+II++II+II+++I*+II++I*+II
+C3 +++II+II++I*+II+++II+II++I*+II
+D +++II+II++II+II+++II+II++II*

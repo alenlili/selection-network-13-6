@@ -1,0 +1,8 @@
+/build/
+*.exe
+/classes/run/counter
+/insertion/run/lowg
+/kernels/quick10.bin
+__pycache__/
+*.pyc
+/structure/work/

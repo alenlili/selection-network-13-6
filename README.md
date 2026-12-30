@@ -6,6 +6,16 @@
 
 [Oliveira, Definition 6 and Section 8](https://arxiv.org/pdf/2612.27521#page=12) gives the model and leaves two possibilities, 29 and 30. The upper bound here uses Oliveira's published networks. The lower bound is a finite certificate ruling out **every network of size at most 29**. The ten trees are checked together. The last tree alone cannot establish the bound.
 
+## Structure of optimal six-of-thirteen networks
+
+[Guide and data (Chinese)](structure-13-6/) · [Classification](structure-13-6/CLASSIFICATION.md) · [First two layers](structure-13-6/STRUCTURE.md) · [Class counts](structure-13-6/COUNTING.md) · [Fourteen-wire applications](structure-13-6/APPLICATIONS.md) · [L3 ZIP](structure-13-6/selection-network-L3.zip)
+
+Every optimal 30-comparator selector has a unique code up to isomorphism of directed circuits with distinguished low and high ports and a fixed output group. The ten nonempty types give a generation procedure. The total number of classes is unknown. The verified lower bound is **799,766,359**, independent of the incomplete coverage check for the three-wire sorter family.
+
+Exactly **875 of 2,199** candidate shapes of the first two earliest layers extend to an optimum. In the case of three crossings, each of three forced 23-comparator prefixes admits the same 195 seven-comparator completions. The guide distinguishes the full classification from the portions checked a second time independently.
+
+Run `python -B structure-13-6/replay.py local` from the repository root with Python 3.10 or newer. In the extracted L3 folder use `python -B replay.py local`. The guide also covers integrity checks, indexing and longer replays.
+
 ## Selecting six of fourteen takes 33 comparators
 
 [Proof and replay instructions (Chinese)](selection-14-6/README.md) · [Certificate](selection-14-6/closed32.txt) · [Complete package (ZIP)](selection-14-6/selection-network-L2.zip)

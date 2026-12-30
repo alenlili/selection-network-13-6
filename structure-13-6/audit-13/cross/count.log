@@ -1,0 +1,19 @@
+L1 12/6 exact profiles 2121
+L1 12/5 exact profiles 135904
+11/5 profiles 66145 dual or opposite pins 126
+progress 50000 seconds 9.254
+progress 100000 seconds 14.387
+progress 150000 seconds 20.244
+progress 200000 seconds 25.921
+progress 250000 seconds 30.29
+progress 300000 seconds 34.766
+progress 350000 seconds 38.323
+progress 400000 seconds 42.358
+prefix 01230312 rows 666 nodes 401058 memo 77825 paths 0 elapsed 42.464
+prefix 012345032514 rows 400 nodes 4248 memo 1952 paths 0 elapsed 43.154
+prefix 01234567032547 rows 306 nodes 36652 memo 4187 paths 0 elapsed 47.454
+prefix 0123456789ab03478b rows 176 nodes 11327 memo 1672 paths 0 elapsed 48.475
+prefix 0123456789ab0325698b rows 147 nodes 150 memo 36 paths 0 elapsed 48.49
+progress 50000 seconds 53.127
+prefix 0123456789032569 rows 233 nodes 60926 memo 5684 paths 15122160 elapsed 54.298
+VERIFIED counting complete; dual 1

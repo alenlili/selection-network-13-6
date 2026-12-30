@@ -1,0 +1,16 @@
+L1 12/6 exact profiles 2121
+L1 12/5 exact profiles 135904
+root rows 876 vertices 37119 arcs 185603 mode 2
+dead nodes 100000 live seen 1722 elapsed 36.996
+dead nodes 200000 live seen 5856 elapsed 70.553
+dead nodes 300000 live seen 9763 elapsed 104.476
+dead nodes 400000 live seen 18182 elapsed 119.565
+dead nodes 500000 live seen 19489 elapsed 133.483
+dead nodes 600000 live seen 19932 elapsed 152.782
+dead nodes 700000 live seen 25523 elapsed 171.085
+dead nodes 800000 live seen 36996 elapsed 189.249
+nodes 804079 closed 551496 seconds 189.893
+inactive 9234975 commuting 37823381 uniform 1528788 forced 6896324 loss 175059 size 2 rank 7573 projection 7879827 reuse 526549 minor 551206 explicit 804079 total 65427763
+by depth 0 0 0 0 0 4 20 80 272 895 2650 7588 19781 46277 89830 144252 178727 158172 91013 38830 14892 6766 2972 735 158 153 10 2 0 0 0
+small instances 36412958 misses 9612833
+VERIFIED vertices 37119 accepted 185603 absent 2709601 deeper 62718162
