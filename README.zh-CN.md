@@ -4,6 +4,14 @@
 
 **结论为 $U_6(13)=30$。** 固定比较交换网络可用 30 个比较器完成无序六选，所有至多 29 个比较器的方案都被排除。上界来自 Oliveira 已公开的线路。下界由十份有限证书及两套可分开运行的检查器支持。
 
+## 十四线无序选六恰需 33 个比较器
+
+[证明与复验说明](selection-14-6/README.md) · [下界证书](selection-14-6/closed32.txt) · [完整复验包（ZIP）](selection-14-6/selection-network-L2.zip)
+
+**$U_6(14)=33$。** [主构造](selection-14-6/upper33.txt)和[第二构造](selection-14-6/upper33_seed16.txt)各用 33 门，把最大的六项送到 0 至 5 号线，组内无序。计算机辅助证明通过 285 个前缀、25,935 个分支排除所有至多 32 门的方案，引用十三选六、十三选五和十二选四分别为 30、29、26 门的已知下界。
+
+在仓库根目录用 Python 3.10 或更高版本运行 `python -B selection-14-6/verify.py`，即可在全部 16,384 个二值输入上检查两条线路，并在上述三个基例下核验证书。另有[独立复核程序](selection-14-6/independent/audit.py)，可用 C++14 编译器从头分层枚举，不依赖这份证书。
+
 ## 论文与复验材料
 
 [英文论文（PDF）](paper/selection.pdf) · [LaTeX 源稿](paper/selection.tex) · [论文与配套文件（ZIP）](paper/selection-network-L1.zip) · [中文导读与复验命令](paper/README.zh-CN.md)

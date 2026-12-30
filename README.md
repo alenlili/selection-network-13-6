@@ -6,6 +6,14 @@
 
 [Oliveira, Definition 6 and Section 8](https://arxiv.org/pdf/2612.27521#page=12) gives the model and leaves two possibilities, 29 and 30. The upper bound here uses Oliveira's published networks. The lower bound is a finite certificate ruling out **every network of size at most 29**. The ten trees are checked together. The last tree alone cannot establish the bound.
 
+## Selecting six of fourteen takes 33 comparators
+
+[Proof and replay instructions (Chinese)](selection-14-6/README.md) · [Certificate](selection-14-6/closed32.txt) · [Complete package (ZIP)](selection-14-6/selection-network-L2.zip)
+
+**U<sub>6</sub>(14) = 33.** The [first](selection-14-6/upper33.txt) and [second](selection-14-6/upper33_seed16.txt) 33-comparator networks each place the six largest values on wires 0–5 in any order. The computer-assisted lower bound rules out every network of size at most 32 using 285 prefixes and 25,935 branches. It uses the known lower bounds of 30 for six of thirteen, 29 for five of thirteen and 26 for four of twelve.
+
+Run `python -B selection-14-6/verify.py` from the repository root with Python 3.10 or newer. This checks both networks on all 16,384 binary inputs and verifies the certificate given the three cited bounds. The [independent audit](selection-14-6/independent/audit.py) also repeats the exclusion by enumerating layers without the certificate. It requires a C++14 compiler.
+
 ## Paper and supplement
 
 [Paper (PDF)](paper/selection.pdf) · [LaTeX source](paper/selection.tex) · [Paper and supplement (ZIP)](paper/selection-network-L1.zip) · [中文导读](paper/README.zh-CN.md)
