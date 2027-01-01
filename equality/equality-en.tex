@@ -1,0 +1,376 @@
+% Compile this file twice with XeLaTeX, or once with Tectonic.
+\documentclass[11pt,a4paper]{article}
+\newcommand{\papertitle}{Equality in the three-comparator recurrence for selection networks}
+\newcommand{\running}{\itshape Equality in the three-comparator recurrence\upshape}
+\newcommand{\pagespace}[1]{\ifnum#1=7\linespread{1.068}\else\linespread{1.16}\fi\selectfont}
+
+\usepackage[a4paper,left=30mm,right=30mm,top=27mm,bottom=25mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{RGB}{22,64,88}
+\definecolor{accent}{RGB}{21,94,98}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={\papertitle},pdfsubject={Unordered selection networks, extreme paths, comparator count},pdfdisplaydoctitle=true}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt minus .3pt}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.16}
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\makeatletter
+\def\ps@articlehead{\let\@mkboth\@gobbletwo
+  \def\@oddhead{\vbox to 14pt{\hbox to\textwidth{\small\color{ink}\running\hfil\thepage}\vss\color{ink!50}\hrule height .4pt}}
+  \let\@evenhead\@oddhead\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{articlehead}
+\newcommand{\parthead}[2]{\clearpage\pagespace{#1}\pdfbookmark[1]{#1. #2}{s#1}\noindent
+ {\color{ink}\LARGE\bfseries #1\quad #2\par}\vspace{2pt}}
+\newcommand{\topic}[1]{\par\addvspace{9pt}\noindent{\large\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\done}{\unskip\nobreak\hspace{.45em}\hfill$\square$\par}
+\newcommand{\V}[2]{V_{#1,#2}}
+\newcommand{\FE}{\mathcal F_e(D)}
+\newcommand{\EC}{\mathcal E(C)}
+\newcommand{\gate}[2]{#1{\mathord{:}}#2}
+\newcommand{\workref}[1]{\hyperlink{r#1}{\textcolor{accent}{[#1]}}}
+\newcommand{\refentry}[2]{\par\hangindent=2.25em\hangafter=1\noindent
+  \makebox[2.25em][l]{\hypertarget{r#1}{\textbf{\color{ink}[#1]}}}#2\par}
+\newcommand{\repo}{https://github.com/alenlili/selection-network-13-6}
+\newcommand{\sourcecode}{https://github.com/mvsoliveira/SNpy/tree/766ee09b7db39078ef8397dd09eb18767256358c/selection-paper}
+\DeclareMathOperator{\supp}{supp}
+\begin{document}
+\pagespace{1}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\thispagestyle{empty}
+\pdfbookmark[1]{\papertitle}{start}
+
+\begin{center}
+{\color{ink}\LARGE\bfseries Equality in the three-comparator recurrence\\[4pt] for selection networks\par}
+\end{center}
+\vspace{4mm}
+\smallskip
+\lead{Abstract.}
+Let $U_t(n)$ be the minimum number of comparators for placing the $t$ largest of $n$ inputs on a prescribed set of wires in arbitrary order. For $4\le t\le n-4$ we characterize equality in Oliveira's lower bound
+\[
+ U_t(n)\ \ge\ 3+\min\{U_t(n-1),U_{t-1}(n-1)\}.
+\]
+The criterion uses an optimal network for a minimizing predecessor. A single marked edge must allow a correction on all inputs containing a given pair or triple, with a further source comparison test for a triple. The two openings so obtained generate every optimum at equality, up to a reversible equal-image replacement and ordinary changes of wiring. The criterion also applies to two simultaneous selection sizes.
+
+If $s=\min(t,n-t)$, every optimum at equality has at least $2s-6+\mathrm{1}_{\{s\ge8\}}$ extreme paths of length three, counting the two directions separately. At $n=4t+3$, equality forces $3(t-1)$ residual wires to feed a single position along high outputs. Two successive deletions then give a logarithmic lower bound on a difference of smaller optima.
+
+\topic{1\quad The question}
+For twelve inputs, selecting either five or six costs 26 comparators \workref{1}. One might therefore expect to select six of thirteen for 29. The minimum is 30 \workref{5}. On the next step, selecting seven of fourteen costs $30+3$, exactly the predicted value. Even the existence of an optimal network with all its extreme paths of length at most three fails to distinguish the two cases.
+
+The difference is visible one size lower. When a new wire takes the smaller output at each of three encounters, a zero on that wire has no effect on the base computation. A one must enter the base at a suitable place. The first two encounters can be prescribed in just two ways. In one of them, removing the new wire leaves a source comparison whose partner can be changed while keeping the entire remaining computation fixed.
+
+When two pairs are compared and their low exits meet, leaving a zero, the image on the other three wires is a union of two sets. Each set is the image of one source comparison. This turns the extra constraint into a test on a circuit with one gate removed. A correction test on its own can miss this obstruction.
+
+Sections 2--5 give the equivalence and the reverse constructions. Sections 6--9 derive necessary conditions without enumerating optimal bases. Sections 10--11 give examples and separate the two tests in the second opening. The general proofs are combinatorial. The numerical applications use previously established minimum sizes.
+
+\parthead{2}{Selection and deletion}
+A network consists of a fixed sequence of compare-exchanges on $n$ wires with no auxiliary wires. The comparator $\gate ij$ sends the smaller key to $i$ and the larger to $j$. Either orientation is allowed. We count comparators, with no restriction on depth. The selected outputs must contain the $t$ largest keys, including multiplicities, in any order. A uniform relabeling makes any prescribed set of $t$ outputs equivalent to any other.
+
+\lead{One weight suffices.}
+Write $\V Nk$ for the binary vectors of length $N$ and weight $k$. Each gate acts by AND and OR, so it is monotone and preserves weight. A selector must send $\V nt$ to one vector $T$ with ones on the selected outputs. Conversely, every lighter vector lies below some vector of weight $t$, and every heavier vector lies above one. Thus success on this layer suffices for all binary inputs. If an unselected key were larger than a selected one, a threshold between them would exhibit a binary error, since thresholding commutes with every gate. Reversing the order and exchanging the two output groups gives $U_t(n)=U_{n-t}(n)$.
+
+\lead{Two predecessors.}
+The low path of input $x$ follows the smaller exit at every encounter. The high path follows the larger exit. Their lengths $d_-(x)$ and $d_+(x)$ count gates through the final output. Put
+\[
+  A=U_t(n-1),\qquad B=U_{t-1}(n-1),\qquad m=\min(A,B).
+\]
+Fixing $x$ below all other keys erases the low path. At every erased gate the other input passes to its high exit. The surviving network selects $t$ of $n-1$. Fixing $x$ above all others gives the dual deletion selecting $t-1$ \workref{1}, Lemma 9. A network of size $L$ therefore satisfies $L\ge A+d_-(x)$ and $L\ge B+d_+(x)$ for every $x$.
+
+\lead{The three-comparator step.}
+A source gate has two original inputs. Disjoint sources alone leave varying coordinates on $\V nt$. Consider the first gate reusing an output. If it reuses a low exit, follow a low path from the corresponding source. The new low exit can be made one by putting ones on at most four inputs, and zero by putting zero on a source input. Both are possible at weight $t$. A third encounter is forced. Reuse of a high exit is dual. This is the first-reuse argument of Oliveira \workref{1}, giving $U_t(n)\ge m+3$.
+
+At equality every optimal network satisfies
+\begin{equation}
+ d_-(x)\le3-(A-m),\qquad d_+(x)\le3-(B-m).
+\end{equation}
+Both source exits must be touched again. Thus $|A-B|\le1$, and every length-three path deletes to an optimum of a minimizing predecessor. If the costs differ, the maximum length on the more expensive side is exactly two. All its length-two deletions are optimal as well.
+
+\parthead{3}{The two openings}
+Choose an orientation attaining $m$. If $A=m$, take $k=t$. If $B=m$, complement all bits, interchange low and high exits, and take $k=n-t$. In a tie both choices are available. Write $N=n-1$ and $[N]=\{0,\ldots,N-1\}$. In the chosen orientation let $D$ be an optimal $m$-gate selector of $k$ out of $N$ with target $T$. Gates in a product act from left to right.
+
+\topic{Correction at a marked edge}
+Mark a wire segment $e$ of $D$, possibly at an input or output. Write $D=PR$ at a cut containing $e$ on wire $i$. For $y\in\V N{k-1}$ the correction succeeds precisely when
+\[
+ P(y)_i=0\qquad\text{and}\qquad R(P(y)+e_i)=T,
+\]
+where $e_i$ is a unit vector. The test depends only on the segment. Moving the cut across gates disjoint from this wire commutes with testing and changing its bit. Let $\FE$ be the family of supports of failing rows. Say that $S\subseteq[N]$ is \emph{uncovered} at $e$ if no member of $\FE$ contains $S$. Thus every row containing $S$ must pass at this same edge.
+
+\topic{Changing a source}
+Commute a source gate to the front and write $D=(\gate ab)C$. Retain $T$ and define
+\[
+ \EC=\{\supp x:x\in\V Nk,\ C(x)\ne T\},\qquad
+ J(C)=[N]\setminus\bigcup_{E\in\EC} E.
+\]
+Optimality makes $\EC$ nonempty. The image of the source is exactly the set of rows with $x_a\le x_b$, so every failure has $x_a=1,x_b=0$. For $c\notin\{a,b\}$ the same image argument gives
+\begin{equation}
+ c\in J(C)\quad\Longleftrightarrow\quad
+ (\gate ac)C\ \text{maps }\V Nk\text{ to }T.
+\end{equation}
+Indeed the new source excludes precisely the rows with $x_a=1,x_c=0$.
+
+\topic{Theorem 1}
+Equality $U_t(n)=m+3$ holds if and only if some allowed orientation, optimal base $D$ and marked edge $e$ admit one of the following openings on a new wire $z$.
+
+\lead{I} A pair $\{b,c\}$ of distinct inputs is uncovered. Start with $(\gate zb)(\gate zc)$ and continue with $D$.
+
+\lead{II} For $D=(\gate ab)C$, take $c\notin\{a,b\}$ in $J(C)$. The triple $\{a,b,c\}$ must be uncovered and $e$ available after this source. Start with $(\gate zc)(\gate ab)(\gate za)$ and continue with $C$.
+
+In both cases insert $\gate zi$ at $e$ and let $z$ leave unselected. Undo the duality if used. With the reversible changes of Section 4 these constructions generate all optima at equality.
+
+\parthead{4}{Proof of Theorem 1}
+\lead{Sufficiency.}
+In type I, condition on the value of $z$ just after the opening. For $z=0$, the other wires range over all of $\V Nk$. Setting the new input to zero realizes every such row, and conservation gives the reverse inclusion. For $z=1$, all three inputs of the opening were ones, so the residual rows are exactly those of weight $k-1$ containing $b,c$. The marked comparison must deliver the one to the base and terminate $z$ with zero. This is precisely the correction test.
+
+In type II, the first two gates sort two pairs. After the third gate, $z$ is the minimum of four, $a$ the larger of the pair minima, and $b,c$ the pair maxima. For $z=0$ the residual image is
+\begin{equation}
+ \{x\in\V Nk:x_a\le x_b\}\ \cup\
+ \{x\in\V Nk:x_a\le x_c\}.
+\end{equation}
+If $a$ carries a one, at least one pair was all ones. Conversely the first set is realized by starting with zero on $z$. For the second start with zero on $a$ and put the required value of $a$ on $z$. By (2), $C$ sends both sets to $T$.
+
+For $z=1$, the four inputs were all ones. Exactly the rows of weight $k-1$ containing $a,b,c$ remain. On these rows $\gate ab$ acts trivially, so the marked test on $D$ equals that on $C$ after the opening. The two constructions use $2+m+1$ and $3+(m-1)+1$ gates respectively. Each reaches the lower bound.
+
+\lead{Necessity.}
+Take any optimum at equality. Choose the first nonsource gate in any topological order and move unrelated sources later. Repeating both outputs of one source would be redundant up to relabeling. A gate may be flipped physically if its two names and output designations are exchanged throughout the strict suffix. Up to this convention and duality the new gate joins a low exit to a fresh input, two low exits, or a low exit to a high exit of another source. The first two cases are I and II. In the third use
+\begin{equation}
+ (\gate zb)(\gate cd)(\gate zd)\ \longleftrightarrow\
+ (\gate zd)(\gate zb)(\gate cd).
+\end{equation}
+Both images on each weight layer consist of the rows satisfying $z\le b,\ c\le d,\ z\le d$. Low positions only decrease, high positions only increase, and every admissible row is fixed. Keep the suffix and use the right side as I. The original crossing has nonconstant low and high exits after two encounters on both sides, so (1) requires $A=B$.
+
+In either normalized opening $z$ holds the minimum of three or four inputs. It is nonconstant on $\V nk$, so (1) forces exactly one further encounter, on a minimizing side. Keep $z$ at its low exit. Deleting the three gates leaves an optimal base. In II, (3) forces both choices of source to work with the same target. The rows with $z=1$ force the marked correction. Reversing (4) at that opening recovers the original wiring.\done
+
+\parthead{5}{Consequences and two weights}
+\lead{Quantifiers.}
+In a fixed circuit any gate of the earliest second layer can be made the first nonsource gate. Only its source predecessors need be brought forward. In I, both inputs of the original source have length-three low paths. In II, all four inputs of the two sources do. If type I is excluded in every allowed orientation, no crossing can occur there either, by (4). Every gate of that layer must then join exits of the same polarity.
+
+In particular, $U_t(n)\ge m+4$ if and only if, for \emph{every} allowed orientation, optimal base and marked edge, the failure family covers every pair and every triple eligible under (2) at that edge. A failed attempt at a particular base does not decide this universal condition. The generation in Theorem 1 can have repetitions. The replacement (4) preserves images and can change the circuit graph.
+
+\lead{A short opposite path.}
+In the chosen low orientation put $\beta=3-(U_{k-1}(n-1)-m)$. In a successful lift, every high path in the base has length at most $\beta$. The high paths starting at $b,c$ in I, or at $c$ in II, have length at most $\beta-1$. Indeed a surviving high path follows the high exit at each intersection with the deleted low path. Erasure skips exactly these encounters and leaves the rest intact. The indicated inputs each lose at least one opening gate. When the predecessors differ, some minimizing base must therefore have a one-gate path of the opposite polarity. A zero-gate path is impossible on this nontrivial weight layer.
+
+\lead{Size of the test.}
+There are $N+2m$ edges, including the $N$ input edges. Per edge there are at most $\binom N2$ pairs and $\lfloor N/2\rfloor(N-2)$ source and partner choices. Only the two input edges of the chosen source are unavailable after it. All candidates at an edge share the same failure family. These counts exclude the work of finding optimal bases and computing their failure families.
+
+\topic{Simultaneous selection}
+For $1\le u\le v\le n-1$, $v\ge4$, $n-u\ge4$, let $g(n;u,v)$ denote the minimum cost of selecting both sizes. The predecessors in Corollary 11 of \workref{1} are
+\[
+  g(n-1;u,v),\qquad g(n-1;u-1,v-1).
+\]
+A trivial layer imposes no extra condition. Use weights $\{u,v\}$ in the low orientation or $\{n-v,n-u\}$ in the dual. Compute $\EC$ and $\FE$ by union over the layers, using each layer's own target but one common source, input set and mark. All image and correction arguments apply layer by layer. Use the largest weight to force reuse of a low exit and the complement of the smallest for a high exit. Monotonicity nests the targets. A layer too light to contain the prescribed set contributes no correction tests, but its ordinary rows still matter.
+
+\parthead{6}{Counting three-gate paths}
+Let $r_-$ and $r_+$ count inputs whose low or high path, respectively, has length exactly three. An input can contribute once to each count. Put $s=\min(t,n-t)$.
+
+\lead{Theorem 2.}
+For $4\le t\le n-4$, every selector in which all extreme paths have length at most three satisfies
+\begin{equation}
+ r_-+r_+\ \ge\ 2s-6+\mathrm{1}_{\{s\ge8\}} .
+\end{equation}
+If in addition every low path has length at most two, then
+\begin{equation}
+ r_+\ \ge\ \min\{2t-4,\ 2(n-t)-6\}.
+\end{equation}
+There is a dual bound. For simultaneous selection replace $t,n-t$ throughout the bounds by $v,n-u$, respectively, and let $s$ be their minimum.
+
+In particular, (5) holds for every optimum at equality, and each path counted deletes to an optimum of a minimizing predecessor. If $A>B$ and $n\ge2t+1$, equality implies $r_-=0$ and $r_+\ge2t-4$. The proof of (5) uses the path budgets alone.
+
+\topic{Proof. The first terminal carrying a token}
+Place a low and a high token at each input. At a comparator, all tokens of each kind on the two wires follow the corresponding exit. Call an untouched wire fresh and a wire with no tokens empty. A touched wire carries at most one kind. An input with a unique extreme key realizes the path of its corresponding token. Thus at weight $t$ any terminal carrying a low token must be zero, and any terminal carrying a high token must be one.
+
+Fix a gate order. Let $G$ be the first gate with a token-bearing exit going directly to a terminal. No input is untouched throughout. In the prefix strictly before $G$, no token that has already crossed two gates can enter another. Its third encounter would force a terminal before $G$.
+
+Call a low wire carrying only one-step tokens $L_1$, and one carrying at least one two-step token $L_2$, even if it also carries a one-step token. Define $H_1,H_2$ similarly. Whenever a previously touched wire carrying tokens enters a gate in the prefix, its group consists solely of one-step tokens. We say the group is used there. A source creates groups of size two. A fresh wire meeting an old wire can create a one-step group of size one. Two old wires cannot create a one-step group.
+
+Every token of a used group takes its second step before $G$ and still has to take a third. Each is counted at most once. Give each used group of size $g$ an allowance $g/2$. The total $K$ satisfies $K\le(r_-+r_+)/2$. We will use these allowances to bound the number of original ones needed to force a forbidden terminal value.
+
+\parthead{7}{A simultaneous assignment}
+Suppose $G$ has a terminal carrying a low token. Choose original inputs to set to one, leaving the rest arbitrary. We first force every empty wire appearing in the prefix, every used $H_1$ and every $H_2$ to one. Setting an original input costs at most one unit. Setting it more than once can only reduce the total required.
+
+\lead{High groups.}
+For each used high group from a source, set one of its two inputs to one. This uses its one unit. A used singleton high group from a fresh wire and an empty wire needs no expenditure. If it came from a fresh wire and an $L_1$, set that fresh input to one, using half a unit each from this high group and the low group used at its creation.
+
+\lead{Two low groups.}
+When two $L_1$ wires meet in the prefix, set all origins of the smaller group to one. This costs $\min(g_1,g_2)\le(g_1+g_2)/2$. For a singleton low group the original partner was empty or a used $H_1$, hence forced to one. The chosen low wire and the empty high output are therefore one.
+
+These expenses are disjoint because each low group has a unique next gate. Induct in gate order. The other ways to produce an empty output are two $H_1$ wires, an $H_1$ and an empty wire, an $L_1$ and an empty wire, or two empty wires. In each case the relevant output is one. A fresh input gives tokens to both exits. Every $H_2$ has a used $H_1$ as an input. This proves the simultaneous claim.
+
+\topic{Finishing the proof of Theorem 2}
+Force both inputs of $G$ to one as well. The last column bounds the extra cost per input, after crediting unused allowances. For a low singleton its former partner is already one.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}llc@{}}
+\toprule
+Input of $G$ & Additional choices and credit & Net bound\\
+\midrule
+Empty or $H_2$ & Already one & $0$\\
+Fresh or $H_1$ & One origin & $1$\\
+$L_1$ & All origins & $g$\\
+$L_2$ from two $L_1$ & Complete both, use both allowances & $(g_1+g_2)/2$\\
+$L_2$ from $L_1$ and $H_1$ or empty & Complete low group, credit $g/2$ & $g/2$\\
+$L_2$ from $L_1$ and fresh, high unused & Low group and new bit, credit $g/2$ & $1+g/2$\\
+Same, high used & Fresh bit set, credit $(g-1)/2$ & $(g+1)/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two $L_2$ inputs come from distinct gates and draw disjoint credits. Monotonicity preserves what has been forced. At most $K+4$ ones suffice. If at most $t$ sufficed we could pad to weight $t$, an impossibility. Thus $K+4\ge t+1$, or $K+4\ge n-t+1$ in the high case.
+
+For $s\ge8$ the two entries cannot both be two. Each such input computes the minimum of at most four original inputs, so eight ones could force both. We save at least half a unit, proving (5). With low paths at most two, no low group is used. Only a source low can cost two in the low case, and two such lows need just four ones. The bound drops to $K+3$ there. Keeping $K+4$ in the high case gives (6). For two weights use $v$ and $n-u$ in the respective padding arguments.\done
+
+\parthead{8}{The capacity boundary}
+Return to a single selection size, $4\le t\le n-4$. Use $D\in\{2,3\}$ for the high path budget in this section and the next. Set $b=2^{D-1}$, $w_2=1$, $w_3=4$ and $C=U_{t-2}(n-2)$. Recall $B=U_{t-1}(n-1)$. Reversal gives the corresponding low path results.
+
+\lead{Theorem 3.}
+If $n>bt$ and all high paths in a selector have length at most $D$, then
+\begin{equation}
+ \sum_x\bigl(2^{D-d_+(x)}-1\bigr)\ \le\ b(t+1)-n-1 .
+\end{equation}
+At $n=b(t+1)-1$ all these paths have length $D$, and the $(b-1)(t-1)$ low exits specified in Section 9 must feed one common position along high paths. At this boundary, without assuming any path budget in advance,
+\begin{equation}
+ U_t(n)\ \ge\ \min\{B+D+1,\ C+2D+\lceil\log_2(w_D(t-1))\rceil\}.
+\end{equation}
+
+For $D=3$ and $n=4t+r$, $1\le r\le3$, under the budget there are no one-gate high paths and at most $3-r$ two-gate high paths. At $n=4t+3$, equality in the original three-comparator recurrence requires $B=m$ and
+\begin{equation}
+ U_{t-1}(4t+2)-U_{t-2}(4t+1)\ \ge\ 3+\lceil\log_2(4t-4)\rceil .
+\end{equation}
+These conditions can rule out equality. They are not asserted to suffice.
+
+\topic{Proof of the distribution bound}
+We retain the slack in the first-exhaustion argument of \workref{4}. At any cut the nonempty groups of high tokens partition the inputs. Call such groups live. To place ones on exactly a given set of live positions at the cut, put one original one in each chosen group and zeros elsewhere. A lone one follows the high path. Monotonicity and conservation give the assertion for several groups.
+
+If all origins in a group have traveled $\ell_x\le D-1$ gates, expanding backward from the group along high paths gives
+\[
+             \sum_{x\ \mathrm{in\ the\ group}}2^{D-1-\ell_x}\le b.
+\]
+Divide capacity equally between the two inputs at each gate. A branch with no origins uses up at least one unit without contributing to the sum. If there is no such branch the position computes the maximum of its origins.
+
+At most $t$ groups can be live at the outputs. Since $n>bt$, some path reaches gate number $D$ on that path. Let $G$ be the first such gate in time. Just before $G$ there are at least $t+1$ live groups. Its high exit is final and must be selected.
+
+\parthead{9}{Forced convergence and two deletions}
+If $t$ live groups avoided $G$, choosing them would force its high exit to zero. Thus there are exactly $t+1$ groups, and $G$ joins two. Each live position must meet another gate, since otherwise one could choose the other $t$ groups. Hence $d_+(x)\ge\ell_x+1$.
+
+If neither participating group had an empty branch, $G$ would take the maximum of at most $2b$ inputs. We can set all of them to zero and still place $t$ ones outside, since $n-t\ge4$ for $D=2$ and $n>4t$ for $D=3$. This contradicts selection. Summing the group bounds with at least one lost unit gives (7).
+
+\lead{The missing leaf.}
+At $n=b(t+1)-1$ the $t+1$ trees have just one vacant leaf slot in all. Every real origin must be at depth $D-1$, and the vacancy must be at that same depth. There are $t$ full trees, one of which joins the deficient tree at $G$. Move all the full trees and the pure subtrees of the deficient tree to the front. They contain all their predecessors. Reserve their high roots and call the other exits residual wires.
+
+For $D=3$ the deficient tree starts with an ordinary source and a gate between the remaining input $z$ and the edge $f$ occupying the vacancy. It joins their high exits. For $D=2$ there is just the gate between $z$ and $f$. Before that gate none of the full roots can be touched without exhausting a path earlier, and the ordinary source in the deficient tree, if present, waits at its high exit. Thus only residual wires are needed to prepare $f$. Call this computation $P$. Once $f$ is ready we may immediately complete the deficient tree and apply $G$.
+
+\lead{One forced destination.}
+Take the low exit $e$ of any internal node of a full tree avoiding $G$. Set one input to one in each of its two subtrees, and one in each of the other $t-2$ full trees avoiding $G$. At the cut all $t-1$ reserved roots of these full trees are one, and $e$ is the only residual one. All real inputs of the two participating trees are zero. Thus $P$ must send that lone one to $f$. This works for each of the $(b-1)(t-1)$ exits. Their high paths to $f$ have lengths $\lambda_e$ satisfying $\sum_e 2^{-\lambda_e}\le1$ by backward binary expansion.
+
+\lead{Deleting twice.}
+Let the node producing $e$ have height $j_e$ above the leaves. Delete a maximum from one child subtree, erasing $D$ gates. A high path from the other child now runs $j_e-1$ gates, bypasses the node onto $e$, then runs $\lambda_e$ gates to $f$ and $D$ more through $G$. These last segments survive since the first deletion has only one gate outside its full tree, after $G$. Deleting again gives $L\ge C+2D+\lambda_e+j_e-1$ for every $e$, possibly using different inputs. For $h=\max_e(\lambda_e+j_e-1)$,
+\[
+  2^h\ge\sum_e 2^{j_e-1}=w_D(t-1).
+\]
+Each full tree contributes $1$ or $1+1+2$. This gives the second branch of (8). A longer high path gives the first by one deletion. At equality with $D=3$, (1) and (7) give $L=B+3$, hence (9). For $n=2t+1$ and $B>m$, equality gives $B=m+1$ and $B-C\ge2+\lceil\log_2(t-1)\rceil$ by the same argument with $D=2$.\done
+
+\parthead{10}{Examples and obstructions}
+The costs below come from \workref{1}, \workref{2}, \workref{5}, \workref{6} and the small table in \workref{8}, with duality. The last column describes one witness for each indicated task. A dash means that only the known minimum is used. The first row has two weights and uses the dual of the cited network.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrc@{}}
+\toprule
+Inputs and selection size & $A$ & $B$ & $m+3$ & Minimum & $(r_-,r_+)$\\
+\midrule
+$(6,\{2,4\})$ & 7 & 7 & 10 & 10 & $(5,4)$\\
+$(8,4)$ & 11 & 11 & 14 & 14 & $(2,0)$\\
+$(9,4)$ & 14 & 13 & 16 & 17 & $(6,0)$\\
+$(12,6)$ & 23 & 23 & 26 & 26 & $(8,8)$\\
+$(13,6)$ & 26 & 26 & 29 & 30 & $(12,13)$\\
+$(14,7)$ & 30 & 30 & 33 & 33 & $(12,12)$\\
+$(14,6)$ & 30 & 29 & 32 & 33 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{The constant in (5).}
+On eight wires take the following gates, with the low output listed first.
+\begin{center}
+\texttt{0:1 0:2 3:4 0:3 3:5 6:7 3:6 5:7 5:6 1:6 1:5 2:5 1:2 4:2}
+\end{center}
+The selected set is $\{2,5,6,7\}$. This is I with $z=0,b=1,c=2$. The final contact of $z$ is $\gate03$ after $\gate34$. The base passes 35 ordinary rows and the edge passes five extra rows. Only inputs 0 and 1 have low paths of length three, and there are no high paths of that length. This attains (5) at $s=4$. Even when the predecessors tie, equality need not give long paths on both sides. We make no sharpness claim for every $s$.
+
+\lead{A necessary second opening.}
+For twelve and fourteen inputs, optimal halvers cannot start with the overlapping pair of I, by the exclusions in \workref{5} and \workref{7} and their duals. Both sizes attain equality. Hence every optimum there has a type II opening in some orientation, with four length-three paths from two sources on that side.
+
+\lead{A covering consequence.}
+For thirteen inputs and six selected, the displayed optimum has all extreme paths of length at most three, yet the inequality is strict. For every marked edge of every optimal twelve-wire halver the failure family must therefore cover all pairs and all eligible triples. Each input must occur with eleven partners, at most four per failing row. There are at least $\lceil12\lceil11/4\rceil/5\rceil=8$ failing rows. Attainment is not claimed.
+
+For fourteen inputs and six selected, every optimum has at least two length-three low paths \workref{7}, Theorem 5. Each deletion gives an optimal 30-gate base, but this is the more expensive predecessor. Such deletions do not imply numerical equality.
+
+\parthead{11}{Checking the constructions}
+Use the original wire numbers after deletion. In II write $q$ for the number of gates of $C$ before the mark on wire $i$. On fourteen wires move the opening forward, then at the last encounter of $z$ exchange the future names 0 and 2 to keep the low output on $z$. Counts in the three middle columns refer to ordinary rows, failures of $C$ alone and extra rows. In the first row the two numbers in each column correspond to weights two and four.
+
+\begin{center}
+\begin{tabular}{@{}rccrrrc@{}}
+\toprule
+$n$ & $(z,a,b,c)$ & $(q,i)$ & Ordinary & Failures & Extra & $J(C)$\\
+\midrule
+6 & $(3,1,0,2)$ & $(6,4)$ & $10,5$ & $1,0$ & $0,1$ & $\{0,2,5\}$\\
+12 & $(0,2,3,1)$ & $(11,5)$ & 462 & 8 & 28 & $\{1,3\}$\\
+14 & $(2,4,8,6)$ & $(7,0)$ & 1716 & 26 & 120 & $\{6,8\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Separating the tests.}
+On six wires only the lighter layer constrains the replacement, while only the heavier layer supplies an extra row. On twelve wires keep $z,a,b,C,q$ fixed and vary $c$ and $i$ over $9\cdot11=99$ choices. With $(c,i)=(1,1)$ the source replacement passes but correction fails. With $(8,5)$ correction passes but replacement fails. The corresponding lifted networks fail at inputs 63 and 3857 for target 4032, where wire $j$ has value $2^j$ in the encoding.
+
+\lead{Independent comparison.}
+For one fixed base per example, including a fixed source in II, a second checker tries every legal edge and partner choice. Type I uses unordered pairs. In II the checker tests correction even when replacement fails. Counts are of marked choices, not isomorphism classes.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & 8 (I) & 6 (II) & 12 (II) & 14 (II)\\
+\midrule
+Candidates & 609 & 51 & 495 & 781\\
+Successful & 16 & 12 & 1 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+All decisions agree with direct simulation. On twelve wires 54 pass replacement alone and two pass correction alone.
+
+\lead{Boundary tests.}
+In the nine-wire table the three residual positions $2,4,6$ feed position 6 after gate six. After one maximum deletion in the corresponding source, the other input has high path length $4,4,3$, respectively. This example is strict in the original recurrence.
+
+The nineteen-wire example starts from four blocks of four, a pair and a singleton. Three blocks send all nine residual high paths to wire 13. Each remaining low is retired against a minimum of four empty wires, then each remaining high against the maximum of the pool of empty wires. The 76 gates select four, and all high paths have length three. Six of the nine specified second deletions have length seven, the others length six. This checks the boundary structure only, with no claim of optimal size.
+
+\parthead{12}{Prior work and verification}
+Oliveira \workref{1} proves the three-comparator step and its two-weight form. His introduction discusses Martino's earlier work on a prescribed rank \workref{3}. Definition 14 and Lemma 15 of the second version of \workref{1} give general insertion up to equivalence. Its Section 8, equation (1), already generates all optima by inserting a new wire with three comparators when the two predecessors tie and equality holds. Lemma 16 gives one-sided exclusions for specific parameters. Tomar \workref{2} gives a two-position criterion for selecting three.
+
+The marked correction for a specified overlapping opening and the four-wire image identity occur in \workref{5}. General insertion tests and a particular covering consequence occur in \workref{7}. Here the two-source opening yields a union of two source images. Requiring a common suffix for both, with a single marked correction on a triple, completes the two-opening equivalence for all parameters in range. The path count uses simultaneous assignments before the first token-bearing terminal. The joint capacity threshold for budgets of at least three and a block construction are due to \workref{4}. We derive the distribution, compulsory convergence and weighted two-deletion bound.
+
+\lead{Reproduction.}
+The accompanying \texttt{check.py} checks the six smaller binary cubes and the full weight-four layer on nineteen wires. The independent \texttt{review.py} uses bit columns for all seven full cubes and tracks the largest and second largest together. It shares the gate data. Neither program is needed for the general proofs or recomputes the cited optima. The six-wire table is from \workref{8}, and the twelve- through fourteen-wire tables are from \workref{5}, the last two originating in \workref{8}. The eight-, nine- and nineteen-wire constructions serve as test cases.
+
+\topic{References and data}
+\begingroup\small\setlength{\parskip}{5pt}
+
+\refentry{1}{M. V. S. Oliveira. \href{https://arxiv.org/abs/2612.27521v2}{\textit{A three-comparator step for selection networks and the optimality of the median networks on 12 and 13 inputs}}. arXiv:2612.27521v2, 30 December 2026. Corollaries 2 and 11, Lemmas 9, 15 and 16, Theorems 4 and 10.}
+
+\refentry{2}{T. S. Tomar. \href{https://www.mefyi.com/papers/selection-networks-three-four-largest/selection-networks-three-four-largest.pdf}{\textit{Exact sizes of networks that select the three or four largest of $n$ elements}}. Theorems 1.1 and 1.3, Remark 4.2 and Proposition 8.2.}
+
+\refentry{3}{R. Martino. \href{https://github.com/HaxelThePenguine/median-of-11}{\textit{Optimality of a 25-comparator median selection network on eleven inputs}}. Public report and certificates.}
+
+\refentry{4}{dIHlHIb. \href{https://github.com/dIHlHIb/selection-networks/blob/99d5090ae3c6385ebd238767b9bd7334a9e0adb2/paper.tex}{\textit{The optimal extreme path length in a selection network}}. Sections 2--3, revision \texttt{99d5090}.}
+
+\refentry{5}{\href{\repo/tree/5b0d387075fc33716ed18f2f2a062b7512dfe85b/paper}{\textit{Selecting six of thirteen requires thirty comparators}}. Paper and supplement, revision \texttt{5b0d387}.}
+
+\refentry{6}{\href{\repo/tree/5cb923ef55a58f1bafd92aabcba22ac4e2279e48/selection-14-6}{\textit{Selecting six of fourteen takes 33 comparators}}. Proof and certificate, revision \texttt{5cb923e}.}
+
+\refentry{7}{\href{\repo/tree/ce3c068181e9fe3d28a39af29632d30dea604cdb/structure-13-6}{\textit{Structure of optimal six-of-thirteen networks}}. Classification and fourteen-wire applications, Theorems 5 and 7, revision \texttt{ce3c068}.}
+
+\refentry{8}{M. V. S. Oliveira. \href{\sourcecode}{\textit{SNpy. Selection and median networks}}. Network tables, two-sided minima and insertion programs, revision \texttt{766ee09}.}
+\endgroup
+
+\end{document}

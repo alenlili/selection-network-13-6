@@ -6,6 +6,14 @@
 
 [Oliveira, Definition 6 and Section 8](https://arxiv.org/pdf/2612.27521#page=12) gives the model and leaves two possibilities, 29 and 30. The upper bound here uses Oliveira's published networks. The lower bound is a finite certificate ruling out **every network of size at most 29**. The ten trees are checked together. The last tree alone cannot establish the bound.
 
+## Equality in the three-comparator recurrence
+
+[Guide and examples](equality/) · [English paper](equality/equality-en.pdf) · [中文论文](equality/equality-zh.pdf) · [English TeX](equality/equality-en.tex) · [中文源码](equality/equality-zh.tex) · [L4 ZIP](equality/selection-network-L4.zip)
+
+For $4\le t\le n-4$, when does selecting the largest $t$ keys cost exactly three more comparators than the cheaper predecessor? Two possible openings and a test at one marked edge characterize equality. The paper also bounds the number of extreme paths of length three and uses two successive deletions to bound the size at the capacity boundary.
+
+Run `python -B equality/verify.py` from the repository root with Python 3.10 or later. The supplement includes all seven examples and two offline checks.
+
 ## Structure of optimal six-of-thirteen networks
 
 [Guide and data (Chinese)](structure-13-6/) · [Classification](structure-13-6/CLASSIFICATION.md) · [First two layers](structure-13-6/STRUCTURE.md) · [Class counts](structure-13-6/COUNTING.md) · [Fourteen-wire applications](structure-13-6/APPLICATIONS.md) · [L3 ZIP](structure-13-6/selection-network-L3.zip)

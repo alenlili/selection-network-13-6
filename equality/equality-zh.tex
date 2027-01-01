@@ -1,0 +1,376 @@
+% 使用 XeLaTeX 编译两次，或用 Tectonic 编译一次。
+\documentclass[UTF8,scheme=plain,fontset=fandol,11pt,a4paper]{ctexart}
+\newcommand{\papertitle}{无序选择网络三比较器递推的取等条件}
+\newcommand{\running}{无序选择网络三比较器递推的取等条件}
+\newcommand{\pagespace}[1]{\ifnum#1=7\linespread{1.26}\else\linespread{1.44}\fi\selectfont}
+
+\usepackage[a4paper,left=30mm,right=30mm,top=27mm,bottom=25mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{RGB}{22,64,88}
+\definecolor{accent}{RGB}{21,94,98}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={\papertitle},pdfsubject={Unordered selection networks, extreme paths, comparator count},pdfdisplaydoctitle=true}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt minus .3pt}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.16}
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\makeatletter
+\def\ps@articlehead{\let\@mkboth\@gobbletwo
+  \def\@oddhead{\vbox to 14pt{\hbox to\textwidth{\small\color{ink}\running\hfil\thepage}\vss\color{ink!50}\hrule height .4pt}}
+  \let\@evenhead\@oddhead\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{articlehead}
+\newcommand{\parthead}[2]{\clearpage\pagespace{#1}\pdfbookmark[1]{#1. #2}{s#1}\noindent
+ {\color{ink}\LARGE\bfseries #1\quad #2\par}\vspace{2pt}}
+\newcommand{\topic}[1]{\par\addvspace{9pt}\noindent{\large\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\done}{\unskip\nobreak\hspace{.45em}\hfill$\square$\par}
+\newcommand{\V}[2]{V_{#1,#2}}
+\newcommand{\FE}{\mathcal F_e(D)}
+\newcommand{\EC}{\mathcal E(C)}
+\newcommand{\gate}[2]{#1{\mathord{:}}#2}
+\newcommand{\workref}[1]{\hyperlink{r#1}{\textcolor{accent}{[#1]}}}
+\newcommand{\refentry}[2]{\par\hangindent=2.25em\hangafter=1\noindent
+  \makebox[2.25em][l]{\hypertarget{r#1}{\textbf{\color{ink}[#1]}}}#2\par}
+\newcommand{\repo}{https://github.com/alenlili/selection-network-13-6}
+\newcommand{\sourcecode}{https://github.com/mvsoliveira/SNpy/tree/766ee09b7db39078ef8397dd09eb18767256358c/selection-paper}
+\DeclareMathOperator{\supp}{supp}
+\begin{document}
+\pagespace{1}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\thispagestyle{empty}
+\pdfbookmark[1]{\papertitle}{start}
+
+\begin{center}
+{\color{ink}\LARGE\bfseries 无序选择网络三比较器递推的取等条件\par}
+\end{center}
+\vspace{5mm}
+\smallskip
+\lead{摘要}
+设 $U_t(n)$ 为将 $n$ 个输入中最大的 $t$ 项送至预定的一组输出线、组内无序时所需的最少比较器数。对于 $4\le t\le n-4$，本文给出 Oliveira 下界
+\[
+ U_t(n)\ \ge\ 3+\min\{U_t(n-1),U_{t-1}(n-1)\}
+\]
+的取等充要条件。选择达到两前项最小值的一个最优底网，在其中标记一条边。要求所有含指定输入对或三元集的附加行都能在这条边上补一成功。三元集情形还要求替换一个源门的比较对象后，底网仍给出原目标。由此得到的两类开头，连同可逆的等像替换及通常的接线变换，可以生成取等时的全部最优网络。判据也适用于同时指定两个选择数的问题。
+
+记 $s=\min(t,n-t)$。本文证明，取等时每个最优网络至少有 $2s-6+\mathrm{1}_{\{s\ge8\}}$ 条恰经三门的极值路径，低路和高路分别计数。在 $n=4t+3$ 的容量边界上，取等还迫使 $3(t-1)$ 条余线沿大端汇至同一位置。连续两次删线可据此给出两个更小问题最优值之差的对数下界。
+
+\topic{1\quad 问题的提出}
+十二线选出最大的五项或六项都需要 26 个比较器\workref{1}。三比较器递推由此给出十三选六至少需要 29 门，精确值却是 30 门\workref{5}。再往前一步，十四线选七恰好只用 $30+3$ 门就能完成。两次递推的两前项各自持平，两种任务也都有低路、高路均不超过三门的最优网络。单凭这些条件无法解释取等与严格不等的差别。
+
+把问题转到少一条线的最优底网上，就能看出关键约束。设新线连续三次取小。新输入为零时，底网照常计算。新输入为一时，这个一必须在合适的位置送入底网。前两次接触可以归结为两种局部结构。其中一种结构删去新线后，留下的源门必须能够换一个比较对象，且从下一门到终点的整段线路都无须改变。
+
+在两对输入各自比较后，如果两个小端相接并留下零，另外三条线的普通像是两个集合的并。每个集合都只需用一道源门描述。于是检验所需的额外条件可以直接从少一道门的网络上读出，只看能否在指定位置补一会漏掉这个约束。
+
+第 2 至 5 节证明等价关系并给出逆构造。第 6 至 9 节给出不需要枚举全部最优底网的必要条件。第 10 至 11 节列举实例，说明第二类开头的两项检验各自不可省略。一般定理均用组合方法证明，数值应用引用已知的最优值。
+
+\parthead{2}{选择模型与极值删线}
+网络由预先固定的一列比较交换门组成，使用 $n$ 条线，没有辅助线。比较器 $\gate ij$ 将小值送至 $i$，大值送至 $j$，允许任一方向。成本为门数，深度不限。预定的 $t$ 条输出容纳最大的 $t$ 项，保留重数，组内顺序任意。统一重命名线路即可把任意一组指定输出变成同样大小的另一组。
+
+\lead{只需一个重量层}
+记 $\V Nk$ 为长度 $N$、重量 $k$ 的二值行全体。比较器在二值输入上计算与、或，逐坐标单调且保持总重量。正确网络必将 $\V nt$ 送到同一目标行 $T$，一位恰好标出入选线。反过来，每个较轻的行都能向上补成重量 $t$ 的行，每个较重的行都能向下减至这一层。因此在这一层成功就能处理所有二值输入。如果某个落选键大于入选键，在二者之间取阈值即可得到二值错误，因为阈值化与每道门可交换。颠倒大小次序并交换两组输出得到 $U_t(n)=U_{n-t}(n)$。
+
+\lead{两个前项}
+从原输入 $x$ 出发，每门都走小端称为低路，每门都走大端称为高路。一路跟到终端，分别记沿途门数为 $d_-(x)$ 与 $d_+(x)$。设
+\[
+  A=U_t(n-1),\qquad B=U_{t-1}(n-1),\qquad m=\min(A,B).
+\]
+将 $x$ 固定为全局最小值，便能擦去低路及沿途各门。每次让对手输入直接接到原来的大端，留下的网络在 $n-1$ 线中选出最大 $t$ 项。将 $x$ 固定为全局最大值则沿高路删线，留下选 $t-1$ 的网络\workref{1}，见引理 9。故任一 $L$ 门网络对每个 $x$ 都有 $L\ge A+d_-(x)$ 和 $L\ge B+d_+(x)$。
+
+\lead{三门递推}
+两端都是原输入的门称为源门。若只有互不相交的源门，则 $\V nt$ 上仍有取值可变的列。考察第一道重用某门输出的门。若重用小端，沿相应源门的一条低路前进。把至多四个相关输入置一，就能令新的小端为一。把源门一个输入置零，又能令该端为零。两种赋值都能在重量 $t$ 层实现，故还须接触第三门。重用大端的情形取对偶。这就是 Oliveira 的首次重用论证\workref{1}，由此得 $U_t(n)\ge m+3$。
+
+取等时，每个最优网络都满足
+\begin{equation}
+ d_-(x)\le3-(A-m),\qquad d_+(x)\le3-(B-m).
+\end{equation}
+源门的两个出口都必须再接门。因此 $|A-B|\le1$，每条三门路都删至达到较小前项的最优网络。若两项不等，较贵一侧的最长路径恰为两门，该侧所有二门路也都删至相应的最优网络。
+
+\parthead{3}{两类开头的取等判据}
+选择达到 $m$ 的方向。若 $A=m$，取 $k=t$。若 $B=m$，将二值取补、互换各门的大小端，取 $k=n-t$。若两项持平，则两种方向都允许。记 $N=n-1$，$[N]=\{0,\ldots,N-1\}$。在选定的方向上，设 $D$ 是 $N$ 线选 $k$ 的一个 $m$ 门最优底网，目标行为 $T$。门的乘积按从左到右的顺序执行。
+
+\topic{在一条标记边上补一}
+在 $D$ 中标记一段接线 $e$，允许输入边和终端边。取含 $e$ 的切口，写 $D=PR$，设 $e$ 在此处占据线 $i$。对 $y\in\V N{k-1}$，补一成功的条件为
+\[
+ P(y)_i=0\qquad\text{且}\qquad R(P(y)+e_i)=T,
+\]
+其中 $e_i$ 为单位向量。将切口移过与该线无关的门，不影响这次读位和改位，所以检验只依赖标记边。把失败行的一位支集收集为 $\FE$。若没有任何一个失败支集包含 $S\subseteq[N]$，则称 $S$ 在 $e$ 处\textbf{未被覆盖}。换言之，含 $S$ 的全部行都要在同一条边上通过。
+
+\topic{替换源门}
+通过调换互不相交的门，将一个源门提到最前，写成 $D=(\gate ab)C$。保留目标 $T$，定义
+\[
+ \EC=\{\supp x:x\in\V Nk,\ C(x)\ne T\},\qquad
+ J(C)=[N]\setminus\bigcup_{E\in\EC} E.
+\]
+由最优性知 $\EC$ 非空。源门的像恰为满足 $x_a\le x_b$ 的行，所以失败行都满足 $x_a=1,x_b=0$。对 $c\notin\{a,b\}$，同样考察替换后的源门像，得到
+\begin{equation}
+ c\in J(C)\quad\Longleftrightarrow\quad
+ (\gate ac)C\ \text{把 }\V Nk\text{ 压至 }T.
+\end{equation}
+这是因为新源门恰好排除了 $x_a=1,x_c=0$ 的行。
+
+\topic{定理 1}
+$U_t(n)=m+3$ 当且仅当存在一个允许方向、一个最优底网 $D$ 和一条固定的标记边 $e$，满足下列两型之一。以 $z$ 表示新增线。
+
+\lead{I 型} 一对不同原输入 $\{b,c\}$ 未被覆盖。先做 $(\gate zb)(\gate zc)$，再接 $D$。
+
+\lead{II 型} 有 $D=(\gate ab)C$ 和 $c\in J(C)$，其中 $c\notin\{a,b\}$。要求 $\{a,b,c\}$ 未被覆盖，且 $e$ 可取在此源门之后。先做 $(\gate zc)(\gate ab)(\gate za)$，再接 $C$。
+
+两型都在 $e$ 处插入 $\gate zi$，让 $z$ 直接退出至落选组。若曾取对偶，最后恢复原方向。结合第 4 节的可逆变换，这些构造覆盖取等时的全部最优网络。
+
+\parthead{4}{定理 1 的证明}
+\lead{充分性}
+考察 I 型开头结束时 $z$ 上的值。若 $z=0$，其余线恰好遍历 $\V Nk$。将新输入置零即可实现每个这样的行，反向包含由保重性得到。若 $z=1$，参与开头的三个输入都为一，余下恰为含 $b,c$ 的重量 $k-1$ 行。最后一次比较必须把这个一送入底网，并让 $z$ 以零退出。这正是标记边的补一条件。
+
+II 型先比较两对，再比较两对的小端。此时 $z$ 是四个输入的最小值，$a$ 是两个小端的较大值，$b,c$ 是两对各自的大端。$z=0$ 时其余线的像恰为
+\begin{equation}
+ \{x\in\V Nk:x_a\le x_b\}\ \cup\
+ \{x\in\V Nk:x_a\le x_c\}.
+\end{equation}
+确实，若 $a$ 上为一，则至少有一对全一。反过来，第一集合中的行可以令原 $z=0$ 实现。对于第二集合，令原 $a=0$，将所需的 $a$ 值放到原 $z$ 上即可。由式 (2)，两个集合都经 $C$ 得到 $T$。
+
+若 $z=1$，四个输入均为一，余下恰为含 $a,b,c$ 的重量 $k-1$ 行。这些行使 $\gate ab$ 直通，故在 $D$ 上做标记检验与开头后在 $C$ 上检验相同。两类构造分别使用 $2+m+1$ 和 $3+(m-1)+1$ 门，均达到下界。
+
+\lead{必要性}
+任取一个取等最优网，在任意拓扑序中选第一道非源门，将无关源门后移。若重复比较同一源门的两个出口，可擦去该门并换名，违反最优性。允许改变一个门的物理穿线，同时对调该门以后两条线的名称及终端标记。按此约定并允许取对偶，非源门只有三种接法，即小端接新输入、两小端相接，或小端接另一源门的大端。前两种是 I、II 型。第三种使用
+\begin{equation}
+ (\gate zb)(\gate cd)(\gate zd)\ \longleftrightarrow\
+ (\gate zd)(\gate zb)(\gate cd).
+\end{equation}
+两式在每一重量层上的像都恰由 $z\le b,\ c\le d,\ z\le d$ 描述。小端所在的线只减不增，大端所在的线只增不减，满足不等式的行均固定。保留后缀，将右式按 I 型处理。原交叉两侧都有已走两门且出口仍可变的路径，故由式 (1) 必有 $A=B$。
+
+在两种规范开头中，$z$ 都是三个或四个输入的最小值，在 $\V nk$ 上仍可变。由式 (1)，它恰再接触一门，且该侧必须达到较小前项。让 $z$ 仍收小端。删去三门便得最优底网。II 型由式 (3) 强制两个源门选择均能得到同一目标。$z=1$ 的行又强制补一成功。对原交叉在同一开头逆用式 (4)，即恢复原接线。\done
+
+\parthead{5}{推论与双重量推广}
+\lead{全称条件}
+在给定电路中，可将最早第二层的任意一道门安排为第一道非源门。只需先把它所依赖的源门前置。I 型中，原源门的两个输入都有三门低路。II 型中，两个源门的四个输入都有三门低路。如果在所有允许方向都排除 I 型，式 (4) 也排除了这一层的交叉。于是每道第二层门都只能合并同极性的出口。
+
+特别地，$U_t(n)\ge m+4$ 的充要条件是，\textbf{对每个}允许方向、每个最优底网及每条标记边，失败集覆盖全部输入对，并覆盖在此边满足式 (2) 及位置条件的全部三元集。仅有某个底网的一次尝试失败不足以判定这个全称条件。定理 1 的生成过程可能重复，式 (4) 保持像集，但可改变电路的端口图。
+
+\lead{相反极性的短路径}
+在选定的低路方向中，记 $\beta=3-(U_{k-1}(n-1)-m)$。若能成功构造取等网，底网的每条高路都至多 $\beta$ 门。I 型中 $b,c$ 的高路以及 II 型中 $c$ 的高路均至多 $\beta-1$ 门。事实上，保留输入的高路每次与所删低路相交都从大端离开。擦除这些门只会跳过相遇处，其余部分原样保留。所列输入都至少失去开头一门。因此若两个前项不等，达到较小前项的某个最优底网必须有一条相反极性的一门路。在所考虑的非平凡重量层上，零门的原输入路径不可能成功。
+
+\lead{检验规模}
+底网有 $N+2m$ 条边，包括 $N$ 条原输入边。每条边至多需要考虑 $\binom N2$ 个输入对以及 $\lfloor N/2\rfloor(N-2)$ 种源门与备选输入的组合。只有选定源门的两条入边无法移到该源门之后。对同一条边的全部候选，可共用一个失败集。上述数量未计入求出最优底网及计算失败集的工作。
+
+\topic{同时选出两个指定大小的组}
+设 $1\le u\le v\le n-1$，$v\ge4$ 且 $n-u\ge4$。记同时选出最大 $u$ 项和最大 $v$ 项的最小成本为 $g(n;u,v)$。文献\workref{1}的推论 11 所用的两前项为
+\[
+  g(n-1;u,v),\qquad g(n-1;u-1,v-1).
+\]
+平凡层不加约束。低路方向使用 $\{u,v\}$，对偶使用 $\{n-v,n-u\}$。两层各用自己的目标行，分别对失败支集取并得到 $\EC$ 和 $\FE$，共用同一源门、输入集及标记边。所有关于像集和补一的论证都逐层成立。用较重层强制小端再次接触，用较轻层的补层强制大端再次接触。单调性保证目标嵌套。某一层若太轻以至于不能包含指定输入集，则这一层没有附加行，但仍须检验普通行。
+
+\parthead{6}{三门极值路径的条数}
+记低路、高路长度恰为三门的原输入数分别为 $r_-$、$r_+$。同一个输入可以在每侧各计一次。令 $s=\min(t,n-t)$。
+
+\lead{定理 2}
+设 $4\le t\le n-4$。凡是全部极值路径均至多三门的选择网络，都满足
+\begin{equation}
+ r_-+r_+\ \ge\ 2s-6+\mathrm{1}_{\{s\ge8\}} .
+\end{equation}
+若进一步要求所有低路均至多两门，则
+\begin{equation}
+ r_+\ \ge\ \min\{2t-4,\ 2(n-t)-6\}.
+\end{equation}
+对偶给出另一侧的界。双重量时，将式中的 $t,n-t$ 分别换为 $v,n-u$，$s$ 取两者较小值。
+
+特别地，式 (5) 对取等时的每个最优网都成立，所计每条路径都删至达到较小前项的最优网。若 $A>B$ 且 $n\ge2t+1$，则取等迫使 $r_-=0$、$r_+\ge2t-4$。证明式 (5) 时只需使用路径长度的限制。
+
+\topic{第一个带标记的终端}
+每个原输入带一枚低标记和一枚高标记。每遇到一个比较器，两条线上所有同类标记都转到相应极性的出口。从未接触过门的线称为新线，完全没有标记的线称为空线。接触过门的线至多带一种标记。把某个原输入设为唯一极小或极大值，即能让该键经过相应的标记路径。故在重量 $t$ 层，带低标记的终端必须为零，带高标记的终端必须为一。
+
+固定任意门序，取第一道有带标记出口直接通往终端的门 $G$。没有原输入能一直不接触门。在严格位于 $G$ 之前的前缀内，已经经过两门的标记不能再接触门，否则第三次接触后必须终止，与 $G$ 的选取矛盾。
+
+只含一步低标记的线称为 $L_1$，只要含有两步低标记便称为 $L_2$，即使该线上还有一步标记。高线 $H_1,H_2$ 同理。前缀内每当旧的带标记线接入一道门，它所携带的整组标记必然都只走了一步，称该组在此门被使用。两个新输入形成的源门产生大小为二的组。新线与旧线比较，可以产生只含一个新输入的一步组。两条旧线比较不能产生一步组。
+
+每个被使用的组中，所有标记都在 $G$ 之前走到第二门，且还须走第三门。每枚标记至多计入一次。给每个大小为 $g$ 的被使用组分配 $g/2$ 单位额度，总量 $K$ 满足 $K\le(r_-+r_+)/2$。以下用这些额度估计强制终端出现错误值需要多少个原输入置一。
+
+\parthead{7}{同时置一与费用估计}
+先设 $G$ 有低标记终端。选择一些原始输入置一，其他输入任意。第一步要同时强制前缀中出现过的每条空线、每个被使用的 $H_1$ 和每个 $H_2$ 为一。每个原输入置一至多花一单位，重复设置只会减少实际费用。
+
+\lead{高组}
+对于来自源门的被使用高组，任选一个原输入置一，花掉该组的一单位。若被使用的单输入高组来自新线与空线的比较，无须花费。若它来自新线与 $L_1$ 的比较，置该新输入为一，分别从高组和当时被使用的低组各取半单位。
+
+\lead{两个低组}
+前缀内两个 $L_1$ 相接时，将较小组的原输入全部置一。费用为 $\min(g_1,g_2)\le(g_1+g_2)/2$。若选中单输入低组，它原先的对手是空线或被使用的 $H_1$，已被强制为一。故所选低线为一，该门大端输出的空线也为一。
+
+两种安排所用的低组由唯一的下一门区分，不会重复支付。按门序归纳，产生空线的其他方式为两个 $H_1$、一个 $H_1$ 和一条空线、一个 $L_1$ 和一条空线或两条空线，相应的出口均为一。新线参与比较时两端均带标记。每个 $H_2$ 都有一个被使用的 $H_1$ 为输入。这样便同时满足了全部要求。
+
+\topic{完成定理 2 的证明}
+再强制 $G$ 的两条入线都为一。下表末列为每侧抵扣未用额度后的追加费用上界。单输入低组原先的对手已经为一。
+
+\begin{center}\small
+\begin{tabular}{@{}llc@{}}
+\toprule
+$G$ 的入线 & 追加置一及可抵扣额度 & 净增加至多\\
+\midrule
+空线或 $H_2$ & 已为一 & $0$\\
+新线或 $H_1$ & 置一个来源为一 & $1$\\
+$L_1$ & 置该组全部原输入为一 & $g$\\
+$L_2$ 来自两个 $L_1$ & 补全两组，计入两组的全部额度 & $(g_1+g_2)/2$\\
+$L_2$ 来自 $L_1$ 和 $H_1$ 或空线 & 补全低组，抵扣 $g/2$ & $g/2$\\
+$L_2$ 来自 $L_1$ 和新线，伴生高组未使用 & 补全低组及新输入，抵扣 $g/2$ & $1+g/2$\\
+同上，伴生高组已使用 & 新输入已置一，仍可抵 $(g-1)/2$ & $(g+1)/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+两个 $L_2$ 入端必来自不同的门，抵扣额度不交。单调性保留先前的强制条件。于是至多 $K+4$ 个一就够。若用至多 $t$ 个一即可成功，就能补到重量 $t$，矛盾。因此 $K+4\ge t+1$。若只有高标记终端，对偶得到 $K+4\ge n-t+1$。
+
+当 $s\ge8$，两端不能都在表中取到二。这种入线只可能是两个、三个或四个原输入的最小值，两端合计至多八个一便能强制。故至少省半单位，得到式 (5)。若低路至多两门，前缀内不能使用低组。在低标记终端情形，只有源门小端可花二单位，两条这种入线只需四个一，故上界降为 $K+3$。高标记终端情形仍取 $K+4$，得到式 (6)。双重量时分别用 $v,n-u$ 补足重量。\done
+
+\parthead{8}{极值路径的容量边界}
+本节及下一节回到单重量，$4\le t\le n-4$。用 $D\in\{2,3\}$ 表示高路长度上限。设 $b=2^{D-1}$，$w_2=1$，$w_3=4$，$C=U_{t-2}(n-2)$。沿用前项 $B=U_{t-1}(n-1)$。对偶给出相应的低路结论。
+
+\lead{定理 3}
+若 $n>bt$ 且一个选择网络的所有高路均至多 $D$ 门，则
+\begin{equation}
+ \sum_x\bigl(2^{D-d_+(x)}-1\bigr)\ \le\ b(t+1)-n-1 .
+\end{equation}
+在 $n=b(t+1)-1$ 时，这些高路全都长 $D$。第 9 节指出的 $(b-1)(t-1)$ 个小端出口必须沿高路汇至同一位置。在这个边界上，即使不事先限制任何路径长度，也有
+\begin{equation}
+ U_t(n)\ \ge\ \min\{B+D+1,\ C+2D+\lceil\log_2(w_D(t-1))\rceil\}.
+\end{equation}
+
+特别地，$D=3$ 且 $n=4t+r$、$1\le r\le3$ 时，在上述高路预算内，没有一门高路，二门高路至多 $3-r$ 条。在 $n=4t+3$ 时，原三比较器递推要取等，必须有 $B=m$ 且
+\begin{equation}
+ U_{t-1}(4t+2)-U_{t-2}(4t+1)\ \ge\ 3+\lceil\log_2(4t-4)\rceil .
+\end{equation}
+这些条件可用于排除取等，本文不主张它们已经充分。
+
+\topic{分布界的证明}
+以下保留文献\workref{4}中首次耗尽路径预算时的容量差。在任一切口，非空的高标记组分割全体原输入，称为活组。希望在切口恰好让指定的若干活组位置为一，只需在各指定组内各取一个原输入置一，其他输入为零。孤立的一个一沿高路前进，单调性和保重性保证多组情形也成立。
+
+若一组中每个来源已经经过的高路长为 $\ell_x\le D-1$，从该位置沿高路反向展开便有
+\[
+             \sum_{x\ \text{属于该组}}2^{D-1-\ell_x}\le b.
+\]
+遇到门时，将容量均分给两条入边。若某一分支没有来源，它会占去至少一单位容量而不计入左式。若完全没有这样的分支，该位置计算的就是组内原输入的最大值。
+
+在终端至多有 $t$ 个活组。由于 $n>bt$，必有高路走到第 $D$ 门。取按时间顺序第一次达到此步数的门 $G$。在 $G$ 之前的切口，至少有 $t+1$ 个活组。$G$ 的大端已经到达长度上限，必须直接通往入选终端。
+
+\parthead{9}{强制汇合与两次删线}
+若有 $t$ 个活组不参加 $G$，选取它们就会令 $G$ 的大端为零。因此恰有 $t+1$ 个活组，且 $G$ 合并其中两个。每个活组所在位置都还须接触门，否则选取另外 $t$ 组也会矛盾。故 $d_+(x)\ge\ell_x+1$。
+
+若两个参加组都没有空分支，$G$ 就计算至多 $2b$ 个输入的最大值。当 $D=2$ 时 $n-t\ge4$，当 $D=3$ 时 $n>4t$，故能将这些输入全置零并在其他位置放 $t$ 个一，违反选择要求。将各组的容量界相加，扣除至少一单位的损失，便得式 (7)。
+
+\lead{缺少的一片叶}
+在 $n=b(t+1)-1$ 时，$t+1$ 棵树合计只空一个叶位，各原输入都只能在深 $D-1$，空位也在这一深度。有 $t$ 棵满树，其中一棵与唯一的缺叶树在 $G$ 合并。将全部满树及缺叶树中不依赖空位的纯子树移到开头，它们已包含各自的所有前驱。保留根部的大端，其余出口称为余线。
+
+当 $D=3$，缺叶树先有一个普通源门和一道比较剩余输入 $z$ 与空位边 $f$ 的门，再合并两门的大端。当 $D=2$，缺叶树只有比较 $z$ 与 $f$ 的门。在 $z$ 首次接触前，触及任何满树的大端都会提前耗尽路径预算，缺叶树内若有普通源门，其大端也必须等候。因此只需在余线上运行一段计算 $P$ 来准备 $f$。待 $f$ 就绪后，可以立即完成缺叶树的剩余比较并执行 $G$。
+
+\lead{指定余线的共同去向}
+在一棵不参加 $G$ 的满树中，任取内节点的小端余线 $e$。在该节点的两个子树内各置一个一，再在其他 $t-2$ 棵不参加 $G$ 的满树内各置一个一。切口上这些满树的 $t-1$ 个根均为一，余线中只有 $e$ 为一。参加 $G$ 的两棵树的实际原输入全为零。故 $P$ 必须将这一孤立的一送到 $f$。全部 $(b-1)(t-1)$ 条指定余线都可这样选取。记从 $e$ 到 $f$ 的高路长为 $\lambda_e$，反向二叉展开得 $\sum_e 2^{-\lambda_e}\le1$。
+
+\lead{连续删线}
+记产生 $e$ 的节点在叶子之上的高度为 $j_e$。在一侧子树删去一个最大值，共擦去 $D$ 门。另一侧子树中一个输入的新高路先过 $j_e-1$ 门，再旁路到 $e$，经 $\lambda_e$ 门到 $f$，最后经缺叶树及 $G$ 再走 $D$ 门。第一次删线在满树外只有最后一门，且在 $G$ 之后，故后两段都保留。再删一次，得 $L\ge C+2D+\lambda_e+j_e-1$。不同 $e$ 可选不同输入。令 $h=\max_e(\lambda_e+j_e-1)$，则
+\[
+  2^h\ge\sum_e 2^{j_e-1}=w_D(t-1).
+\]
+每棵满树贡献 $1$ 或 $1+1+2$，得到式 (8) 第二支。若有更长高路，一次删线即得第一支。$D=3$ 的边界取等时，式 (1)、(7) 给出 $L=B+3$，故得式 (9)。在 $n=2t+1$ 且 $B>m$ 时，取等则 $B=m+1$，同理取 $D=2$ 得 $B-C\ge2+\lceil\log_2(t-1)\rceil$。\done
+
+\parthead{10}{取等实例与严格不等}
+表中最优值来自文献\workref{1}、\workref{2}、\workref{5}、\workref{6}及\workref{8}中的小规模数表，并使用对偶性。末列是每项任务某一具体见证的路径统计。横线表示该项只引用最优值。第一行是双重量任务，取引用门表的对偶。
+
+\begin{center}
+\begin{tabular}{@{}lrrrrc@{}}
+\toprule
+输入数与选择数 & $A$ & $B$ & $m+3$ & 最优值 & $(r_-,r_+)$\\
+\midrule
+$(6,\{2,4\})$ & 7 & 7 & 10 & 10 & $(5,4)$\\
+$(8,4)$ & 11 & 11 & 14 & 14 & $(2,0)$\\
+$(9,4)$ & 14 & 13 & 16 & 17 & $(6,0)$\\
+$(12,6)$ & 23 & 23 & 26 & 26 & $(8,8)$\\
+$(13,6)$ & 26 & 26 & 29 & 30 & $(12,13)$\\
+$(14,7)$ & 30 & 30 & 33 & 33 & $(12,12)$\\
+$(14,6)$ & 30 & 29 & 32 & 33 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{式 (5) 的常数}
+八线平分采用下列门序，每门将小值送至写在前面的线。
+\begin{center}
+\texttt{0:1 0:2 3:4 0:3 3:5 6:7 3:6 5:7 5:6 1:6 1:5 2:5 1:2 4:2}
+\end{center}
+入选组为 $\{2,5,6,7\}$。这是 I 型，$z=0,b=1,c=2$，接着做 $\gate34$，再做 $z$ 的最后一次比较 $\gate03$。底网通过 35 个普通行，标记边通过 5 个附加行。只有输入 0、1 的低路长三，且没有高路长三。在 $s=4$ 处达到式 (5) 的下界。即使两个前项持平且递推取等，也不能保证每个最优网两侧都有三门路。这里不主张每个 $s$ 都能达到该界。
+
+\lead{第二类开头不可省}
+由文献\workref{5}、\workref{7}的重叠开头排除及其对偶，十二线、十四线最优平分网都不能以 I 型两门开始。两个规模都达到递推下界。因此每个最优网在某个方向都有 II 型开头，该侧至少有四条三门路，起点来自两个源门。
+
+\lead{一个覆盖推论}
+十三选六的表中最优例两侧极值路径都至多三门，但递推严格。于是对每个十二线最优平分网的每条边，失败集必须覆盖所有输入对及所有合格的三元集。每个输入都须与其余十一个输入同现，每行至多给出四个伙伴。故失败行至少有 $\lceil12\lceil11/4\rceil/5\rceil=8$ 个。这里未断言该数可达。
+
+十四选六的每个最优网至少有两条三门低路\workref{7}，见定理 5。分别沿这些路径删线都得到 30 门最优底网，但 30 是两个前项中较大的一个。因此能三门删至某一最优网仍不足以推出数值取等。
+
+\parthead{11}{构造与检验}
+删线后保留原线号。对 II 型，记标记线 $i$ 之前属于 $C$ 的门数为 $q$。十四线例中先前置开头，再在 $z$ 最后一次接触时对调后缀中 0、2 的名称，使低端仍归 $z$。下表三项计数依次为普通行、单独运行 $C$ 的失败行、附加行。首行的每对数据分别对应重量二和四。
+
+\begin{center}
+\begin{tabular}{@{}rccrrrc@{}}
+\toprule
+$n$ & $(z,a,b,c)$ & $(q,i)$ & 普通行 & 失败行 & 附加行 & $J(C)$\\
+\midrule
+6 & $(3,1,0,2)$ & $(6,4)$ & $10,5$ & $1,0$ & $0,1$ & $\{0,2,5\}$\\
+12 & $(0,2,3,1)$ & $(11,5)$ & 462 & 8 & 28 & $\{1,3\}$\\
+14 & $(2,4,8,6)$ & $(7,0)$ & 1716 & 26 & 120 & $\{6,8\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{两项条件各自的作用}
+六线例中，换源门的限制只来自较轻层，附加行只来自较重层。十二线例中，固定 $z,a,b,C,q$，遍历 $c,i$ 的 $9\cdot11=99$ 种组合。取 $(c,i)=(1,1)$ 时，换源门通过而补一失败。取 $(8,5)$ 时，补一通过而换源门失败。重建的顶网分别在输入 63、3857 上未得到目标 4032，编码中第 $j$ 线的权值为 $2^j$。
+
+\lead{独立对照}
+每个例子固定一个底网，II 型还固定源门。第二套检查器遍历所有合法边和比较对象的选择。I 型采用无序输入对，II 型包括未能通过换源条件的候选。表中统计带标记的选择数，不按同构类计。
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & 八线 I & 六线 II & 十二线 II & 十四线 II\\
+\midrule
+候选 & 609 & 51 & 495 & 781\\
+成功 & 16 & 12 & 1 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+每一项都与直接模拟结果一致。十二线共有 54 项只通过换源条件，2 项只通过补一条件。
+
+\lead{容量边界}
+九线例的余线 $2,4,6$ 在第六门后汇至 6。分别从相应源门删去一个最大值，另一输入的高路长依次为 $4,4,3$。该例的原三门递推严格不等。
+
+十九线例由四个四输入块、一对输入和一个单输入开始，其中三个块的九条余线均沿高路汇到线 13。对剩余低线，逐一与四条空线的最小值比较并让小端退出。对剩余高线，逐一与空线池的最大值比较并让大端退出。全网共 76 门，成功选出最大四项，所有高路都长三。九个指定的第二次删线分别有六次长七、三次长六。本例只检验容量边界的结构，未声称门数最优。
+
+\parthead{12}{文献关系与复核范围}
+Oliveira\workref{1}证明了三门递推及其双重量形式，引言说明了 Martino\workref{3}在指定秩问题上的先行工作。文献\workref{1}第二版定义 14 与引理 15 已给出按等价类回插的一般原理。该文第 8 节式 (1) 已在两前项持平且递推取等时，用新线上三个比较器的回插生成全部最优网络。引理 16 对指定参数给出单侧排除。Tomar\workref{2}给出了选三问题的两位置判据。
+
+指定重叠开头的标记补一和四线等像变换见文献\workref{5}。一般槽位检验与特定参数的覆盖推论见文献\workref{7}。本文把两个源门同侧合流的普通像分解为两个源门像的并，要求二者共用一个后缀，再对一个三元集作单标记补一，由此完成整个适用域的两型等价刻画。路径计数利用首个带标记终端之前的同时置一。两侧路径预算同为 $D\ge3$ 的容量阈值及分块构造来自文献\workref{4}，本文由容量差推出路径分布、强制汇合与加权二删下界。
+
+\lead{复核}
+附件中的 \texttt{check.py} 检验六个较小实例的全部二值输入及十九线的完整重量四层。独立程序 \texttt{review.py} 共用门表数据，用位列复核七例的全部二值输入，并同时跟踪最大与次大键。一般证明不依赖这两套程序。程序不重证所引用的最优值。六线表来自文献\workref{8}，十二至十四线表取自文献\workref{5}，其中后两表源自文献\workref{8}。八线、九线、十九线构造用作检验实例。
+
+\topic{参考文献与数据}
+\begingroup\small\linespread{1.07}\selectfont\setlength{\parskip}{5pt}
+
+\refentry{1}{M. V. S. Oliveira. \href{https://arxiv.org/abs/2612.27521v2}{\textit{A three-comparator step for selection networks and the optimality of the median networks on 12 and 13 inputs}}. arXiv:2612.27521v2, 30 December 2026. Corollaries 2 and 11, Lemmas 9, 15 and 16, Theorems 4 and 10.}
+
+\refentry{2}{T. S. Tomar. \href{https://www.mefyi.com/papers/selection-networks-three-four-largest/selection-networks-three-four-largest.pdf}{\textit{Exact sizes of networks that select the three or four largest of $n$ elements}}. Theorems 1.1 and 1.3, Remark 4.2 and Proposition 8.2.}
+
+\refentry{3}{R. Martino. \href{https://github.com/HaxelThePenguine/median-of-11}{\textit{Optimality of a 25-comparator median selection network on eleven inputs}}. Public report and certificates.}
+
+\refentry{4}{dIHlHIb. \href{https://github.com/dIHlHIb/selection-networks/blob/99d5090ae3c6385ebd238767b9bd7334a9e0adb2/paper.tex}{\textit{The optimal extreme path length in a selection network}}. Sections 2--3, revision \texttt{99d5090}.}
+
+\refentry{5}{\href{\repo/tree/5b0d387075fc33716ed18f2f2a062b7512dfe85b/paper}{\textit{Selecting six of thirteen requires thirty comparators}}. Paper and supplement, revision \texttt{5b0d387}.}
+
+\refentry{6}{\href{\repo/tree/5cb923ef55a58f1bafd92aabcba22ac4e2279e48/selection-14-6}{\textit{Selecting six of fourteen takes 33 comparators}}. Proof and certificate, revision \texttt{5cb923e}.}
+
+\refentry{7}{\href{\repo/tree/ce3c068181e9fe3d28a39af29632d30dea604cdb/structure-13-6}{\textit{Structure of optimal six-of-thirteen networks}}. Classification and fourteen-wire applications, Theorems 5 and 7, revision \texttt{ce3c068}.}
+
+\refentry{8}{M. V. S. Oliveira. \href{\sourcecode}{\textit{SNpy. Selection and median networks}}. Network tables, two-sided minima and insertion programs, revision \texttt{766ee09}.}
+\endgroup
+
+\end{document}

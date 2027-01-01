@@ -4,6 +4,14 @@
 
 **结论为 $U_6(13)=30$。** 固定比较交换网络可用 30 个比较器完成无序六选，所有至多 29 个比较器的方案都被排除。上界来自 Oliveira 已公开的线路。下界由十份有限证书及两套可分开运行的检查器支持。
 
+## 无序选择网络三比较器递推的取等条件
+
+[说明与实例](equality/README.zh-CN.md) · [中文论文](equality/equality-zh.pdf) · [English paper](equality/equality-en.pdf) · [中文源码](equality/equality-zh.tex) · [English TeX](equality/equality-en.tex) · [L4 压缩包](equality/selection-network-L4.zip)
+
+在 $4\le t\le n-4$ 时，选出最大的 $t$ 项何时比两个前项中的较小者恰好多用三个比较器？两类开头和一条标记边上的检验给出取等的充要条件。论文还给出三门极值路径的条数下界，以及容量边界上连续删去两个最大值所得的门数下界。
+
+使用 Python 3.10 或更高版本，在仓库根目录运行 `python -B equality/verify.py`。压缩包内含七份实例和两套可离线运行的检查程序。
+
 ## 十三选六最优网络的结构分类
 
 [说明与数据](structure-13-6/) · [十型分类](structure-13-6/CLASSIFICATION.md) · [首两层](structure-13-6/STRUCTURE.md) · [类数界](structure-13-6/COUNTING.md) · [十四线应用](structure-13-6/APPLICATIONS.md) · [L3 压缩包](structure-13-6/selection-network-L3.zip)
