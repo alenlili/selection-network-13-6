@@ -1,10 +1,39 @@
-# Selecting the six largest of thirteen takes 30 comparators
+# Unordered selection networks
 
-[中文说明与证明](README.zh-CN.md) · [C++ replay package](14-U6-13-replay.zip) · [File hashes](SHA256SUMS.txt)
+[中文总览](README.zh-CN.md) · [Current paper](selection-bounds/bounds-en.pdf) · [中文论文](selection-bounds/bounds-zh.pdf) · [Reproduction guide](selection-bounds/README.md) · [Download ZIP](https://raw.githubusercontent.com/alenlili/selection-network-13-6/main/selection-bounds/selection-bounds.zip) · [SHA-256](SHA256SUMS.txt)
 
-**U<sub>6</sub>(13) = 30.** Thirteen values enter a fixed network of two-wire compare-exchanges. Six designated output wires must hold the six largest values in any order, including multiplicities. Each comparator costs one and can send the smaller value to either endpoint. There are no extra wires or input-dependent choices.
+**Selecting seven of fifteen takes exactly 37 comparators.** A fixed network sends the largest $k$ of $n$ keys to prescribed outputs in arbitrary order. The cost $U_k(n)$ counts comparators. Inputs may tie. The remaining four new intervals are inclusive.
 
-[Oliveira, Definition 6 and Section 8](https://arxiv.org/pdf/2612.27521#page=12) gives the model and leaves two possibilities, 29 and 30. The upper bound here uses Oliveira's published networks. The lower bound is a finite certificate ruling out **every network of size at most 29**. The ten trees are checked together. The last tree alone cannot establish the bound.
+| Inputs | Selected | Earlier bounds | Current result | Witness depth |
+|---:|---:|---:|---:|---:|
+| 15 | 6 | 35–37 | **36–37** | [9](selection-bounds/upper/u15_6.txt) |
+| 15 | 7 | 36–37 | **37** | [12](selection-bounds/upper/u15_7.txt) |
+| 16 | 6 | 38–40 | **39–40** | [9](selection-bounds/upper/u16_6.txt) |
+| 16 | 7 | 38–41 | **40–41** | [11](selection-bounds/upper/u16_7.txt) |
+| 16 | 8 | 39–42 | **40–42** | [11](selection-bounds/upper/u16_8.txt) |
+
+The comparison starts from smaller exact values and the published three-comparator recurrence. All five constructions improve depth at the same gate count relative to the [specified SNpy snapshot](selection-bounds/README.md). Minimum depth is open here.
+
+## Size and structure up to sixteen inputs
+
+[English TeX](selection-bounds/bounds-en.tex) · [中文 TeX](selection-bounds/bounds-zh.tex) · [Tables and proof programs](selection-bounds/) · [Audited search counts](selection-bounds/evidence/searches.json)
+
+The paper gives two sufficient conditions for a **four-comparator step** and two exact restricted costs of 27 on twelve inputs. Both unrestricted costs are 26. Eleven complete cases exclude a 36-gate selector for seven of fifteen. Six distinct optimal circuits are exhibited. For sixteen-wire halving, requiring a specified minimum raises the proved lower bound to 42, with a 44-gate witness. The ordinary interval remains 40–42.
+
+The [counting and marking results](selection-bounds/README.md) raise the verified lower bound for six of thirteen to **1,458,589,261 classes** without requiring full coverage of the sorter graph. The exact count remains open. For six of fourteen there are at least four components. All 976,716,304 legal ordered triples of labelled insertion positions failed on 4,445 verified bases. This excludes extensions of those bases only. The two arbitrary-cut failure lower bounds are 8 and 11. Neither is known to be tight. The [near miss](selection-bounds/data/near1.txt) has one erroneous row. Its six-input AND forces that error on the weight-six layer.
+
+With Python 3.10 or newer run these commands from the repository root. The second also needs g++ with C++14. The guide gives the complete serial replay, hardware requirements and the boundary between independent implementations and same-source reruns.
+
+~~~sh
+python -B selection-bounds/replay.py quick
+python -B selection-bounds/replay.py 1 cap7
+~~~
+
+## Earlier papers and certificates
+
+[Equality in the recurrence](equality/README.md) · [Structure and counting](structure-13-6/README.md) · [Six of fourteen](selection-14-6/README.md) · [Six of thirteen](paper/selection.pdf) · [Original tree checker](14-U6-13-replay.zip)
+
+The earlier papers and their original download packages retain the results and evidence available at publication. The current bounds above incorporate the subsequent proofs.
 
 ## Equality in the three-comparator recurrence
 
@@ -18,7 +47,7 @@ Run `python -B equality/verify.py` from the repository root with Python 3.10 or 
 
 [Guide and data (Chinese)](structure-13-6/) · [Classification](structure-13-6/CLASSIFICATION.md) · [First two layers](structure-13-6/STRUCTURE.md) · [Class counts](structure-13-6/COUNTING.md) · [Fourteen-wire applications](structure-13-6/APPLICATIONS.md) · [L3 ZIP](structure-13-6/selection-network-L3.zip)
 
-Every optimal 30-comparator selector has a unique code up to isomorphism of directed circuits with distinguished low and high ports and a fixed output group. The ten nonempty types give a generation procedure. The total number of classes is unknown. The verified lower bound is **799,766,359**, independent of the incomplete coverage check for the three-wire sorter family.
+Every optimal 30-comparator selector has a unique code up to isomorphism of directed circuits with distinguished low and high ports and a fixed output group. The ten nonempty types give a generation procedure. The total number of classes is unknown. The original 799,766,359 classes form the base of the [current lower bound of **1,458,589,261**](selection-bounds/README.md). The sorter subfamily used in the new proof needs only verified edges.
 
 Exactly **875 of 2,199** candidate shapes of the first two earliest layers extend to an optimum. In the case of three crossings, each of three forced 23-comparator prefixes admits the same 195 seven-comparator completions. The guide distinguishes the full classification from the portions checked a second time independently.
 
@@ -31,6 +60,12 @@ Run `python -B structure-13-6/replay.py local` from the repository root with Pyt
 **U<sub>6</sub>(14) = 33.** The [first](selection-14-6/upper33.txt) and [second](selection-14-6/upper33_seed16.txt) 33-comparator networks each place the six largest values on wires 0–5 in any order. The computer-assisted lower bound rules out every network of size at most 32 using 285 prefixes and 25,935 branches. It uses the known lower bounds of 30 for six of thirteen, 29 for five of thirteen and 26 for four of twelve.
 
 Run `python -B selection-14-6/verify.py` from the repository root with Python 3.10 or newer. This checks both networks on all 16,384 binary inputs and verifies the certificate given the three cited bounds. The [independent audit](selection-14-6/independent/audit.py) also repeats the exclusion by enumerating layers without the certificate. It requires a C++14 compiler.
+
+## Selecting the six largest of thirteen takes 30 comparators
+
+**U<sub>6</sub>(13) = 30.** Thirteen values enter a fixed network of two-wire compare-exchanges. Six designated output wires must hold the six largest values in any order, including multiplicities. Each comparator costs one and can send the smaller value to either endpoint. There are no extra wires or input-dependent choices.
+
+[Oliveira, Definition 6 and Section 8](https://arxiv.org/pdf/2612.27521#page=12) gives the model and leaves two possibilities, 29 and 30. The upper bound here uses Oliveira's published networks. The lower bound is a finite certificate ruling out **every network of size at most 29**. The ten trees are checked together. The last tree alone cannot establish the bound.
 
 ## Paper and supplement
 

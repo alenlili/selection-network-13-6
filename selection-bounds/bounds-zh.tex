@@ -1,0 +1,534 @@
+% 使用 XeLaTeX 编译两次，或用 Tectonic 编译一次。
+\documentclass[UTF8,scheme=plain,fontset=fandol,11pt,a4paper]{ctexart}
+\newcommand{\papertitle}{十六线以内无序选择网络的门数与结构}
+\newcommand{\running}{无序选择网络的门数与结构}
+\newcommand{\pagespace}[1]{\linespread{1.40}\selectfont}
+
+\usepackage[a4paper,left=30mm,right=30mm,top=27mm,bottom=25mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{RGB}{22,64,88}
+\definecolor{accent}{RGB}{21,94,98}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={\papertitle},pdfsubject={Unordered selection networks, extreme paths, comparator count},pdfdisplaydoctitle=true}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt minus .3pt}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.16}
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\makeatletter
+\def\ps@articlehead{\let\@mkboth\@gobbletwo
+  \def\@oddhead{\vbox to 14pt{\hbox to\textwidth{\small\color{ink}\running\hfil\thepage}\vss\color{ink!50}\hrule height .4pt}}
+  \let\@evenhead\@oddhead\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{articlehead}
+\newcommand{\parthead}[2]{\clearpage\pagespace{#1}\pdfbookmark[1]{#1. #2}{s#1}\noindent
+ {\color{ink}\LARGE\bfseries #1\quad #2\par}\vspace{2pt}}
+\newcommand{\topic}[1]{\par\addvspace{9pt}\noindent{\large\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\done}{\unskip\nobreak\hspace{.45em}\hfill$\square$\par}
+\newcommand{\V}[2]{V_{#1,#2}}
+\newcommand{\FE}{\mathcal F_e(D)}
+\newcommand{\EC}{\mathcal E(C)}
+\newcommand{\gate}[2]{#1{\mathord{:}}#2}
+\newcommand{\workref}[1]{\hyperlink{r#1}{\textcolor{accent}{[#1]}}}
+\newcommand{\refentry}[2]{\par\hangindent=2.25em\hangafter=1\noindent
+  \makebox[2.25em][l]{\hypertarget{r#1}{\textbf{\color{ink}[#1]}}}#2\par}
+\newcommand{\repo}{https://github.com/alenlili/selection-network-13-6}
+\newcommand{\sourcecode}{https://github.com/mvsoliveira/SNpy/tree/766ee09b7db39078ef8397dd09eb18767256358c/selection-paper}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\sect}[1]{\hyperlink{s#1.1}{\textcolor{accent}{\S#1}}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\thispagestyle{empty}
+\pdfbookmark[1]{\papertitle}{s1}
+
+\linespread{1.72}\selectfont
+\begin{center}{\color{ink}\LARGE\bfseries\papertitle\par}\end{center}\vspace{2mm}
+\lead{摘要}我们给出把三门递推加强到四门的两个充分条件，并证明两个十二线受限问题恰需 27 门。将十五个输入中最大的七项无序送至指定组，恰需 37 个比较器。假设 36 门能完成，凡最小值沿三门路移动，删除它就得到十四线最优平分网。投影的开头禁形把有限排除归为十一类。本文还推广选六的双删论证，推导十六线界，并在不假设生成图完备的条件下计数一个可证明的十三线端口图子族。
+
+\topic{1\quad 主要结论}
+以 $U_k(n)$ 记最少门数。表中依次为输入数、选出项数、由已知较小规模值与三门递推所得区间、本文区间和见证深度。区间包含端点。
+
+\begin{center}\begin{tabular}{ccccc}\toprule
+$n$&$k$&$[L_0,H]$&$U_k(n)$&$d$\\\midrule
+15&6&$35$--$37$&$36$--$37$&9\\
+15&7&$36$--$37$&$37$&12\\
+16&6&$38$--$40$&$39$--$40$&9\\
+16&7&$38$--$41$&$40$--$41$&11\\
+16&8&$39$--$42$&$40$--$42$&11\\\bottomrule
+\end{tabular}\end{center}
+\lead{定理 A}表中五项界均成立。十五选七至少有六种互不同构的最优网。若十六平分可用 40 门，则两极三门路径各至少两条，合计至少十二条。若另需指定一条输出线接收最小值，则上下界为 42 和 44。
+
+\lead{定理 B}十三选六最优端口图至少 $1\,458\,589\,261$ 类。十四选六已验 4,445 个不同最优类，分属至少四个收缩分量。从这些类沿低路回插三门均不能完成十五选六。下文两种最优网标记检验分别至少有八行、十一行失败。精确类数和两个失败下界是否可达尚未确定。
+
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{2. 四门增量的两种判据}{s2}\noindent{\color{ink}\LARGE\bfseries 2\quad 四门增量的两种判据\par}\vspace{2pt}
+网络无辅助线，门序与输入无关。门 $i:j$ 将小值送 $i$，大值送 $j$。允许重复键，两组内部顺序均任意。以 $U_k(n)$ 记最少门数，置
+
+\[
+ A=U_k(n-1),\quad B=U_{k-1}(n-1),\quad m=\min(A,B),\quad D=U_k(n)-m.
+\]
+当 $4\le k\le n-4$ 时，Oliveira \workref{1} 证明 $D\ge3$。文献 \workref{3} 的取等判据检验标记边上的补位。本文两种方法分别用删线代价、源门端口与普通输入层上的共同后缀。不能无条件地把三改成四。八、十二、十四线平分均有 $D=3$。
+
+从各输入出发，一直取小或一直取大，得长度为 $d_-,d_+$ 的低路、高路。$d_-\ge3$ 时称低路长。按原输入计数，合流后仍分别计。记 $C=U_{k-2}(n-2)$、$E=U_k(n-2)$。在 $E$ 的任务中限定长低路至多四条，最少门数记为 $F$。不限制长低路的长度和高路。无解时取正无穷。
+
+\lead{定理 1}若 $k\ge6$、$n-k\ge8$，且 $k\ge8$ 或 $n\le3k-4$，则
+
+\begin{equation}
+\boxed{U_k(n)\ge \min\{A+3,B+4,C+7,F+6\}.}
+\end{equation}
+特别地，$A\ge B+1$、$C\ge B-3$、$F\ge B-2$ 推出 $D\ge4$。把 $F$ 换成 $E\le F$ 即得纯数值版。\sect{6} 的定理 2 也能处理前项持平。
+
+\clearpage
+\linespread{1.86}\selectfont
+\pdfbookmark[1]{3. 同时删除两个同号极值}{s3}\noindent{\color{ink}\LARGE\bfseries 3\quad 同时删除两个同号极值\par}\vspace{2pt}
+\topic{普通重量层}
+二值门输出 AND 与 OR。只须把所有重量 $k$ 输入映为同一指定行。将轻行向上补到、重行向下减到重量 $k$，由单调性和保重即得全二值正确性。入选与落选之间若有逆序，阈值化后仍有逆序。全局换名能对齐指定输出组。
+
+若某门在当前像上缺少 01 或 10 中任一种模式，它只作固定置换。擦除此门并将置换传给余网与目标即可。最优网因而不再接触恒定列。固定唯一最小或最大值可删去路径各门，让对手直通另一端。因此 $L$ 门网对每个输入 $x$ 都有 $L\ge A+d_-(x)$ 和 $L\ge B+d_+(x)$。
+
+\topic{联合计费}
+在两个不同输入放同号标记。门碰到一枚时把它送至相应端，碰到两枚则两端各留一枚。每道碰标记的门只计一次，得该对的 $Q_-$ 或 $Q_+$。两位取相应固定值时，每次接触都能旁路或删除。其余输入仍遍历所需完整层。故
+
+\begin{equation}L\ge E+Q_-,\qquad L\ge C+Q_+.\end{equation}
+若两枚高标记都在可变列上，仍需两次计费。二者最终都须位于全层恒一列，一门至多安置一枚，因为有可变入端时 AND 不能恒一。低标记同理。
+
+\lead{引理}若 $k\ge4$ 且低路都至多两门，则任一输入对均有 $L\ge F+Q_-$。
+
+从一个低路终点向上只追溯有低路来源的边。四个起点将形成完整二层树，把它们全置一就与落选终端冲突，因为唯一最小值能到达此处。故每个终点至多三个起点。原低路一旦遇到删门，以后各边都带标记，两标记相遇也如此。其原终点是两个标记终点之一，合计至多六个起点，包括被删的两个。其余路径长度保持，故至多四个幸存起点可能变长。\done
+
+\clearpage
+\linespread{1.52}\selectfont
+\pdfbookmark[1]{4. 定理 1 的证明与首恒列}{s4}\noindent{\color{ink}\LARGE\bfseries 4\quad 定理 1 的证明与首恒列\par}\vspace{2pt}
+反设最优值低于式 (1) 的每一项。由单删界、式 (2) 和引理，对全部相应输入和输入对同时有
+
+\begin{equation}
+d_-\le2,\quad d_+\le3,\quad Q_-\le5,\quad Q_+\le6.
+\end{equation}
+边界 $(a,b)$ 表示至多 $a$ 个原输入置一可强制此线为一，另取至多 $b$ 个置零可强制为零。从 $(1,1)$ 出发，将同值赋值取并，得两入端 $(a,b),(c,d)$ 的小端界 $(a+c,\min(b,d))$ 和大端界 $(\min(a,c),b+d)$。分别与 $k,n-k$ 比较即可判断该赋值能否补到普通层。
+
+记 $G$ 为首个产生恒列的门。$X$ 是未触输入，比较两个新输入的源门大端为 $S$，比较两个 $S$ 的小端为 $J$。下表穷尽严格在 $G$ 前的门。横线允许复用，0 或 1 表示该端下次使用必须当场产生对应恒列。
+
+\begin{center}\begin{tabular}{cccc}\toprule
+$(i,j)$&$i\wedge j$&$i\vee j$&$(\wedge,\vee)$\\\midrule
+$X,X$&$(2,1)$&$S=(1,2)$&$0,-$\\
+$X,S$&$(2,1)$&$(1,3)$&$0,1$\\
+$S,S$&$J=(2,2)$&$(1,4)$&$-,1$\\
+$X,J$&$(3,1)$&$(1,3)$&$0,1$\\
+$S,J$&$(3,2)$&$(1,4)$&$0,1$\\
+$J,J$&$(4,2)$&$(2,4)$&$0,1$\\\bottomrule
+\end{tabular}\end{center}
+一步低路和两步高路再次接触时必须终止。对 $J$，在它的两个源门中各放一枚高标记。合并连同源门已计三次，用到 $J$ 后至少四次。首恒一前两标记仍可变，下一次计费必须出一，否则再需两次将超过六次。因此大端限制在首恒零后仍然有效。
+
+对末两行的小端，在贡献给 $J$ 的某源门两输入上放低标记。源门小端在 $G$ 前不能动。从其大端起另一枚已连续取小两次。第三次若未终止，即使在 $G$ 也已连源门计四次，仍有两枚可变标记。若恰与原小端相遇，由低路长度又必须出零。归纳即得表。所有 $b\le4$，故 $G$ 不能出一。若 $k\ge8$，所有 $a\le4$ 也不能出零。
+
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{5. 首次恒零之后}{s5}\noindent{\color{ink}\LARGE\bfseries 5\quad 首次恒零之后\par}\vspace{2pt}
+只余 $k=6,7$ 且 $n\le3k-4$。两入端的 $a$ 界之和至少 $k+1$，故各为三或四。三来自 $X,J$ 或 $S,J$，用五或六叶。四来自 $J,J$，用八叶。每次产生 $S$ 或 $J$ 时，另一支在 $G$ 之前均不能再用，故两树互不重用输入。共至少占用
+
+\[
+(3a_1-4)+(3a_2-4)\ge3k-5
+\]
+个输入，至多剩一个新输入。旁出端只有下次须出零的源门小端和下次须出一的大端。记 $G$ 的大端为 $W$，可取界 $(k-3,4)$。选六时两棵八叶树会超过输入预算。选六且有剩线时恰用十三叶，小树用 $X,J$，故 $W$ 还可取 $(3,3)$。
+
+任意两个 $b$ 之和至多八，故旁出大端不能动。源门小端 $a=2$，加另一界至多 $k$。只剩 $W,X$ 可比。新小端 $a\le k-2,b\le1$，带一步低路。新大端 $a\le1$，选六时 $b\le4$，选七时 $b\le5$。后一种有剩线时 $n=17$ 且其他 $b\le4$。仍不可能产生恒列。除新大端外每根可变线下次均须产生恒列，无法继续。\done
+
+\topic{两层共用接线}
+对嵌套目标 $2\le u\le v\le n-2$，若 $v\ge6$、$n-u\ge8$，并满足 $v\ge8$ 和 $n\le3v-4$ 中的至少一项，式 (1) 同样适用。单删取 $(u,v),(u-1,v-1)$，双删 $C,E$ 取 $(u-2,v-2),(u,v)$，平凡层忽略。$F$ 加同样限制。在重量 $v$ 检验恒零，在重量 $u$ 检验恒一，单调性保证两层都固定。证明只用这些常列与容量 $v,n-u$。有剩线且 $v=7,n=17$ 时 $n-u\ge10$。反序即得对偶版。
+
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{6. 只用少一线源门的判据}{s6}\noindent{\color{ink}\LARGE\bfseries 6\quad 只用少一线源门的判据\par}\vspace{2pt}
+若源门两个输入的低路均长，称为长源门。重叠指一个源门的任一出口直接与新输入比较。大端合并指两个不同源门的大端直接比较。小端合并和异端交叉类似定义。
+
+\lead{定理 2}设 $4\le k\le n-4$。按前件分别要求下列两组条件，持平时两组均要求，则 $D\ge4$。
+
+\lead{$B=m$}在 $B$ 的每个最优网中，若低路均至多两门，就没有一门低路。
+
+\lead{$A=m$}每个 $A$ 的最优网至少有六条长低路，且无重叠。不存在互异 $a,b,c$ 与同一后缀 $R$ 使 $(a:b)R$ 和 $(a:c)R$ 都最优且目标相同。每个最优网至少有一处大端合并的两个源门都长。全网所有参与大端合并的源门中，短源门至多一个。
+
+\topic{证明的第一步}
+由 \workref{1} 只需反设 $D=3$。两极路径均至多三门，删任一三门路即得代价 $m$ 的最优网。若所有低路至多两门，第一道非源门必读源门出口，且不能读小端，否则第二步的小端至多依赖四个输入，仍可变。由同一支撑理由，所读大端的高路必长三，故 $B=m$。删此高路。幸存低路只会跳过相遇门，继续接原小端。首源门的伙伴至少失去这一门，剩一门低路。非平凡任务不允许零门路。这违反 $B$ 侧条件。故必有三门低路，且 $A=m$。
+
+重叠能移到开头。若三门低路起于所用三个输入之外，删除它会保留重叠。故至多三个起点有三门低路。删其一。只有与之相遇的路才可能变长，且原终点相同。向上展开深三的树，被删叶占八个位中的一个，长至多二的原路径各占至少两个位。因此至多三条短路能变长。底网至多 $2+3=5$ 条长低路，矛盾。
+
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{7. 删线后保留的大端合并}{s7}\noindent{\color{ink}\LARGE\bfseries 7\quad 删线后保留的大端合并\par}\vspace{2pt}
+以下两个前缀在每一层等像。它们都使 $z\le b,c\le d,z\le d$，并固定满足三式的行。右边有重叠，故取等假设下任何最优网都无交叉。
+
+\[
+ (z:b)(c:d)(z:d)\ \longleftrightarrow\ (z:d)(z:b)(c:d).
+\]
+小端合并给出 $(z:c)(a:b)(z:a)$。$z$ 上的最小值仍可变，恰再过一门。分别删 $z$ 与 $a$ 的低路，后者将剩余原输入 $z$ 改名为 $a$。两次分别留下 $(a:b)$ 和 $(a:c)$，后缀、末次旁路及目标相同，违反共同后缀条件。
+
+故必有大端合并。以 $H$ 记所有参与的源门。它们的低路都长二。否则删其三门低路会保留大端合并，让新露出的原输入与幸存源门的大端直接比较，产生重叠。
+
+优先删经过源门的三门低路，若无则任选三门低路。删门为 $g_1,g_2,g_3$。$H$ 中的源门和合并全保留。它们的低路只能在末步 $g_3$ 与删路相遇。该门只有一个对手，故至多一个源门变长。底网中至多一个仍短，而 $|H|\ge2$，故恰有两个，其中恰一个变长。$g_3$ 的对手为其小端。还须另一处双长源门合并。
+
+\lead{若 $g_1$ 是源门，}前述排除和非冗余性保证 $g_2$ 的对手既非新输入也非源门出口。唯一释放的输入接原 $g_1$ 大端去向，遇新输入会使原网重叠。没有新源门。三次对手都不是源门大端，故也不新增直接大端合并。
+
+\lead{否则}原有源门全短。首个对手是旧边，只有 $g_2$ 能释放新输入，至多增加一个源门。唯一能变长的旧源门已经被占用。两种情况均无法再作双长源门合并。\done
+
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{8. 十二线前提的有限复核}{s8}\noindent{\color{ink}\LARGE\bfseries 8\quad 十二线前提的有限复核\par}\vspace{2pt}
+采用 \workref{5} 截至十二线的最优值 26 与前缀覆盖。最优网深度 $d$ 的像必有记录剖面，即去重后各列一数的有序多重集。重量五与六的树含终态分别给出 $135\,904$、$2\,121$ 个按门数分层的剖面。缺少剖面即可排除，命中本身不能判等。逐一尝试两种不等模式都出现的无序线对，交换后续线名即可只试一个方向。经具体列置换后比较完整像及所有待决约束。
+
+\lead{选五}低路限长二。标记新输入和带一步低路的列。一步低路再触必须出零。新输入立即送往恒零小端时增加一门低路数，否则传递一步标记。保留所有可达计数。共 840 个状态，终态计数只有零。
+
+\lead{选六}保留 26 门后能达单行的顶点，得 3,874 点、17,321 边。$0:1$ 后两出口均不能直接与新输入相遇。源门两出口记录相同的长短猜测。小端再触后若新小端仍可变则恰为长。新输入与旧边比较也要启动低路。大端再触的对手若也是未用的源门大端则计一次合并。10,174 个标记状态给出的三元组依次记长起点、合并和参与的短源门数，恰为
+
+\[
+(6,2,1),\ (8,1,0),\ (8,2,0),\ (9,2,0),\ (10,2,0).
+\]
+\lead{共同后缀}从 $0:1$ 与 $0:2$ 开始。在两伙伴均未再触时只存一个顶点和两个位置。以后存两顶点及双射 $t$。若两边换名为 $p,q$，置 $t'(p(i))=q(t(i))$，门方向相反时再交换右边的两个结果名。780 个初始状态允许 132 次首次接触，随后有 157 个同步状态。即使允许终态目标不同也无法共同完成。
+
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{9. 受限精确值与应用}{s9}\noindent{\color{ink}\LARGE\bfseries 9\quad 受限精确值与应用\par}\vspace{2pt}
+\lead{推论}十二选六在长低路至多四条时恰需 27 门。十二选五在全部低路至多两门且至少一条低路只有一门时，也恰需 27 门。
+
+普通最优值均为 26，故 \sect{8} 排除两种限制下的 26 门。下列见证每个端口用一个十六进制数字表示，先小后大，输入从零编号。首行指定 6 到 11 号，次行指定 7 到 11 号入选。
+
+\begin{center}\small\ttfamily
+0123456702135728590539785a37137a1b7b14474667266b563637\\
+0123131456786838691636493b3aab4a044a459b59255a5767696a
+\end{center}
+首行恰有 0 到 3 号输入低路长三，其余长二。次行仅 10 号低路长一，其余长二。结合 \sect{8} 首个三元组与全立方见证，放宽至五条长低路仍需 27 门，允许六条则降至 26 门。选五的两项限制任取其一均可用 26 门，见 \texttt{five-cap} 和 \texttt{five-single}。\done
+
+\topic{由较小任务推回两项普通值}
+对 $(n,k)=(13,6)$，有 $A=B=26$。\sect{8} 验证了定理 2 的两组条件，下界为 30，由 \workref{5} 所录 30 门表达到。对 $(14,6)$，用此结论、\workref{1} 的 $U_5(13)=29$ 和 \workref{2} 的 $U_4(12)=26$，得到
+
+\[
+ (A,B,C,E,F)=(30,29,26,26,27),\quad
+ \min\{33,33,33,33\}=33.
+\]
+定理 1 与 \workref{6} 的上界表给出等号。若以 $E$ 代 $F$ 只能给出 32。两例均有 $D=4$。这是对已有数值的另一条推导，均未使用所求规模选六的原下界。
+
+八线和九线选四见证在定理 1 范围外都满足式 (3)，差值分别为三和四。\sect{8} 的首个三元组还说明，禁止所有参与合并的短源门会失去上述应用。
+
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{10. 递推前提的复核}{s10}\noindent{\color{ink}\LARGE\bfseries 10\quad 递推前提的复核\par}\vspace{2pt}
+\topic{证据及范围}
+附件中 \texttt{recurrence/check.py} 仅读取两棵十二线树。另由 \texttt{recurrence/}\allowbreak\texttt{audit/review.py} 独立复核，使用 \workref{7} 已核的平分图，含 2,255 点、10,329 边。它直接跟踪低路步数和两种源门端口，12,570 个标记状态给出相同的五个三元组。换源检验在第二个开头只保留完整行集并查必要剖面，两边同步最远到第 23 门。选五用距离集合，访问 862 个状态。两种证明共用少线剖面覆盖定理。
+
+在附件目录运行 \texttt{python -B replay.py full}，检查文件、平分图、两套少线计算及十表与两个额外开头的 70,400 行二值测试。在最优表之前另加一门可以共用后缀。这一对多用一门，不能充当定理 2 排除的最优换源。
+
+删线和回插已有先例 \workref{1}\workref{2}。文献 \workref{4} 研究两侧路径的容量。本文用双删后的受限代价与源门合并的保留性给出充分条件，必要性尚未确定。
+
+\topic{从十二线到十六线}
+两条判据重新给出十三及十四线选六的普通最优值。到了更大规模，首恒列分析仍能限制前缀。下面先直接用这种限制处理选六，再用取等的另一项后果处理选七。一旦删除后必须得到最优平分网，便可在枚举剩余门之前先检验其开头。
+
+\sect{22}、\sect{24} 至 \sect{28} 的计数和标记结果不作为十五线普通下界的前提。应用任一四门判据都无需知道少线最优网的精确类数。
+
+\clearpage
+\linespread{1.75}\selectfont
+\pdfbookmark[1]{11. 重量层与删门预算}{s11}\noindent{\color{ink}\LARGE\bfseries 11\quad 重量层与删门预算\par}\vspace{2pt}
+门序固定，无辅助线。门 $i:j$ 把小值送 $i$，大值送 $j$。指定的 $k$ 条输出接收最大的 $k$ 项，计重数，两组内部均无序。二值门的两个出口分别取 AND、OR。完整重量 $k$ 层必须压成一行。由单调、保重和在逆序处取阈值，这也充分。全局换名可对齐任意终态组。取补并反转端口得 $U_k(n)=U_{n-k}(n)$。
+
+一直取小或取大的路径称低路或高路。固定极值可删整条路径，对手从另一端直通。门在当前像上缺少 01 或 10 时只作固定置换，可擦除并将换名传给后缀。普通最优网不会再接触恒列。本文下界搜索即使附有结构限制，也先有相应的普通下界。
+
+\topic{数值前提}
+使用 \workref{1} 的 $U_4(13)=U_5(13)=29$、$U_4(14)=U_5(14)=32$、$U_5(15)\ge35$，\workref{5} 的 $U_6(13)=30$、$U_7(14)=33$ 和 \workref{6} 的 $U_6(14)=33$。在 $4\le k\le n-4$ 范围内，\workref{1} 的递推为
+
+\begin{equation}
+U_k(n)\ge3+\min\{U_k(n-1),U_{k-1}(n-1)\}.
+\end{equation}
+下表给出固定指定输入时的可擦门数上限，由候选门数 $L$ 减去少线下界得到。末两行仅在取得新的十五线下界后使用。首行不使用后续结论。
+
+\begin{center}\begin{tabular}{ccc|cc|ccc}\toprule
+$n$&$k$&$L$&0&1&00&01&11\\\midrule
+15&7&36&3&3&6&6&7\\
+16&7&39&2&3&6&6&7\\
+16&8&40&3&3&7&7&7\\\bottomrule
+\end{tabular}\end{center}
+例如十五线删两个零后剩十三选七，与十三选六对偶。删两个一后剩十三选五。标记路以外的门若在限制层上作固定置换，也要计入擦门数。
+
+\clearpage
+\linespread{1.75}\selectfont
+\pdfbookmark[1]{12. 十五、十六线选六}{s12}\noindent{\color{ink}\LARGE\bfseries 12\quad 十五、十六线选六\par}\vspace{2pt}
+取 $n=15,16$，记 $z=n-6$。将 \sect{3} 的双删论证延伸到其选六范围之外。纯数值形式为
+
+\begin{equation}
+\begin{split}
+U_6(n)\ge\min\{&U_6(n-1)+3,\ U_5(n-1)+4,\\
+&U_4(n-2)+7,\ U_6(n-2)+6\}.
+\end{split}
+\end{equation}
+对两个同号极值标记，碰到标记的门各计一次，两标记相遇则两出口各留一个。记代价为 $Q_\pm$。若最优值低于每一项，低路至多两门，高路至多三门，且任意一对满足 $Q_-\le5$、$Q_+\le6$。由 \sect{3}，深二低路树不能有四个真实输入，否则可全置一。双删影响的原低路都止于两个标记终点之一，至多四个幸存起点能变长。因此式 (5) 末项还可附加此限制。
+
+\topic{首恒列的结构}
+以 $(a,b)$ 表示分别强制一和零所需原输入一数和零数的上界。比较 $(a,b),(c,d)$ 可取 $(a+c,\min(b,d))$ 与 $(\min(a,c),b+d)$。采用 \sect{4} 首恒列前的表，此处只需 $z\ge8$。首恒列门 $G$ 之前能作入端的只有新输入 $X$、源门大端 $S$、两个 $S$ 比较的小端 $J$。每个出口均有 $b\le4$，故 $G$ 出零。两入端的 $a$ 之和至少七，各自至多四。只可能是 $X,J$、$S,J$、$J,J$ 比较的小端，界依次为 $(3,1),(3,2),(4,2)$，叶数为五、六、八。
+
+两树不交，旁出端在 $G$ 前均不能再用。源门小端 $L$ 的界为 $(2,1)$，下次须出零。其余旁出端 $H$ 由两步高路或双标记预算，下次须出一，这在首恒零后仍成立。把无关门推到 $G$ 后，$G$ 的大端 $W$ 和剩余 $r$ 个输入有下列可能。
+
+\begin{center}\begin{tabular}{ccc}\toprule
+$(n_1,n_2)$&$(a(W),b(W))$&$r$\\\midrule
+$(5,8)$&$(3,3)$&$2,3$\\
+$(6,8)$&$(3,4)$&$1,2$\\
+$(8,8)$&$(4,4)$&$0$\\\bottomrule
+\end{tabular}\end{center}
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{13. 自由线的最后几步}{s13}\noindent{\color{ink}\LARGE\bfseries 13\quad 自由线的最后几步\par}\vspace{2pt}
+接触旁出端前，自由线（$W$ 及余下的 $r$ 个输入）可用 $a(W)+r\le6$ 个一同时置一，或用 $b(W)+r\le z-4$ 个零同时置零，内部互比保持两种证书，不能出恒值。首次动 $H$ 即便与另一旁出端比较也不能出一。两个 $L$ 不能出零。故须有 $L$ 接触一条不能用四个一强制为一的自由线。在此之前，因两步限制，新输入第一次经门后的小端不能再动。
+
+无新线时 $a(W)\le4$。若 $W$ 先遇 $X$，小端费用至多四，其余自由线可用剩余新输入同时置一。若两新输入先遇，小端费用二，剩下 $W,S$ 和可能的 $X$。此刻先用 $X$，小端费用仍至多四。$S,X$ 的大端受高路限制，而 $W,X$ 的大端与 $S$ 一起只需两个一。
+
+只剩先比 $W,S$，大端受阻，小端至多费四。唯有 $r=3$ 可让该小端再遇 $X$，产生
+
+\[
+P=W\wedge S\wedge X,\qquad T=(W\wedge S)\vee X.
+\]
+此时 $z=10$。即使准许 $P,L$ 出零，其大端 $V$ 有界 $(2,2)$，而 $T$ 有 $(1,3)$。其余活线为 $L$ 或 $b\le5$ 的受阻大端。任两条不能出一，置一费用之和也达不到七。只可比 $V,T$，得到 $(3,2),(1,5)$。仍不能出恒列，重比无用。矛盾，故 (5) 成立。十五线时四项均至少 36，由此和 \sect{11} 得十六线四项均至少 39。
+
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{14. 十五选七的十一种开头}{s14}\noindent{\color{ink}\LARGE\bfseries 14\quad 十五选七的十一种开头\par}\vspace{2pt}
+设有 36 门最优网。源门比较两个新输入。重叠把源门出口直接与新输入比较。合并连接不同源门的同极性端，交叉连接异极性端。兄弟端重遇无用，故任一拓扑序首个非源门必属三者之一。仅源门不足以完成任务。
+
+\topic{投影规则}
+每条三门低路都留下最优 33 门平分网。由 \workref{7} 定理 7，该投影没有重叠或交叉。分别模拟各删零操作，让对手连同来源直通。一旦投影出现禁形，该标记路须在第二步前后结束，第二步小端不能仍混合，第一步若混合则下次接触必须出零。
+
+先排两种重叠。这也由 \workref{3} 的等像变换排除交叉。下列两前缀都强制 $z\le b,\ c\le d,\ z\le d$ 且固定满足这些关系的行，故像相等。
+
+\[
+(z:b)(c:d)(z:d)\ \longleftrightarrow\ (z:d)(z:b)(c:d).
+\]
+小端合并取四输入的可变最小值，四条低路都长三。若某源门还供应大端合并，删该源门的一条低路仍保留大端合并及其另一源门，最优投影出现重叠，矛盾。这里只用 \sect{7} 的保留论证。因此合并块不交。把各块按先小后大移到开头，依次检查三块、两块、一块。额外合并要么相交，要么落入已排的更多块情形。$m$ 块有 $m+1$ 种分配，连同重叠共 $2+4+3+2=11$ 类。
+
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{15. 可复核的有限排除}{s15}\noindent{\color{ink}\LARGE\bfseries 15\quad 可复核的有限排除\par}\vspace{2pt}
+\lead{禁遇引理}若所有普通最优网均无重叠，则从源门发出的持续低路不能与任一原输入的持续高路相遇，反向亦然。同源时两端已有序。否则把源门 $a:b$ 提前，紧接着插入 $a:c$，其中 $c$ 为另一条路的起点。此举保留 $a\le b$，新像包含于旧像。首次相遇时两端已有序，可删该门，得到有重叠的等长最优网，矛盾。第 7 至 11 类在原网和投影中使用加强检验。
+
+保留重量层不同行。每行带有与之相容的原始单、双固定标签，并行时取并，共 $2n+4\binom n2$ 种。双固定由原行联合判定。限制像上的每个固定置换计一次费用。设已计 $h$ 次，预算为 $B$，完整像混合但在限制像恒为 $e$ 的列有 $t_e$ 条，则
+
+\[
+h+\max(t_0,t_1)\le B .
+\]
+每种常列的数差最终须消失。每次下降至多一且收费，取等的一侧触及差列时必须当场出该恒值。余 $r$ 门时像大小至多 $2^r$，二元仿射秩至多 $r$，因一门仅沿一个向量改行。保留某混合列取多数值的子族，其首次接触可省一门。递归取子族，对至多八活线的小像枚举余门，仅用来判否。
+
+方向由后缀换名吸收。仅用未动块对称或已核行集换列。排除的一对越过不交门仍可排除。缓存相等要求具体列置换、行编码及附加义务一致。更短前缀接相同后缀将违反最优性，同深度可互换。散列仅作索引。
+
+\clearpage
+\linespread{1.63}\selectfont
+\pdfbookmark[1]{16. 十一类计数与一份最优网}{s16}\noindent{\color{ink}\LARGE\bfseries 16\quad 十一类计数与一份最优网\par}\vspace{2pt}
+每两个十六进制位记一门，小端在前。末两列为展开状态数与试门数。第 1 至 6 类用 \texttt{stage}，其余用 \texttt{separate}。所有整根都从空缓存排空，经同源码再次完整重放。超时或中途停止的子例不作证据。
+
+\begin{center}\small\begin{tabular}{rlrr}\toprule
+$i$&$P_i$&$N_i$&$T_i$\\\midrule
+1&\texttt{0102}&33,885&669,016\\
+2&\texttt{0112}&26,887&530,390\\
+3&\texttt{01230245674689ab8a}&1,135,700&23,868,681\\
+4&\texttt{01230245674689ab9b}&1,459,646&29,181,273\\
+5&\texttt{01230245675789ab9b}&710,647&12,622,413\\
+6&\texttt{01231345675789ab9b}&41,752&681,019\\
+7&\texttt{012302456746}&2,438,168&37,162,974\\
+8&\texttt{012302456757}&7,066,317&114,263,476\\
+9&\texttt{012313456757}&6,044,910&98,255,523\\
+10&\texttt{012302}&1,612,135&27,009,362\\
+11&\texttt{012313}&4,972,274&86,556,815\\\midrule
+&$\sum$&25,542,321&430,800,942\\\bottomrule
+\end{tabular}\end{center}
+故 $U_7(15)>36$。下列 37 门网共十二层，逐行从左到右读，空格分层。输出 0 至 6 接收最大七项。对 $2^{15}$ 行逐行检验均满足分组序。
+
+\begin{center}\ttfamily
+526381b9c7d0e4 31748695dbec 76baed 60d8\\
+5086 6298c5 2186 526387 4375c6 64a5b7 76a4 a6
+\end{center}
+附件还验五个最优网。六网的低、高路长度直方图有序对互异，端口图同构保持该量。\sect{1} 五题同门数深度均优于固定快照 \workref{8} 的 $11,14,12,13,14$，未证明深度最优。
+
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{17. 十六线与极值落点}{s17}\noindent{\color{ink}\LARGE\bfseries 17\quad 十六线与极值落点\par}\vspace{2pt}
+十六选七由 (4) 至少需 39 门，据 \sect{16} 此时无三门低路。在该自动满足的限制下排空 9,110 个状态，故 $U_7(16)\ge40$。十六平分由 (4) 已得至少 40 门，此时各路至多三步。令 $r,s$ 为三门低路与高路的起点数，以下三种限制依次排空 224,977、11,464,642、91,132 个状态。
+
+\[
+r=0,\qquad r\le1,\qquad r+s\le11.
+\]
+每门记录首次经门的新起点。第二步出口若仍混合，各起点必再走一步，此时计入并清除一步标记。换名和缓存均保持新线标志、各线未结数及累计数。合计时对两极同时应用。取对偶得 $r,s\ge2$ 且 $r+s\ge12$，加强 \workref{3} 的合计十一。若有 40 门最优网，则每个这样的起点均可删至 37 门网。40 门仍未排除。
+
+令 $a$ 为低路可达输出数，$u$ 为一门低路数。从各落点逆向只展开小端，在空枝停下，其兄弟有真实来源，故空枝深度至多三。每树须留空位，否则只是至多八个输入取小，可全置一。按三层叶位计数有
+
+\[
+32-r+2u\le7a,\qquad a\ge3 .
+\]
+附件 \texttt{examples.py} 的 42 门网将最小值按 7、8、1 个起点送到 8、9、12。在未选组内依次追加 $8:9$ 和 $8:12$。结合下节，至多三、二、一个落点的区间分别是 $[40,42],[41,43],[42,44]$。
+
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{18. 指定最小值强制完全树}{s18}\noindent{\color{ink}\LARGE\bfseries 18\quad 指定最小值强制完全树\par}\vspace{2pt}
+按 \workref{1} 记号，证明 $g(16;8,15)=g(16;1,8)\ge42$。设至多 41 门的平分网还把最小值送到指定端。单删给出两极路径至多四步，不需假设普通最优。低路逆向树恰能容十六个来源，一个都不能少。因此它是满四层的完全树，所有入边来自树内或新线，十五门可全部前置。
+
+源门出口记作 $L_i,H_i$。两对成一四元组，两组为一半区。逐层比较小端，依次得到四个四元组大端 $K_j$、两个大端 $J_1,J_2$ 及根的大端
+
+\[
+W=\max(\min A,\min B).
+\]
+根的小端退出。称 $K,J,W$ 为七根余线。每半区各固定一个零，两路仅在根门相遇，共擦七门，两个零从两端分出。由 $U_8(14)=33$，可变的 $W$ 恰能再碰一门 $P$，其小端须直接退出。此端在限制上为零，作为终端在完整层上也恒零。故 $P$ 不能遇高路，否则把其起点所在半区置满一，两端同时为一。
+
+同半区不同四元组取 $x=0,y=1$。$x$ 的四门低路与 $y$ 的 $h$ 门高路不交。此时 $W=0$，又可擦 $P$。$y$ 的伙伴以新输入身份接入该四元组合并门，留下重叠。由 \workref{7}，
+
+\[
+41-(4+h+1)\ge34,\qquad h\le2 .
+\]
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{19. 首次接触大端后的额外擦门}{s19}\noindent{\color{ink}\LARGE\bfseries 19\quad 首次接触大端后的额外擦门\par}\vspace{2pt}
+每个 $H_i$ 可变，故恰再接触一次，大端出一并退出。两个这样的端不能相遇，因二者可同时为零。每次接触取一根余线，比较后小端归回余线集合。接触之间余线可任意互比。
+
+设首次接触为 $H_i,C$。八个大端中仅 $H_i$ 缺位时恰有一对全一。该对的四元组可任取，甚至可取第 $i$ 对所在组。故四种仅一根 $K$ 为一的余线行都可实现，每种的一都须送到 $C$。任一非零初始余线行都有某根 $K_j=1$。由单调性，$C$ 恰为余线最大值。
+
+首次接触的小端在第二次接触（设为 $H_t$）前必须再用。否则当仅 $H_t$ 缺位时，此小端持有唯一余一，必为其对手。当 $H_i,H_t$ 同缺时同一对手为零，矛盾。记首次再用门为 $Q$。在 $H_i=1$ 下该小端保留最大值，故 $Q$ 只作固定置换。且 $Q\ne P$。把第 $i$ 对所在半区置满一，若 $Q$ 首次用 $W$，则该线及保留的小端均为一，与 $P$ 必出零矛盾。
+
+在上节双固定中改取第 $i$ 对中的 $y$。此时 $Q$ 为重叠之外第八道不同的可擦门，留下有重叠的十四线 33 门平分网，矛盾。指定输出命题得证。证明用到了所有低路同一落点。若允许两个落点，低路森林可以分成两棵树，证明的第一步便不能强制完全四层树。
+
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{20. 更强的单固定预算}{s20}\noindent{\color{ink}\LARGE\bfseries 20\quad 更强的单固定预算\par}\vspace{2pt}
+\lead{命题}十五选六若有 36 门网，任一单固定至多擦三门，含路径外的固定置换。至少四个输入低路长三，至少两个输入高路长三。
+
+用 \workref{1}、\workref{5} 的 $U_4(l)=U_5(l)=3l-10$，其中 $11\le l\le14$。依 \workref{7} 从证明树提取十二选五的 135,904 个必要前缀签名。十三及十四选五分别取最优预算 29 和 32。单固定可擦三门，双零或异号可擦六门。删零被迫最优时去掉零列，按有效深度查行数及各列一数多重集。十四线双零亦同。略过早期查询或签名碰撞只会多留候选。
+
+提取时只按真实对称归并子项，停用不交门换序剪枝。回传有成功后代的祖先签名。同深等像可以迁移每份成功后缀。两步展开 70,598 和 18,499 状态，保留 22,317 和 4,000 个签名。
+
+十五线 $0,1,00,01,11$ 的预算为 $3,4,6,7,7$。固定输入 14 为一，擦四门将强制十四线投影最优。用成员位维护限制像，旁路固定置换，每个有效步都查表。换名与缓存保持成员位、擦门数和标记位置。158,740 个状态排空。仅查四门路另用 145,514 个状态。再依 \sect{17} 限制三门起点，低至多三、高至多一分别排空 4,086,061、165,433 个状态。
+
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{21. 四门高路共用同一入端}{s21}\noindent{\color{ink}\LARGE\bfseries 21\quad 四门高路共用同一入端\par}\vspace{2pt}
+考虑十六选七的 40 门最优网。低路至多三门，高路至多四门。删任一四门高路得到 \sect{20} 的十五选六 36 门网。故任两条四门高路必相遇，否则另一条完整保留。它们共用末门 $E$。其大端直接入选，小端不能也直接入选，否则该门无用。
+
+若初遇为第 $j$ 步，删一路后，另一路从相遇门小端接续，至多再走 $4-j$ 步。故 $j=4$ 不可能。所有四门高路经 $E$ 的同一入端，起点至多八个。若 $j=3$，相遇门小端因有效性不能直接入选，因删除不能直接落选。它不能直接接 $E$ 与兄弟相遇。故进入另一门，删后这门大端必须直接入选。若其大端在原网仍继续，只可能接 $E$ 并直通其小端，亦已排除。因此相遇门两出口各只再接触一次。
+
+删高只会缩短或保持幸存低路。删后至少四条三门低路原来都避开所删高路。两种删序的旁路留下相同的十四选六 33 门图。不同起点可能给出同图。共同底网须避开 \sect{22} 的集合。
+
+即使计入路径外擦门，若一固定为一已擦四门，再固定另一位为一至多多擦三门。缩小限制保持先前固定置换，余门检验仅可能换名。十六选六 39 门时，若一次固定为零擦三门，同理再单固定至多多擦三门。
+
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{22. 四个分量与有限底网排除}{s22}\noindent{\color{ink}\LARGE\bfseries 22\quad 四个分量与有限底网排除\par}\vspace{2pt}
+按 \workref{7} 使用有向端口图。门入端无序，出口区分小、大，终端区分入选与落选。十四选六最优类若各缩一条三门低路得到相同十三线类，则相邻。原两个闭合分量分别有 3 和 180 个顶点，深度为 14 和 15 至 18。
+
+深度 11 例给出第三个闭合分量。收缩全部合格路径，归并同构底网，遍历合法槽回插。对所得三类重复，得到五个底网，度数 $1,1,1,3,3$，回插仍恰为原三类。每类有十二个合格起点，含成对输入交换的自同构阶为 512。投影为三角形。深度即最长依赖路，同构不变。深度 19 例在三个分量之外，其五个底网回插得含它的 27 类，未证闭合。
+
+再回插第十五线。底网有 $14+2\cdot33=80$ 个边位。依次取三个不同位置，后者不得是先取者的祖先，这正是新低路无环的条件。重复位置会重遇有序兄弟端。新零直通。新一时底网取重量五，遇到的首个零须能翻一并到目标，之后低路保持零。若未遇零则新低路错误地留一。
+
+\begin{center}\begin{tabular}{r|rrr|r}\toprule
+$N$&183&4,257&5&4,445\\
+$\#(i,j,k)$&40,034,432&935,553,456&1,128,416&976,716,304\\\bottomrule
+\end{tabular}\end{center}
+全部失败。各列按去重后的原有类、池内新增类、邻域新增类计。三槽保留位置标号。结论只及这些底网。
+
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{23. 一行失败与两种修补限制}{s23}\noindent{\color{ink}\LARGE\bfseries 23\quad 一行失败与两种修补限制\par}\vspace{2pt}
+文件 \texttt{data/near1.txt} 的 36 门候选在 32,768 个二值输入中仅错一行。以第零位为最低位，输入 \texttt{0x4662} 得 \texttt{0x403e}，目标为 \texttt{0x003f}。前五门把 $1,5,6,9,10,14$ 号输入的 AND 留在线 14，此后不动。\emph{在重量六层}六者全一必错，更重行未必错，如全一行。该前缀也无法保留，因为输入 14 已走三门低路仍混合。
+
+\topic{保留最后连续 25 门}
+允许任意十一门前缀和任意分界换线。按 \sect{15} 及 \sect{20} 的加强预算生成前缀，换序只在前缀内。同深等像经换线可接相同后缀，在代表上重新检验路径。每线末次接触若为小端必落选，大端必入选，否则该门无效。后缀恰触及 0 至 13，迫使 0 至 5 入选。未动的 14 必须已经恒零。
+
+两极分别将实际存在的最长入路与出路长度相加，要求至多三。未用输入按所配位置排序，后缀首次互遇的入口对也排序。字典序最小分配同时满足两条。61,380 个代表中 14,327 有零列，1,910 可作路径匹配。44,245,944 个实查双射均不能把像送入 5,005 个掩码中可接受的 2,003 个。两端同时改动仍开放。
+
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{24. 十四线的四个标记代价}{s24}\noindent{\color{ink}\LARGE\bfseries 24\quad 十四线的四个标记代价\par}\vspace{2pt}
+取 $k=7,8$，十四线 $D=PR$ 选 $k$，目标为 $T$。在 $P$ 后标记线 $i$。重量 $k-1$ 行在标记位为零、改一再过 $R$ 达到 $T$ 时通过。标记不计门。I 型要求给定两输入皆一时通过。II 型指定互异的 $a,b,c$，要求 $D=(a:b)C$ 且 $(a:c)C$ 也选到 $T$。标记在源门之后，三者皆一时须通过。
+
+四个最小值均为 34。普通代价 33。若 I 型只需 33 门，则用新线 $z$ 对指定两输入前置 $z:b,z:c$，在标记处插入 $z:i$。若 $z$ 留零，普通行不变，留一则两位必满，补一通过。得到已排除的十五线 36 门网，$k=8$ 时取对偶。II 型将首门改为 $(z:c)(a:b)(z:a)$，仍插入 $z:i$。替换后 $z=0$ 时满足 $a\le b$ 或 $a\le c$，故 $C$ 成功。$z=1$ 时三位全一。
+
+下表列 \texttt{marked.py} 从 \sect{16} 构造的见证，给出输入组、前缀长、标记和目标掩码。脚本检查全部所需行及 II 型两种源门。
+
+\begin{center}\begin{tabular}{cccccc}\toprule
+&$k$&$I$&$|P|$&$i$&$T$\\\midrule
+I&7&$(8,2)$&19&7&319\\
+I&8&$(5,10)$&16&0&16288\\
+II&7&$(6,3,1)$&15&12&127\\
+II&8&$(2,5,7)$&21&1&16320\\\bottomrule
+\end{tabular}\end{center}
+故普通最优网失败行的一位集覆盖每对输入。三元组结论须有上述换源条件。
+
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{25. 七行取等的障碍}{s25}\noindent{\color{ink}\LARGE\bfseries 25\quad 七行取等的障碍\par}\vspace{2pt}
+任取十三选六 30 门最优网的一条切口线。重量七时要求该位为一且改零后成功。按原始输入计失败数。由 \workref{7}，失败行零位集覆盖每对输入。若漏了 $a,b$，可用新线 $z$ 前置 $a:z,b:z$，在标记处插入 $i:z$，得到重叠的十四线 33 门平分网。每个输入须用三个块覆盖十二个伙伴，故至少七行失败。
+
+设恰七行。六元块总超额仅 $42-39=3$。两块不能共五点，否则各公共点在其中仅遇六个伙伴，次数至少四。原输入标记已有 792 行失败。把源门都前置到标记之前。交换同源输入保持失败，故其关联列相同，否则两块共五点。
+
+至多一源门对次数四，其余三。三次列的重复余量是 $15-12=3$，同伴已占二。故任两源门对恰交一次。六源门由奇偶性漏掉唯一单输入。五源门时设有 $q$ 块含三对，其余含两对，交数共 $7+2q\ne10$。结合 \workref{7} 只剩三或四源门。
+
+以七位掩码表示列。两组三次源对规范为 7 和 25。枚举第三对的三次或四次列，再填七列，要求两两相交且行和六。亦尝试以余列中任一重复对作第四源门。遍历行置换，分别排序源对和余列取商。两份枚举同得十三形。
+
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{26. 八行界及向十一行的传递}{s26}\noindent{\color{ink}\LARGE\bfseries 26\quad 八行界及向十一行的传递\par}\vspace{2pt}
+逐形同时传播 1,716 普通行、1,709 必过行及七个指定失败行。先固定源门，禁止新增源门。逐步尝试标记，含末端。标记前必过与必败行不得合并。只标必过行皆一的列，清零该位，去掉原已为零的必败行。此后余下必败行须避开最终要合并的必过与普通行。取消涉及标记的换序禁令，不单凭普通像合并标记搜索。使用 \workref{7} 的十二线剖面及余像检验。十三形共 3,251,304 节点排空，故至少八行失败。
+
+另有至少两个输入低路超过两步。否则可豁免一个非源门输入，因同源两路等长。其余第一步小端下次须出零，豁免标志在未触时保持。三至六源门共 245,533 状态排空。十四线 33 门平分网首个非源门在两步后仍混合，故有一路达三。删之只会缩短或保持反极路径，由十三线结论和对偶，再沿另一极删除，两极各有至少两个三步起点。
+
+对 \sect{24} 补一测试，删避开标记的三步低路 $x$，$x=0$ 时由对偶带回八行失败。标记在末门前则改标直通对手，该位为一时两边均败，否则补一传过。末端小端必败。输入标记或各路共同首门后标记，固定该输入或源门两输入为一即败。可传递时由对覆盖另有至少 $\lceil13/5\rceil=3$ 行在 $x=1$ 时失败。故至少十一行。两界均未证可达。
+
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{27. 只计已验证边给出的路径}{s27}\noindent{\color{ink}\LARGE\bfseries 27\quad 只计已验证边给出的路径\par}\vspace{2pt}
+设 $S'$ 为十三选六 30 门最优类中可前置三线排序器且余门序收录于 \workref{7} 的 \texttt{sorted3.graph} 者。根为前三位有序的 792 个重量六行。每条列出边让小号取小，再置换列。检验双射、键唯一、逐行像、剩余长度、可达性与单行终点。
+
+\lead{闭合引理}设同余长像之间每个列同构都保持列出对，且连续两道不交比较可交换后仍走两步。则收录后缀可沿像同构迁移，成员资格与拓扑序无关。
+
+按余长归纳。迁移下一对，先对齐小、大端再复合边置换。所得像同构，可迁移余下部分。交换相邻不交门后两步像同构，故可接原后缀。这种交换连通所有拓扑序。
+
+为每对构造换名不变量。从等色开始，交替求行内列色之和、列内变换后行色之和。三轮后组合余长、行总和、共同关联和及无序色对。重合时给待测两列初色 5、13，再细化七轮，两种排列取小。640 个与正键重合的未列对细化后无重合。不从散列相等推断同构。独立实现精确检查 841 组候选。
+
+检查覆盖 219,431 点、1,028,027 边和 3,517,956 组有序不交两步路。不需对缺边能否成功作假设。
+
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{28. 去标记与交集上界}{s28}\noindent{\color{ink}\LARGE\bfseries 28\quad 去标记与交集上界\par}\vspace{2pt}
+对保持当前像的置换，以极小门轨道的非空子集作容斥计固定后缀图。其并为匹配，可前置并把置换传到出口后递归。二项式恒等式使每个非空固定图贡献一，终点检查颜色。闭合引理保证各次移动。对自由输入置换取平均即得轨道数。
+
+前置排序器为 $\alpha=01\,02\,12$ 或 $\beta=01\,12\,01$。不同处不交，因为各需自己的源门及两个出口。第二处两型均到顶点 57621。交换两有序三元组保持像，可换标记。第三处两型均无。指定一处 $\alpha$ 有 $M=334\,956\,491$ 类，指定有序两处有 $Q=10\,140$ 类，交换无固定类。改型保留有序边界。故
+
+\[
+|S'|=2(M-2Q)+(Q/2+Q+Q/2)=669\,892\,702.
+\]
+在 \workref{7} 的 799,766,359 类中，$L$ 为有四门低路者，$A$ 为指定取大树族。排序器外出现四门低路时删除会留下十二线禁重叠。故 $L$ 中若有排序器则唯一。将 $\alpha$ 改为 $\beta$ 把两个四门起点情形单射到三个起点情形。独立 $L$ 计数给出交集上界 $2(6\,165+125\,570)$。$A$ 的枚举给出另一交集上界 $10\,931\,900-125\,570$。平衡替换族不交，因其源门同端合并，外部排序器可拉回已排除的原链情形。
+
+\[
+N\ge799\,766\,359+669\,892\,702-263\,470-10\,806\,330=1\,458\,589\,261 .
+\]
+\clearpage
+\linespread{1.9}\selectfont
+\pdfbookmark[1]{29. 复验与参考文献}{s29}\noindent{\color{ink}\LARGE\bfseries 29\quad 复验与参考文献\par}\vspace{2pt}
+用 \texttt{python -B replay.py full} 核查文件、门表、标记见证与记录汇总。\texttt{python -B replay.py roots} 验十一根，\texttt{python -B replay.py all} 串行执行全部任务。仅正常结束、终态及统计符合要求的运行才算通过。附件列硬件需求及单项命令。
+
+门表、投影路径标记、七行形状、正边闭合、轨道计数及回插检验有独立核对。大型排除程序的复跑验证同一算法可复现。少线数值、$S'$ 外的旧计数和前两个闭合分量沿用 \workref{5} 至 \workref{7} 的证明。各搜索均不假设已知十三或十四线全部最优图。
+
+\topic{参考文献与数据}
+\begingroup\small\linespread{1.07}\selectfont\setlength{\parskip}{4pt}
+\refentry{1}{M. V. S. Oliveira. \href{https://arxiv.org/abs/2612.27521v2}{\textit{A three-comparator step for selection networks and the optimality of the median networks on 12 and 13 inputs}}. arXiv:2612.27521v2, 30 December 2026. Corollaries 2 and 11, Lemmas 9, 15 and 16, Theorems 4 and 10.}
+
+\refentry{2}{T. S. Tomar. \href{https://www.mefyi.com/papers/selection-networks-three-four-largest/selection-networks-three-four-largest.pdf}{\textit{Exact sizes of networks that select the three or four largest of $n$ elements}}. Theorems 1.1 and 1.3, Remark 4.2 and Proposition 8.2.}
+
+\refentry{3}{\href{\repo/tree/9305de8b80b495837666d0010b4972f5252fad6c/equality}{\textit{Equality in the three-comparator recurrence for selection networks}}. Theorems 1--3, revision \texttt{9305de8}.}
+
+\refentry{4}{dIHlHIb. \href{https://github.com/dIHlHIb/selection-networks/blob/99d5090ae3c6385ebd238767b9bd7334a9e0adb2/paper.tex}{\textit{The optimal extreme path length in a selection network}}. Sections 2--3, revision \texttt{99d5090}.}
+
+\refentry{5}{\href{\repo/tree/5b0d387075fc33716ed18f2f2a062b7512dfe85b/paper}{\textit{Selecting six of thirteen requires thirty comparators}}. Paper and supplement, revision \texttt{5b0d387}.}
+
+\refentry{6}{\href{\repo/tree/5cb923ef55a58f1bafd92aabcba22ac4e2279e48/selection-14-6}{\textit{Selecting six of fourteen takes 33 comparators}}. Proof and certificate, revision \texttt{5cb923e}.}
+
+\refentry{7}{\href{\repo/tree/ce3c068181e9fe3d28a39af29632d30dea604cdb/structure-13-6}{\textit{Structure of optimal six-of-thirteen networks}}. Classification and fourteen-wire applications, Theorems 5 and 7, revision \texttt{ce3c068}.}
+
+\refentry{8}{M. V. S. Oliveira. \href{\sourcecode}{\textit{SNpy. Selection and median networks}}. Network tables, two-sided minima and insertion programs, revision \texttt{766ee09}.}
+\endgroup
+\end{document}

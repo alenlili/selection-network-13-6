@@ -1,8 +1,39 @@
-# 13 条线选出最大的 6 个，最少需要 30 个比较器
+# 无序选择网络
 
-[English proof](README.md) · [C++ 复验包](14-U6-13-replay.zip) · [仓库文件校验值](SHA256SUMS.txt)
+[English overview](README.md) · [最新中文论文](selection-bounds/bounds-zh.pdf) · [English paper](selection-bounds/bounds-en.pdf) · [复验指南](selection-bounds/README.zh-CN.md) · [下载 ZIP](https://raw.githubusercontent.com/alenlili/selection-network-13-6/main/selection-bounds/selection-bounds.zip) · [全仓校验值](SHA256SUMS.txt)
 
-**结论为 $U_6(13)=30$。** 固定比较交换网络可用 30 个比较器完成无序六选，所有至多 29 个比较器的方案都被排除。上界来自 Oliveira 已公开的线路。下界由十份有限证书及两套可分开运行的检查器支持。
+**十五选七恰需 37 个比较器。** 固定网络将 $n$ 个输入中最大的 $k$ 项送至指定输出组，组内顺序任意，允许重值。以 $U_k(n)$ 记最少比较器数。另四项区间均包含端点。
+
+| 输入数 | 选出项数 | 原区间 | 当前结论 | 见证深度 |
+|---:|---:|---:|---:|---:|
+| 15 | 6 | 35–37 | **36–37** | [9](selection-bounds/upper/u15_6.txt) |
+| 15 | 7 | 36–37 | **37** | [12](selection-bounds/upper/u15_7.txt) |
+| 16 | 6 | 38–40 | **39–40** | [9](selection-bounds/upper/u16_6.txt) |
+| 16 | 7 | 38–41 | **40–41** | [11](selection-bounds/upper/u16_7.txt) |
+| 16 | 8 | 39–42 | **40–42** | [11](selection-bounds/upper/u16_8.txt) |
+
+原区间由已知少线值和已发表的三门递推得到。五份构造与[指定 SNpy 快照](selection-bounds/README.zh-CN.md)对照，均在相同门数下降低深度。未证深度最优。
+
+## 十六线以内无序选择网络的门数与结构
+
+[中文 TeX](selection-bounds/bounds-zh.tex) · [English TeX](selection-bounds/bounds-en.tex) · [门表与证明程序](selection-bounds/) · [终审统计](selection-bounds/evidence/searches.json)
+
+论文给出**四门递推的两个充分条件**，以及十二线两个受限问题各 27 门的精确值。二者普通值均为 26。十五选七的 36 门候选按十一类完整排空，另给出六种不同构的最优网。十六线平分若额外指定最小值位置，下界升至 42，已有 44 门构造。普通平分仍为 40–42。
+
+[计数及标记问题](selection-bounds/README.zh-CN.md)中，十三选六的已核下界提高到 **1,458,589,261 类**，无需排序器图全覆盖，精确总数未知。十四选六至少四个分量。对已核 4,445 个底网，976,716,304 种带位置标号的合法有序三槽回插全部失败。排除范围只及这些底网。两项任意切口的失败行下界为 8 和 11，均未证可达。[近解](selection-bounds/data/near1.txt)只错一行，其六输入 AND 强制出错的论断限于重量六层。
+
+在仓库根目录用 Python 3.10 以上运行下列命令，第二条另需支持 C++14 的 g++。复验指南列出完整串行命令、硬件要求及独立核验与同源码重放各自的范围。
+
+~~~sh
+python -B selection-bounds/replay.py quick
+python -B selection-bounds/replay.py 1 cap7
+~~~
+
+## 历次论文和证书
+
+[三门递推取等](equality/README.zh-CN.md) · [结构与计数](structure-13-6/README.md) · [十四选六](selection-14-6/README.md) · [十三选六](paper/selection.pdf) · [原始树证书复验包](14-U6-13-replay.zip)
+
+各次论文和原始下载包保留当时的结论及证据。上表及最新论文纳入后续证明。
 
 ## 无序选择网络三比较器递推的取等条件
 
@@ -16,7 +47,7 @@
 
 [说明与数据](structure-13-6/) · [十型分类](structure-13-6/CLASSIFICATION.md) · [首两层](structure-13-6/STRUCTURE.md) · [类数界](structure-13-6/COUNTING.md) · [十四线应用](structure-13-6/APPLICATIONS.md) · [L3 压缩包](structure-13-6/selection-network-L3.zip)
 
-按保留小大端和输出分组的有向端口图同构，每个 30 门最优网络都有唯一合法码。十种非空类型给出无重复的生成方法。全体精确类数仍未知，已核下界为 **799,766,359**，不依赖尚未独立核完覆盖性的三线排序器图。
+按保留小大端和输出分组的有向端口图同构，每个 30 门最优网络都有唯一合法码。十种非空类型给出无重复的生成方法。全体精确类数仍未知，原 799,766,359 类作为[当前下界 **1,458,589,261**](selection-bounds/README.zh-CN.md) 的基础。新证明的排序器子族只需已核正边。
 
 最早分层的前两层共有 2,199 个候选形状，恰有 **875** 个能延至最优。出现三个交叉时，只有三种强制的 23 门前缀，各能接上同一组 195 种七门尾部。各项独立复核范围见说明。
 
@@ -29,6 +60,10 @@
 **$U_6(14)=33$。** [主构造](selection-14-6/upper33.txt)和[第二构造](selection-14-6/upper33_seed16.txt)各用 33 门，把最大的六项送到 0 至 5 号线，组内无序。计算机辅助证明通过 285 个前缀、25,935 个分支排除所有至多 32 门的方案，引用十三选六、十三选五和十二选四分别为 30、29、26 门的已知下界。
 
 在仓库根目录用 Python 3.10 或更高版本运行 `python -B selection-14-6/verify.py`，即可在全部 16,384 个二值输入上检查两条线路，并在上述三个基例下核验证书。另有[独立复核程序](selection-14-6/independent/audit.py)，可用 C++14 编译器从头分层枚举，不依赖这份证书。
+
+## 13 条线选出最大的 6 个，最少需要 30 个比较器
+
+**结论为 $U_6(13)=30$。** 固定比较交换网络可用 30 个比较器完成无序六选，所有至多 29 个比较器的方案都被排除。上界来自 Oliveira 已公开的线路。下界由十份有限证书及两套可分开运行的检查器支持。
 
 ## 论文与复验材料
 

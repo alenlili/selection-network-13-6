@@ -1,5 +1,7 @@
 # 十四线的三个应用
 
+> **后续结果**　十四选六至少四个分量。下文的两个分量之外，另有三类闭合分量和外部见证。已核的 4,445 个不同底网上，976,716,304 个带位置标号的合法三槽均不能沿低路回插为十五选六 36 门网。该排除仅限这些底网。十四平分任意切口补一至少失败十一行。 [最新论文](../selection-bounds/bounds-zh.pdf) · [复验入口](../selection-bounds/README.zh-CN.md) · [项目总览](../README.zh-CN.md)
+
 这里始终计算比较器总数，输出组预定，组内无序。沿用 [L1](https://github.com/alenlili/selection-network-13-6/tree/5b0d387) 的小规模下界、最优剖面与十四路平分的最优值，以及 [L2](https://github.com/alenlili/selection-network-13-6/tree/5cb923e) 的十四选六最优值。以下用到的计算均有独立核验。
 
 ## 1　十四选六的删插结构

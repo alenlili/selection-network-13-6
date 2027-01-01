@@ -1,0 +1,5 @@
+* -text whitespace=cr-at-eol
+# Preserve the published Git blobs and position-labelled circuit pools byte for byte.
+data/baseline/*.txt -whitespace
+data/pool/*.txt -whitespace
+data/upper33.txt -whitespace

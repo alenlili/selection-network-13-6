@@ -1,0 +1,534 @@
+% Compile this file twice with XeLaTeX, or once with Tectonic.
+\documentclass[11pt,a4paper]{article}
+\newcommand{\papertitle}{Size and structure of unordered selection networks up to sixteen inputs}
+\newcommand{\running}{Unordered selection networks}
+\newcommand{\pagespace}[1]{\linespread{1.14}\selectfont}
+
+\usepackage[a4paper,left=30mm,right=30mm,top=27mm,bottom=25mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{RGB}{22,64,88}
+\definecolor{accent}{RGB}{21,94,98}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={\papertitle},pdfsubject={Unordered selection networks, extreme paths, comparator count},pdfdisplaydoctitle=true}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt minus .3pt}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.16}
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\makeatletter
+\def\ps@articlehead{\let\@mkboth\@gobbletwo
+  \def\@oddhead{\vbox to 14pt{\hbox to\textwidth{\small\color{ink}\running\hfil\thepage}\vss\color{ink!50}\hrule height .4pt}}
+  \let\@evenhead\@oddhead\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{articlehead}
+\newcommand{\parthead}[2]{\clearpage\pagespace{#1}\pdfbookmark[1]{#1. #2}{s#1}\noindent
+ {\color{ink}\LARGE\bfseries #1\quad #2\par}\vspace{2pt}}
+\newcommand{\topic}[1]{\par\addvspace{9pt}\noindent{\large\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\done}{\unskip\nobreak\hspace{.45em}\hfill$\square$\par}
+\newcommand{\V}[2]{V_{#1,#2}}
+\newcommand{\FE}{\mathcal F_e(D)}
+\newcommand{\EC}{\mathcal E(C)}
+\newcommand{\gate}[2]{#1{\mathord{:}}#2}
+\newcommand{\workref}[1]{\hyperlink{r#1}{\textcolor{accent}{[#1]}}}
+\newcommand{\refentry}[2]{\par\hangindent=2.25em\hangafter=1\noindent
+  \makebox[2.25em][l]{\hypertarget{r#1}{\textbf{\color{ink}[#1]}}}#2\par}
+\newcommand{\repo}{https://github.com/alenlili/selection-network-13-6}
+\newcommand{\sourcecode}{https://github.com/mvsoliveira/SNpy/tree/766ee09b7db39078ef8397dd09eb18767256358c/selection-paper}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\sect}[1]{\hyperlink{s#1.1}{\textcolor{accent}{\S#1}}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\thispagestyle{empty}
+\pdfbookmark[1]{\papertitle}{s1}
+
+\linespread{1.3}\selectfont
+\begin{center}{\color{ink}\LARGE\bfseries\papertitle\par}\end{center}\vspace{2mm}
+\lead{Abstract.} We give two sufficient conditions for increasing the usual three-comparator lower bound to a four-comparator step. Two restricted twelve-input problems have exact cost 27. We prove that selecting the largest seven of fifteen inputs in any order takes exactly 37 compare-exchanges. Deleting a minimum projects a putative 36-gate optimum onto an optimal fourteen-wire halver whenever the path has length three. Its forbidden openings reduce the computation to eleven cases. We extend the double-deletion argument for selecting six and derive bounds on sixteen wires. We also count a certified family of optimal thirteen-wire circuits without assuming completeness of its generating graph.
+
+\topic{1\quad Results}
+Write $U_k(n)$ for the minimum number of gates. In order, the columns give the number of inputs, the number selected, the interval from smaller published values and the three-gate recurrence, the interval proved here and witness depth. Endpoints are included.
+
+\begin{center}\begin{tabular}{ccccc}\toprule
+$n$&$k$&$[L_0,H]$&$U_k(n)$&$d$\\\midrule
+15&6&$35$--$37$&$36$--$37$&9\\
+15&7&$36$--$37$&$37$&12\\
+16&6&$38$--$40$&$39$--$40$&9\\
+16&7&$38$--$41$&$40$--$41$&11\\
+16&8&$39$--$42$&$40$--$42$&11\\\bottomrule
+\end{tabular}\end{center}
+\lead{Theorem A.} All five bounds hold. There are at least six nonisomorphic optimal selectors for $(15,7)$. A 40-gate halver on sixteen inputs would have at least two three-step paths of each polarity and at least twelve in total. If a specified output must also receive a minimum, the bounds become 42 and 44.
+
+\lead{Theorem B.} There are at least $1\,458\,589\,261$ optimal six-of-thirteen port graphs. On fourteen wires we certify 4,445 distinct optimal six-selectors in at least four contraction components. None extends to six of fifteen by three low-path insertions. The two marked tests defined below have at least eight and eleven failing inputs respectively. The exact class counts and attainability of those failure bounds remain open.
+
+\clearpage
+\linespread{1.55}\selectfont
+\pdfbookmark[1]{2. Two tests for a four-gate step}{s2}\noindent{\color{ink}\LARGE\bfseries 2\quad Two tests for a four-gate step\par}\vspace{2pt}
+There are no spare wires or branches. A gate $i:j$ sends the smaller key to $i$ and the larger to $j$. Repeated keys are allowed. The order within either output group is immaterial. Write $U_k(n)$ for the minimum number of gates and put
+
+\[
+ A=U_k(n-1),\quad B=U_{k-1}(n-1),\quad m=\min(A,B),\quad D=U_k(n)-m.
+\]
+For $4\le k\le n-4$, Oliveira \workref{1} proves $D\ge3$. The equality test of \workref{3} uses a correction on a marked edge. Here one test uses deletion costs and the other uses source ports and a common suffix on the ordinary input layer. Neither asserts that $D$ is always at least four. Balanced selectors on eight, twelve and fourteen wires have $D=3$.
+
+From each input follow low ports only, or high ports only, to obtain paths of lengths $d_-,d_+$. Call a low path long if $d_-\ge3$. Count starting inputs, including those whose paths coalesce. Set $C=U_{k-2}(n-2)$ and $E=U_k(n-2)$. Let $F$ be the minimum for the task defining $E$ with at most four long low paths. There is no bound on their lengths or on the high paths. An empty minimum is infinite.
+
+\lead{Theorem 1.} If $k\ge6$, $n-k\ge8$ and either $k\ge8$ or $n\le3k-4$, then
+
+\begin{equation}
+\boxed{U_k(n)\ge \min\{A+3,B+4,C+7,F+6\}.}
+\end{equation}
+In particular $A\ge B+1$, $C\ge B-3$ and $F\ge B-2$ imply $D\ge4$. Replacing $F$ by $E\le F$ gives a numerical version. Theorem 2 in \sect{6} also handles a tie.
+
+\clearpage
+\linespread{1.2}\selectfont
+\pdfbookmark[1]{3. Deleting two equal extremes}{s3}\noindent{\color{ink}\LARGE\bfseries 3\quad Deleting two equal extremes\par}\vspace{2pt}
+\topic{The ordinary layer}
+On bits, the outputs of a gate are AND and OR. It suffices to map all weight-$k$ inputs to one fixed row. Extend lighter rows upwards and heavier rows downwards to weight $k$. Monotonicity and weight preservation then imply binary correctness. Any inversion between a selected and an unselected key would survive thresholding. A fixed output set can be obtained by global relabelling.
+
+A gate missing one of the patterns 01 and 10 on its current image implements a fixed permutation. Delete it and transmit the permutation through the remaining wiring and target. Thus an optimum never touches a constant column. Pinning a unique minimum or maximum deletes all gates of its path, with each opponent passing to the opposite port. A network of size $L$ therefore satisfies $L\ge A+d_-(x)$ and $L\ge B+d_+(x)$ for every input $x$.
+
+\topic{Joint cost}
+Mark two distinct inputs with the same sign. A gate meeting just one mark moves it to the corresponding port. A gate meeting both leaves one on each output. Count a touched gate once, obtaining $Q_-$ or $Q_+$ for this pair. With both marked bits fixed, a touched gate can be bypassed or removed. The remaining inputs run over their entire required layer. Hence
+
+\begin{equation}L\ge E+Q_-,\qquad L\ge C+Q_+.\end{equation}
+Two high marks on varying columns still need two charges. Both must finish on columns constant one on the full layer. One gate can settle at most one such mark since AND cannot be identically one when an input varies. The dual statement holds for low marks.
+
+\lead{Lemma.} If $k\ge4$ and all low paths have length at most two, then $L\ge F+Q_-$ for every pair.
+
+Trace a low terminal backwards through edges with a low origin. Four origins would form a complete tree of height two. Setting them all to one contradicts a low terminal being unselected, as it receives a unique minimum. Thus each terminal covers at most three origins. Once an original low path touches a deleted gate, its remaining edges all carry marks, even across collisions. Its old terminal is one of two marked terminals, accounting for at most six inputs including the two deleted ones. All other paths retain their lengths. At most four survivors can become long.\done
+
+\clearpage
+\linespread{1.23}\selectfont
+\pdfbookmark[1]{4. Proof of Theorem 1. The first constant}{s4}\noindent{\color{ink}\LARGE\bfseries 4\quad Proof of Theorem 1. The first constant\par}\vspace{2pt}
+Suppose an optimum beats all four terms in (1). The one-input bounds, (2) and the lemma imply simultaneously
+
+\begin{equation}
+d_-\le2,\quad d_+\le3,\quad Q_-\le5,\quad Q_+\le6.
+\end{equation}
+A pair $(a,b)$ on a wire means that at most $a$ original ones suffice to force one, and independently at most $b$ zeros suffice to force zero. Start at $(1,1)$. From $(a,b),(c,d)$ use $(a+c,\min(b,d))$ and $(\min(a,c),b+d)$, by union of equal assignments. Test feasibility on the ordinary layer against $k$ and $n-k$.
+
+Let $G$ be the first gate producing a constant. Write $X$ for an unused input, $S$ for the high output of a source gate comparing two unused inputs, and $J$ for the low output of an $S,S$ comparison. Before $G$ the following table is exhaustive. A dash permits reuse. A 0 or 1 requires that value to become constant on the next use of that output.
+
+\begin{center}\begin{tabular}{cccc}\toprule
+$(i,j)$&$i\wedge j$&$i\vee j$&$(\wedge,\vee)$\\\midrule
+$X,X$&$(2,1)$&$S=(1,2)$&$0,-$\\
+$X,S$&$(2,1)$&$(1,3)$&$0,1$\\
+$S,S$&$J=(2,2)$&$(1,4)$&$-,1$\\
+$X,J$&$(3,1)$&$(1,3)$&$0,1$\\
+$S,J$&$(3,2)$&$(1,4)$&$0,1$\\
+$J,J$&$(4,2)$&$(2,4)$&$0,1$\\\bottomrule
+\end{tabular}\end{center}
+A one-step low path must settle on reuse, as must a two-step high path. For $J$, put a high mark in each contributing source. The merge costs three including the sources. After touching $J$ the cost is at least four. Before the first constant one, both marks still vary. The next charged gate must produce one or two further charges would exceed six. Thus the high output restriction survives the first zero.
+
+For the last two low outputs put low marks on both inputs of a source contributing to $J$. Its own low port cannot move before $G$. From its high port the other mark has taken two low steps. A third without settling, even at $G$, would cost four including the source and leave two varying marks. Meeting the original low port instead forces zero by its path length. This proves the table by induction. Since all $b\le4$, $G$ cannot yield one. If $k\ge8$, all $a\le4$ also preclude zero.
+
+\clearpage
+\linespread{1.55}\selectfont
+\pdfbookmark[1]{5. After the first zero}{s5}\noindent{\color{ink}\LARGE\bfseries 5\quad After the first zero\par}\vspace{2pt}
+It remains to treat $k=6,7$ with $n\le3k-4$. The two incoming $a$ bounds sum to at least $k+1$, so each is three or four. A three comes from $X,J$ or $S,J$, using five or six leaves. A four comes from $J,J$, using eight. The trees are disjoint because the unused branch of each operation producing $S$ or $J$ cannot be touched before $G$. Together the trees use at least
+
+\[
+(3a_1-4)+(3a_2-4)\ge3k-5
+\]
+inputs, leaving at most one unused input. The side outputs are source lows due to settle at zero and high outputs due to settle at one. Write $W$ for the high output of $G$. It has bound $(k-3,4)$. Indeed for six, two eights exceed the input budget. With six and a spare input the trees have exactly thirteen leaves and the smaller uses $X,J$, so $W$ even has $(3,3)$.
+
+No two $b$ bounds sum to more than eight. Thus no high side output may move. A source low has $a=2$ and adding any other bound gives at most $k$. Only $W,X$ can be compared. The new low has $a\le k-2,b\le1$ and a one-step low origin. The new high has $a\le1$ and $b\le4$ for six, $b\le5$ for seven. In the latter case a spare input implies $n=17$, and every other $b\le4$. Again no constant can arise. All varying wires except possibly the new high must settle on their next use. No useful step remains.\done
+
+\topic{Two simultaneous ranks}
+For nested targets of sizes $2\le u\le v\le n-2$, the same bound holds when $v\ge6$, $n-u\ge8$ and either $v\ge8$ or $n\le3v-4$. Use predecessor ranks $(u,v),(u-1,v-1)$ after one deletion and $(u-2,v-2),(u,v)$ for $C,E$, ignoring trivial ranks. Impose the same restriction for $F$. Test zero on weight $v$ and one on weight $u$. Each such constant is constant on both layers by monotonicity. The proof uses only these constants and the capacities $v,n-u$. In the spare case $v=7,n=17$, one has $n-u\ge10$. Reversing order gives the dual versions.
+
+\clearpage
+\linespread{1.47}\selectfont
+\pdfbookmark[1]{6. A test using the source gates}{s6}\noindent{\color{ink}\LARGE\bfseries 6\quad A test using the source gates\par}\vspace{2pt}
+A source is long if its two inputs have long low paths. An overlap compares either source output directly with an unused input. A high merge directly compares the high outputs of two different sources. Low merges and opposite-port crossings are defined analogously.
+
+\lead{Theorem 2.} Let $4\le k\le n-4$. Impose each of the following conditions whose antecedent holds, hence both in a tie. Then $D\ge4$.
+
+\lead{$B=m$.} Every optimum for $B$ with all low paths of length at most two has no one-gate low path.
+
+\lead{$A=m$.} Each optimum for $A$ has at least six long low paths and no overlap. There is no common suffix $R$ making $(a:b)R$ and $(a:c)R$ optimal with the same target for distinct $a,b,c$. In every optimum some high merge uses two long sources. Among all sources participating in any high merge in that network at most one is short.
+
+\topic{Proof. Forcing a long low path}
+By \workref{1} suppose $D=3$. Both path lengths are at most three. Deleting any three-step path gives an optimum of cost $m$. Suppose all low paths have length at most two. The first non-source gate must use a source output. It cannot use a low output because its low would vary after two steps, depending on at most four inputs. The same support argument forces a three-step high path through a source used at its high port. Hence $B=m$. Delete that path. Surviving low paths only skip meetings with the deleted path, continuing at the old low port. Its first source partner loses at least that gate, so has a one-step low path. Zero steps are impossible for this nontrivial task. This contradicts the condition for $B$. Thus there is a three-step low path and $A=m$.
+
+An overlap can be moved to the front. A three-step low path starting outside its three inputs would preserve the overlap on deletion. Thus at most three inputs have three-step low paths. Delete one. Only paths meeting it can lengthen, and they have its terminal. In the backward tree of depth three the deleted leaf takes one of eight places. Each original path of length at most two uses at least two. At most three short paths can lengthen. The reduced optimum has at most $2+3=5$ long low paths, a contradiction.
+
+\clearpage
+\linespread{1.54}\selectfont
+\pdfbookmark[1]{7. High merges that survive deletion}{s7}\noindent{\color{ink}\LARGE\bfseries 7\quad High merges that survive deletion\par}\vspace{2pt}
+The two prefixes below have the same image on every layer. Both enforce $z\le b,c\le d,z\le d$ and fix every row satisfying these inequalities. The second overlaps. Thus no optimum under the equality assumption has a crossing.
+
+\[
+ (z:b)(c:d)(z:d)\ \longleftrightarrow\ (z:d)(z:b)(c:d).
+\]
+A low merge gives $(z:c)(a:b)(z:a)$. The minimum at $z$ varies and has one remaining gate. Delete the low path of $z$, then separately that of $a$, renaming the surviving input $z$ to $a$ in the second case. The two reductions leave $(a:b)$ and $(a:c)$ with identical suffix, last bypass and target. This violates the common-suffix condition.
+
+Thus some high merge exists. Let $H$ contain all participating sources. All have low length two. Otherwise deleting a three-step low path of such a source would leave its high merge intact, comparing a newly exposed input with the high port of a surviving source. This would be an overlap.
+
+Choose a three-step low path through a source if possible, otherwise any such path. Delete its gates $g_1,g_2,g_3$. All sources in $H$ and their merges survive. Their low paths could meet the deleted path only at $g_3$, their own last step. It has just one opponent port. At most one member of $H$ can therefore become long. Since at most one may remain short and $|H|\ge2$, exactly two survive in this merge and exactly one becomes long. The opponent at $g_3$ is its source low. Another high merge with two long sources is required.
+
+\lead{If $g_1$ is a source,} the opponent at $g_2$ is neither fresh nor a source port, by the exclusions above and nonredundancy. The only exposed input goes to the old high destination of $g_1$, which cannot meet a fresh input by absence of overlap. No new source arises. None of the three opponents is a source high, so no new direct high merge arises.
+
+\lead{Otherwise} every original source was short. The first opponent is old, and only $g_2$ can expose an input, creating at most one source. The only old source that can become long is already committed. Another merge of two long sources is impossible in either case.\done
+
+\clearpage
+\linespread{1.55}\selectfont
+\pdfbookmark[1]{8. Checking the twelve-wire hypotheses}{s8}\noindent{\color{ink}\LARGE\bfseries 8\quad Checking the twelve-wire hypotheses\par}\vspace{2pt}
+Use the optimal sizes 26 and prefix coverage of \workref{5} through twelve wires. At depth $d$ every optimal image has a recorded profile, the sorted column sums of its distinct rows. The trees for weights five and six give $135\,904$ and $2\,121$ depth-indexed profiles, including the final singleton. A missing profile rejects a state. A match alone never identifies states. Try each unordered pair admitting both unequal patterns. One orientation suffices by swapping the two names downstream. Compare complete images and all remaining obligations after an explicit column permutation.
+
+\lead{Five.} Under a cap of two, mark fresh inputs and columns carrying a one-step low path. On touching a marked path the low must become zero. A fresh input sent immediately to a constant low contributes one to the count of length-one paths. Otherwise propagate its one-step flag. Keep all attainable counts. In 840 states the only final count is zero.
+
+\lead{Six.} Keep vertices reaching a singleton at depth 26. The graph has 3,874 vertices and 17,321 edges. After $0:1$ neither output can meet a fresh input directly. Guess each source's long status on both ports. At the next low use it is long exactly when the new low varies. A fresh input meeting an old edge also starts a low path. At the first high reuse count a merge when the other port is also an unused source high. The 10,174 labelled states give precisely these triples of long origins, high merges and short participating sources.
+
+\[
+(6,2,1),\ (8,1,0),\ (8,2,0),\ (9,2,0),\ (10,2,0).
+\]
+\lead{Common suffix.} Start with $0:1$ and $0:2$. Until either partner is touched, store one vertex and the two positions. Then follow two vertices and a bijection $t$. For renamings $p,q$ update $t'(p(i))=q(t(i))$, exchanging the two resulting names on the right if the gate orientation was reversed. Among 780 initial states there are 132 possible first contacts and 157 subsequent product states. No common completion exists even allowing different targets.
+
+\clearpage
+\linespread{1.37}\selectfont
+\pdfbookmark[1]{9. Exact restricted sizes and applications}{s9}\noindent{\color{ink}\LARGE\bfseries 9\quad Exact restricted sizes and applications\par}\vspace{2pt}
+\lead{Corollary.} On twelve wires selecting six with at most four long low paths costs 27. Selecting five with all low paths of length at most two and at least one of length one also costs 27.
+
+Both unrestricted minima are 26, so \sect{8} excludes 26 in each constrained problem. The following witnesses use one hexadecimal digit per port, low first, counting inputs from zero. The selected wires are $6$ through $11$ for the first row and $7$ through $11$ for the second.
+
+\begin{center}\small\ttfamily
+0123456702135728590539785a37137a1b7b14474667266b563637\\
+0123131456786838691636493b3aab4a044a459b59255a5767696a
+\end{center}
+In the first row precisely inputs $0$ through $3$ have low length three, the rest two. In the second input 10 alone has low length one, the rest two. Together with the witnesses, the exhaustive list in \sect{8} shows that allowing five long paths still costs 27 and allowing six costs 26. Its first triple supplies the latter upper bound. Either constraint alone in the five-selection problem admits 26, witnessed by \texttt{five-cap} and \texttt{five-single}.\done
+
+\topic{Two deductions from smaller tasks}
+For $(n,k)=(13,6)$ we have $A=B=26$. All conditions of Theorem 2 hold by \sect{8}, so the lower bound is 30. The 30-gate table in \workref{5} attains it. For $(14,6)$ use this conclusion, $U_5(13)=29$ from \workref{1} and $U_4(12)=26$ from \workref{2}. Then
+
+\[
+ (A,B,C,E,F)=(30,29,26,26,27),\quad
+ \min\{33,33,33,33\}=33.
+\]
+Theorem 1 and the upper table of \workref{6} give equality. Substituting $E$ for $F$ would yield only 32. In both examples $D=4$. These are alternative deductions of known values. No lower bound at thirteen or fourteen inputs for selecting six was an input to the corresponding deduction.
+
+The eight- and nine-wire four-selection witnesses satisfy all four budgets in (3) outside the range of Theorem 1. Their gaps are three and four respectively. Also the first triple in \sect{8} shows why forbidding every short participating source would lose the application.
+
+\clearpage
+\linespread{1.49}\selectfont
+\pdfbookmark[1]{10. Checking the recurrence hypotheses}{s10}\noindent{\color{ink}\LARGE\bfseries 10\quad Checking the recurrence hypotheses\par}\vspace{2pt}
+\topic{Evidence and scope}
+The supplement's \texttt{recurrence/check.py} reads only the two twelve-wire trees. The independent \texttt{recurrence/audit/review.py} uses the verified half-selector graph of \workref{7} with 2,255 vertices and 10,329 edges. It tracks actual low steps and both source ports, obtaining the same five triples in 12,570 labelled states. For the second opening it keeps full row sets with only the necessary profile filter. No paired path goes beyond gate 23. Its weight-five check uses sets of distances and visits 862 states. Both arguments use the smaller-task profile theorem.
+
+Run \texttt{python -B replay.py full} in the supplement. It verifies file integrity, the graph, both smaller-task computations and all 70,400 binary tests of the ten tables and two extra openings. An added gate before an already optimal table gives a common suffix with one extra gate. Such a pair cannot witness the optimal common suffix excluded by Theorem 2.
+
+Deletion and insertion are established methods \workref{1}\workref{2}. The capacity analysis of \workref{4} concerns the simultaneous path budget. Here the additional inputs are the restricted cost after two deletions and the persistence of source merges. The conditions are sufficient. Their necessity is open.
+
+\topic{From twelve to sixteen inputs}
+The two tests recover the ordinary values for six of thirteen and six of fourteen. For the larger instances the first-constant analysis still restricts the possible prefixes. We will use that restriction directly for selecting six, then use a different consequence of equality for selecting seven. When a deletion leaves a halver of minimum size, we can test its opening before enumerating the rest of the circuit.
+
+The counting and marking results in \sect{22} and \sect{24}--\sect{28} are logically separate from the ordinary fifteen-wire lower bounds. In particular we never need the exact number of smaller optima to apply either four-gate criterion.
+
+\clearpage
+\linespread{1.32}\selectfont
+\pdfbookmark[1]{11. Layers and deletion budgets}{s11}\noindent{\color{ink}\LARGE\bfseries 11\quad Layers and deletion budgets\par}\vspace{2pt}
+A fixed sequence of gates uses no extra wires. A gate $i:j$ sends the smaller key to $i$ and larger to $j$. A prescribed set of $k$ outputs receives the largest $k$ keys with multiplicities. Neither group is internally ordered. On bits the ports compute AND and OR. The weight-$k$ layer must collapse to a single row. This suffices by monotonicity, weight preservation and thresholding at an inversion. Any target can be aligned by global renaming. Complementation and reversal give $U_k(n)=U_{n-k}(n)$.
+
+Call paths following only small or only large ports low and high. Pinning an extreme deletes all gates of its path with opponents bypassing on the opposite port. A gate missing 01 or 10 on its row set acts as a fixed permutation and may be erased by relabelling its suffix. An ordinary optimum thus never touches a constant column. The exclusion searches below start at proved lower bounds, even where an extra restriction is imposed.
+
+\topic{Numerical premises}
+Use $U_4(13)=U_5(13)=29$, $U_4(14)=U_5(14)=32$ and $U_5(15)\ge35$ from \workref{1}, $U_6(13)=30$, $U_7(14)=33$ from \workref{5} and $U_6(14)=33$ from \workref{6}. For $4\le k\le n-4$ the recurrence of \workref{1} reads
+
+\begin{equation}
+U_k(n)\ge3+\min\{U_k(n-1),U_{k-1}(n-1)\}.
+\end{equation}
+Here are the maximum numbers of erasable gates on fixing the indicated input bits. Subtract smaller-task bounds from size $L$. The last two rows use the new fifteen-wire results only after their proof. The first row is independent of them.
+
+\begin{center}\begin{tabular}{ccc|cc|ccc}\toprule
+$n$&$k$&$L$&0&1&00&01&11\\\midrule
+15&7&36&3&3&6&6&7\\
+16&7&39&2&3&6&6&7\\
+16&8&40&3&3&7&7&7\\\bottomrule
+\end{tabular}\end{center}
+For instance, deleting two zeros on fifteen wires leaves seven of thirteen, dual to six of thirteen. Fixing two ones leaves five of thirteen. Erasures away from marked paths count as well if their action on the restricted layer is a fixed permutation.
+
+\clearpage
+\linespread{1.37}\selectfont
+\pdfbookmark[1]{12. Selecting six on fifteen and sixteen wires}{s12}\noindent{\color{ink}\LARGE\bfseries 12\quad Selecting six on fifteen and sixteen wires\par}\vspace{2pt}
+For $n=15,16$, set $z=n-6$. We extend the double-deletion argument of \sect{3} beyond its six-selection range. The numerical form is
+
+\begin{equation}
+\begin{split}
+U_6(n)\ge\min\{&U_6(n-1)+3,\ U_5(n-1)+4,\\
+&U_4(n-2)+7,\ U_6(n-2)+6\}.
+\end{split}
+\end{equation}
+For two like extreme marks, charge each touched gate once. On meeting, the marks occupy both ports. Write $Q_\pm$ for these costs. An optimum below every term would have low length at most two, high length at most three, $Q_-\le5$ and $Q_+\le6$ everywhere. By \sect{3}, a height-two low tree cannot have four real leaves since they could all be one. All low paths affected by two low deletions end at one of the marked terminals. At most four survivors can become long, so the last cost in (5) may even be restricted accordingly.
+
+\topic{Structure at the first constant}
+Write $(a,b)$ for the numbers of original ones and zeros sufficient to force a wire to one and zero, separately. Comparing $(a,b),(c,d)$ admits $(a+c,\min(b,d))$ and $(\min(a,c),b+d)$. Use the table of \sect{4}, which needs only $z\ge8$ here. Before the first constant gate $G$ possible operands are a fresh input $X$, a source high $S$ and the low output $J$ of comparing two $S$'s. All outputs have $b\le4$. Thus $G$ produces zero. Its two $a$ bounds sum to at least seven, each at most four. Only lows from $X,J$ or $S,J$ or $J,J$ qualify, with bounds $(3,1),(3,2),(4,2)$ and leaf counts five, six, eight.
+
+The trees are disjoint. No side output can be reused before $G$. Source lows $L$ have $(2,1)$ and must next settle at zero. Other side outputs $H$ must next produce one, even after the first zero, by the two-step high or two-mark budget. Move unrelated gates after $G$. The high output $W$ of $G$ and $r$ free inputs have these possibilities.
+
+\begin{center}\begin{tabular}{ccc}\toprule
+$(n_1,n_2)$&$(a(W),b(W))$&$r$\\\midrule
+$(5,8)$&$(3,3)$&$2,3$\\
+$(6,8)$&$(3,4)$&$1,2$\\
+$(8,8)$&$(4,4)$&$0$\\\bottomrule
+\end{tabular}\end{center}
+\clearpage
+\linespread{1.55}\selectfont
+\pdfbookmark[1]{13. The last free wires}{s13}\noindent{\color{ink}\LARGE\bfseries 13\quad The last free wires\par}\vspace{2pt}
+Before a side port is touched, all free wires ($W$ and the $r$ inputs) can simultaneously be forced to one for $a(W)+r\le6$ ones or to zero for $b(W)+r\le z-4$ zeros. These certificates persist under internal gates. No such gate settles a bit. A first touch of an $H$ cannot produce one even with another side port. Two $L$ cannot give zero. Thus an $L$ must meet a free wire which cannot be forced to one for four ones. Any low output of a fresh input's first gate must meanwhile stay put by the two-step budget.
+
+With no spare wire $a(W)\le4$. If $W$ first meets $X$, the low costs at most four and the remaining wires can all be set to one with the spare inputs. If two fresh inputs meet, their low costs two and the active wires are $W,S$ and possibly $X$. Meeting $X$ now leaves a low of cost at most four. The high of $S,X$ is blocked by its high path. The high of $W,X$ and $S$ together cost only two ones.
+
+It remains to compare $W,S$. The high is blocked and the low costs at most four. Only $r=3$ allows that low to meet $X$, producing
+
+\[
+P=W\wedge S\wedge X,\qquad T=(W\wedge S)\vee X.
+\]
+Now $z=10$. Even granting that $P,L$ settle zero, their high $V$ has bounds $(2,2)$ and $T$ has $(1,3)$. Other live wires are $L$ or blocked highs with $b\le5$. No two can settle one. No two small costs sum to seven. Only $V,T$ can move, yielding $(3,2),(1,5)$. Neither settlement becomes possible and repeating the pair is useless. This contradiction proves (5). Its four terms are at least 36 on fifteen wires and at least 39 on sixteen by the first result and \sect{11}.
+
+\clearpage
+\linespread{1.55}\selectfont
+\pdfbookmark[1]{14. Eleven openings for seven of fifteen}{s14}\noindent{\color{ink}\LARGE\bfseries 14\quad Eleven openings for seven of fifteen\par}\vspace{2pt}
+Assume a 36-gate optimum. A source compares fresh inputs. An overlap compares a source output directly with a fresh input. A merge joins like ports of distinct sources and a cross joins opposite ports. In a topological order the first non-source has one of these forms, since reuniting siblings is useless. Sources alone cannot finish.
+
+\topic{Projection rule}
+Every low path of length three leaves an optimal 33-gate halver. By Theorem 7 in \workref{7} this projection has neither overlap nor cross. Simulate each zero deletion separately, bypassing the other wire with its lineage. If a forbidden configuration has appeared, the marked path must end by step two. A mixed second low is then impossible and a mixed first low must settle at its next touch.
+
+First exhaust both overlaps. This excludes a cross as well by the equal-image operation of \workref{3}. Both prefixes below have exactly the image $z\le b,\ c\le d,\ z\le d$ since they enforce the inequalities and fix all such rows.
+
+\[
+(z:b)(c:d)(z:d)\ \longleftrightarrow\ (z:d)(z:b)(c:d).
+\]
+A low merge takes a variable minimum of four. All four low paths thus have length three. If a source also supplies a high merge, deleting one of its two lows preserves that high merge and the other source of the high merge. This gives an overlap in an optimal projection, a contradiction. Here we use only the preservation argument of \sect{7}. Thus the merge blocks are disjoint. Move them forward in low then high order. Test three blocks, then two, then one. Any extra merge either intersects a block or belongs to a previously exhausted larger case. For $m$ blocks there are $m+1$ possible splits. Including overlaps gives $2+4+3+2=11$ cases.
+
+\clearpage
+\linespread{1.55}\selectfont
+\pdfbookmark[1]{15. A checkable finite exclusion}{s15}\noindent{\color{ink}\LARGE\bfseries 15\quad A checkable finite exclusion\par}\vspace{2pt}
+\lead{Encounter lemma.} If all ordinary optima lack overlaps, a continuing low path from a source cannot meet a continuing high path from any input, and dually. For the same source the pair is ordered. Otherwise put the source $a:b$ first and insert $a:c$ immediately after it, where $c$ starts the other path. This preserves $a\le b$, hence maps into the old image. At the first encounter the pair is ordered, so erase that gate. The resulting optimum has an overlap. Apply this stronger test in cases 7--11, including their projections.
+
+Keep distinct weight-layer rows. Label each by every original single and joint double pin consistent with it, taking unions on coalescence. There are $2n+4\binom n2$ pins. Test joint bits on the original rows. Charge each fixed permutation on a pinned image. With $h$ charges and $t_e$ mixed columns fixed to $e$ by a pin of budget $B$,
+
+\[
+h+\max(t_0,t_1)\le B .
+\]
+For each bit the difference in constant counts must vanish. A decrease costs a charge and is at most one. At equality, touching a deficit column of a tight polarity must settle that polarity. For $r$ remaining gates require at most $2^r$ rows and affine binary rank at most $r$ since each gate changes rows along one vector. Keep just a majority value of a mixed column. Its first touch saves a gate there. Recurse on such subfamilies and enumerate small residual images on up to eight active wires to reject impossibility.
+
+Port direction is absorbed by suffix renaming. Use actual symmetries of untouched blocks or verified row-set swaps. A rejected pair stays rejected past disjoint gates by commutation. Cache equality requires a concrete column permutation and identical encoded rows with any extra obligations. Shorter prefixes contradict optimality on suffix transfer, equal depths admit the same suffix. Hashes only index records.
+
+\clearpage
+\linespread{1.37}\selectfont
+\pdfbookmark[1]{16. The eleven counts and an optimum}{s16}\noindent{\color{ink}\LARGE\bfseries 16\quad The eleven counts and an optimum\par}\vspace{2pt}
+Each hexadecimal pair encodes a gate, low port first. The last two columns give expanded states and tested pairs. Cases 1--6 use \texttt{stage}, the others \texttt{separate}. Every whole root returned exhausted from an empty cache, with a second complete replay of the same sources. A timeout or a stopped subcase proves nothing.
+
+\begin{center}\small\begin{tabular}{rlrr}\toprule
+$i$&$P_i$&$N_i$&$T_i$\\\midrule
+1&\texttt{0102}&33,885&669,016\\
+2&\texttt{0112}&26,887&530,390\\
+3&\texttt{01230245674689ab8a}&1,135,700&23,868,681\\
+4&\texttt{01230245674689ab9b}&1,459,646&29,181,273\\
+5&\texttt{01230245675789ab9b}&710,647&12,622,413\\
+6&\texttt{01231345675789ab9b}&41,752&681,019\\
+7&\texttt{012302456746}&2,438,168&37,162,974\\
+8&\texttt{012302456757}&7,066,317&114,263,476\\
+9&\texttt{012313456757}&6,044,910&98,255,523\\
+10&\texttt{012302}&1,612,135&27,009,362\\
+11&\texttt{012313}&4,972,274&86,556,815\\\midrule
+&$\sum$&25,542,321&430,800,942\\\bottomrule
+\end{tabular}\end{center}
+Thus $U_7(15)>36$. Here is a matching 37-gate circuit in twelve layers, read across each line then down. Spaces separate layers. Output wires 0 through 6 receive the largest seven. Testing all $2^{15}$ rows gives the required order across the cut.
+
+\begin{center}\ttfamily
+526381b9c7d0e4 31748695dbec 76baed 60d8\\
+5086 6298c5 2186 526387 4375c6 64a5b7 76a4 a6
+\end{center}
+The supplement checks five more optima. Their six ordered pairs of low and high length histograms are distinct and invariant under port-graph isomorphism. Depths for the five tasks of \sect{1} improve on $11,14,12,13,14$ at the same costs in the fixed snapshot \workref{8}. We make no depth optimality claim.
+
+\clearpage
+\linespread{1.55}\selectfont
+\pdfbookmark[1]{17. Sixteen inputs and possible outlets}{s17}\noindent{\color{ink}\LARGE\bfseries 17\quad Sixteen inputs and possible outlets\par}\vspace{2pt}
+For seven of sixteen, (4) gives 39. At this size no low path can have length three by \sect{16}. Search with this automatic restriction exhausts 9,110 states. Thus $U_7(16)\ge40$. For eight of sixteen (4) already gives 40. At that size each path has length at most three. The following restrictions exhaust respectively 224,977, 11,464,642 and 91,132 states, where $r,s$ count inputs with a three-step low or high path.
+
+\[
+r=0,\qquad r\le1,\qquad r+s\le11.
+\]
+Count fresh origins taking their first step at a gate. After step two a still mixed output forces each such origin to take a third step. Count it once, dropping the first-step marks. Keep fresh flags, outstanding counts by wire and the accumulated total under every symmetry and in the cache. Apply the same rule to both ports for the total. Duality yields $r,s\ge2$, $r+s\ge12$, improving the combined eleven of \workref{3}. In particular an optimum of size 40 would project onto a 37-gate selector at each such origin. This does not exclude cost 40.
+
+Let $a$ count outputs reached by low paths and $u$ count one-step low paths. Expand each outlet backwards through low ports only. Stop at a missing branch, whose sibling has a genuine origin. Its depth is at most three. Each tree needs a missing slot, otherwise it is the minimum of at most eight inputs which can all be one. Thus the depth-three slot count gives
+
+\[
+32-r+2u\le7a,\qquad a\ge3 .
+\]
+The 42-gate example in \texttt{examples.py} routes minima to 8, 9 and 12 with multiplicities 7, 8 and 1. Append $8:9$, then $8:12$, within the unselected group. Allowing at most three, two or one outlets therefore gives intervals $[40,42],[41,43],[42,44]$, using the next proof.
+
+\clearpage
+\linespread{1.55}\selectfont
+\pdfbookmark[1]{18. A specified minimum forces a full tree}{s18}\noindent{\color{ink}\LARGE\bfseries 18\quad A specified minimum forces a full tree\par}\vspace{2pt}
+We prove $g(16;8,15)=g(16;1,8)\ge42$ in the notation of \workref{1}. Suppose a halver of at most 41 gates also delivers a minimum to a prescribed outlet. Single deletions give path lengths at most four without assuming ordinary optimality. The reverse low tree has room for exactly sixteen origins, all needed. It must be perfect, and all fifteen gates can be moved first since every incoming edge is internal or fresh.
+
+Call the source outputs $L_i,H_i$. Two pairs form a quartet and two quartets form a half. Comparing lows gives four quartet highs $K_j$, then two highs $J_1,J_2$, then the root high
+
+\[
+W=\max(\min A,\min B).
+\]
+The root low exits. Call $K,J,W$ the seven residual wires. Pin one zero in each half. The paths meet only at the root, erasing seven gates. The two zeros leave on both ports. Since $U_8(14)=33$, the variable $W$ has exactly one further use $P$ and its low must exit. This low is zero on the pin, hence zero on the full layer as a terminal. No high path can meet $W$ there. Filling its origin's half with ones puts both wires at one.
+
+Take $x=0,y=1$ in the same half but different quartets. The four low steps of $x$ and $h$ high steps of $y$ are disjoint. Also $W=0$, so $P$ is erasable. The partner of $y$ becomes fresh at its quartet merge, leaving an overlap. By \workref{7},
+
+\[
+41-(4+h+1)\ge34,\qquad h\le2 .
+\]
+\clearpage
+\linespread{1.55}\selectfont
+\pdfbookmark[1]{19. An extra erasure after the first high}{s19}\noindent{\color{ink}\LARGE\bfseries 19\quad An extra erasure after the first high\par}\vspace{2pt}
+Each $H_i$ varies, hence has exactly one further contact, sending a one directly out. Two such highs cannot meet since both can be zero. Each contact consumes a residual wire and returns its low to the residual set. Between contacts the residual wires can be compared arbitrarily.
+
+Suppose the first contact is $H_i,C$. With just $H_i$ missing among the eight highs, exactly one pair is full. Its quartet can be chosen freely, even in the quartet containing pair $i$. Thus all four singleton patterns on $K$ with the remaining residual bits zero occur. The one must reach $C$ in every case. Every nonzero initial residual pattern contains some $K_j=1$. By monotonicity $C$ is the maximum of the residual set.
+
+The first contact's low must be used again before the second contact, say with $H_t$. Otherwise when just $H_t$ is missing, this low holds the only residual one and must be its opponent. When both $H_i,H_t$ vanish, the same opponent is zero, impossible. Let $Q$ be the first reuse. Under $H_i=1$ the low retains the maximum, so $Q$ acts by a fixed permutation. Moreover $Q\ne P$. Fill the half of pair $i$ with ones. If $Q$ first used $W$, both that wire and the retained low would be one, contrary to the zero required at $P$.
+
+Choose $y$ in pair $i$ in the previous two-pin argument. Now $Q$ is an eighth distinct erasure outside the surviving overlap. This would give a 33-gate halver of fourteen starting with an overlap. The contradiction proves the specified-output claim. The argument requires a common outlet. With two possible outlets the low forest can split, so the first step of the proof no longer forces a complete four-level tree.
+
+\clearpage
+\linespread{1.55}\selectfont
+\pdfbookmark[1]{20. A stronger single-pin budget}{s20}\noindent{\color{ink}\LARGE\bfseries 20\quad A stronger single-pin budget\par}\vspace{2pt}
+\lead{Proposition.} In any size-36 six-of-fifteen selector, any single pin erases at most three gates including fixed permutations off its path. At least four inputs have low length three and at least two have high length three.
+
+For $11\le l\le14$ use $U_4(l)=U_5(l)=3l-10$ from \workref{1}, \workref{5}. Extract 135,904 necessary prefix signatures for five of twelve from the proof tree as in \workref{7}. For five of thirteen and fourteen use ordinary minimum budgets 29 and 32. Single pins allow three erasures, two zeros or opposite pins six. When a zero deletion is forced to be optimal, remove the zero and look up the number of rows and multiset of column sums at the effective depth. Likewise use two zeros on fourteen. Skipping early lookups or signature collisions can only retain candidates.
+
+Enumerate children up to actual symmetries, without commuting-pair suppression during extraction. Return signatures of ancestors with a successful descendant. Equal complete images at equal depth allow every successful continuation to transfer. The two stages expand 70,598 and 18,499 states, leaving 22,317 and 4,000 signatures.
+
+On fifteen wires the budgets for $0,1,00,01,11$ are $3,4,6,7,7$. Pin input 14 high. Four erasures would force an optimal fourteen-wire projection. Keep its live rows by membership bits, bypass fixed permutations and query every effective step. Preserve the bits, erasure count and marked position in symmetry and cache tests. Exhaustion takes 158,740 states. A path-only check takes 145,514. Now limit three-step origins as in \sect{17}. The caps of three lows and one high separately exhaust 4,086,061 and 165,433 states.
+
+\clearpage
+\linespread{1.55}\selectfont
+\pdfbookmark[1]{21. Four-step highs have a common entry}{s21}\noindent{\color{ink}\LARGE\bfseries 21\quad Four-step highs have a common entry\par}\vspace{2pt}
+Consider a 40-gate seven-of-sixteen optimum. Lows have length at most three, highs at most four. Deleting any four-step high yields a 36-gate six-of-fifteen selector as in \sect{20}. Thus any two such highs meet, since a disjoint one survives unchanged. They share a last gate $E$. Its high exits selected and its low cannot exit selected too, since that would make the gate useless.
+
+If two first meet at step $j$, deleting one lets the other continue from the low of the meeting gate with at most $4-j$ further steps. Thus $j=4$ is impossible. All four-step highs enter $E$ on the same port, from at most eight inputs. When $j=3$, the meeting low cannot exit selected by effectiveness or unselected by deletion. It cannot enter $E$ directly as the sibling of its other input. Thus it enters a different gate whose high must exit selected after deletion. If this high continued in the original, it could only meet $E$ and bypass to its low, already excluded. Both meeting outputs therefore have one further contact each.
+
+Deleting a high only shortens or preserves surviving lows. Each of the at least four three-step lows after deletion therefore avoided that high. In either deletion order the bypasses leave the same 33-gate six-of-fourteen graph. Different origins may yield the same graph. These bases must avoid the collection in \sect{22}.
+
+Even with off-path erasures, if a one costs four, a second one costs at most three more. Restrictions preserve already fixed permutations and leave other tests unchanged up to port names. For six of sixteen at size 39, a zero costing three similarly allows at most three more for any single pin.
+
+\clearpage
+\linespread{1.55}\selectfont
+\pdfbookmark[1]{22. Four components and a finite obstruction}{s22}\noindent{\color{ink}\LARGE\bfseries 22\quad Four components and a finite obstruction\par}\vspace{2pt}
+Use the directed port graphs of \workref{7}, with unordered gate inputs, distinguished low and high outputs and colored terminals. Join two optimal six-of-fourteen classes if contracting a three-step low in each gives the same thirteen-wire class. The previous closed components have 3 and 180 vertices, of depths 14 and 15--18.
+
+The depth-11 example gives a third closed component. Contract all eligible paths, identify isomorphic bases and reinsert along all legal slots. Repeating on the resulting three classes gives five bases with degrees $1,1,1,3,3$ and exactly the same three top classes. Each top has twelve eligible origins and automorphism order 512 including paired inputs. The projection is a triangle. Depth is invariant by the longest dependency path. A depth-19 example lies outside all three components. Its five bases return 27 classes including itself. We do not infer closure of these 27.
+
+Now reinsert a fifteenth wire. A base has $14+2\cdot33=80$ edge positions. Choose in order three distinct positions, none an ancestor of an earlier choice. This is exactly acyclicity along the inserted low path. Repeating a position would reunite ordered siblings. A new zero passes straight through. With a new one, run weight five on the base. The first zero met must accept a flip to one leading to the target. Later contacts then see a low zero. If none is met the new low incorrectly retains a one.
+
+\begin{center}\begin{tabular}{r|rrr|r}\toprule
+$N$&183&4,257&5&4,445\\
+$\#(i,j,k)$&40,034,432&935,553,456&1,128,416&976,716,304\\\bottomrule
+\end{tabular}\end{center}
+All fail. The columns count old classes, additional pool classes and new neighbors after deduplication. The triples retain position labels. No claim covers other bases.
+
+\clearpage
+\linespread{1.55}\selectfont
+\pdfbookmark[1]{23. One failed row and two repair limits}{s23}\noindent{\color{ink}\LARGE\bfseries 23\quad One failed row and two repair limits\par}\vspace{2pt}
+The 36-gate candidate in \texttt{data/near1.txt} fails on exactly one of 32,768 binary inputs. With bit zero the least significant, input \texttt{0x4662} yields \texttt{0x403e} instead of \texttt{0x003f}. The first five gates leave the AND of inputs $1,5,6,9,10,14$ on wire 14, which is never touched again. Having all six set forces failure \emph{on the weight-six layer}. Heavier rows need not fail, for instance the all-one row. The prefix itself cannot be kept because input 14 has already taken three low steps and remains mixed.
+
+\topic{Keeping the last 25 gates}
+Allow an arbitrary eleven-gate prefix and arbitrary boundary bijection. Generate prefixes by \sect{15} with the stronger budgets of \sect{20}. Commutation is confined to this prefix. At equal depth any equivalent image can take the same suffix after rewiring. Recompute path constraints on the representative itself. At the last contact with a wire, its terminal must be unselected for a low and selected for a high, or the gate was ineffective. The suffix touches precisely 0 through 13 and forces target 0 through 5. The untouched wire 14 must already be zero.
+
+For each polarity add the maximum incoming path length, where present, to the outgoing length and require at most three. Order fresh prefix inputs by assigned position and order suffix twins meeting each other first. Both rules hold at the lexicographically least assignment. Of 61,380 representatives, 14,327 have a zero column and 1,910 admit a path match. None of 44,245,944 tested assignments sends the image into the 2,003 accepted masks out of 5,005. Changing both ends remains open.
+
+\clearpage
+\linespread{1.55}\selectfont
+\pdfbookmark[1]{24. Four marked costs on fourteen wires}{s24}\noindent{\color{ink}\LARGE\bfseries 24\quad Four marked costs on fourteen wires\par}\vspace{2pt}
+For $k=7,8$ let $D=PR$ select $k$ on fourteen wires with target $T$. Mark wire $i$ after $P$. A row of weight $k-1$ passes if the marked bit is zero and flipping it to one before $R$ yields $T$. The mark costs nothing. Type I requires passage whenever two given inputs are both one. Type II specifies distinct $a,b,c$ with $D=(a:b)C$ and $(a:c)C$ also selecting to $T$. Mark after the source and require passage when all three are one.
+
+All four minima are 34. Ordinary cost is 33. If 33 sufficed in type I, prepend $z:b,z:c$ for a fresh $z$ and the given pair, then insert $z:i$ at the mark. A zero continuing on $z$ preserves an ordinary row. A one forces the pair and triggers passage. This constructs a forbidden size-36 selector of fifteen, dualized for $k=8$. For type II replace the first gate by $(z:c)(a:b)(z:a)$ and again insert $z:i$. When $z=0$ after the replacement, $a\le b$ or $a\le c$ holds, so $C$ succeeds. When $z=1$, the triple is full.
+
+Here are the witnesses generated by \texttt{marked.py} from \sect{16}, with input tuple, prefix length, mark and target mask. The script tests every required row and both sources in type II.
+
+\begin{center}\begin{tabular}{cccccc}\toprule
+&$k$&$I$&$|P|$&$i$&$T$\\\midrule
+I&7&$(8,2)$&19&7&319\\
+I&8&$(5,10)$&16&0&16288\\
+II&7&$(6,3,1)$&15&12&127\\
+II&8&$(2,5,7)$&21&1&16320\\\bottomrule
+\end{tabular}\end{center}
+In particular the failure supports on any ordinary optimum cover every pair. The triple assertion requires the stated source replacement.
+
+\clearpage
+\linespread{1.55}\selectfont
+\pdfbookmark[1]{25. The seven-row obstruction}{s25}\noindent{\color{ink}\LARGE\bfseries 25\quad The seven-row obstruction\par}\vspace{2pt}
+Mark any cut wire of a 30-gate six-of-thirteen optimum. At weight seven require a one there and success after changing it to zero. Count original failing inputs. Their zero sets cover all pairs by \workref{7}. For a missed pair $a,b$ one could prepend $a:z,b:z$ with fresh $z$ and insert $i:z$ at the mark. This gives a size-33 fourteen-wire halver with overlap. Every input needs three blocks to meet twelve partners, so at least seven failures occur.
+
+Suppose there are seven. The six-sets have only $42-39=3$ excess incidences. No two share five points. Otherwise each shared point sees only six partners there and needs degree at least four. An input mark already fails on 792 rows. Move all sources before the mark. Swapping source inputs preserves failure, so the two incidence columns coincide, or two blocks share five points.
+
+At most one source pair has degree four, the others three. In a degree-three column the repeat allowance is $15-12=3$, of which its twin consumes two. Thus any two source pairs meet exactly once. Six sources omit the lone input by parity. For five sources let $q$ blocks contain three pairs. The others contain two, so pair intersections total $7+2q\ne10$. The source count is therefore three or four by \workref{7}.
+
+Represent each column by a seven-bit mask. Normalize two degree-three pairs to 7 and 25. Enumerate the third pair of weight three or four, then fill seven columns with pairwise intersection and row sums six. Test every possible fourth repeated pair as a source as well. Quotient by row permutations and sorting sources and remaining columns separately. Two enumerators agree on thirteen cases.
+
+\clearpage
+\linespread{1.55}\selectfont
+\pdfbookmark[1]{26. Eight failures and the transfer to eleven}{s26}\noindent{\color{ink}\LARGE\bfseries 26\quad Eight failures and the transfer to eleven\par}\vspace{2pt}
+For each case run all 1,716 ordinary rows, 1,709 required passes and seven designated failures together. Fix the initial sources and forbid new sources. Try marking at every step including the end. Pass and fail rows must not coalesce before marking. Mark only where every pass has one. Clear that bit, removing failures already zero. After marking, surviving failures must avoid passes and ordinary rows, which must merge. Drop commutation bans touching the mark. Never merge marked searches by ordinary image alone. Use the twelve-wire profiles and residual tests of \workref{7}. All thirteen cases exhaust in 3,251,304 nodes. Thus at least eight fail.
+
+At least two inputs also have low length above two. Otherwise exempt a single non-source input, possible since source twins have equal lengths. Give every other first low a next-touch settlement obligation, preserving the exempt flag while fresh. The three to six source cases exhaust in 245,533 states. In a 33-gate fourteen-wire halver some path reaches three since the first non-source still varies after two steps. Delete it. Opposite paths can only shorten, so the thirteen-wire result and duality give at least two three-step origins on both sides, deleting also in the opposite direction.
+
+For the add-one test of \sect{24} delete a three-step low $x$ avoiding the mark. When $x=0$ this transfers eight failures by duality. A mark just before its last gate transfers to the bypassed opponent. If that bit is one both fail, otherwise the raised bit passes through. A terminal low always fails. Input marks, or a mark after the common first gate of all such paths, fail on fixing the input or both source inputs high. In the transfer cases pair coverage adds at least $\lceil13/5\rceil=3$ failures with $x=1$. Thus at least eleven fail. Neither bound is asserted tight.
+
+\clearpage
+\linespread{1.55}\selectfont
+\pdfbookmark[1]{27. Counting only paths with verified edges}{s27}\noindent{\color{ink}\LARGE\bfseries 27\quad Counting only paths with verified edges\par}\vspace{2pt}
+Let $S'$ be the classes of 30-gate six-of-thirteen optima admitting a leading three-wire sorter followed by a path in \texttt{sorted3.graph} of \workref{7}. Its root is the set of 792 weight-six rows ordered on the first triple. Each listed pair compares smaller index low, then permutes columns. Check bijections, unique keys, exact row images, remaining lengths, reachability and singleton sinks.
+
+\lead{Closure lemma.} Suppose every column isomorphism between equal-length images preserves listed pairs and every two consecutive disjoint comparisons admit the swapped pair of steps. Then listed suffixes transfer under image isomorphism and membership is independent of topological order.
+
+Induct on remaining length. Transport the next pair, aligning low with low and high with high before composing edge permutations. The resulting images are isomorphic, so transport the rest. Swapping adjacent disjoint gates leaves isomorphic images after two steps, hence allows the same suffix. Such swaps connect all topological orders.
+
+For a pair use an invariant under column renaming. Starting with equal colors, alternate row sums of incident column colors and column sums of transformed row colors. After three rounds combine length, row totals, joint incidence sums and the unordered color pair. For clashes distinguish the tested columns by colors 5 and 13, refine seven rounds and minimize over their exchange. The 640 omitted pairs colliding with listed keys have no refined collision. No equality is inferred from a hash. An independent implementation resolves 841 candidate comparisons by exact tests.
+
+The checks cover 219,431 vertices, 1,028,027 edges and 3,517,956 ordered disjoint two-step paths. They require no assertion about missing edges.
+
+\clearpage
+\linespread{1.55}\selectfont
+\pdfbookmark[1]{28. Removing marks and bounding overlap}{s28}\noindent{\color{ink}\LARGE\bfseries 28\quad Removing marks and bounding overlap\par}\vspace{2pt}
+For a permutation preserving the current image count fixed suffix graphs by inclusion and exclusion on nonempty subsets of orbits of minimal gates. Their union is a matching. Move it first, transport the permutation to its outputs and recurse. Each nonempty fixed graph contributes one by the binomial identity. At the sink check terminal colors. The closure lemma justifies each move. Averaging over the free input permutations gives the orbit count.
+
+Leading sorters have types $\alpha=01\,02\,12$ and $\beta=01\,12\,01$. Distinct occurrences are disjoint since each requires its own source and both of its outlets. Both second types reach vertex 57621. Exchanging the two sorted triples preserves the image, so the distinguished occurrence can be switched. Neither third type is present. One distinguished $\alpha$ gives $M=334\,956\,491$ classes, two ordered ones give $Q=10\,140$, with no fixed class under exchange. Changing type preserves the ordered boundary. Thus
+
+\[
+|S'|=2(M-2Q)+(Q/2+Q+Q/2)=669\,892\,702.
+\]
+In the 799,766,359 of \workref{7}, let $L$ denote four-step lows and $A$ its designated maximum-tree family. A four-step low outside a sorter would leave a forbidden twelve-wire overlap on deletion. Thus a member of $L$ with a sorter has exactly one. Switching $\alpha$ to $\beta$ injects the two-origin cases into three-origin cases. The independent $L$ count bounds the intersection by $2(6\,165+125\,570)$. The $A$ enumeration bounds the other overlap by $10\,931\,900-125\,570$. Balanced replacements are disjoint since their sources merge like ports and an external sorter would pull back to an excluded one on the original chain.
+
+\[
+N\ge799\,766\,359+669\,892\,702-263\,470-10\,806\,330=1\,458\,589\,261 .
+\]
+\clearpage
+\linespread{1.55}\selectfont
+\pdfbookmark[1]{29. Verification and references}{s29}\noindent{\color{ink}\LARGE\bfseries 29\quad Verification and references\par}\vspace{2pt}
+Run \texttt{python -B replay.py full} for file integrity, gate tables, marked witnesses and recorded totals. Use \texttt{python -B replay.py roots} for the eleven exclusions and \texttt{python -B replay.py all} for the full serial suite. Only a completed run with the specified final status and matching statistics counts. The supplement gives hardware requirements and commands for individual cases.
+
+Independent routines check the gates, projected path labels, seven-row shapes, positive graph closure, orbit counts and insertion tests. Replaying the large exclusion programs checks reproducibility of the same algorithms. Smaller-task bounds, graph counts outside $S'$ and the first two closed components retain the proofs in \workref{5}--\workref{7}. No search assumes that all optimal thirteen- or fourteen-wire graphs are known.
+
+\topic{References and data}
+\begingroup\small\linespread{1.07}\selectfont\setlength{\parskip}{4pt}
+\refentry{1}{M. V. S. Oliveira. \href{https://arxiv.org/abs/2612.27521v2}{\textit{A three-comparator step for selection networks and the optimality of the median networks on 12 and 13 inputs}}. arXiv:2612.27521v2, 30 December 2026. Corollaries 2 and 11, Lemmas 9, 15 and 16, Theorems 4 and 10.}
+
+\refentry{2}{T. S. Tomar. \href{https://www.mefyi.com/papers/selection-networks-three-four-largest/selection-networks-three-four-largest.pdf}{\textit{Exact sizes of networks that select the three or four largest of $n$ elements}}. Theorems 1.1 and 1.3, Remark 4.2 and Proposition 8.2.}
+
+\refentry{3}{\href{\repo/tree/9305de8b80b495837666d0010b4972f5252fad6c/equality}{\textit{Equality in the three-comparator recurrence for selection networks}}. Theorems 1--3, revision \texttt{9305de8}.}
+
+\refentry{4}{dIHlHIb. \href{https://github.com/dIHlHIb/selection-networks/blob/99d5090ae3c6385ebd238767b9bd7334a9e0adb2/paper.tex}{\textit{The optimal extreme path length in a selection network}}. Sections 2--3, revision \texttt{99d5090}.}
+
+\refentry{5}{\href{\repo/tree/5b0d387075fc33716ed18f2f2a062b7512dfe85b/paper}{\textit{Selecting six of thirteen requires thirty comparators}}. Paper and supplement, revision \texttt{5b0d387}.}
+
+\refentry{6}{\href{\repo/tree/5cb923ef55a58f1bafd92aabcba22ac4e2279e48/selection-14-6}{\textit{Selecting six of fourteen takes 33 comparators}}. Proof and certificate, revision \texttt{5cb923e}.}
+
+\refentry{7}{\href{\repo/tree/ce3c068181e9fe3d28a39af29632d30dea604cdb/structure-13-6}{\textit{Structure of optimal six-of-thirteen networks}}. Classification and fourteen-wire applications, Theorems 5 and 7, revision \texttt{ce3c068}.}
+
+\refentry{8}{M. V. S. Oliveira. \href{\sourcecode}{\textit{SNpy. Selection and median networks}}. Network tables, two-sided minima and insertion programs, revision \texttt{766ee09}.}
+\endgroup
+\end{document}
